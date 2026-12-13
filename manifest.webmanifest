@@ -1,0 +1,16 @@
+{
+  "name": "Raccoon.ml · Code Fauna",
+  "short_name": "Raccoon.ml",
+  "start_url": "/raccoon-ml/",
+  "scope": "/raccoon-ml/",
+  "display": "standalone",
+  "background_color": "#16143a",
+  "theme_color": "#16143a",
+  "icons": [
+    {
+      "src": "img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
