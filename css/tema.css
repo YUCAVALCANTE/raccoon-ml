@@ -63,3 +63,5 @@ h1 { font-weight: 800; letter-spacing: -.035em; }
 .no { --no: 50px; }
 .no[aria-pressed="true"] { box-shadow: 0 0 0 8px rgba(242, 179, 61, .2), 0 0 30px rgba(242, 179, 61, .6); }
 .placa { border-radius: 24px; box-shadow: 0 0 0 1px rgba(169, 198, 255, .3), 0 24px 60px rgba(0, 0, 0, .35); }
+.pers li:nth-child(2) .p-rosto { width: min(250px, 100%); } /* bicho comprido: quadro mais largo */
+.pers li:nth-child(3) .p-rosto { width: min(250px, 100%); } /* bicho comprido: quadro mais largo */
