@@ -597,8 +597,8 @@
    "arte": "p-aprendiz",
    "cor": "#8fb8ff",
    "papel": {
-    "pt": "Aprendiz · analista nova",
-    "en": "Apprentice · new analyst"
+    "pt": "Aprendiz · gambá, analista nova",
+    "en": "Apprentice · opossum, new analyst"
    },
    "desc": {
     "pt": "Comemora 99% de acurácia antes de olhar como chegou lá. As hipóteses apressadas dela são o ponto de partida das missões.",
@@ -610,8 +610,8 @@
    "arte": "p-mentor",
    "cor": "#e98a6b",
    "papel": {
-    "pt": "Mentor de campo · chefe da estação",
-    "en": "Field mentor · station chief"
+    "pt": "Mentor de campo · morcego, chefe da estação",
+    "en": "Field mentor · bat, station chief"
    },
    "desc": {
     "pt": "Precisa decidir com o que o modelo diz. Questiona cada resultado: quanto custa esse erro? Vale no inverno também?",
