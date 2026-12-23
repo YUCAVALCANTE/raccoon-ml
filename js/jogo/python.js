@@ -1,4 +1,4 @@
-// Turtle.geo: conversa com o Python que roda no worker (js/python/trabalhador.js).
+// Raccoon.ml: conversa com o Python que roda no worker (js/python/trabalhador.js).
 // preparar(pacotes) adianta o download; rodar(pedido) devolve { ok, saida, erro, camadas, verifica } ou { falha } se o Python não abriu.
 let W = null, n = 0;
 const espera = new Map();

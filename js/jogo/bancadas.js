@@ -1,227 +1,188 @@
-// Turtle.geo: as bancadas (missões sem código). Cada uma devolve { el, conf, ret, pronta() }:
+// Raccoon.ml: as bancadas (missões sem código). Cada uma devolve { el, conf, ret, pronta() }:
 // - conf e ret: o botão de conferir e a explicação; a lição põe os dois na faixa de baixo, sempre à vista.
 // - pronta(): a meta foi cumprida; ctx.aoMeta() é chamado na primeira vez; ctx.aoErro(detalhe) a cada tentativa errada.
-// Nada exige arrastar: todo controle é botão, campo, lista ou controle deslizante nativo, e todo mapa tem texto equivalente.
+// Nada exige arrastar: todo controle é botão, campo ou controle deslizante nativo, e toda prancha tem a tabela dos números.
 import { t, tx, L, getLang } from './i18n.js';
-import { h, s, anunciar, limpar, rico, tabelaDados } from './ui.js';
+import { h, anunciar, limpar, rico, tabelaDados } from './ui.js';
 import { som } from './audio.js';
-import { fmt, haversine, menorCaminho, cruzaSozinha } from './logica.js';
-import { mapaDados, grau } from './mapa-dados.js';
+import { fmt, confusao, mae, acuraciaKnn, corteArvore, atribuir, mover } from './logica.js';
+import { pranchaDados } from './prancha.js';
 
 const f = (x, c = 0) => fmt(x, c, getLang());
+const pc = x => `${f(x * 100, 0)}%`;
 let serial = 0;
 const espera = ms => new Promise(r => setTimeout(r, document.documentElement.classList.contains('sem-movimento') ? 0 : ms));
-const ponto = (lon, lat, n) => ({ g: { type: 'Point', coordinates: [lon, lat] }, n: n ?? null, v: null });
-const aviso = (ret, ok, ...txt) => limpar(ret).append(txt.map(x => x instanceof Node ? x : rico(x, 'p', { class: ok ? 'ok' : null })));
+const aviso = (ret, ok, ...txt) => limpar(ret).append(txt.filter(Boolean).map(x => x instanceof Node ? x : rico(x, 'p', { class: ok ? 'ok' : null })));
+const conferirBtn = (rotulo, fn) => h('button', { class: 'btn primario foco-btn', type: 'button', onclick: fn }, rotulo || t('conferir'));
+// Controle deslizante com rótulo e valor à vista (o valor também vai para o leitor de tela pelo <output>)
+function deslizante(rotulo, { min, max, passo, inicial }, formato, aoMudar) {
+  const id = `dz${++serial}`;
+  const inp = h('input', { id, type: 'range', min, max, step: passo, value: inicial });
+  const out = h('output', { for: id });
+  const mostra = () => { out.textContent = formato(Number(inp.value)); };
+  inp.addEventListener('input', () => { mostra(); aoMudar(Number(inp.value)); });
+  mostra();
+  return { el: h('div', { class: 'deslizante' }, h('label', { for: id }, rotulo), inp, out), inp, mostra };
+}
+const placar = linhas => h('dl', { class: 'placar' }, linhas.map(([a, b, cl]) => h('div', { class: cl || null }, h('dt', {}, a), h('dd', {}, b))));
 
 function tabela(def) { return { el: h('div', { class: 'bancada-tabela' }, tabelaDados(def)), pronta: () => true }; }
 
-// Fincar o pino numa latitude e longitude: botões de passo, campos ou clique no mapa.
-function pino(def, ctx) {
-  const id = `pn${++serial}`;
-  let k = 0, feita = false;
-  let [lat, lon] = def.inicial;
-  const passo = def.passo || 1, fincados = [];
+// Limiar de decisão: mover o limiar e ver a matriz de confusão, a precisão, o recall e o custo mudarem.
+function limiar(def, ctx) {
+  let lim = def.inicial ?? 0.5, feita = false;
   const ret = h('div', { class: 'retorno-area', 'aria-live': 'polite' });
-  const alvo = () => def.alvos[k];
-  const arred = v => Math.round(v / passo) * passo;
-  const camadas = () => [{ tinta: 'mata', nome: { pt: 'Pinos fincados', en: 'Placed pins' }, feicoes: fincados }, ...(feita ? [] : [{ tinta: 'urucum', nome: { pt: 'Seu pino', en: 'Your pin' }, feicoes: [ponto(lon, lat)] }])].filter(c => c.feicoes.length);
-  const mapa = mapaDados({ ...def.mapa, camadas: camadas(), aoClicar: (lo, la) => { if (feita) return; lat = arred(la); lon = arred(lo); som('mover'); atualizar(); } });
-  // a rosa dos ventos é o controle: cada ponta anda um passo naquela direção
-  const muda = (dLat, dLon) => { lat = Math.max(-90, Math.min(90, +(lat + dLat).toFixed(6))); lon = Math.max(-180, Math.min(180, +(lon + dLon).toFixed(6))); som('mover'); atualizar(); };
-  const rosa = h('div', { class: 'rosa', role: 'group', 'aria-label': L('Rosa dos ventos: mover o pino', 'Compass rose: move the pin') },
-    [['n', 'N', 'N', 1, 0, L('Subir para o norte', 'Move north')], ['o', 'O', 'W', 0, -1, L('Ir para o oeste', 'Move west')], ['l', 'L', 'E', 0, 1, L('Ir para o leste', 'Move east')], ['s', 'S', 'S', -1, 0, L('Descer para o sul', 'Move south')]]
-      .map(([c, pt, en, a, b, rot]) => h('button', { type: 'button', class: `rosa-p rosa-${c}`, 'aria-label': `${L(pt, en)}: ${rot}`, onclick: () => { if (!feita) muda(a * passo, b * passo); } }, L(pt, en))));
-  const campo = (eixo, rot) => {
-    const inp = h('input', { id: `${id}-${eixo}`, type: 'text', inputmode: 'text', autocomplete: 'off', class: 'campo-num' });
-    inp.addEventListener('change', () => { const v = Number(inp.value.replace(',', '.').replace('−', '-')); if (Number.isFinite(v)) { if (eixo === 'lat') lat = Math.max(-90, Math.min(90, v)); else lon = Math.max(-180, Math.min(180, v)); } atualizar(); });
-    return { el: h('p', { class: 'passo-campo' }, h('label', { for: `${id}-${eixo}` }, rot), inp), inp };
-  };
-  const cLat = campo('lat', L('Latitude', 'Latitude')), cLon = campo('lon', L('Longitude', 'Longitude'));
-  const pedido = h('p', { class: 'pedido', role: 'status' });
+  const pos = tx(def.rotulos?.pos) || L('positivo', 'positive'), neg = tx(def.rotulos?.neg) || L('negativo', 'negative');
+  const meta = def.meta || {};
+  const custo = m => meta.custo ? m.fn * meta.custo.fn + m.fp * meta.custo.fp : null;
+  const passa = m => (meta.recall_min == null || m.recall >= meta.recall_min - 1e-9) && (meta.precisao_min == null || m.precisao >= meta.precisao_min - 1e-9) && (meta.custo_max == null || custo(m) <= meta.custo_max + 1e-9);
+  // a régua: cada amostra é uma etiqueta na posição da sua probabilidade, e o limiar é o fio vertical
+  const ordem = [...def.itens].sort((a, b) => a[0] - b[0]);
+  const prancha = pranchaDados({ classe: 'prancha-limiar', semY: true, vazio: { pt: 'aro vazio: abaixo do limiar, previsto como ' + neg, en: 'hollow: below the threshold, predicted ' + neg }, janela: [0, 1, -0.6, 1.6], eixos: { x: { pt: 'probabilidade que o modelo deu', en: 'probability the model gave' }, y: { pt: 'classe real', en: 'true class' } }, classes: { 0: def.rotulos?.neg || { pt: 'negativo', en: 'negative' }, 1: def.rotulos?.pos || { pt: 'positivo', en: 'positive' } } });
+  const matriz = h('table', { class: 'matriz' }), numeros = h('div', { role: 'status' });
   function atualizar() {
-    cLat.inp.value = String(+lat.toFixed(4)).replace('.', L(',', '.')); cLon.inp.value = String(+lon.toFixed(4)).replace('.', L(',', '.'));
-    mapa.desenhar(camadas());
-    if (!feita) limpar(pedido).append(h('b', {}, L(`Pino ${k + 1} de ${def.alvos.length}: `, `Pin ${k + 1} of ${def.alvos.length}: `)), tx(alvo().pedido));
+    const m = confusao(def.itens, lim);
+    prancha.desenhar([{ tipo: 'pontos', x: ordem.map(i => i[0]), y: ordem.map((i, k) => i[1] + ((k % 3) - 1) * 0.18), c: ordem.map(i => String(i[1])), vazio: ordem.map(i => i[0] < lim - 1e-9) }, { tipo: 'corte', x: lim }]);
+    limpar(matriz).append(h('caption', {}, L('Matriz de confusão', 'Confusion matrix')),
+      h('thead', {}, h('tr', {}, h('td'), h('th', { scope: 'col' }, L(`previsto ${pos}`, `predicted ${pos}`)), h('th', { scope: 'col' }, L(`previsto ${neg}`, `predicted ${neg}`)))),
+      h('tbody', {}, h('tr', {}, h('th', { scope: 'row' }, L(`é ${pos}`, `is ${pos}`)), h('td', { class: 'vp' }, m.vp), h('td', { class: 'fn' }, m.fn)),
+        h('tr', {}, h('th', { scope: 'row' }, L(`é ${neg}`, `is ${neg}`)), h('td', { class: 'fp' }, m.fp), h('td', { class: 'vn' }, m.vn))));
+    limpar(numeros).append(placar([[L('Precisão', 'Precision'), pc(m.precisao)], [L('Recall', 'Recall'), pc(m.recall)], [L('Acurácia', 'Accuracy'), pc(m.acuracia)],
+      ...(meta.custo ? [[L('Custo dos erros', 'Cost of errors'), `${m.fn}×${meta.custo.fn} + ${m.fp}×${meta.custo.fp} = ${custo(m)}`, 'destaque']] : [])]));
   }
-  const fincar = h('button', { class: 'btn primario foco-btn', type: 'button', onclick: () => {
+  const dz = deslizante(L('Limiar de decisão', 'Decision threshold'), { min: 0, max: 1, passo: def.passo || 0.05, inicial: lim }, v => f(v, 2), v => { lim = v; som('mover'); atualizar(); });
+  const metaTxt = [meta.recall_min != null ? L(`recall de pelo menos ${pc(meta.recall_min)}`, `recall of at least ${pc(meta.recall_min)}`) : null,
+    meta.precisao_min != null ? L(`precisão de pelo menos ${pc(meta.precisao_min)}`, `precision of at least ${pc(meta.precisao_min)}`) : null,
+    meta.custo_max != null ? L(`custo total até ${meta.custo_max}`, `total cost up to ${meta.custo_max}`) : null].filter(Boolean).join(L(' e ', ' and '));
+  const conf = conferirBtn(L('Ficar com este limiar', 'Keep this threshold'), () => {
     if (feita) return;
-    const a = alvo(), tol = a.tol ?? passo * 1.01, bate = (x, y) => Math.abs(x - y) <= tol;
-    if (bate(lat, a.lat) && bate(lon, a.lon)) {
-      fincados.push(ponto(a.lon, a.lat, a.nome)); som('prensa'); k++;
-      aviso(ret, true, { pt: `**${tx(a.nome)}** no lugar: ${grau(a.lat, 'lat')}, ${grau(a.lon, 'lon')}.`, en: `**${tx(a.nome)}** in place: ${grau(a.lat, 'lat')}, ${grau(a.lon, 'lon')}.` });
-      if (k >= def.alvos.length) { feita = true; pedido.textContent = L('Todos os pinos no lugar.', 'All pins in place.'); fincar.disabled = true; atualizar(); ctx.aoMeta(); } else atualizar();
-      return;
-    }
-    let fb;
-    if (bate(lat, a.lon) && bate(lon, a.lat)) fb = { pt: 'Você trocou a ordem: a **latitude** diz o quanto subir ou descer, a **longitude** diz o quanto andar para os lados.', en: 'You swapped the order: **latitude** says how far up or down, **longitude** how far sideways.' };
-    else if (bate(-lat, a.lat) || bate(-lon, a.lon)) fb = { pt: 'O número está certo, o **sinal** não. Sul e oeste são negativos.', en: 'The number is right, the **sign** is not. South and west are negative.' };
-    else {
-      const ns = bate(lat, a.lat) ? '' : lat < a.lat ? L('mais ao norte', 'further north') : L('mais ao sul', 'further south'), lo = bate(lon, a.lon) ? '' : lon < a.lon ? L('mais a leste', 'further east') : L('mais a oeste', 'further west');
-      fb = L(`O lugar fica ${[ns, lo].filter(Boolean).join(' e ')}.`, `The place is ${[ns, lo].filter(Boolean).join(' and ')}.`);
-    }
-    som('erro'); aviso(ret, false, fb); ctx.aoErro?.(`pino${k}`);
-  } }, L('Fincar o pino', 'Place the pin'));
+    const m = confusao(def.itens, lim);
+    if (passa(m)) { feita = true; dz.inp.disabled = true; som('ok'); aviso(ret, true, L(`Limiar ${f(lim, 2)}: ${metaTxt}. Meta cumprida.`, `Threshold ${f(lim, 2)}: ${metaTxt}. Goal met.`)); ctx.aoMeta(); return; }
+    som('erro');
+    const dica = meta.recall_min != null && m.recall < meta.recall_min ? L('Ainda escapam positivos demais. Baixar o limiar pega mais deles (e alarma mais à toa).', 'Too many positives still slip through. Lowering the threshold catches more (and raises more false alarms).')
+      : meta.precisao_min != null && m.precisao < meta.precisao_min ? L('Alarme falso demais. Subir o limiar deixa só os casos mais certos.', 'Too many false alarms. Raising the threshold keeps only the surest cases.')
+        : L(`Custo ${custo(m)}: compare quanto custa cada falso negativo e cada falso positivo, e procure o limiar mais barato.`, `Cost ${custo(m)}: compare what each false negative and each false positive costs, and look for the cheapest threshold.`);
+    aviso(ret, false, dica); ctx.aoErro?.(`limiar:${lim}`);
+  });
   atualizar();
-  return { el: h('div', { class: 'bancada-pino' }, pedido, h('div', { class: 'banc-duas' }, h('div', {}, mapa.el), h('div', { class: 'banc-lado painel-pino' }, rosa, h('div', { class: 'painel-num' }, cLat.el, cLon.el), h('p', { class: 'small' }, L('Também dá para clicar no mapa.', 'You can also click the map.'))))), conf: fincar, ret, pronta: () => feita };
+  return { el: h('div', { class: 'bancada-limiar banc-duas' }, prancha.el, h('div', { class: 'banc-lado' }, h('p', { class: 'meta-banc' }, h('b', {}, L('Meta: ', 'Goal: ')), metaTxt), dz.el, matriz, numeros)), conf, ret, pronta: () => feita };
 }
 
-// Raio de um buffer: aumentar o alcance até a meta, contando quem fica dentro.
-function raio(def, ctx) {
-  const id = `rr${++serial}`;
-  let km = def.inicial, feita = false;
-  const ret = h('div', { class: 'retorno-area', 'aria-live': 'polite' }), conta = h('p', { class: 'conta-viva', role: 'status' }), lista = h('ul', { class: 'raio-lista' });
-  const circ = (c, r) => ({ type: 'Polygon', coordinates: [Array.from({ length: 49 }, (_, i) => { const a = (i / 48) * 2 * Math.PI; return [c.lon + (r / 111.32 / Math.cos(c.lat * Math.PI / 180)) * Math.cos(a), c.lat + (r / 110.6) * Math.sin(a)]; })] });
-  const dentro = p => def.centros.some(c => haversine(c, p) <= km);
-  // posto e comunidade no mesmo lugar: o triângulo cresce e o X cabe dentro, para os dois aparecerem
-  const noPosto = p => def.centros.some(c => haversine(c, p) < 2);
-  const camadas = () => [
-    { tinta: 'sol', nome: { pt: `Até ${f(km, 1)} km do posto`, en: `Within ${f(km, 1)} km of the post` }, feicoes: def.centros.map(c => ({ g: circ(c, km), n: null })), rotulos: false },
-    { tinta: 'mata', nome: { pt: 'Dentro', en: 'Inside' }, feicoes: def.pontos.filter(dentro).map(p => ({ ...ponto(p.lon, p.lat, p.nome), r: noPosto(p) ? 11 : 8 })) },
-    { tinta: 'urucum', nome: { pt: 'Fora', en: 'Outside' }, feicoes: def.pontos.filter(p => !dentro(p)).map(p => ponto(p.lon, p.lat, p.nome)) },
-    { tinta: 'tinta', nome: { pt: 'Posto', en: 'Post' }, feicoes: def.centros.map(c => ({ ...ponto(c.lon, c.lat), r: def.pontos.some(noPosto) ? 5 : 8 })) }].filter(c => c.feicoes.length);
-  const mapa = mapaDados({ ...def.mapa, camadas: camadas() });
-  const desl = h('input', { id, type: 'range', min: def.min, max: def.max, step: def.passo, value: km });
-  const val = h('output', { for: id });
-  const atualizar = () => { val.textContent = `${f(km, 1)} km`; const n = def.pontos.filter(dentro).length; conta.textContent = L(`${n} de ${def.pontos.length} comunidades dentro do raio.`, `${n} of ${def.pontos.length} communities inside the radius.`); lista.replaceChildren(...def.pontos.map(p => h('li', { class: dentro(p) ? 'in' : '' }, p.nome, h('span', { class: 'visualmente-oculto' }, dentro(p) ? L(', dentro', ', inside') : L(', fora', ', outside'))))); mapa.desenhar(camadas()); };
-  desl.addEventListener('input', () => { km = Number(desl.value); atualizar(); });
-  const conf = h('button', { class: 'btn primario foco-btn', type: 'button', onclick: () => {
+// Reta à mão: dois controles (inclinação e intercepto) e o erro médio na hora.
+function reta(def, ctx) {
+  let a = def.a.inicial, b = def.b.inicial, feita = false;
+  const ret = h('div', { class: 'retorno-area', 'aria-live': 'polite' }), numeros = h('div', { role: 'status' });
+  const xs = def.pontos.map(p => p[0]), x0 = Math.min(...xs), x1 = Math.max(...xs);
+  const prancha = pranchaDados({ eixos: def.eixos });
+  const atualizar = () => {
+    prancha.desenhar([{ tipo: 'pontos', x: xs, y: def.pontos.map(p => p[1]), tinta: 'indigo', nome: L('medições', 'measurements') }, { tipo: 'linha', x: [x0, x1], y: [a * x0 + b, a * x1 + b], tinta: 'ambar', nome: L('sua reta', 'your line') }]);
+    limpar(numeros).append(placar([[L('Reta', 'Line'), `y = ${f(a, 2)}·x ${b < 0 ? '−' : '+'} ${f(Math.abs(b), 1)}`], [L('Erro médio (MAE)', 'Mean error (MAE)'), f(mae(def.pontos, a, b), 2), 'destaque'], [L('Meta', 'Goal'), `≤ ${f(def.meta.mae_max, 2)}`]]));
+  };
+  const casas = p => Math.max(0, -Math.floor(Math.log10(p) + 1e-9));
+  const da = deslizante(L('Inclinação (a)', 'Slope (a)'), def.a, v => f(v, casas(def.a.passo)), v => { a = v; som('mover'); atualizar(); });
+  const db = deslizante(L('Intercepto (b)', 'Intercept (b)'), def.b, v => f(v, casas(def.b.passo)), v => { b = v; som('mover'); atualizar(); });
+  const conf = conferirBtn(L('Fixar esta reta', 'Pin this line'), () => {
     if (feita) return;
-    if (km >= def.certo[0] - 1e-9 && km <= def.certo[1] + 1e-9) { feita = true; desl.disabled = true; som('prensa'); aviso(ret, true, def.ok); ctx.aoMeta(); }
-    else { som('erro'); aviso(ret, false, km < def.certo[0] ? def.pouco : def.muito); ctx.aoErro?.(`raio:${km}`); }
-  } }, t('conferir'));
+    const e = mae(def.pontos, a, b);
+    if (e <= def.meta.mae_max + 1e-9) { feita = true; da.inp.disabled = db.inp.disabled = true; som('ok'); aviso(ret, true, L(`Erro médio ${f(e, 2)}: a reta passa pelo meio da nuvem.`, `Mean error ${f(e, 2)}: the line runs through the middle of the cloud.`)); ctx.aoMeta(); return; }
+    const acima = def.pontos.filter(([x, y]) => y > a * x + b).length;
+    som('erro');
+    aviso(ret, false, acima > def.pontos.length * 0.65 ? L('A maioria dos pontos ficou acima da reta: suba o intercepto ou incline mais.', 'Most points are above the line: raise the intercept or tilt it more.')
+      : acima < def.pontos.length * 0.35 ? L('A maioria dos pontos ficou abaixo da reta: desça o intercepto ou incline menos.', 'Most points are below the line: lower the intercept or tilt it less.')
+        : L('Metade acima, metade abaixo, mas ainda torta: ajuste a inclinação para acompanhar a subida dos pontos.', 'Half above, half below, but still off: adjust the slope to follow how the points rise.'));
+    ctx.aoErro?.(`reta:${f(e, 1)}`);
+  });
   atualizar();
-  return { el: h('div', { class: 'bancada-raio banc-duas' }, mapa.el, h('div', { class: 'banc-lado' }, h('div', { class: 'deslizante' }, h('label', { for: id }, L('Raio do buffer', 'Buffer radius')), desl, val), conta, lista)), conf, ret, pronta: () => feita };
+  return { el: h('div', { class: 'bancada-reta banc-duas' }, prancha.el, h('div', { class: 'banc-lado' }, da.el, db.el, numeros)), conf, ret, pronta: () => feita };
 }
 
-// Comparar versões do mesmo mapa (projeções, classes, resoluções) e escolher a que responde à pergunta.
-function comparar(def, ctx) {
-  const id = `cp${++serial}`;
-  let sel = def.inicial ?? 0, feita = false;
-  const vistas = new Set([sel]);
-  const area = h('div', { class: 'cp-area' }), numeros = h('div', {}), ret = h('div', { class: 'retorno-area', 'aria-live': 'polite' });
-  const ver = () => { const o = def.opcoes[sel]; const m = mapaDados({ ...def.mapa, ...o.mapa });
-    limpar(area).append(m.el); limpar(numeros).append(o.numeros ? h('div', { role: 'status' }, h('dl', { class: 'cp-numeros' }, o.numeros.map(([a, b]) => h('div', {}, h('dt', {}, tx(a)), h('dd', {}, tx(b)))))) : null); };
-  const ops = h('fieldset', { class: 'cp-ops' }, h('legend', {}, tx(def.legenda) || L('Versões do mapa', 'Map versions')),
-    def.opcoes.map((o, i) => h('label', { class: 'cp-op' }, h('input', { type: 'radio', name: id, value: i, checked: i === sel, onchange: () => { sel = i; vistas.add(i); som('mover'); ver(); } }), rico(o.rotulo, 'span'))));
-  const conf = h('button', { class: 'btn primario foco-btn', type: 'button', onclick: () => {
-    if (feita) return; const o = def.opcoes[sel];
-    if (o.ok) { feita = true; ops.querySelectorAll('input').forEach(i => { i.disabled = true; }); som('prensa'); aviso(ret, true, o.fb); ctx.aoMeta(); }
-    else { som('erro'); aviso(ret, false, o.fb, vistas.size < def.opcoes.length ? { pt: 'Experimente também as outras versões antes de escolher.', en: 'Try the other versions too before choosing.' } : ''); ctx.aoErro?.(`comparar:${sel}`); }
-  } }, tx(def.botao) || L('Ficar com esta versão', 'Keep this version'));
-  ver();
-  return { el: h('div', { class: 'bancada-comparar banc-duas' }, h('div', {}, area), h('div', { class: 'banc-lado' }, ops, numeros)), conf, ret, pronta: () => feita };
-}
-
-// Montar um caminho numa rede, parada por parada, e comparar com o melhor caminho para o critério pedido.
-function rota(def, ctx) {
-  let cam = [def.de], feita = false;
-  const no = Object.fromEntries(def.nos.map(n => [n.id, n]));
-  const via = (a, b) => def.vias.find(v => (v.a === a && v.b === b) || (!v.maoUnica && v.a === b && v.b === a));
-  const soma = (c, k) => c.slice(1).reduce((x, b, i) => x + via(c[i], b)[k], 0);
-  const melhor = menorCaminho(def.nos.map(n => n.id), def.vias.filter(v => !v.fechada), def.de, def.para, def.criterio);
-  const lin = v => ({ g: { type: 'LineString', coordinates: [[no[v.a].lon, no[v.a].lat], ...(v.meio || []), [no[v.b].lon, no[v.b].lat]] }, n: null });
-  const naRota = v => cam.slice(1).some((b, i) => via(cam[i], b) === v);
-  const camadas = () => [
-    { tinta: 'mar', nome: { pt: 'Caminhos', en: 'Ways' }, feicoes: def.vias.filter(v => !v.fechada && !naRota(v)).map(lin) },
-    { tinta: 'tinta', nome: { pt: 'Interditado', en: 'Closed' }, feicoes: def.vias.filter(v => v.fechada).map(lin) },
-    { tinta: 'urucum', nome: { pt: 'Sua rota', en: 'Your route' }, feicoes: def.vias.filter(naRota).map(lin) },
-    { tinta: 'sol', nome: { pt: 'Paradas', en: 'Stops' }, feicoes: def.nos.map(n => ponto(n.lon, n.lat, n.nome)) }].filter(c => c.feicoes.length);
-  const mapa = mapaDados({ ...def.mapa, camadas: camadas() });
-  const lista = h('div', { class: 'rota-ops' }), placar = h('p', { class: 'conta-viva', role: 'status' }), ret = h('div', { class: 'retorno-area', 'aria-live': 'polite' });
-  function atualizar(foco) {
-    mapa.desenhar(camadas());
-    const aqui = cam[cam.length - 1];
-    placar.textContent = `${cam.map(i => tx(no[i].nome)).join(' › ')} · ${f(soma(cam, 'km'), 1)} km · ${f(soma(cam, 'min'))} min`;
-    const saidas = def.vias.filter(v => v.a === aqui || (!v.maoUnica && v.b === aqui)).map(v => [v, v.a === aqui ? v.b : v.a]);
-    limpar(lista).append(feita ? null : h('p', { class: 'small' }, L(`De ${tx(no[aqui].nome)} dá para ir a:`, `From ${tx(no[aqui].nome)} you can go to:`)),
-      feita ? null : saidas.map(([v, b]) => h('button', { type: 'button', class: 'btn alt mini', disabled: v.fechada || cam.includes(b) ? true : null, onclick: () => { cam.push(b); som('mover'); atualizar(true); } }, `${tx(no[b].nome)} · ${f(v.km, 1)} km · ${f(v.min)} min`, v.fechada ? L(' (interditado)', ' (closed)') : '')),
-      feita ? null : h('button', { type: 'button', class: 'btn alt mini', disabled: cam.length < 2 ? true : null, onclick: () => { cam.pop(); atualizar(true); } }, L('Voltar uma parada', 'Back one stop')));
-    conf.disabled = aqui !== def.para || feita;
-    if (foco) (aqui === def.para ? conf : lista.querySelector('button:not([disabled])'))?.focus();
-  }
-  const conf = h('button', { class: 'btn primario foco-btn', type: 'button', onclick: () => {
-    const meu = soma(cam, def.criterio);
-    if (meu <= melhor.total + 1e-9) { feita = true; som('prensa'); aviso(ret, true, def.ok); atualizar(); ctx.aoMeta(); }
-    else { som('erro'); aviso(ret, false, L(`A rota chega, mas gasta ${f(meu, 1)} ${def.criterio}. Existe outra com menos.`, `The route gets there, but takes ${f(meu, 1)} ${def.criterio}. There is a shorter one.`), def.dica); ctx.aoErro?.(`rota:${cam.join('-')}`.slice(0, 80)); }
-  } }, L('Entregar a rota', 'Hand in the route'));
+// k do kNN: os pontos de validação aparecem vazados; cada k mostra a acurácia de treino e de validação.
+function vizinhos(def, ctx) {
+  const id = `kv${++serial}`;
+  let k = def.ks[0], feita = false;
+  const vistos = new Set();
+  const ret = h('div', { class: 'retorno-area', 'aria-live': 'polite' }), numeros = h('div', { role: 'status' });
+  const prancha = pranchaDados({ eixos: def.eixos, classes: def.classes, vazio: { pt: 'aro vazio: ponto de validação', en: 'hollow: validation point' } });
+  const linhaTab = h('tbody');
+  const atualizar = () => {
+    const tr = acuraciaKnn(def.treino, def.treino, k), va = acuraciaKnn(def.treino, def.val, k);
+    vistos.add(k);
+    prancha.desenhar([{ tipo: 'pontos', x: def.treino.map(p => p[0]), y: def.treino.map(p => p[1]), c: def.treino.map(p => p[2]) },
+      { tipo: 'pontos', x: def.val.map(p => p[0]), y: def.val.map(p => p[1]), c: def.val.map(p => p[2]), vazio: def.val.map(() => true), nome: L('validação', 'validation') }]);
+    limpar(numeros).append(placar([[L('Acurácia no treino', 'Training accuracy'), pc(tr)], [L('Acurácia na validação', 'Validation accuracy'), pc(va), 'destaque']]));
+    limpar(linhaTab).append([...vistos].sort((p, q) => p - q).map(kk => h('tr', { class: kk === k ? 'atual' : null }, h('th', { scope: 'row' }, `k = ${kk}`), h('td', {}, pc(acuraciaKnn(def.treino, def.treino, kk))), h('td', {}, pc(acuraciaKnn(def.treino, def.val, kk))))));
+  };
+  const ks = h('fieldset', { class: 'ks' }, h('legend', {}, L('Quantos vizinhos votam (k)', 'How many neighbours vote (k)')),
+    def.ks.map(v => h('label', { class: 'k-op' }, h('input', { type: 'radio', name: id, value: v, checked: v === k, onchange: () => { k = v; som('mover'); atualizar(); } }), h('span', {}, String(v)))));
+  const conf = conferirBtn(L('Ficar com este k', 'Keep this k'), () => {
+    if (feita) return;
+    if (def.aceita.includes(k)) { feita = true; ks.querySelectorAll('input').forEach(i => { i.disabled = true; }); som('ok'); aviso(ret, true, L(`k = ${k} tem a melhor acurácia na validação, que é a nota que vale.`, `k = ${k} has the best validation accuracy, which is the score that counts.`)); ctx.aoMeta(); return; }
+    som('erro');
+    aviso(ret, false, k === 1 ? L('Com k = 1 o treino dá 100%: cada ponto é vizinho de si mesmo. Quem decide é a validação.', 'With k = 1 training is 100%: each point is its own neighbour. Validation decides.')
+      : vistos.size < 3 ? L('Experimente outros k e compare a coluna da validação.', 'Try other values of k and compare the validation column.')
+        : L('Há um k com validação melhor. Olhe a tabela: o treino engana.', 'There is a k with better validation. Look at the table: training fools you.'));
+    ctx.aoErro?.(`k:${k}`);
+  });
   atualizar();
-  return { el: h('div', { class: 'bancada-rota banc-duas' }, mapa.el, h('div', { class: 'banc-lado' }, placar, lista)), conf, ret, pronta: () => feita };
+  return { el: h('div', { class: 'bancada-vizinhos banc-duas' }, prancha.el, h('div', { class: 'banc-lado' }, ks, numeros,
+    h('table', { class: 'tab-dados tab-mini' }, h('caption', {}, L('Os k que você já testou', 'The k values you tried')), h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'k'), h('th', { scope: 'col' }, L('treino', 'train')), h('th', { scope: 'col' }, L('validação', 'validation')))), linhaTab))), conf, ret, pronta: () => feita };
 }
 
-// Imagem em pixels: mexer no corte de um índice até separar as duas classes.
+// O primeiro corte de uma árvore: um fio que separa a régua em dois lados, cada lado vota na sua maioria.
 function corte(def, ctx) {
-  const id = `ct${++serial}`;
   let c = def.inicial, feita = false;
-  const ret = h('div', { class: 'retorno-area', 'aria-live': 'polite' }), conta = h('p', { class: 'conta-viva', role: 'status' });
-  const tot = def.grade.length * def.grade[0].length;
-  const cont = () => def.grade.flat().filter(v => v >= c).length;
-  const tela = () => {
-    const n = def.grade[0].length, m = def.grade.length, z = 24;
-    return s('svg', { viewBox: `0 0 ${n * z} ${m * z}`, class: 'pixels', role: 'img', 'aria-label': tx(def.descricao) }, def.grade.flatMap((lin, i) => lin.map((v, k) => {
-      const on = v >= c;
-      return s('g', {}, s('rect', { x: k * z, y: i * z, width: z, height: z, class: on ? 'px-on' : 'px-off' }), on ? s('path', { d: `M${k * z + 4} ${i * z + 17}l4-8l4 8m1 0l4-8l4 8`, class: 'px-risco' }) : s('path', { d: `M${k * z + 4} ${i * z + 14}q4-5 8 0t8 0`, class: 'px-risco2' }), def.numeros ? s('text', { x: k * z + z / 2, y: i * z + 15 }, String(v)) : null);
-    })));
+  const ret = h('div', { class: 'retorno-area', 'aria-live': 'polite' }), numeros = h('div', { role: 'status' });
+  const xs = def.pontos.map(p => p[0]);
+  const prancha = pranchaDados({ classe: 'prancha-corte', semY: true, eixos: { x: def.eixo, y: { pt: ' ', en: ' ' } }, classes: def.classes, janela: [Math.min(...xs) - def.passo, Math.max(...xs) + def.passo, -1, 1] });
+  const nome = v => (v == null ? '—' : tx(def.classes?.[v]) || v);
+  const atualizar = () => {
+    const r = corteArvore(def.pontos, c);
+    prancha.desenhar([{ tipo: 'pontos', x: xs, y: def.pontos.map((p, i) => ((i * 7) % 5 - 2) * 0.16), c: def.pontos.map(p => p[1]) }, { tipo: 'corte', x: c }]);
+    limpar(numeros).append(placar([[L(`À esquerda (< ${f(c, 1)})`, `Left (< ${f(c, 1)})`), L(`${r.esq.n} pontos → ${nome(r.esq.classe)}`, `${r.esq.n} points → ${nome(r.esq.classe)}`)],
+      [L(`À direita (≥ ${f(c, 1)})`, `Right (≥ ${f(c, 1)})`), L(`${r.dir.n} pontos → ${nome(r.dir.classe)}`, `${r.dir.n} points → ${nome(r.dir.classe)}`)],
+      [L('Erros', 'Errors'), String(r.erros), 'destaque'], [L('Gini ponderado', 'Weighted Gini'), f(r.gini, 3)]]));
   };
-  const quadro = h('div', { class: 'pixels-quadro' });
-  const desl = h('input', { id, type: 'range', min: def.min, max: def.max, step: def.passo, value: c }), val = h('output', { for: id });
-  const atualizar = () => { limpar(quadro).append(tela()); val.textContent = f(c, 2); const n = cont(); conta.textContent = L(`${n} de ${tot} pixels marcados como ${tx(def.classe)} (${f((n / tot) * 100)}%).`, `${n} of ${tot} pixels marked as ${tx(def.classe)} (${f((n / tot) * 100)}%).`); };
-  desl.addEventListener('input', () => { c = Number(desl.value); atualizar(); });
-  const conf = h('button', { class: 'btn primario foco-btn', type: 'button', onclick: () => {
+  const dz = deslizante(tx(def.eixo), { min: Math.min(...xs), max: Math.max(...xs) + def.passo, passo: def.passo, inicial: c }, v => f(v, 1), v => { c = v; som('mover'); atualizar(); });
+  const conf = conferirBtn(L('Cortar aqui', 'Cut here'), () => {
     if (feita) return;
-    if (c >= def.certo[0] - 1e-9 && c <= def.certo[1] + 1e-9) { feita = true; desl.disabled = true; som('prensa'); aviso(ret, true, def.ok); ctx.aoMeta(); }
-    else { som('erro'); aviso(ret, false, c < def.certo[0] ? def.pouco : def.muito); ctx.aoErro?.(`corte:${c}`); }
-  } }, t('conferir'));
+    const r = corteArvore(def.pontos, c);
+    if (r.erros <= def.meta.erros_max) { feita = true; dz.inp.disabled = true; som('ok'); aviso(ret, true, L(`${r.erros} erro(s) e Gini ${f(r.gini, 3)}: os dois lados ficaram quase puros.`, `${r.erros} error(s) and Gini ${f(r.gini, 3)}: both sides are nearly pure.`)); ctx.aoMeta(); return; }
+    som('erro'); aviso(ret, false, L(`${r.erros} erros. Procure o ponto da régua onde as cores mudam de lado; a meta é no máximo ${def.meta.erros_max}.`, `${r.erros} errors. Look for the spot where the colours switch; the goal is at most ${def.meta.erros_max}.`));
+    ctx.aoErro?.(`corte:${c}`);
+  });
   atualizar();
-  return { el: h('div', { class: 'bancada-corte banc-duas' }, quadro, h('div', { class: 'banc-lado' }, h('div', { class: 'deslizante' }, h('label', { for: id }, tx(def.rotulo)), desl, val), conta)), conf, ret, pronta: () => feita };
+  return { el: h('div', { class: 'bancada-corte banc-duas' }, prancha.el, h('div', { class: 'banc-lado' }, dz.el, numeros)), conf, ret, pronta: () => feita };
 }
 
-// Consertar um polígono que se cruza: trocar a ordem dos cantos na lista.
-function vertices(def, ctx) {
-  let ord = def.pontos.map((_, i) => i), feita = false;
-  const ret = h('div', { class: 'retorno-area', 'aria-live': 'polite' }), lista = h('ol', { class: 'cartoes' });
-  const anel = () => { const c = ord.map(i => def.pontos[i].slice(0, 2)); return [...c, c[0]]; };
-  const mapa = mapaDados({ ...def.mapa, camadas: [] });
-  const atualizar = foco => {
-    const ruim = cruzaSozinha(anel());
-    mapa.desenhar([{ tinta: ruim ? 'urucum' : 'mata', nome: ruim ? { pt: 'Contorno se cruza', en: 'Outline crosses itself' } : { pt: 'Contorno simples', en: 'Simple outline' }, feicoes: [{ g: { type: 'Polygon', coordinates: [anel()] } }] },
-      { tinta: 'tinta', nome: { pt: 'Cantos', en: 'Corners' }, feicoes: ord.map((i, k) => ponto(def.pontos[i][0], def.pontos[i][1], `${k + 1}. ${tx(def.pontos[i][2])}`)) }]);
-    limpar(lista).append(ord.map((i, k) => h('li', { class: 'cartao-inst' }, h('span', { class: 'cartao-n', 'aria-hidden': 'true' }, k + 1), h('span', { class: 'cartao-txt' }, tx(def.pontos[i][2])),
-      h('span', { class: 'cartao-mover' }, [[-1, '↑', L('Subir', 'Move up')], [1, '↓', L('Descer', 'Move down')]].map(([d, s1, r]) => h('button', { type: 'button', class: 'mover', 'aria-label': `${r}: ${tx(def.pontos[i][2])}`, disabled: feita || k + d < 0 || k + d >= ord.length ? true : null, onclick: () => { [ord[k], ord[k + d]] = [ord[k + d], ord[k]]; som('mover'); atualizar([k + d, d]); } }, s1))))));
-    if (foco) { const bs = lista.children[foco[0]].querySelectorAll('.mover'); (bs[foco[1] < 0 ? 0 : 1].disabled ? bs[foco[1] < 0 ? 1 : 0] : bs[foco[1] < 0 ? 0 : 1]).focus(); }
-  };
-  const conf = h('button', { class: 'btn primario foco-btn', type: 'button', onclick: () => {
+// k-means à mão: atribuir cada ponto ao centro mais perto, mover os centros, repetir até nada mudar.
+function centros(def, ctx) {
+  let cs = def.centros.map(c => [...c]), grupos = null, fase = 'atribuir', rodada = 0, feita = false;
+  const ret = h('div', { class: 'retorno-area', 'aria-live': 'polite' }), estado = h('p', { class: 'conta-viva', role: 'status' });
+  const prancha = pranchaDados({ eixos: def.eixos });
+  const desenhar = () => prancha.desenhar([{ tipo: 'pontos', x: def.pontos.map(p => p[0]), y: def.pontos.map(p => p[1]), c: grupos ? grupos.map(g => `G${g + 1}`) : null, tinta: 'tinta' }, { tipo: 'centros', x: cs.map(c => c[0]), y: cs.map(c => c[1]) }]);
+  const btA = h('button', { class: 'btn alt', type: 'button', onclick: () => passo('atribuir') }, L('1. Atribuir ao centro mais perto', '1. Assign to the nearest centre'));
+  const btM = h('button', { class: 'btn alt', type: 'button', onclick: () => passo('mover') }, L('2. Mover os centros para a média', '2. Move centres to the mean'));
+  function passo(qual) {
     if (feita) return;
-    if (!cruzaSozinha(anel())) { feita = true; som('prensa'); aviso(ret, true, def.ok); atualizar(); ctx.aoMeta(); }
-    else { som('erro'); aviso(ret, false, def.fb); ctx.aoErro?.('vertices'); }
-  } }, L('Conferir o contorno', 'Check the outline'));
-  atualizar();
-  return { el: h('div', { class: 'bancada-vertices' }, h('div', { class: 'banc-duas' }, mapa.el, h('div', { class: 'banc-lado' }, lista))), conf, ret, pronta: () => feita };
+    if (qual !== fase) { som('erro'); aviso(ret, false, fase === 'atribuir' ? L('Primeiro cada ponto escolhe o centro mais perto; só depois o centro se move.', 'First each point picks the nearest centre; only then does the centre move.') : L('Os pontos já escolheram. Agora cada centro vai para a média do seu grupo.', 'The points have chosen. Now each centre moves to its group\'s mean.')); ctx.aoErro?.(`centros:${qual}`); return; }
+    if (qual === 'atribuir') {
+      const novos = atribuir(def.pontos, cs);
+      const mudou = !grupos || novos.some((g, i) => g !== grupos[i]);
+      grupos = novos; fase = 'mover'; som('mover'); desenhar();
+      if (!mudou) { feita = true; btA.disabled = btM.disabled = true; estado.textContent = L(`Nenhum ponto trocou de grupo na rodada ${rodada}: o k-means parou.`, `No point changed group in round ${rodada}: k-means has converged.`); aviso(ret, true, L('Convergiu. Os centros agora são a média dos seus grupos, e cada ponto está com o centro mais perto.', 'Converged. Each centre is now its group\'s mean, and every point sits with its nearest centre.')); som('ok'); ctx.aoMeta(); return; }
+      rodada++;
+      estado.textContent = L(`Rodada ${rodada}: ${cs.map((_, i) => `G${i + 1} com ${grupos.filter(g => g === i).length}`).join(', ')} pontos.`, `Round ${rodada}: ${cs.map((_, i) => `G${i + 1} with ${grupos.filter(g => g === i).length}`).join(', ')} points.`);
+    } else {
+      cs = mover(def.pontos, grupos, cs); fase = 'atribuir'; som('passo'); desenhar();
+      estado.textContent = L(`Centros movidos: ${cs.map(c => `(${f(c[0], 1)}; ${f(c[1], 1)})`).join(', ')}. Atribua de novo.`, `Centres moved: ${cs.map(c => `(${f(c[0], 1)}, ${f(c[1], 1)})`).join(', ')}. Assign again.`);
+    }
+    limpar(ret);
+  }
+  desenhar();
+  estado.textContent = L(`${cs.length} centros sorteados. Comece atribuindo os pontos.`, `${cs.length} random centres. Start by assigning the points.`);
+  return { el: h('div', { class: 'bancada-centros banc-duas' }, prancha.el, h('div', { class: 'banc-lado' }, h('div', { class: 'acoes-banc' }, btA, btM), estado)), ret, pronta: () => feita };
 }
 
-// Ordem das camadas: a primeira da lista é impressa por cima. Cada camada também pode ser escondida.
-function camadas(def, ctx) {
-  let ord = def.embaralho.slice(), feita = false; const oculta = new Set();
-  const ret = h('div', { class: 'retorno-area', 'aria-live': 'polite' }), lista = h('ol', { class: 'cartoes' });
-  const mapa = mapaDados({ ...def.mapa, camadas: [] });
-  const atualizar = foco => {
-    mapa.desenhar([...ord].reverse().map(i => ({ ...def.camadas[i], visivel: !oculta.has(i) })));
-    limpar(lista).append(ord.map((i, k) => { const c = def.camadas[i]; return h('li', { class: 'cartao-inst' }, h('span', { class: 'cartao-n', 'aria-hidden': 'true' }, k + 1),
-      h('label', { class: 'cartao-txt' }, h('input', { type: 'checkbox', checked: !oculta.has(i), onchange: e => { if (e.target.checked) oculta.delete(i); else oculta.add(i); atualizar(); } }), ' ', tx(c.nome)),
-      h('span', { class: 'cartao-mover' }, [[-1, '↑', L('Pôr mais em cima', 'Bring forward')], [1, '↓', L('Pôr mais embaixo', 'Send back')]].map(([d, s1, r]) => h('button', { type: 'button', class: 'mover', 'aria-label': `${r}: ${tx(c.nome)}`, disabled: feita || k + d < 0 || k + d >= ord.length ? true : null, onclick: () => { [ord[k], ord[k + d]] = [ord[k + d], ord[k]]; som('mover'); atualizar([k + d, d]); } }, s1)))); }));
-    if (foco) { const bs = lista.children[foco[0]].querySelectorAll('.mover'); [...bs].find(b => !b.disabled)?.focus(); }
-  };
-  const conf = h('button', { class: 'btn primario foco-btn', type: 'button', onclick: () => {
-    if (feita) return;
-    if (oculta.size) { som('erro'); aviso(ret, false, { pt: 'Tem camada escondida. O mapa pedido mostra todas.', en: 'A layer is hidden. The map requested shows them all.' }); return; }
-    if (ord.every((v, k) => v === def.certa[k])) { feita = true; som('prensa'); aviso(ret, true, def.ok); atualizar(); ctx.aoMeta(); }
-    else { som('erro'); aviso(ret, false, def.fb); ctx.aoErro?.(`camadas:${ord.join('')}`); }
-  } }, L('Conferir as camadas', 'Check the layers'));
-  atualizar();
-  return { el: h('div', { class: 'bancada-camadas' }, h('div', { class: 'banc-duas' }, mapa.el, h('div', { class: 'banc-lado' }, h('p', { class: 'small' }, L('O número 1 é impresso por cima de todas.', 'Number 1 is printed on top of the others.')), lista))), conf, ret, pronta: () => feita };
-}
-
-// Classificar: cada item recebe uma categoria (botões de opção nativos).
 function classificar(def, ctx) {
   const id = `cl${++serial}`;
   let feita = false;
@@ -258,7 +219,7 @@ function classificar(def, ctx) {
       ctx.aoErro?.(`classificar:${certas}/${total}`);
     }
   } }, t('conferir'));
-  return { el: h('div', { class: 'bancada-classificar banc-duas' }, h('div', {}, h('p', { class: 'cl-ajuda' }, L('Bata um carimbo em cada linha.', 'Stamp each row once.')), ...linhas.map(l => l.fs)), ctx.ilustra?.()), conf: conferir, ret, pronta: () => feita };
+  return { el: h('div', { class: 'bancada-classificar banc-duas' }, h('div', {}, h('p', { class: 'cl-ajuda' }, L('Marque uma opção em cada ficha.', 'Mark one option on each card.')), ...linhas.map(l => l.fs)), ctx.ilustra?.()), conf: conferir, ret, pronta: () => feita };
 }
 
 // Ordenar: pôr os passos na sequência certa, com os botões ↑ ↓ ou arrastando. def.cartoes vem na ordem CERTA.
@@ -339,7 +300,7 @@ function ordenar(def, ctx) {
     h('div', { class: 'banc-duas' }, lista, ctx.ilustra?.())), conf: conferir, ret, pronta: () => feita };
 }
 
-const TIPOS = { tabela, pino, raio, comparar, rota, corte, vertices, camadas, classificar, ordenar };
+const TIPOS = { tabela, classificar, ordenar, limiar, reta, vizinhos, corte, centros };
 export function criarBancada(def, ctx) {
   const fn = TIPOS[def.tipo];
   if (!fn) throw new Error('bancada desconhecida: ' + def.tipo);

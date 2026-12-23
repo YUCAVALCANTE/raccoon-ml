@@ -1,4 +1,4 @@
-// Turtle.geo: revisão espaçada e meta semanal.
+// Raccoon.ml: revisão espaçada e meta semanal.
 // As perguntas saem das lições já concluídas (as de escolha e as de número; as bancadas ficam nas próprias lições).
 // Caixas de Leitner: acertar empurra a pergunta para mais longe (1, 3, 7, 16 e 35 dias); errar a traz de volta.
 import { t, tx, L } from './i18n.js';
@@ -52,7 +52,7 @@ function montarSessao(C) {
 // ---------- cartão do mapa: revisão do dia + meta semanal ----------
 const textoMeta = (meta, feitos) => meta
   ? L(`Esta semana: ${Math.min(feitos, meta)} de ${meta} dias`, `This week: ${Math.min(feitos, meta)} of ${meta} days`) + (feitos >= meta ? L(' · meta batida!', ' · goal reached!') : '')
-  : L('Sem meta. Se quiser, escolha quantos dias por semana pretende navegar; ninguém cobra.', 'No goal. If you like, pick how many days a week you plan to sail; nobody keeps score.');
+  : L('Sem meta. Se quiser, escolha quantos dias por semana pretende estudar; ninguém cobra.', 'No goal. If you like, pick how many days a week you plan to study; nobody keeps score.');
 
 export function folhetoRevisao(C) {
   const disp = itensDisponiveis(C);

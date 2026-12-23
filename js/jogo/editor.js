@@ -1,4 +1,4 @@
-// Turtle.geo: o editor de Python. Um <textarea> comum (teclado, leitor de tela e celular funcionam como em qualquer campo),
+// Raccoon.ml: o editor de Python. Um <textarea> comum (teclado, leitor de tela e celular funcionam como em qualquer campo),
 // com as cores por baixo, números de linha e peças que preenchem a próxima lacuna ___.
 import { L } from './i18n.js';
 import { h, limpar } from './ui.js';

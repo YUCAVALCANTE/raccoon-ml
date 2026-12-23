@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" width="560" height="420"><defs>
+<filter id="rw13" x="-10%" y="-10%" width="120%" height="130%" color-interpolation-filters="sRGB">
+ <feTurbulence type="fractalNoise" baseFrequency="0.0286" numOctaves="2" seed="7" result="t1"/>
+ <feDisplacementMap in="SourceGraphic" in2="t1" scale="1.5" xChannelSelector="R" yChannelSelector="G" result="rasg"/>
+ <feTurbulence type="fractalNoise" baseFrequency="1.000" numOctaves="3" seed="11" result="t3"/>
+ <feColorMatrix in="t3" type="matrix" values="0 0 0 0 .3  0 0 0 0 .28  0 0 0 0 .3  -.8 0 0 0 .52" result="graos"/>
+ <feComposite in="graos" in2="rasg" operator="in" result="graos2"/>
+ <feMerge result="peca"><feMergeNode in="rasg"/><feMergeNode in="graos2"/></feMerge>
+ <feMorphology in="rasg" operator="erode" radius="0.6" result="er"/>
+ <feComposite in="rasg" in2="er" operator="out" result="corte"/>
+ <feColorMatrix in="corte" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .35 0" result="corte2"/>
+ <feOffset in="corte2" dx="-0.4" dy="-0.4" result="brilho"/>
+ <feGaussianBlur in="rasg" stdDeviation="2.2" result="sb"/>
+ <feOffset in="sb" dx="2.1" dy="3.5" result="so"/>
+ <feFlood flood-color="#05061a" flood-opacity=".62"/>
+ <feComposite in2="so" operator="in" result="sombra"/>
+ <feMerge><feMergeNode in="sombra"/><feMergeNode in="peca"/><feMergeNode in="brilho"/></feMerge>
+</filter>
+<filter id="mw13" x="-5%" y="-5%" width="110%" height="115%" color-interpolation-filters="sRGB">
+ <feTurbulence type="fractalNoise" baseFrequency="0.0714" numOctaves="3" seed="2" result="t1"/>
+ <feDisplacementMap in="SourceGraphic" in2="t1" scale="2.1" xChannelSelector="R" yChannelSelector="G" result="rasg"/>
+ <feTurbulence type="fractalNoise" baseFrequency="1.286" numOctaves="2" seed="5" result="t3"/>
+ <feColorMatrix in="t3" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -.7 -.7 0 0 1" result="graos"/>
+ <feComposite in="graos" in2="rasg" operator="in" result="g2"/>
+ <feBlend in="g2" in2="rasg" mode="multiply"/>
+</filter>
+<filter id="vw13" x="-5%" y="-5%" width="110%" height="115%" color-interpolation-filters="sRGB">
+ <feTurbulence type="fractalNoise" baseFrequency="0.0429" numOctaves="2" seed="9" result="t1"/>
+ <feDisplacementMap in="SourceGraphic" in2="t1" scale="3.5" xChannelSelector="R" yChannelSelector="G" result="rasg"/>
+ <feTurbulence type="fractalNoise" baseFrequency="0.0286 0.286" numOctaves="2" seed="4" result="t2"/>
+ <feColorMatrix in="t2" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 .6 0 0 -.1" result="fib"/>
+ <feComposite in="fib" in2="rasg" operator="in" result="fib2"/>
+ <feMerge><feMergeNode in="rasg"/><feMergeNode in="fib2"/></feMerge>
+</filter>
+<filter id="tw13" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+ <feTurbulence type="fractalNoise" baseFrequency="0.0171" numOctaves="4" seed="21" result="t"/>
+ <feColorMatrix in="t" type="matrix" values="0 0 0 0 .07  0 0 0 0 .09  0 0 0 0 .22  1.1 0 0 0 -.45" result="manchas"/>
+ <feComposite in="manchas" in2="SourceGraphic" operator="in" result="m2"/>
+ <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="m2"/></feMerge>
+</filter>
+<filter id="uw13" x="-10%" y="-10%" width="120%" height="130%" color-interpolation-filters="sRGB">
+ <feTurbulence type="fractalNoise" baseFrequency="0.0286" numOctaves="2" seed="7" result="t1"/>
+ <feDisplacementMap in="SourceGraphic" in2="t1" scale="1.5" xChannelSelector="R" yChannelSelector="G" result="rasg"/>
+ <feTurbulence type="fractalNoise" baseFrequency="1.000" numOctaves="3" seed="11" result="t3"/>
+ <feColorMatrix in="t3" type="matrix" values="0 0 0 0 .3  0 0 0 0 .28  0 0 0 0 .3  -.5 0 0 0 .3" result="graos"/>
+ <feComposite in="graos" in2="rasg" operator="in" result="graos2"/>
+ <feMerge result="peca"><feMergeNode in="rasg"/><feMergeNode in="graos2"/></feMerge>
+ <feMorphology in="rasg" operator="erode" radius="0.6" result="er"/>
+ <feComposite in="rasg" in2="er" operator="out" result="corte"/>
+ <feColorMatrix in="corte" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .35 0" result="corte2"/>
+ <feOffset in="corte2" dx="-0.4" dy="-0.4" result="brilho"/>
+ <feGaussianBlur in="rasg" stdDeviation="2.2" result="sb"/>
+ <feOffset in="sb" dx="2.1" dy="3.5" result="so"/>
+ <feFlood flood-color="#05061a" flood-opacity=".62"/>
+ <feComposite in2="so" operator="in" result="sombra"/>
+ <feMerge><feMergeNode in="sombra"/><feMergeNode in="peca"/><feMergeNode in="brilho"/></feMerge>
+</filter><pattern id="hw13" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0 V5" stroke="#1a1626" stroke-width="1.1" opacity=".55"/></pattern><pattern id="xw13" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><path d="M0 0 V5 M0 0 H5" stroke="#1a1626" stroke-width=".9" opacity=".5"/></pattern></defs><radialGradient id="halow13" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#eaa43a" stop-opacity=".34"/><stop offset="1" stop-color="#eaa43a" stop-opacity="0"/></radialGradient><rect width="560" height="420" fill="#2e3a80" filter="url(#tw13)"/><circle cx="300" cy="120" r="300" fill="url(#halow13)"/><g filter="url(#rw13)" ><path d="M-10 330 L570 324 L570 352 L-10 358Z" fill="#c9a06a"/><path d="M-10 358 L570 352 L570 430 L-10 430Z" fill="#5a3c28"/></g><path d="M-10 358 L570 352" stroke="#e6c48e" stroke-width="1.6" opacity=".7"/><path d="M470 0 V60" stroke="#17172a" stroke-width="2.4"/><path d="M470 86 L350 330 L590 330Z" fill="#eaa43a" opacity=".12"/><g filter="url(#rw13)" ><path d="M452 60 L488 60 L495 78 L445 78Z" fill="#3b2c2a"/><path d="M457 78 C457 92 483 92 483 78Z" fill="#eaa43a"/></g><g filter="url(#rw13)" ><path d="M40 50 L300 46 L302 190 L42 194Z" fill="#3b4250"/></g><circle cx="86" cy="112" r="26" fill="#262b36" stroke="#9894a2" stroke-width="2"/><path d="M86 112 L73.1 96.7" stroke="#eaa43a" stroke-width="4" stroke-linecap="round"/><text x="86" y="162" text-anchor="middle" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" font-size="8" font-weight="400" fill="#efe6d1" transform="rotate(0 86 162)">max_depth</text><circle cx="168" cy="112" r="26" fill="#262b36" stroke="#9894a2" stroke-width="2"/><path d="M168 112 L178.0 94.7" stroke="#eaa43a" stroke-width="4" stroke-linecap="round"/><text x="168" y="162" text-anchor="middle" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" font-size="8" font-weight="400" fill="#efe6d1" transform="rotate(0 168 162)">n_estimators</text><circle cx="250" cy="112" r="26" fill="#262b36" stroke="#9894a2" stroke-width="2"/><path d="M250 112 L268.8 105.2" stroke="#eaa43a" stroke-width="4" stroke-linecap="round"/><text x="250" y="162" text-anchor="middle" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" font-size="8" font-weight="400" fill="#efe6d1" transform="rotate(0 250 162)">min_leaf</text><text x="170" y="74" text-anchor="middle" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" font-size="9" font-weight="600" fill="#eaa43a" transform="rotate(0 170 74)">GRADE · 6 COMBINAÇÕES</text><g filter="url(#rw13)" ><path d="M40 248 L136 246 L137 300 L41 302Z" fill="#efe6d1"/></g><text x="88" y="280" text-anchor="middle" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" font-size="10" font-weight="600" fill="#17172a" transform="rotate(0 88 280)">imputar</text><g filter="url(#mw13)" ><path d="M137 268 L168 268 L168 280 L137 280Z" fill="#8a96a8"/></g><g filter="url(#rw13)" ><path d="M168 248 L264 246 L265 300 L169 302Z" fill="#e7d3a6"/></g><text x="216" y="280" text-anchor="middle" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" font-size="10" font-weight="600" fill="#17172a" transform="rotate(0 216 280)">escalar</text><g filter="url(#mw13)" ><path d="M265 268 L296 268 L296 280 L265 280Z" fill="#8a96a8"/></g><g filter="url(#rw13)" ><path d="M296 248 L392 246 L393 300 L297 302Z" fill="#c49563"/></g><text x="344" y="280" text-anchor="middle" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" font-size="10" font-weight="600" fill="#17172a" transform="rotate(0 344 280)">one-hot</text><g filter="url(#mw13)" ><path d="M393 268 L424 268 L424 280 L393 280Z" fill="#8a96a8"/></g><g filter="url(#rw13)" ><path d="M424 248 L520 246 L521 300 L425 302Z" fill="#6f8f4e"/></g><text x="472" y="280" text-anchor="middle" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" font-size="10" font-weight="600" fill="#17172a" transform="rotate(0 472 280)">floresta</text><g transform="translate(190 340) rotate(0)"><rect width="180" height="22" fill="#efe6d1" filter="url(#mw13)"/><rect x="3" y="3" width="174" height="16" fill="none" stroke="#17172a" stroke-width=".8" opacity=".55"/><text x="90.0" y="14.2" text-anchor="middle" font-family="IBM Plex Mono, Courier, monospace" font-size="9" fill="#17172a" letter-spacing=".04em">Pipeline(...).fit(X_treino)</text></g></svg>

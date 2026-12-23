@@ -1,22 +1,23 @@
-// Turtle.geo: o projeto final (mundo 10). Nota por critério e os arquivos do atlas para levar embora.
+// Raccoon.ml: o projeto final (mundo 18). Nota por critério e os arquivos do projeto para levar embora.
 import { L, tx } from './i18n.js';
 import { h, icone } from './ui.js';
 
-// Pesos da rubrica do GDD. Quem resolve sozinho, mesmo depois de tentar várias vezes, leva o critério inteiro;
-// quem precisou da resposta pronta leva 60%. Com 75 o atlas conta, e dá para refazer quantas vezes quiser.
-export const RUBRICA = { fonte: 20, validacao: 25, procedimento: 30, leitura: 25 };
+// Pesos da rubrica do projeto final (GDD: baseline, pré-processamento sem vazamento, comparação e métrica, relatório
+// de limites). Quem resolve sozinho, mesmo depois de tentar várias vezes, leva o critério inteiro; quem precisou da
+// resposta pronta leva 60%. Com 75 o projeto conta, e dá para refazer quantas vezes quiser.
+export const RUBRICA = { formulacao: 20, pipeline: 30, avaliacao: 25, relatorio: 25 };
 export const MINIMO = 75;
 const NOMES = {
-  fonte: ['Pergunta, fonte e licença', 'Question, source and licence'],
-  validacao: ['Validação de CRS e unidades', 'Checking CRS and units'],
-  procedimento: ['Procedimento e testes', 'Procedure and tests'],
-  leitura: ['Mapa e leitura', 'Map and reading'],
+  formulacao: ['Pergunta, dados e baseline', 'Question, data and baseline'],
+  pipeline: ['Pipeline sem vazamento', 'Leak-free pipeline'],
+  avaliacao: ['Comparação, métrica e teste usado uma vez', 'Comparison, metric and test used once'],
+  relatorio: ['Relatório de limites', 'Limitations report'],
 };
 export const pontos = notas => Object.entries(RUBRICA).reduce((s, [k, p]) => s + Math.round(p * (notas[k] ?? 0)), 0);
 
 export function tabelaRubrica(notas) {
   const n = pontos(notas);
-  return h('table', { class: 'rubrica' }, h('caption', {}, n >= MINIMO ? L(`Seu atlas: ${n} de 100`, `Your atlas: ${n} out of 100`) : L(`Seu atlas: ${n} de 100. O mínimo é ${MINIMO}.`, `Your atlas: ${n} out of 100. The minimum is ${MINIMO}.`)),
+  return h('table', { class: 'rubrica' }, h('caption', {}, n >= MINIMO ? L(`Seu projeto: ${n} de 100`, `Your project: ${n} out of 100`) : L(`Seu projeto: ${n} de 100. O mínimo é ${MINIMO}.`, `Your project: ${n} out of 100. The minimum is ${MINIMO}.`)),
     h('tbody', {}, Object.entries(RUBRICA).map(([k, p]) => h('tr', {}, h('th', { scope: 'row' }, L(...NOMES[k])), h('td', {}, `${Math.round(p * (notas[k] ?? 0))}/${p}`)))));
 }
 
@@ -42,109 +43,65 @@ const baixar = (nome, tipo, txt) => {
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 };
 
-// "imprimir" só existe no jogo: no roteiro baixado, ele vira um mapa do Matplotlib.
-const CABECALHO = () => L(`# Atlas de uma expedição, feito no Turtle.geo
-# Precisa de: pip install geopandas matplotlib
-# Deixe este arquivo na mesma pasta de municipios.csv
+// plotar() e fronteira() só existem no jogo: no roteiro baixado, viram gráficos do Matplotlib.
+const CABECALHO = () => L(`# Pipeline da estação Mosaic, feito no Raccoon.ml
+# Precisa de: pip install scikit-learn matplotlib
 import matplotlib.pyplot as plt
 
-_eixo = plt.subplots(figsize=(8, 8))[1]
-_cores = {"mar": "#4f93b0", "sol": "#e3a13a", "urucum": "#c8442c", "mata": "#5d8f7a", "tinta": "#1d1b18", "areia": "#e8c97a"}
-def imprimir(camada, tinta="mar", nome=None, **_):
-    camada.to_crs(4326).plot(ax=_eixo, color=_cores[tinta], label=nome, markersize=14)
+def plotar(x, y=None, classes=None, tipo="pontos", tinta=None, nome=None):
+    plt.plot(x, y, label=nome) if tipo == "linha" else plt.scatter(x, y, c=classes, label=nome)
 
-`, `# Atlas of an expedition, made in Turtle.geo
-# Needs: pip install geopandas matplotlib
-# Keep this file in the same folder as municipalities.csv
+def fronteira(modelo, X, nome=None, passos=36):
+    pass  # no jogo, pinta a região de cada classe
+
+`, `# Mosaic station pipeline, made in Raccoon.ml
+# Needs: pip install scikit-learn matplotlib
 import matplotlib.pyplot as plt
 
-_axis = plt.subplots(figsize=(8, 8))[1]
-_colours = {"sea": "#4f93b0", "sun": "#e3a13a", "annatto": "#c8442c", "forest": "#5d8f7a", "ink": "#1d1b18", "sand": "#e8c97a"}
-def stamp(layer, ink="sea", name=None, **_):
-    layer.to_crs(4326).plot(ax=_axis, color=_colours[ink], label=name, markersize=14)
+def plot(x, y=None, classes=None, kind="points", ink=None, name=None):
+    plt.plot(x, y, label=name) if kind == "line" else plt.scatter(x, y, c=classes, label=name)
+
+def boundary(model, X, name=None, steps=36):
+    pass  # in the game, paints each class region
 
 `);
-const FIM = () => L('\n\n_eixo.legend()\nplt.savefig("mapa.png", dpi=150)\n', '\n\n_axis.legend()\nplt.savefig("map.png", dpi=150)\n');
 
 const leiame = (p, notas, ex) => {
   const linhas = Object.entries(RUBRICA).map(([k, v]) => `| ${L(...NOMES[k])} | ${Math.round(v * (notas[k] ?? 0))}/${v} |`).join('\n');
-  return L(`# Atlas de uma expedição
+  return L(`# Pipeline da estação Mosaic
 
-## Pergunta
-Quais sedes municipais do estado escolhido ficam a mais do limite, em km, da sede da capital, em linha reta?
-
-## Dados
-${tx(ex.fonte)}
-Colunas: código do IBGE, nome, UF, latitude, longitude e se é capital. Coordenadas em graus (EPSG:4326).
-
-## Método
-1. Filtrar os municípios de um estado.
-2. Projetar os pontos para o UTM da região, em metros.
-3. Medir a distância em linha reta até a capital e comparar com o limite.
-
-O estado, o limite e o CRS usados estão nas primeiras linhas de \`atlas.py\`.
-
-## Conferências
-- O estado tem o mesmo número de municípios do arquivo original.
-- A distância medida bate com a do \`Geod\` (Terra curva, GRS80) com erro menor que 0,7%.
-
-## Resultado
+${ex.fonte ? `## Dados\n${tx(ex.fonte)}\n\n` : ''}## Relatório
 \`\`\`
 ${p.saida.trim()}
 \`\`\`
 
-## Ressalvas
-- O ponto é a sede do município. A zona rural não aparece.
-- A distância é em linha reta: não considera estradas, rios nem tempo de viagem.
-- Longe da capital não quer dizer sem acesso a serviços.
+## Como reproduzir
+\`python pipeline.py\` (com scikit-learn 1.6 ou mais novo). Todo sorteio usa random_state fixo.
 
-## Nota no Turtle.geo
+## Nota no Raccoon.ml
 | Critério | Pontos |
 | --- | --- |
 ${linhas}
-`, `# Atlas of an expedition
+`, `# Mosaic station pipeline
 
-## Question
-Which municipal seats in the chosen state are farther than the limit, in km, from the capital's seat, in a straight line?
-
-## Data
-${tx(ex.fonte)}
-Columns: IBGE code, name, state, latitude, longitude and whether it is a capital. Coordinates in degrees (EPSG:4326).
-
-## Method
-1. Filter the municipalities of one state.
-2. Project the points to the local UTM, in metres.
-3. Measure the straight-line distance to the capital and compare it with the limit.
-
-The state, limit and CRS used are in the first lines of \`atlas.py\`.
-
-## Checks
-- The state has the same number of municipalities as the original file.
-- The measured distance matches \`Geod\` (curved Earth, GRS80) with an error under 0.7%.
-
-## Result
+${ex.fonte ? `## Data\n${tx(ex.fonte)}\n\n` : ''}## Report
 \`\`\`
 ${p.saida.trim()}
 \`\`\`
 
-## Caveats
-- The point is the municipality's seat. Rural areas do not show.
-- Distance is in a straight line: it ignores roads, rivers and travel time.
-- Far from the capital does not mean without access to services.
+## How to reproduce
+\`python pipeline.py\` (with scikit-learn 1.6 or newer). Every random draw uses a fixed random_state.
 
-## Score in Turtle.geo
+## Score in Raccoon.ml
 | Criterion | Points |
 | --- | --- |
 ${linhas}
 `);
 };
 
-export function botoesAtlas(p, notas, ex) {
-  const [nomeCsv, csv] = Object.entries(tx(ex.arquivos))[0];
+export function botoesProjeto(p, notas, ex) {
   const b = (rot, fn) => h('button', { class: 'btn alt mini', type: 'button', onclick: fn }, icone('baixar'), rot);
-  return h('div', { class: 'atlas-arquivos', role: 'group', 'aria-label': L('Baixar o atlas', 'Download the atlas') },
-    b(L('Roteiro (.py)', 'Script (.py)'), () => baixar('atlas.py', 'text/x-python', CABECALHO() + p.codigo.trimEnd() + FIM())),
-    b(L('Mapa (.svg)', 'Map (.svg)'), () => baixar(L('mapa.svg', 'map.svg'), 'image/svg+xml', p.svg)),
-    b('README.md', () => baixar('README.md', 'text/markdown', leiame(p, notas, ex))),
-    b(L('Dados (.csv)', 'Data (.csv)'), () => baixar(nomeCsv, 'text/csv', csv)));
+  return h('div', { class: 'atlas-arquivos', role: 'group', 'aria-label': L('Baixar o projeto', 'Download the project') },
+    b(L('Roteiro (.py)', 'Script (.py)'), () => baixar('pipeline.py', 'text/x-python', CABECALHO() + p.codigo.trimEnd() + '\n')),
+    b(L('Relatório (README.md)', 'Report (README.md)'), () => baixar('README.md', 'text/markdown', leiame(p, notas, ex))));
 }

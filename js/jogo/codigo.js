@@ -1,11 +1,10 @@
-// Turtle.geo: a missão de código. O editor fica na folha; o mapa, a saída e as verificações ficam ao lado (no celular, embaixo).
+// Raccoon.ml: a missão de código. O editor fica na folha; a prancha, a saída e as verificações ficam ao lado (no celular, embaixo).
 import { tx, L } from './i18n.js';
 import { h, limpar, rico, icone, anunciar } from './ui.js';
 import { criarEditor, trecho } from './editor.js';
-import { mapaDados } from './mapa-dados.js';
+import { pranchaDados } from './prancha.js';
 import { rodar } from './python.js';
 import { som } from './audio.js';
-import { svgSolto } from './projeto.js';
 
 // Os erros do Python em linguagem de gente. O texto original continua embaixo, porque também é para aprender a ler.
 function traduzErro(e) {
@@ -31,7 +30,7 @@ export function exercicioCodigo(c) {
   const sol = tx(ex.solucao);
   const ed = criarEditor({ codigo: tx(ex.base), pecas: ex.pecas ? tx(ex.pecas) : [], aoMudar: () => { if (!c.feito()) principal.disabled = false; } });
   const saida = h('div', { class: 'saida', role: 'region', 'aria-label': L('Resultado do código', 'Code output'), tabindex: '0' }, h('p', { class: 'saida-vazia' }, L('Rode o código para ver a saída aqui.', 'Run the code to see its output here.')));
-  const mapa = ex.semMapa ? null : mapaDados({ classe: 'mapa-missao', ...ex.painel, camadas: [] });
+  const mapa = ex.semPrancha ? null : pranchaDados({ classe: 'prancha-missao', ...ex.painel, camadas: [] });
   const progresso = h('p', { class: 'py-estado', role: 'status' });
   let tentativas = 0, ocupado = false;
 
@@ -45,7 +44,9 @@ export function exercicioCodigo(c) {
       h('li', {}, 'CRS: ', j.crs?.properties?.name || 'EPSG:4326'), Object.entries(p).map(([k, v]) => h('li', {}, h('code', {}, k), L(', por exemplo ', ', for example '), String(v))));
   }
 
-  limpar(lado).append(mapa ? null : c.ilustra(), h('div', { class: 'bancada-mapa' }, mapa?.el, h('div', { class: 'saida-bloco' }, h('p', { class: 'saida-rot' }, L('Saída', 'Output')), saida)));
+  const ilus = c.ilustra();
+  if (mapa) mapa.el.hidden = true;
+  limpar(lado).append(ilus, h('div', { class: 'bancada-mapa' }, mapa?.el, h('div', { class: 'saida-bloco' }, h('p', { class: 'saida-rot' }, L('Saída', 'Output')), saida)));
   const refazer = h('button', { class: 'btn alt mini', type: 'button', onclick: () => { ed.valor = tx(ex.base); som('virar'); ed.area.focus(); } }, icone('volta'), L('Recomeçar', 'Reset'));
   corpo.append(h('div', { class: 'cod' }, dados, ed.el, progresso));
   ed.el.querySelector('.ed-simbolos').append(refazer);
@@ -56,7 +57,7 @@ export function exercicioCodigo(c) {
   function mostrarSaida(r) {
     limpar(saida).append(r.saida ? h('pre', {}, r.saida.replace(/\n$/, '')) : r.erro ? null : h('p', { class: 'saida-vazia' }, L('O código rodou e não escreveu nada.', 'The code ran and printed nothing.')),
       r.erro ? h('div', { class: 'saida-erro' }, rico(traduzErro(r.erro)), r.erro.msg ? h('pre', {}, `${r.erro.linha ? `${L('linha', 'line')} ${r.erro.linha} · ` : ''}${r.erro.tipo}: ${r.erro.msg}`) : null) : null);
-    if (mapa && r.camadas) mapa.desenhar(r.camadas, { prensa: true });
+    if (mapa && r.camadas?.length) { mapa.el.hidden = false; ilus.hidden = true; mapa.desenhar(r.camadas, { anima: true }); }
     ed.area.scrollLeft = 0;
     // no celular as peças se recolhem e o resultado sobe para junto do código, que continua à vista
     corpo.closest('.foco').classList.add('rodou');
@@ -82,7 +83,7 @@ export function exercicioCodigo(c) {
     principal.disabled = false;
     if (r.falha) { semPython(); return; }
     mostrarSaida(r);
-    if (r.ok && r.verifica === -1) { som('prensa'); if (ex.exporta) c.aoExportar?.({ codigo: ed.valor, saida: r.saida, svg: svgSolto(mapa.el.querySelector('svg')) }); c.acertou(ex.certo); ed.area.readOnly = true; return; }
+    if (r.ok && r.verifica === -1) { som('ok'); if (ex.exporta) c.aoExportar?.({ codigo: ed.valor, saida: r.saida }); c.acertou(ex.certo); ed.area.readOnly = true; return; }
     tentativas++;
     const v = r.ok ? tx(ex.verifica)[r.verifica] : null;
     const fb = v ? v.fb : traduzErro(r.erro);

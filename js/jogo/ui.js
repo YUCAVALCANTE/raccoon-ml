@@ -1,4 +1,4 @@
-// Turtle.geo: peças de tela.
+// Raccoon.ml: peças de tela.
 import { t, tx, L } from './i18n.js';
 
 export function h(tag, attrs = {}, ...filhos) {
@@ -22,6 +22,7 @@ export function s(tag, attrs = {}, ...filhos) {
   for (const [k, v] of Object.entries(attrs || {})) {
     if (v == null || v === false) continue;
     if (k.startsWith('on') && typeof v === 'function') el.addEventListener(k.slice(2), v);
+    else if (k === 'style') String(v).split(';').forEach(d => { const i = d.indexOf(':'); if (i > 0) el.style.setProperty(d.slice(0, i).trim(), d.slice(i + 1).trim()); });
     else el.setAttribute(k, v === true ? '' : v);
   }
   for (const f of filhos.flat(Infinity)) if (f != null && f !== false) el.append(f instanceof Node ? f : document.createTextNode(String(f)));
@@ -49,22 +50,21 @@ export function svgUso(simbolo, viewBox, classe) {
 // Ícones entalhados (símbolos na página, de img/ui/icones.svg)
 export const icone = (nome, classe = '') => svgUso(`i-${nome}`, '0 0 64 64', `ic ${classe}`);
 
-// Os bichos: Turtle (tartaruga-verde, guia), Siri (maria-farinha, aprendiz) e Dona Iara (peixe-boi-marinho, mentora).
-// Cada um é um <template> na página; clonar deixa as partes (nadadeiras, garras, pálpebra) livres para se mexer.
-const QUEM = { turtle: ['Turtle', 'Turtle'], siri: ['Siri', 'Siri'], iara: ['Dona Iara', 'Dona Iara'] };
-export const nomeQuem = q => L(...(QUEM[q] || QUEM.turtle));
+// Os bichos: Raccoon (mão-pelada, guia), Nina (gambá-de-orelha-branca, aprendiz) e Dr. Tavares (morcego-fruteiro, chefe).
+// Cada um é um <template> na página; clonar deixa as partes (cabeça, olhos, pálpebras, cauda) livres para se mexer.
+const QUEM = { raccoon: ['Raccoon', 'Raccoon'], nina: ['Nina', 'Nina'], tavares: ['Dr. Tavares', 'Dr. Tavares'] };
+export const nomeQuem = q => L(...(QUEM[q] || QUEM.raccoon));
 export function bicho(quem, classe = '') {
-  const el = (document.getElementById(`tpl-${quem}`) || document.getElementById('tpl-turtle')).content.firstElementChild.cloneNode(true);
+  const el = (document.getElementById(`tpl-${quem}`) || document.getElementById('tpl-raccoon')).content.firstElementChild.cloneNode(true);
   el.setAttribute('class', `vivo vivo-${quem} ${classe}`); el.setAttribute('aria-hidden', 'true');
   return el;
 }
-// Uma cena impressa em duas chapas: a cor embaixo e a matriz preta em cima, com um pequeno desencontro de registro
+// A cena de cada mundo: um canto do laboratório da estação, montado em recorte de papel
 export function cena(nome, classe = '') {
   return h('div', { class: `cena ${classe}`, 'aria-hidden': 'true' },
-    h('img', { class: 'chapa-cor', src: `img/cenas/${nome}-cor.svg`, alt: '', width: 560, height: 420, decoding: 'async' }),
-    h('img', { class: 'chapa-preta', src: `img/cenas/${nome}-matriz.svg`, alt: '', width: 560, height: 420, decoding: 'async' }));
+    h('img', { src: `img/cenas/${nome}.svg`, alt: '', width: 560, height: 420, decoding: 'async' }));
 }
-// Reação momentânea do bicho: feliz (pula e acena), pensa (inclina), erro (encolhe), festa (nada em roda)
+// Reação momentânea do bicho: feliz (pula), pensa (inclina a cabeça), erro (encolhe), festa (dança)
 export function reagir(el, tipo) {
   if (!el) return;
   ['feliz', 'pensa', 'erro', 'festa'].forEach(c => el.classList.remove('r-' + c));
@@ -72,7 +72,7 @@ export function reagir(el, tipo) {
   el.classList.add('r-' + tipo);
   clearTimeout(el._r); el._r = setTimeout(() => el.classList.remove('r-' + tipo), 1400);
 }
-// Pose que fica: no acerto a nadadeira sobe, no erro a cabeça baixa e o olho semicerra
+// Pose que fica: no acerto a cabeça sobe e a cauda abana, no erro a cabeça baixa e o olho semicerra
 export function posar(el, tipo) {
   el.classList.remove('p-feliz', 'p-erro', 'p-festa');
   if (tipo) el.classList.add('p-' + tipo);

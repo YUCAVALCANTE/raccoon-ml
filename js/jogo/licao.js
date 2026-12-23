@@ -1,4 +1,4 @@
-// Turtle.geo: a lição em tela focada. Um passo por vez: os cartões da ideia, depois os exercícios.
+// Raccoon.ml: a lição em tela focada. Um passo por vez: os cartões da ideia, depois os exercícios.
 // À esquerda fica a cena do mundo (ou o mapa de dados, quando há código); à direita, a folha impressa com a pergunta.
 // Pistas em três degraus, "Revisar conceito" sempre à mão. Errou de primeira? A explicação aparece e a pergunta volta
 // uma vez no fim. Nas missões de código, o Python roda no navegador e cada verificação que falha explica o motivo.
@@ -7,11 +7,11 @@ import { h, limpar, anunciar, rico, fala, icone, bicho, cena, reagir, posar, tab
 import { criarBancada } from './bancadas.js';
 import { som } from './audio.js';
 import * as E from './estado.js';
-import { mapaDados } from './mapa-dados.js';
+import { pranchaDados } from './prancha.js';
 import { trecho } from './editor.js';
 import { exercicioCodigo } from './codigo.js';
 import { preparar } from './python.js';
-import { MINIMO, botoesAtlas, pontos, tabelaRubrica } from './projeto.js';
+import { MINIMO, botoesProjeto, pontos, tabelaRubrica } from './projeto.js';
 import { conferirNumero, XP, nivelPorXP } from './logica.js';
 import { ev } from './metricas.js';
 import { idsGanhas, novasDesde, avisoNovas } from './conquistas.js';
@@ -19,10 +19,10 @@ import { idsGanhas, novasDesde, avisoNovas } from './conquistas.js';
 // ---------- peças ----------
 const textos = o => [].concat(o).filter(Boolean).map(p => rico(p));
 
-const material = o => [o.tabela ? tabelaDados(o.tabela) : null, o.trecho ? trecho(tx(o.trecho)) : null, o.mapa ? mapaDados(o.mapa).el : null].filter(Boolean);
+const material = o => [o.tabela ? tabelaDados(o.tabela) : null, o.trecho ? trecho(tx(o.trecho)) : null, o.prancha ? pranchaDados(o.prancha).el : null].filter(Boolean);
 
 function cartaoIdeia(c, def, k, total) {
-  const quem = c.quem || def.quem || 'turtle';
+  const quem = c.quem || def.quem || 'raccoon';
   return h('section', { class: 'cartao-ideia' },
     h('p', { class: 'kicker' }, L('Nova ideia', 'New idea'), ` · ${k + 1}/${total}`),
     c.titulo ? h('h2', {}, tx(c.titulo)) : null,
@@ -60,13 +60,13 @@ export function abrirLicao(def, raiz, opts = {}) {
   if (!revisao) ev('licao_inicio', { licao: def.id });
 
   // topo da tela focada
-  const barra = h('div', { class: 'foco-barra', role: 'progressbar', 'aria-label': L('Progresso da lição', 'Lesson progress'), 'aria-valuemin': '0', 'aria-valuemax': '100' }, h('i'), bicho('turtle', 'foco-nada'));
+  const barra = h('div', { class: 'foco-barra', role: 'progressbar', 'aria-label': L('Progresso da lição', 'Lesson progress'), 'aria-valuemin': '0', 'aria-valuemax': '100' }, h('i'), bicho('raccoon', 'foco-nada'));
   const contador = h('span', { class: 'foco-cont' });
   const sair = () => { if (!revisao && !fim) E.salvarPasso(def.id, pos); opts.aoSair?.(); };
   const topo = h('header', { class: 'foco-topo' },
     h('div', { class: 'envelope foco-topo-linha' },
       h('button', { class: 'botao-icone foco-x', type: 'button', 'aria-label': revisao ? L('Sair da revisão', 'Leave the review') : L('Sair da lição (o progresso fica salvo)', 'Leave the lesson (progress is saved)'), onclick: sair }, icone('errado')),
-      h('h1', { class: 'foco-titulo', tabindex: '-1' }, h('span', { class: 'foco-jogo' }, 'Turtle.geo / '), h('span', {}, opts.mundo || tx(def.titulo))),
+      h('h1', { class: 'foco-titulo', tabindex: '-1' }, h('span', { class: 'foco-jogo' }, 'Raccoon.ml / '), h('span', {}, opts.mundo || tx(def.titulo))),
       contador),
     barra);
   const palco = h('div', { class: 'foco-palco', id: 'palco' });
@@ -75,14 +75,14 @@ export function abrirLicao(def, raiz, opts = {}) {
   const aux = h('div', { class: 'foco-aux' });
   const principal = h('button', { class: 'btn primario foco-btn', type: 'button' });
   const rodape = h('footer', { class: 'foco-rodape' }, h('div', { class: 'envelope foco-rodape-linha' }, retornoEl, h('div', { class: 'foco-acoes' }, aux, principal)));
-  const lugar = opts.lugar || 'farol', figura = def.figura || lugar;
+  const lugar = opts.lugar || 'm01', figura = def.figura || lugar;
   const tela = h('div', { class: `foco ${def.tipo === 'desafio' ? 'foco-desafio' : ''}` }, topo, h('div', { class: 'foco-mesa' }, lado, palco), rodape);
-  // quem fala aparece grande ao lado da folha: a Turtle e a Dona Iara na água, o Siri na ilhota dele
+  // quem fala aparece grande ao lado da ficha, na bancada do laboratório; o Dr. Tavares pendurado na viga
   let quemLado = null;
   function porLado(quem) {
     if (quemLado === quem && lado.querySelector('.foco-cena')) return;
     quemLado = quem;
-    limpar(lado).append(cena(figura, 'foco-cena'), h('div', { class: `lado-bicho lado-${quem}`, 'aria-hidden': 'true' }, bicho(quem), quem === 'siri' ? h('img', { class: 'ilhota', src: 'img/ui/ilhota.svg', alt: '' }) : null));
+    limpar(lado).append(cena(figura, 'foco-cena'), h('div', { class: `lado-bicho lado-${quem}`, 'aria-hidden': 'true' }, bicho(quem)));
   }
   // a lição tem código mais adiante? O Python começa a baixar enquanto a pessoa lê
   const comCodigo = (def.exercicios || []).filter(x => x.tipo === 'codigo');
@@ -112,7 +112,7 @@ export function abrirLicao(def, raiz, opts = {}) {
   function limparRetorno() { rodape.classList.remove('ok', 'nao'); tela.classList.remove('respondida'); limpar(retornoEl); }
   function mostrarRetorno(ok, titulo, ...linhas) {
     rodape.classList.remove('ok', 'nao'); rodape.classList.add(ok ? 'ok' : 'nao');
-    const rosto = bicho(quemLado || 'turtle', 'ret-bicho'); posar(rosto, ok ? 'feliz' : 'erro');
+    const rosto = bicho(quemLado || 'raccoon', 'ret-bicho'); posar(rosto, ok ? 'feliz' : 'erro');
     limpar(retornoEl).append(rosto, h('div', { class: 'ret-icone', 'aria-hidden': 'true' }, icone(ok ? 'certo' : 'errado')),
       h('div', { class: 'ret-txt' }, h('p', { class: 'ret-titulo' }, titulo), ...linhas.filter(Boolean).map(x => x instanceof Node ? x : rico(x))));
   }
@@ -128,7 +128,7 @@ export function abrirLicao(def, raiz, opts = {}) {
     const passo = fila[pos];
     tela.classList.remove('com-codigo', 'com-bancada', 'rodou');
     tela.querySelectorAll('.lado-bicho .vivo').forEach(b => posar(b));
-    porLado(passo.tipo === 'cartao' ? passo.c.quem || def.quem || 'turtle' : passo.ex.quem || def.quem || 'turtle');
+    porLado(passo.tipo === 'cartao' ? passo.c.quem || def.quem || 'raccoon' : passo.ex.quem || def.quem || 'raccoon');
     palco.classList.remove('entra'); void palco.offsetWidth; palco.classList.add('entra');
     if (passo.tipo === 'cartao') {
       limpar(palco).append(cartaoIdeia(passo.c, def, passo.k, def.cartoes.length));
@@ -142,7 +142,7 @@ export function abrirLicao(def, raiz, opts = {}) {
   // ---------- exercícios ----------
   function mostrarExercicio(passo) {
     const ex = passo.ex;
-    const quem = ex.quem || def.quem || 'turtle';
+    const quem = ex.quem || def.quem || 'raccoon';
     let errouAqui = false, nPista = 0, feito = false, viuSolucao = false;
     const pistasEl = h('div', { class: 'pistas', 'aria-live': 'polite' });
     const pistas = ex.pistas || [];
@@ -200,7 +200,7 @@ export function abrirLicao(def, raiz, opts = {}) {
       let escolhida = null;
       const grupo = h('div', { class: 'opcoes', role: 'radiogroup', 'aria-label': L('Alternativas', 'Options') });
       const botoes = ex.opcoes.map((o, i) => {
-        const b = h('button', { class: 'opcao', type: 'button', role: 'radio', 'aria-checked': 'false', onclick: () => escolher(i) },
+        const b = h('button', { class: 'opcao', type: 'button', role: 'radio', 'aria-checked': 'false', 'data-op': i, onclick: () => escolher(i) },
           h('span', { class: 'opcao-n', 'aria-hidden': 'true' }, i + 1), rico(o.texto, 'span'));
         grupo.append(b); return b;
       });
@@ -295,7 +295,7 @@ export function abrirLicao(def, raiz, opts = {}) {
           p.opcoes.map((o, i) => h('label', { class: 'pv-op' }, h('input', { type: 'radio', name: nome, value: i, onchange: () => { op = i; som('clique'); pronto(); } }), rico(o, 'span'))));
         const certezas = h('fieldset', { class: 'previsao-conf' }, h('legend', {}, t('certeza')),
           [1, 2, 3].map(c => h('label', { class: 'pv-conf' }, h('input', { type: 'radio', name: `${nome}-c`, value: c, onchange: () => { conf = c; som('clique'); pronto(); } }), h('span', {}, t(`certeza${c}`)))));
-        const caixa = h('div', { class: 'previsao' }, h('p', { class: 'previsao-rot' }, L('Antes de mexer, sua previsão', 'Before you touch anything, your prediction')), ops, certezas,
+        const caixa = h('div', { class: 'previsao' }, h('p', { class: 'previsao-rot' }, L('Sua previsão', 'Your prediction')), ops, certezas,
           h('p', { class: 'small' }, L('Errar a previsão não tira nada. É o jeito mais rápido de aprender.', 'A wrong prediction costs nothing. It is the fastest way to learn.')));
         corpo.append(caixa);
         const pronto = () => { principal.disabled = op == null || conf == null; };
@@ -336,21 +336,20 @@ export function abrirLicao(def, raiz, opts = {}) {
     const nAntes = nivelPorXP(xpAntes).nivel, nDepois = nivelPorXP(E.estado().xp).nivel;
     const novas = novasDesde(opts.C, E.estado(), antesConq);
     const pagina = def.tipo === 'desafio';
-    quemLado = null; porLado('turtle');
+    quemLado = null; porLado('raccoon');
     const guia = lado.querySelector('.vivo');
     posar(guia, 'festa');
-    lado.querySelector('.cena').classList.add('imprimindo');
-    tela.querySelector('.foco-mesa').prepend(h('img', { class: 'bandeirolas', src: 'img/ui/bandeirolas.svg', alt: '', width: 960, height: 330 }));
+    lado.querySelector('.cena')?.classList.add('festa');
     tela.classList.remove('com-codigo', 'com-bancada'); tela.classList.add('foco-fim');
     limpar(palco).append(h('section', { class: `fim-licao ${pagina ? 'fim-pagina' : ''}` },
-      h('p', { class: 'kicker' }, pagina ? L(`Página ${def.mundo} do atlas impressa`, `Atlas page ${def.mundo} printed`) : L('Lição concluída', 'Lesson complete')),
+      h('p', { class: 'kicker' }, pagina ? L(`Missão do mundo ${def.mundo} arquivada na estação`, `World ${def.mundo} mission filed at the station`) : L('Lição concluída', 'Lesson complete')),
       h('h2', { tabindex: '-1' }, tx(def.titulo)),
       h('ul', { class: 'fim-placar' },
         h('li', {}, h('b', {}, `+${ganho}`), h('span', {}, 'XP')),
         h('li', {}, h('b', {}, `${acertosDePrimeira}/${perguntas}`), h('span', {}, L('de primeira', 'first try'))),
         h('li', {}, h('b', {}, String(E.sequencia())), h('span', {}, E.sequencia() === 1 ? L('dia seguido', 'day streak') : L('dias seguidos', 'day streak')))),
       pagina && def.entrega && !def.projeto ? rico(def.entrega, 'p', { class: 'fim-entrega' }) : null,
-      def.projeto ? h('div', { class: 'fim-projeto' }, tabelaRubrica(notas), atlas ? botoesAtlas(atlas, notas, def.exercicios.find(x => x.exporta)) : null) : null,
+      def.projeto ? h('div', { class: 'fim-projeto' }, tabelaRubrica(notas), atlas ? botoesProjeto(atlas, notas, def.exercicios.find(x => x.exporta)) : null) : null,
       semErro && primeira ? h('p', { class: 'fim-bonus' }, L(`Sem nenhum erro: +${XP.semErro} XP de bônus.`, `Not a single mistake: +${XP.semErro} bonus XP.`)) : null,
       nDepois > nAntes ? h('p', { class: 'fim-nivel', role: 'status' }, L(`Subiu para o nível ${nDepois}: ${nomeNivel(nDepois)}!`, `Up to level ${nDepois}: ${nomeNivel(nDepois)}!`)) : null,
       def.diario ? h('aside', { class: 'fim-diario' }, h('p', { class: 'termo-rot' }, L('Para o caderno', 'For your notebook')), rico(def.diario)) : null,
@@ -361,27 +360,27 @@ export function abrirLicao(def, raiz, opts = {}) {
     if (opts.proxima || opts.certificado) aux.append(h('button', { class: 'btn alt mini', type: 'button', onclick: () => opts.aoSair?.() }, t('voltarMapa')));
     if (opts.proxima) botao(L('Próxima lição', 'Next lesson'), () => opts.proxima());
     else if (opts.certificado?.()) botao(L('Ver o certificado', 'See the certificate'), () => { location.hash = '#/certificado'; });
-    else botao(L('Voltar ao mapa', 'Back to the map'), () => opts.aoSair?.());
+    else botao(L('Voltar à estação', 'Back to the station'), () => opts.aoSair?.());
   }
 
-  // projeto com menos de 75: nada é perdido, a página volta para a prensa
+  // projeto com menos de 75: nada é perdido, ele volta para a bancada
   function projetoAbaixo() {
-    porLado('iara');
+    porLado('tavares');
     tela.classList.remove('com-codigo', 'com-bancada'); tela.classList.add('foco-fim');
-    limpar(palco).append(h('section', { class: 'fim-licao' }, h('p', { class: 'kicker' }, L('A página voltou para a prensa', 'The page went back to the press')), h('h2', { tabindex: '-1' }, L('Falta pouco para o atlas', 'The atlas is nearly there')),
+    limpar(palco).append(h('section', { class: 'fim-licao' }, h('p', { class: 'kicker' }, L('O projeto voltou para a bancada', 'The project went back to the bench')), h('h2', { tabindex: '-1' }, L('Falta pouco para o projeto', 'The project is nearly there')),
       h('div', { class: 'fim-projeto' }, tabelaRubrica(notas)), rico({ pt: 'Quem resolve sem abrir a resposta leva o critério inteiro, não importa quantas vezes tente. Refaça quando quiser.', en: 'Solving without opening the answer earns the whole criterion, however many tries it takes. Redo it whenever you like.' })));
     palco.querySelector('h2').focus({ preventScroll: true });
     aux.append(h('button', { class: 'btn alt mini', type: 'button', onclick: () => opts.aoSair?.() }, t('voltarMapa')));
-    botao(L('Refazer o atlas', 'Redo the atlas'), () => { opts.refazer ? opts.refazer() : opts.aoSair?.(); });
+    botao(L('Refazer o projeto', 'Redo the project'), () => { opts.refazer ? opts.refazer() : opts.aoSair?.(); });
   }
 
   mostrar();
   return () => { document.body.classList.remove('em-foco'); };
 }
 
-// Nomes dos níveis: do ovo na areia à lenda dos sete mares
+// Nomes dos níveis: do filhote curioso à lenda do manguezal
 const NIVEIS = {
-  pt: ['Ovo na areia', 'Filhote', 'Primeira onda', 'Leitura de costa', 'Rumo certo', 'Camadas em dia', 'Olho de satélite', 'Cartografia viva', 'Travessia longa', 'Lenda dos sete mares'],
-  en: ['Egg in the sand', 'Hatchling', 'First wave', 'Coast reader', 'True heading', 'Layers in order', 'Satellite eye', 'Living cartography', 'Long crossing', 'Legend of the seven seas'],
+  pt: ['Filhote curioso', 'Catador de conchas', 'Leitor de fichas', 'Caçador de baseline', 'Guardião do teste', 'Mestre das dobras', 'Domador de limiares', 'Detetive de vazamentos', 'Curador da estação', 'Lenda do manguezal'],
+  en: ['Curious cub', 'Shell gatherer', 'Record reader', 'Baseline hunter', 'Test keeper', 'Master of folds', 'Threshold tamer', 'Leak detective', 'Station curator', 'Legend of the mangrove'],
 };
 export const nomeNivel = n => { const l = L(NIVEIS.pt, NIVEIS.en); return l[Math.min(n, l.length) - 1]; };

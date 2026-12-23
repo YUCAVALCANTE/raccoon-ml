@@ -11,11 +11,11 @@ import sys
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-URL = "https://yucavalcante.com/turtle-geo/"
+URL = "https://yucavalcante.com/raccoon-ml/"
 VERSAO = "1"
-TITULO = "Curso de geoprocessamento com Python grátis · Turtle.geo"
-DESC = "Aprenda geoprocessamento com Python de graça e jogando: coordenadas, projeções, Shapely, GeoPandas, mapas temáticos, rotas e satélite. 10 mundos, direto no navegador."
-OG_ALT = "Tartaruga-verde em xilogravura de cordel nadando diante da costa, com o nome Turtle.geo."
+TITULO = "Curso de machine learning grátis, com Python · Raccoon.ml"
+DESC = "Aprenda machine learning de graça e jogando, com Python e scikit-learn de verdade no navegador: baseline, dados sem vazamento, regressão, árvores, SVM, métricas, validação cruzada e pipelines. 18 mundos."
+OG_ALT = "Mão-pelada de papel recortado na bancada de um laboratório de manguezal à noite, com uma prancha de pontos alfinetados e o nome Raccoon.ml."
 SUPABASE = "https://mssudkzjvzbbdnlwnxso.supabase.co"
 CSP = (f"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; "
        f"connect-src 'self' {SUPABASE} https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'")
@@ -29,7 +29,7 @@ def cabeca(titulo, desc, url, raiz="", tipo="website", extra=""):
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>{e(titulo)}</title>
 <meta name="description" content="{e(desc)}">
-<meta name="theme-color" content="#f3ead6">
+<meta name="theme-color" content="#1b2150">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="{url}">
 <link rel="alternate" hreflang="pt-BR" href="{url}">
@@ -57,10 +57,10 @@ def mundos():
 def json_ld():
     d = {"@context": "https://schema.org", "@type": "Course", "name": TITULO, "description": DESC, "url": URL, "inLanguage": ["pt-BR", "en"], "isAccessibleForFree": True,
          "educationalLevel": "Intermediário", "coursePrerequisites": "Noções de Python: variáveis, listas, funções e condições",
-         "teaches": ["Geoprocessamento", "Python", "GeoPandas", "Shapely", "Sistemas de referência de coordenadas", "Projeções cartográficas", "Junção espacial", "Mapas temáticos", "Análise de redes", "Sensoriamento remoto"],
+         "teaches": ["Machine learning", "Python", "scikit-learn", "Baseline", "Divisão treino, validação e teste", "Vazamento de dados", "Regressão linear e regularização", "Classificação", "Árvores de decisão e florestas aleatórias", "SVM", "Naive Bayes", "K-means", "PCA", "Métricas de avaliação", "Validação cruzada", "Pipelines", "Classes desbalanceadas", "Interpretabilidade", "Séries temporais", "Mudança de distribuição"],
          "image": URL + "img/og.png", "provider": {"@type": "Organization", "name": "Code Fauna", "url": "https://yucavalcante.com/code-fauna/"},
          "author": {"@type": "Person", "name": "Yury Cavalcante", "url": "https://yucavalcante.com/"}, "offers": {"@type": "Offer", "price": 0, "priceCurrency": "BRL", "category": "Free"},
-         "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "courseWorkload": "PT11H"}, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+         "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "courseWorkload": "PT14H"}, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
          "syllabusSections": [{"@type": "Syllabus", "name": f"Mundo {m['numero']}: {m['titulo']['pt']}", "description": m["competencia"]["pt"]} for m in mundos()]}
     return json.dumps(d, ensure_ascii=False, separators=(",", ":"))
 
@@ -72,12 +72,12 @@ def simbolos():
 
 
 def bichos():
-    return "\n".join(f'<template id="tpl-{q}">{(RAIZ / f"img/bichos/{q}.svg").read_text(encoding="utf-8").strip()}</template>' for q in ("turtle", "siri", "iara"))
+    return "\n".join(f'<template id="tpl-{q}">{(RAIZ / f"img/bichos/{q}.svg").read_text(encoding="utf-8").strip()}</template>' for q in ("raccoon", "nina", "tavares"))
 
 
 def pagina():
     ms = "".join(f"<li><b>{e(m['titulo']['pt'])}</b>: {e(m['competencia']['pt'])}.</li>" for m in mundos())
-    pre = '<link rel="preload" href="fontes/alfa-slab-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="fontes/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>'
+    pre = '<link rel="preload" href="fontes/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="fontes/source-serif-4-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>'
     return f"""<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -92,7 +92,7 @@ def pagina():
 <header id="topo" class="topo"></header>
 <main id="app" tabindex="-1">
   <div class="envelope vazio">
-    <h1>Turtle.geo: curso de geoprocessamento com Python, grátis</h1>
+    <h1>Raccoon.ml: curso de machine learning com Python, grátis</h1>
     <p>{e(DESC)}</p>
     <ol>{ms}</ol>
     <p><a href="ementa/">Ementa completa</a> · <a href="aulas/">Aulas abertas</a> · <a href="/code-fauna/">Todos os jogos da Code Fauna</a></p>
@@ -113,17 +113,17 @@ def pagina_404():
     return f"""<!doctype html>
 <html lang="pt-BR">
 <head>
-{cabeca("Fora do mapa · Turtle.geo", "Esta página não existe no Turtle.geo.", URL, "/turtle-geo/").replace('<meta name="description"', '<meta name="robots" content="noindex"><meta name="description"', 1)}
-<link rel="stylesheet" href="/turtle-geo/css/jogo.css?v={VERSAO}">
+{cabeca("Ficha perdida · Raccoon.ml", "Esta página não existe no Raccoon.ml.", URL, "/raccoon-ml/").replace('<meta name="description"', '<meta name="robots" content="noindex"><meta name="description"', 1)}
+<link rel="stylesheet" href="/raccoon-ml/css/jogo.css?v={VERSAO}">
 </head>
 <body>
-<header class="topo"><div class="envelope topo-linha"><a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;</span><span class="vt" aria-hidden="true"> Code Fauna</span></a><a class="marca" href="/turtle-geo/">Turtle<b>.geo</b></a></div></header>
+<header class="topo"><div class="envelope topo-linha"><a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;</span><span class="vt" aria-hidden="true"> Code Fauna</span></a><a class="marca" href="/raccoon-ml/">Raccoon<b>.ml</b></a></div></header>
 <main class="envelope pagina">
-  <img src="/turtle-geo/img/bichos/turtle.svg" alt="" width="390" height="256">
-  <h1>Fora do mapa</h1>
-  <p class="lead">Este endereço não existe. Talvez a latitude e a longitude estejam trocadas.</p>
-  <p class="lead" lang="en">This address does not exist. Maybe latitude and longitude got swapped.</p>
-  <p><a class="btn primario" href="/turtle-geo/">Voltar ao jogo / Back to the game</a></p>
+  <img src="/raccoon-ml/img/bichos/raccoon.svg" alt="" width="390" height="256">
+  <h1>Ficha perdida</h1>
+  <p class="lead">Este endereço não existe no catálogo. Nem a baseline acertaria esta.</p>
+  <p class="lead" lang="en">This address is not in the catalogue. Not even the baseline would get this one right.</p>
+  <p><a class="btn primario" href="/raccoon-ml/">Voltar ao jogo / Back to the game</a></p>
 </main>
 <script src="/code-fauna/js/medicao.js" defer></script>
 </body>

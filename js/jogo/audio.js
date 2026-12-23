@@ -1,4 +1,4 @@
-// Turtle.geo: sons sintetizados na hora (WebAudio), sem arquivos. O tema é a feira de cordel: viola de corda dupla na
+// Raccoon.ml: sons sintetizados na hora (WebAudio), sem arquivos. O tema é a feira de cordel: viola de corda dupla na
 // escala nordestina (com a quarta aumentada e a sétima menor), batida de zabumba e o "toc" do bloco de madeira na prensa.
 // Ligados por padrão; o botão do topo desliga. Nada toca antes da primeira interação (regra dos navegadores).
 let ligado = true, AC = null, saida = null;

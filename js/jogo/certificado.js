@@ -1,5 +1,5 @@
-// Turtle.geo: certificado dos 10 mundos (40 lições e 10 missões), com código de validação e QR pela base comum do hub
-// (docs/certificados.md da Code Fauna: sigla TGE, emissão só para quem entrou e concluiu, conferida no banco).
+// Raccoon.ml: certificado dos 18 mundos (54 lições e 18 missões), com código de validação e QR pela base comum do hub
+// (docs/certificados.md da Code Fauna: sigla RML, emissão só para quem entrou e concluiu, conferida no banco).
 // Sem conta, o certificado aparece sem código, com o aviso de que só o emitido pela conta é validável.
 import { t, tx, L, getLang } from './i18n.js';
 import { h, anunciar, limpar, bicho } from './ui.js';
@@ -26,10 +26,17 @@ export function telaCertificado(C, raiz) {
 
   if (feitas < total) {
     limpar(raiz).append(h('article', { class: 'pagina-cert envelope' }, voltar,
-      h('p', { class: 'sobre' }, 'Turtle.geo'), h('h1', { tabindex: '-1' }, titulo),
-      h('p', { class: 'lead' }, L(`Você concluiu ${feitas} de ${total} lições e missões. O certificado sai quando os ${total} estiverem concluídos.`, `You have completed ${feitas} of ${total} lessons and missions. The certificate is available once all ${total} are complete.`)),
-      h('p', { class: 'small' }, L('Com a conta Code Fauna, ele vem com um código e um QR code que qualquer pessoa pode conferir.', 'With a Code Fauna account, it comes with a code and a QR code anyone can verify.')),
-      h('div', { class: 'acoes esq' }, h('a', { class: 'btn primario', href: '#/' }, L('Voltar às lições', 'Back to the lessons')))));
+      h('h1', { tabindex: '-1' }, titulo),
+      h('div', { class: 'diploma-espera' },
+        h('div', { class: 'diploma' },
+          h('span', { class: 'diploma-fita', 'aria-hidden': 'true' }),
+          h('p', { class: 'diploma-cab' }, L('Estação Mosaic · certificado de conclusão', 'Mosaic Station · certificate of completion')),
+          h('p', { class: 'diploma-nome', 'aria-hidden': 'true' }, L('(seu nome aqui)', '(your name here)')),
+          h('p', {}, L(`Você concluiu ${feitas} de ${total} lições e missões. O certificado sai quando os ${total} estiverem concluídos.`, `You have completed ${feitas} of ${total} lessons and missions. The certificate is available once all ${total} are complete.`)),
+          h('p', { class: 'diploma-nota' }, L('Com a conta Code Fauna, ele vem com um código e um QR code que qualquer pessoa pode conferir.', 'With a Code Fauna account, it comes with a code and a QR code anyone can verify.')),
+          h('span', { class: 'diploma-carimbo', 'aria-hidden': 'true' }, `${feitas}/${total}`),
+          h('div', { class: 'acoes esq' }, h('a', { class: 'btn primario', href: '#/' }, L('Voltar às lições', 'Back to the lessons')))),
+        h('div', { class: 'diploma-bichos', 'aria-hidden': 'true' }, h('div', { class: 'db-tavares' }, bicho('tavares')), h('div', { class: 'db-raccoon' }, bicho('raccoon')), h('div', { class: 'db-nina' }, bicho('nina'))))));
     return;
   }
 
@@ -92,28 +99,28 @@ export function telaCertificado(C, raiz) {
 
   const conquistas = calcularConquistas(C, st).filter(c => c.ganha);
   const certificado = h('section', { class: 'certificado', 'aria-labelledby': 'cert-h' },
-    bicho('turtle', 'cert-bicho'),
-    h('p', { class: 'cert-marca' }, 'Code Fauna · Turtle.geo'),
+    bicho('raccoon', 'cert-bicho'),
+    h('p', { class: 'cert-marca' }, 'Code Fauna · Raccoon.ml'),
     h('h2', { id: 'cert-h' }, L('Certificado de conclusão', 'Certificate of completion')),
     h('p', { class: 'cert-texto' }, L('Certificamos que', 'This certifies that'), ' ', nomeTxt, ' ',
-      L('concluiu as 40 lições e as 10 missões dos 10 mundos de Turtle.geo · Geoprocessamento com Python: coordenadas, distância na Terra curva, geometrias com Shapely, sistemas de referência e projeções, camadas e junções espaciais com GeoPandas, mapas temáticos, redes e rotas, imagens de satélite, e o projeto Atlas de uma expedição.', 'completed all 40 lessons and 10 missions in the 10 worlds of Turtle.geo · Geospatial analysis with Python: coordinates, distance on a curved Earth, geometries with Shapely, reference systems and projections, layers and spatial joins with GeoPandas, thematic maps, networks and routes, satellite imagery, and the Atlas of an expedition project.')),
+      L('concluiu as 54 lições e as 18 missões dos 18 mundos de Raccoon.ml · Machine learning clássico com Python e scikit-learn: formulação e baseline, dados e divisão sem vazamento, pré-processamento, regressão e regularização, classificação, árvores e florestas, SVM, Naive Bayes, agrupamento, PCA, métricas, validação cruzada, ajuste de hiperparâmetros em pipelines, classes raras e limiares, interpretabilidade e equidade, previsão no tempo, mudança de distribuição, e o projeto final Pipeline da estação.', 'completed all 54 lessons and 18 missions in the 18 worlds of Raccoon.ml · Classic machine learning with Python and scikit-learn: problem framing and baselines, leak-free data splits, preprocessing, regression and regularisation, classification, trees and forests, SVMs, Naive Bayes, clustering, PCA, metrics, cross-validation, hyperparameter tuning in pipelines, rare classes and thresholds, interpretability and fairness, time-series forecasting, distribution shift, and the final project Station pipeline.')),
     h('ul', { class: 'cert-labs' }, C.mundos.filter(m => m.jogavel).map(m => h('li', {}, h('b', {}, L(`Mundo ${m.numero}`, `World ${m.numero}`)), ' · ', h('span', { lang: 'en' }, m.nome), ` · ${tx(m.titulo)}`))),
     carga,
     conquistas.length ? h('div', { class: 'cert-selos' }, conquistas.map(c => h('span', { class: 'selo' }, seloSVG(c, true), h('small', {}, L(c.nome.pt, c.nome.en))))) : null,
     h('p', { class: 'cert-data' }, dataLonga(quando)),
     validacao,
-    h('p', { class: 'cert-nota' }, L('Turtle.geo é um jogo gratuito e open source da Code Fauna. Este certificado registra a conclusão das atividades; não é um diploma nem acreditação profissional.', 'Turtle.geo is a free, open-source Code Fauna game. This certificate records completion of the activities; it is not a diploma or professional accreditation.')));
+    h('p', { class: 'cert-nota' }, L('Raccoon.ml é um jogo gratuito e open source da Code Fauna. Este certificado registra a conclusão das atividades; não é um diploma nem acreditação profissional.', 'Raccoon.ml is a free, open-source Code Fauna game. This certificate records completion of the activities; it is not a diploma or professional accreditation.')));
 
   pintarNome();
   if (st.certificado?.codigo) mostrarCodigo(st.certificado);
   // carga horária: a mesma tabela de todos os jogos, no ajudante do hub (só aparece se ele responder)
   carregarAjudanteCert().then(CF => {
-    const hrs = CF?.cargaHoraria?.('geo');
+    const hrs = CF?.cargaHoraria?.('ml');
     if (hrs) { carga.textContent = L(`Carga horária: ${hrs} h`, `Workload: ${hrs} h`); carga.hidden = false; }
   }).catch(() => {});
 
   limpar(raiz).append(h('article', { class: 'pagina-cert envelope' }, voltar,
-    h('p', { class: 'sobre' }, 'Turtle.geo'), h('h1', { tabindex: '-1' }, titulo),
+    h('p', { class: 'sobre' }, 'Raccoon.ml'), h('h1', { tabindex: '-1' }, titulo),
     blocoEmitir, certificado,
     h('div', { class: 'acoes esq' }, h('button', { class: 'btn alt', type: 'button', onclick: () => print() }, L('Imprimir ou salvar em PDF', 'Print or save as PDF')))));
 }
