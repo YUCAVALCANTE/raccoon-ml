@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Interpretabilidade: por que o modelo deu este alerta? · Raccoon.ml</title>
+<meta name="description" content="Leia os coeficientes de um modelo linear com escala e sinal certos e explique uma previsão de cada vez.">
+<meta name="theme-color" content="#1b2150">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/raccoon-ml/aulas/interpretar-coeficientes/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/raccoon-ml/aulas/interpretar-coeficientes/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Interpretabilidade: por que o modelo deu este alerta? · Raccoon.ml">
+<meta property="og:description" content="Leia os coeficientes de um modelo linear com escala e sinal certos e explique uma previsão de cada vez.">
+<meta property="og:url" content="https://yucavalcante.com/raccoon-ml/aulas/interpretar-coeficientes/">
+<meta property="og:image" content="https://yucavalcante.com/raccoon-ml/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mão-pelada de papel recortado na bancada de um laboratório de manguezal à noite, com uma prancha de pontos alfinetados e o nome Raccoon.ml.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Interpretabilidade: por que o modelo deu este alerta?","description":"Leia os coeficientes de um modelo linear com escala e sinal certos e explique uma previsão de cada vez.","url":"https://yucavalcante.com/raccoon-ml/aulas/interpretar-coeficientes/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Coeficiente"],"image":"https://yucavalcante.com/raccoon-ml/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de machine learning grátis com Python · Raccoon.ml","url":"https://yucavalcante.com/raccoon-ml/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Raccoon.ml","item":"https://yucavalcante.com/raccoon-ml/"},{"@type":"ListItem","position":3,"name":"Interpretabilidade","item":"https://yucavalcante.com/raccoon-ml/aulas/interpretar-coeficientes/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Raccoon<b>.ml</b></span></a>
+  <a class="btn" href="../../#/licao/m15-1">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Raccoon.ml</a> › <a href="../">Aulas</a> › Mundo 15</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 15 · Por que o alarme tocou?</p>
+      <h1>Interpretabilidade: por que o modelo deu este alerta?</h1>
+      <p class="lead">Leia os coeficientes de um modelo linear com escala e sinal certos e explique uma previsão de cada vez.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m15.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>A pergunta da comunidade</h3>
+      <p>O modelo da estação avisa as comunidades de pescadores quando as ostras de um banco podem estar <strong>contaminadas</strong>. Ontem ele alertou a Ponta da Barra, e a primeira pergunta foi: “por quê?”.</p>
+      <p>Num modelo linear, como a regressão logística, a resposta está nos <strong>coeficientes</strong>. Cada atributo empurra a pontuação: <strong>contribuição = coeficiente × valor</strong>. Positiva empurra para o alerta; negativa, para longe dele.</p>
+      <h3>A conta de um alerta</h3>
+      <p>Com os atributos padronizados (o <code>z</code> diz quantos desvios-padrão a amostra está acima ou abaixo da média), os coeficientes ficam na mesma régua. Somando as contribuições e o intercepto, sai a pontuação que vira probabilidade.</p>
+      <p>Uma explicação assim diz <strong>o que pesou no modelo</strong>. Ela não diz o que causou a contaminação no mundo real.</p>
+      <div class="rolagem" tabindex="0" role="region" aria-label="Tabela"><table><thead><tr><th scope="col">atributo</th><th scope="col">coeficiente</th><th scope="col">z da amostra</th></tr></thead><tbody><tr><td>coliformes</td><td>1,6</td><td>-0,5</td></tr><tr><td>chuva (48 h)</td><td>1,4</td><td>2,0</td></tr><tr><td>salinidade</td><td>-0,3</td><td>1,0</td></tr></tbody></table></div>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Coeficiente</dt><dd>O peso que um modelo linear dá a um atributo. Com os atributos padronizados, dá para comparar os pesos entre si.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Pela tabela, qual é a <strong>contribuição da chuva</strong> para o alerta de ontem?</p>
+      <p><strong>Resposta:</strong> 2,8</p>
+      <p class="conclusao">1.4 × 2.0 = 2.8. É a maior contribuição da amostra: choveu dois desvios-padrão acima do normal.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>Num modelo linear com atributos padronizados, <strong>contribuição = coeficiente × z</strong>. Ela explica o que pesou no modelo, não o que causou o fato.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na bancada</h2>
+    <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m15-1">Jogar “Por que este alerta?”</a></p>
+  </section>
+  <details lang="en"><summary>In English: Why this alert?</summary>
+      <p>The station&#x27;s model warns fishing communities when the oysters in a bed may be <strong>contaminated</strong>. Yesterday it alerted Ponta da Barra, and the first question was: “why?”.</p>
+      <p>In a linear model, such as logistic regression, the answer is in the <strong>coefficients</strong>. Each feature pushes the score: <strong>contribution = coefficient × value</strong>. Positive pushes towards the alert; negative pushes away from it.</p>
+      <p>With standardised features (<code>z</code> says how many standard deviations the sample sits above or below the mean), the coefficients share one ruler. Adding the contributions and the intercept gives the score that becomes a probability.</p>
+      <p>An explanation like this says <strong>what weighed in the model</strong>. It does not say what caused the contamination in the real world.</p>
+    <p>In a linear model with standardised features, <strong>contribution = coefficient × z</strong>. It explains what weighed in the model, not what caused the event.</p>
+    <p><a href="../../?lang=en#/licao/m15-1">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../class-weight-limiar-python/">class_weight e limiar em Python com scikit-learn</a></li><li>Depois: <a href="../importancia-por-permutacao/">Importância por permutação e dependência parcial</a></li><li><a href="../">Todas as 54 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Raccoon.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/raccoon-ml">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

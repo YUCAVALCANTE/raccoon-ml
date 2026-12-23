@@ -1,4 +1,4 @@
-// Turtle.geo · ementa e páginas estáticas no Chromium: idioma, links para o jogo,
+// Raccoon.ml · ementa e páginas estáticas no Chromium: idioma, links para o jogo,
 // celular sem rolagem lateral, movimento reduzido, páginas de aula e 404.
 // Uso: node testes/e2e.js http://localhost:8765/   (servidor na raiz do repositório)
 const { chromium, devices } = require('playwright');
@@ -17,15 +17,14 @@ const ok = (c, m) => { if (c) oks++; else { falhas++; console.log('  FALHOU:', m
   ok(await p.locator('.voltar-cf').count() === 1, 'ementa sem "< Code Fauna"');
   ok((await p.textContent('#jornada h2')).includes('Quatro atos'), 'título da ementa em português');
   ok(await p.locator('a[href="../"]').count() >= 1, 'a ementa não leva ao jogo (../)');
-  ok(await p.locator('.mundo').count() === 10, 'a ementa não lista os 10 mundos');
-  ok(await p.locator('.aulas a').count() === 40, 'a ementa não leva às 40 aulas abertas');
+  ok(await p.locator('.no').count() === 18, 'a ementa não lista os 18 mundos');
   await p.click('[data-set-lang="en"]');
   ok((await p.textContent('#jornada h2')).includes('Four acts'), 'o botão de idioma não traduziu a ementa');
   ok(await p.evaluate(() => document.documentElement.lang) === 'en', 'lang do documento não mudou');
 
   // celular
   const m = await (await b.newContext({ ...devices['iPhone 13'] })).newPage();
-  for (const u of ['ementa/', '', 'aulas/haversine-python/']) {
+  for (const u of ['ementa/', '', 'aulas/baseline-machine-learning/']) {
     await m.goto(BASE + u); await m.waitForTimeout(500);
     ok(await m.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), `rolagem lateral no celular em /${u}`);
   }
@@ -36,15 +35,17 @@ const ok = (c, m) => { if (c) oks++; else { falhas++; console.log('  FALHOU:', m
   await r.goto(BASE); await r.waitForSelector('.capa-cartela');
   ok(await r.evaluate(() => document.documentElement.classList.contains('sem-movimento')), 'jogo não respeitou movimento reduzido');
   // aulas
-  await p.goto(BASE + 'aulas/haversine-python/');
-  ok(await p.locator('a[href="../../#/licao/m02-2"]').count() >= 1, 'a aula não leva à lição no jogo');
+  await p.goto(BASE + 'aulas/baseline-machine-learning/');
+  ok(await p.locator('a[href="../../#/licao/m01-2"]').count() >= 1, 'a aula não leva à lição no jogo');
   ok(await p.locator('script[type="application/ld+json"]').count() === 1, 'a aula não tem JSON-LD');
   ok(!erros.length, 'erros no console: ' + erros.join(' | '));
   await p.goto(BASE + 'aulas/');
-  ok(await p.locator('.mundo li a').count() === 40, 'o índice não lista as 40 aulas');
-  // 404 (usa caminhos absolutos /turtle-geo/, que só existem no GitHub Pages: por isso fica fora da conferência do console)
+  ok(await p.locator('.mundo li a').count() === 54, 'o índice não lista as 54 aulas');
+  await p.goto(BASE + '?lang=pt'); await p.waitForSelector('.capa-cartela');
+  ok(await p.locator('.rodape-jogo a[href="aulas/"]').count() === 1, 'o jogo não leva às aulas abertas');
+  // 404 (usa caminhos absolutos /raccoon-ml/, que só existem no GitHub Pages: por isso fica fora da conferência do console)
   await p.goto(BASE + '404.html');
-  ok(await p.locator('a[href="/turtle-geo/"]').count() >= 1, 'a 404 não leva ao jogo');
+  ok(await p.locator('a[href="/raccoon-ml/"]').count() >= 1, 'a 404 não leva ao jogo');
   await b.close();
   console.log(`${oks} conferências ok, ${falhas} falharam`);
   process.exit(falhas ? 1 : 0);

@@ -106,7 +106,7 @@ export function telaRevisao(C, raiz, { aoSair }) {
   };
   let acertos = 0;
   return abrirLicao(def, raiz, {
-    C, lugar: 'jangada', mundo: tx(def.titulo), aoSair,
+    C, lugar: 'm12', mundo: tx(def.titulo), aoSair,
     revisao: {
       aoResponder: (ex, ok) => { if (ok) acertos++; if (!treino) E.responderRevisao(ex._item, ok); },
       aoFim: ({ palco, botao, perguntas }) => {

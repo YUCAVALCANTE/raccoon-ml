@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Parâmetro ou hiperparâmetro? A diferença em machine learning · Raccoon.ml</title>
+<meta name="description" content="Parâmetros o modelo aprende; hiperparâmetros você escolhe. Veja exemplos e por que a escolha precisa de validação.">
+<meta name="theme-color" content="#1b2150">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/raccoon-ml/aulas/hiperparametro-o-que-e/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/raccoon-ml/aulas/hiperparametro-o-que-e/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Parâmetro ou hiperparâmetro? A diferença em machine learning · Raccoon.ml">
+<meta property="og:description" content="Parâmetros o modelo aprende; hiperparâmetros você escolhe. Veja exemplos e por que a escolha precisa de validação.">
+<meta property="og:url" content="https://yucavalcante.com/raccoon-ml/aulas/hiperparametro-o-que-e/">
+<meta property="og:image" content="https://yucavalcante.com/raccoon-ml/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mão-pelada de papel recortado na bancada de um laboratório de manguezal à noite, com uma prancha de pontos alfinetados e o nome Raccoon.ml.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Parâmetro ou hiperparâmetro? A diferença em machine learning","description":"Parâmetros o modelo aprende; hiperparâmetros você escolhe. Veja exemplos e por que a escolha precisa de validação.","url":"https://yucavalcante.com/raccoon-ml/aulas/hiperparametro-o-que-e/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Hiperparâmetro"],"image":"https://yucavalcante.com/raccoon-ml/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de machine learning grátis com Python · Raccoon.ml","url":"https://yucavalcante.com/raccoon-ml/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Raccoon.ml","item":"https://yucavalcante.com/raccoon-ml/"},{"@type":"ListItem","position":3,"name":"Parâmetro ou hiperparâmetro? A diferença em machine learning","item":"https://yucavalcante.com/raccoon-ml/aulas/hiperparametro-o-que-e/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Raccoon<b>.ml</b></span></a>
+  <a class="btn" href="../../#/licao/m13-1">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Raccoon.ml</a> › <a href="../">Aulas</a> › Mundo 13</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 13 · Os botões do modelo</p>
+      <h1>Parâmetro ou hiperparâmetro? A diferença em machine learning</h1>
+      <p class="lead">Parâmetros o modelo aprende; hiperparâmetros você escolhe. Veja exemplos e por que a escolha precisa de validação.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m13.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Quem escolhe o quê</h3>
+      <p><strong>Parâmetros</strong> o modelo aprende sozinho no <code>fit</code>: os coeficientes da regressão, os cortes da árvore. <strong>Hiperparâmetros</strong> são escolhidos por você antes do <code>fit</code>: a profundidade máxima, o número de árvores, o k do kNN.</p>
+      <p>Hiperparâmetro errado dá underfitting (árvore rasa demais) ou overfitting (funda demais). Não dá para saber no chute.</p>
+      <h3>A busca em grade</h3>
+      <p>A <strong>busca em grade</strong> experimenta todas as combinações de uma lista de valores e avalia cada uma com validação cruzada. Fica com a de maior média e retreina no treino todo.</p>
+      <p>O tamanho da grade é o produto das listas, vezes as dobras. Uma grade pequena e bem pensada vale mais que uma enorme: o Python do navegador agradece.</p>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Hiperparâmetro</dt><dd>Configuração escolhida antes do treino, que o fit não aprende. Ex.: max_depth, n_estimators, n_neighbors.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>A grade tem <code>max_depth</code> em [2, 4, 6, None], <code>n_estimators</code> em [10, 30] e <code>max_features</code> em [&quot;sqrt&quot;, 0.5], com <code>cv=5</code>. Quantos treinos a busca faz na validação (sem contar o retreino final)?</p>
+      <p><strong>Resposta:</strong> 80</p>
+      <p class="conclusao">4 × 2 × 2 = 16 combinações, vezes 5 dobras = 80 treinos de floresta. Uma grade cresce rápido.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p><strong>Parâmetro</strong>: o fit aprende. <strong>Hiperparâmetro</strong>: você escolhe, com validação cruzada. Grade = produto das listas × dobras.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na bancada</h2>
+    <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m13-1">Jogar “Parâmetro ou hiperparâmetro?”</a></p>
+  </section>
+  <details lang="en"><summary>In English: Parameter or hyperparameter?</summary>
+      <p>The model learns <strong>parameters</strong> by itself during <code>fit</code>: the regression coefficients, the tree&#x27;s splits. <strong>Hyperparameters</strong> are chosen by you before <code>fit</code>: the maximum depth, the number of trees, the k in kNN.</p>
+      <p>A wrong hyperparameter gives underfitting (a tree too shallow) or overfitting (too deep). You cannot know by guessing.</p>
+      <p><strong>Grid search</strong> tries every combination from a list of values and scores each one with cross-validation. It keeps the one with the highest mean and retrains on all the training data.</p>
+      <p>The grid size is the product of the lists, times the folds. A small, well-thought-out grid beats a huge one: the browser&#x27;s Python will thank you.</p>
+    <p><strong>Parameter</strong>: fit learns it. <strong>Hyperparameter</strong>: you choose it, with cross-validation. Grid = product of the lists × folds.</p>
+    <p><a href="../../?lang=en#/licao/m13-1">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../cross-val-score-python/">cross_val_score em Python: validação cruzada no scikit-learn</a></li><li>Depois: <a href="../pipeline-scikit-learn-vazamento/">Pipeline no scikit-learn: como evitar vazamento de dados</a></li><li><a href="../">Todas as 54 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Raccoon.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/raccoon-ml">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

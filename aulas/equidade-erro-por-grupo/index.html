@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Equidade em machine learning: o modelo erra mais para quem? · Raccoon.ml</title>
+<meta name="description" content="Meça a taxa de falsos negativos por grupo e declare os limites do modelo antes de colocá-lo em uso.">
+<meta name="theme-color" content="#1b2150">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/raccoon-ml/aulas/equidade-erro-por-grupo/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/raccoon-ml/aulas/equidade-erro-por-grupo/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Equidade em machine learning: o modelo erra mais para quem? · Raccoon.ml">
+<meta property="og:description" content="Meça a taxa de falsos negativos por grupo e declare os limites do modelo antes de colocá-lo em uso.">
+<meta property="og:url" content="https://yucavalcante.com/raccoon-ml/aulas/equidade-erro-por-grupo/">
+<meta property="og:image" content="https://yucavalcante.com/raccoon-ml/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mão-pelada de papel recortado na bancada de um laboratório de manguezal à noite, com uma prancha de pontos alfinetados e o nome Raccoon.ml.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Equidade em machine learning: o modelo erra mais para quem?","description":"Meça a taxa de falsos negativos por grupo e declare os limites do modelo antes de colocá-lo em uso.","url":"https://yucavalcante.com/raccoon-ml/aulas/equidade-erro-por-grupo/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Taxa de falsos negativos"],"image":"https://yucavalcante.com/raccoon-ml/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de machine learning grátis com Python · Raccoon.ml","url":"https://yucavalcante.com/raccoon-ml/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Raccoon.ml","item":"https://yucavalcante.com/raccoon-ml/"},{"@type":"ListItem","position":3,"name":"Equidade em machine learning","item":"https://yucavalcante.com/raccoon-ml/aulas/equidade-erro-por-grupo/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Raccoon<b>.ml</b></span></a>
+  <a class="btn" href="../../#/licao/m15-3">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Raccoon.ml</a> › <a href="../">Aulas</a> › Mundo 15</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 15 · Por que o alarme tocou?</p>
+      <h1>Equidade em machine learning: o modelo erra mais para quem?</h1>
+      <p class="lead">Meça a taxa de falsos negativos por grupo e declare os limites do modelo antes de colocá-lo em uso.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m15.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>A mesma acurácia, erros diferentes</h3>
+      <p>A associação da Ponta da Barra reclamou: “o alerta nunca toca quando devia”. Quero o erro <strong>separado por comunidade</strong>, e o erro que machuca: ostra contaminada que o modelo deixou passar.</p>
+      <p>Um modelo pode ter a mesma acurácia geral para dois grupos e, mesmo assim, perder muito mais casos de um deles. Causas comuns: poucos exemplos do grupo, sensores diferentes, rótulos de pior qualidade.</p>
+      <h3>Medir por grupo e escrever os limites</h3>
+      <p>Com o pandas é uma linha: <code>groupby</code> no grupo e média do erro. Para os falsos negativos, filtre antes só as amostras contaminadas.</p>
+      <p>Depois, escreva os <strong>limites</strong>: de onde vieram os dados, onde o modelo erra mais, que ele mostra associação e não causa, e para que ele <strong>não</strong> deve ser usado.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código Python"><code>resultados[&quot;errou&quot;] = resultados[&quot;real&quot;] != resultados[&quot;previsto&quot;]
+resultados.groupby(&quot;comunidade&quot;)[&quot;errou&quot;].mean()</code></pre>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Taxa de falsos negativos</dt><dd>Dos casos positivos de verdade, a fração que o modelo deixou passar. É 1 menos o recall.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>O teste tem 24 amostras, 12 de cada comunidade. Calcule a taxa de erro geral e a taxa de contaminadas perdidas <strong>por comunidade</strong>.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Solução em Python"><code>import pandas as pd
+
+resultados = pd.DataFrame({
+    &quot;comunidade&quot;: [&quot;Vila do Rio&quot;] * 12 + [&quot;Ponta da Barra&quot;] * 12,
+    &quot;real&quot;:     [1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0,   1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+    &quot;previsto&quot;: [1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 0, 0,   1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+})
+resultados[&quot;errou&quot;] = resultados[&quot;real&quot;] != resultados[&quot;previsto&quot;]
+taxa_erro = resultados.groupby(&quot;comunidade&quot;)[&quot;errou&quot;].mean()
+
+contaminadas = resultados[resultados[&quot;real&quot;] == 1]
+taxa_perdidas = contaminadas.groupby(&quot;comunidade&quot;)[&quot;errou&quot;].mean()
+print(&quot;erro geral:&quot;, taxa_erro.round(3).to_dict())
+print(&quot;contaminadas perdidas:&quot;, taxa_perdidas.round(3).to_dict())
+plotar(list(taxa_perdidas.index), taxa_perdidas.values, tipo=&quot;barras&quot;, tinta=&quot;vermelho&quot;, nome=&quot;perdidas&quot;)</code></pre>
+      <p class="conclusao">Erro geral igual: 0.167 nas duas. Mas a Ponta perde metade das contaminadas, e a Vila só uma em oito. A acurácia sozinha escondia isso.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>Meça o erro <strong>por grupo</strong>, inclusive o erro que machuca (falsos negativos). Acurácia geral igual pode esconder um grupo esquecido. Escreva os limites: só o que foi medido.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na bancada</h2>
+    <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m15-3">Jogar “Erra mais para quem?”</a></p>
+  </section>
+  <details lang="en"><summary>In English: Who does it fail more?</summary>
+      <p>The Ponta da Barra association complained: “the alert never goes off when it should”. I want the error <strong>split by community</strong>, and the error that hurts: contaminated oysters the model let through.</p>
+      <p>A model can have the same overall accuracy for two groups and still miss far more cases in one of them. Common causes: few examples from the group, different sensors, poorer labels.</p>
+      <p>With pandas it is one line: <code>groupby</code> on the group and average the error. For false negatives, first keep only the contaminated samples.</p>
+      <p>Then write down the <strong>limits</strong>: where the data came from, where the model fails more, that it shows association and not cause, and what it must <strong>not</strong> be used for.</p>
+    <p>Measure the error <strong>per group</strong>, including the error that hurts (false negatives). Equal overall accuracy can hide a neglected group. Write the limits: only what was measured.</p>
+    <p><a href="../../?lang=en#/licao/m15-3">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../importancia-por-permutacao/">Importância por permutação e dependência parcial</a></li><li>Depois: <a href="../validacao-em-series-temporais/">Séries temporais: validação no tempo com TimeSeriesSplit</a></li><li><a href="../">Todas as 54 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Raccoon.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/raccoon-ml">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Como detectar drift: comparar o antes e o depois · Raccoon.ml</title>
+<meta name="description" content="Treine um classificador para separar dados antigos dos novos. AUC perto de 0,5 diz que nada mudou.">
+<meta name="theme-color" content="#1b2150">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/raccoon-ml/aulas/detectar-drift-com-classificador/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/raccoon-ml/aulas/detectar-drift-com-classificador/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Como detectar drift: comparar o antes e o depois · Raccoon.ml">
+<meta property="og:description" content="Treine um classificador para separar dados antigos dos novos. AUC perto de 0,5 diz que nada mudou.">
+<meta property="og:url" content="https://yucavalcante.com/raccoon-ml/aulas/detectar-drift-com-classificador/">
+<meta property="og:image" content="https://yucavalcante.com/raccoon-ml/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mão-pelada de papel recortado na bancada de um laboratório de manguezal à noite, com uma prancha de pontos alfinetados e o nome Raccoon.ml.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Como detectar drift: comparar o antes e o depois","description":"Treine um classificador para separar dados antigos dos novos. AUC perto de 0,5 diz que nada mudou.","url":"https://yucavalcante.com/raccoon-ml/aulas/detectar-drift-com-classificador/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["AUC"],"image":"https://yucavalcante.com/raccoon-ml/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de machine learning grátis com Python · Raccoon.ml","url":"https://yucavalcante.com/raccoon-ml/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Raccoon.ml","item":"https://yucavalcante.com/raccoon-ml/"},{"@type":"ListItem","position":3,"name":"Como detectar drift","item":"https://yucavalcante.com/raccoon-ml/aulas/detectar-drift-com-classificador/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Raccoon<b>.ml</b></span></a>
+  <a class="btn" href="../../#/licao/m17-2">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Raccoon.ml</a> › <a href="../">Aulas</a> › Mundo 17</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 17 · Os sensores novos</p>
+      <h1>Como detectar drift: comparar o antes e o depois</h1>
+      <p class="lead">Treine um classificador para separar dados antigos dos novos. AUC perto de 0,5 diz que nada mudou.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m17.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>A régua dos desvios</h3>
+      <p>O primeiro teste é simples: para cada atributo, compare a média nova com a antiga, <strong>em desvios-padrão do período antigo</strong>. Assim, temperatura e turbidez ficam na mesma régua.</p>
+      <p>Um salto de 0.1 é ruído. Um salto de 2 desvios é outra coisa: o período novo mora numa região que o treino quase não viu.</p>
+      <h3>O detector de período</h3>
+      <p>Tenho uma ideia! Junto as amostras antigas (0) e novas (1) e treino um classificador para adivinhar de que período cada uma veio.</p>
+      <p>Se ele não consegue (AUC perto de 0.5), os períodos se parecem. Se consegue (AUC perto de 1), algo mudou, e dá para descobrir qual atributo entrega o período.</p>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>AUC</dt><dd>Área sob a curva ROC: a chance de o modelo dar nota maior a um positivo do que a um negativo. 0.5 é chute; 1 separa tudo.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>No período antigo, a turbidez tinha média 20 NTU e desvio-padrão 6. No novo, a média é 32. De quantos <strong>desvios-padrão</strong> foi o salto?</p>
+      <p><strong>Resposta:</strong> 2 desvios-padrão</p>
+      <p class="conclusao">(32 − 20) / 6 = 2 desvios-padrão. É um salto enorme: boa parte das leituras novas fica onde o treino tinha poucas.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>Compare cada atributo em <strong>desvios-padrão do período antigo</strong>. Um <strong>detector de período</strong> com AUC perto de 0.5 não vê mudança nos X; perto de 1, aponta onde olhar.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na bancada</h2>
+    <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m17-2">Jogar “Comparar o antes e o depois”</a></p>
+  </section>
+  <details lang="en"><summary>In English: Comparing before and after</summary>
+      <p>The first test is simple: for each feature, compare the new mean with the old one, <strong>in standard deviations of the old period</strong>. That puts temperature and turbidity on the same ruler.</p>
+      <p>A jump of 0.1 is noise. A jump of 2 standard deviations is something else: the new period lives in a region training barely saw.</p>
+      <p>I have an idea! I put the old (0) and new (1) samples together and train a classifier to guess which period each one came from.</p>
+      <p>If it cannot (AUC near 0.5), the periods look alike. If it can (AUC near 1), something changed, and you can find which feature gives the period away.</p>
+    <p>Compare each feature in <strong>old-period standard deviations</strong>. A <strong>period detector</strong> with AUC near 0.5 sees no shift in X; near 1, it points where to look.</p>
+    <p><a href="../../?lang=en#/licao/m17-2">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../mudanca-de-distribuicao-data-drift/">Data drift: três jeitos de o mundo mudar sob o modelo</a></li><li>Depois: <a href="../detector-de-drift-python/">Detector de mudança de distribuição em Python</a></li><li><a href="../">Todas as 54 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Raccoon.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/raccoon-ml">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

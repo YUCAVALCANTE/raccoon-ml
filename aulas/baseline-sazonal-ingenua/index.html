@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Baseline sazonal ingênua: repetir a semana passada · Raccoon.ml</title>
+<meta name="description" content="Antes de um modelo de previsão, compare com quem só repete o último período. Muitas vezes ele é difícil de bater.">
+<meta name="theme-color" content="#1b2150">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/raccoon-ml/aulas/baseline-sazonal-ingenua/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/raccoon-ml/aulas/baseline-sazonal-ingenua/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Baseline sazonal ingênua: repetir a semana passada · Raccoon.ml">
+<meta property="og:description" content="Antes de um modelo de previsão, compare com quem só repete o último período. Muitas vezes ele é difícil de bater.">
+<meta property="og:url" content="https://yucavalcante.com/raccoon-ml/aulas/baseline-sazonal-ingenua/">
+<meta property="og:image" content="https://yucavalcante.com/raccoon-ml/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mão-pelada de papel recortado na bancada de um laboratório de manguezal à noite, com uma prancha de pontos alfinetados e o nome Raccoon.ml.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Baseline sazonal ingênua: repetir a semana passada","description":"Antes de um modelo de previsão, compare com quem só repete o último período. Muitas vezes ele é difícil de bater.","url":"https://yucavalcante.com/raccoon-ml/aulas/baseline-sazonal-ingenua/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Ingênuo sazonal"],"image":"https://yucavalcante.com/raccoon-ml/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de machine learning grátis com Python · Raccoon.ml","url":"https://yucavalcante.com/raccoon-ml/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Raccoon.ml","item":"https://yucavalcante.com/raccoon-ml/"},{"@type":"ListItem","position":3,"name":"Baseline sazonal ingênua","item":"https://yucavalcante.com/raccoon-ml/aulas/baseline-sazonal-ingenua/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Raccoon<b>.ml</b></span></a>
+  <a class="btn" href="../../#/licao/m16-2">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Raccoon.ml</a> › <a href="../">Aulas</a> › Mundo 16</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 16 · O futuro não entra no treino</p>
+      <h1>Baseline sazonal ingênua: repetir a semana passada</h1>
+      <p class="lead">Antes de um modelo de previsão, compare com quem só repete o último período. Muitas vezes ele é difícil de bater.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m16.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>As baselines do tempo</h3>
+      <p>Antes de qualquer modelo: quanto erra quem chuta? Em série, há dois chutes clássicos. O <strong>ingênuo</strong>: amanhã igual a hoje. O <strong>ingênuo sazonal</strong>: a próxima segunda igual à segunda passada.</p>
+      <p>O consumo da estação cai no fim de semana, quando os laboratórios fecham. Com um padrão semanal assim, a régua é o ingênuo sazonal.</p>
+      <h3>Lags: atributos feitos de passado</h3>
+      <p>Um <strong>lag</strong> é o valor de k dias atrás, usado como atributo. <code>lag_7</code> de uma terça é o consumo da terça anterior. O ingênuo sazonal é só prever o <code>lag_7</code>.</p>
+      <p>Um modelo com vários lags pode juntar a semana passada, a retrasada e a tendência, e assim ganhar do chute.</p>
+      <div class="rolagem" tabindex="0" role="region" aria-label="Tabela"><table><thead><tr><th scope="col">dia</th><th scope="col">semana 1 (kWh)</th><th scope="col">semana 2 (kWh)</th></tr></thead><tbody><tr><td>seg</td><td>62</td><td>63</td></tr><tr><td>ter</td><td>65</td><td>64</td></tr><tr><td>qua</td><td>63</td><td>66</td></tr><tr><td>qui</td><td>66</td><td>65</td></tr><tr><td>sex</td><td>60</td><td>61</td></tr><tr><td>sáb</td><td>45</td><td>43</td></tr><tr><td>dom</td><td>41</td><td>40</td></tr></tbody></table></div>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Ingênuo sazonal</dt><dd>Baseline que repete o valor do mesmo ponto do ciclo anterior: a mesma hora de ontem, o mesmo dia da semana passada.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Pela tabela, o que o <strong>ingênuo sazonal</strong> prevê para o sábado da semana 3?</p>
+      <p><strong>Resposta:</strong> 43 kWh</p>
+      <p class="conclusao">43 kWh, o sábado da semana 2. Repare que o ingênuo simples (o último dia, domingo) diria 40.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>A régua de uma série com ciclo semanal é o <strong>ingênuo sazonal</strong> (repetir a semana passada). Lags são atributos feitos só de passado, e o horizonte decide quais existem.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na bancada</h2>
+    <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m16-2">Jogar “Quem só repete a semana passada”</a></p>
+  </section>
+  <details lang="en"><summary>In English: Whoever just repeats last week</summary>
+      <p>Before any model: how wrong is a plain guess? For a series there are two classic guesses. <strong>Naive</strong>: tomorrow equals today. <strong>Seasonal naive</strong>: next Monday equals last Monday.</p>
+      <p>The station&#x27;s usage drops at the weekend, when the labs close. With a weekly pattern like that, the bar is the seasonal naive.</p>
+      <p>A <strong>lag</strong> is the value from k days ago, used as a feature. A Tuesday&#x27;s <code>lag_7</code> is the previous Tuesday&#x27;s usage. Seasonal naive is just predicting <code>lag_7</code>.</p>
+      <p>A model with several lags can combine last week, the week before and the trend, and so beat the guess.</p>
+    <p>The bar for a series with a weekly cycle is the <strong>seasonal naive</strong> (repeat last week). Lags are features made only of the past, and the horizon decides which exist.</p>
+    <p><a href="../../?lang=en#/licao/m16-2">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../validacao-em-series-temporais/">Séries temporais: validação no tempo com TimeSeriesSplit</a></li><li>Depois: <a href="../lags-series-temporais-python/">Lags em séries temporais com pandas e scikit-learn</a></li><li><a href="../">Todas as 54 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Raccoon.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/raccoon-ml">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

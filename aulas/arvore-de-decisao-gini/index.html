@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Árvore de decisão: como funciona o corte e o índice Gini · Raccoon.ml</title>
+<meta name="description" content="Uma árvore faz uma pergunta de sim ou não por vez. Veja como ela escolhe o corte que deixa os lados mais puros.">
+<meta name="theme-color" content="#1b2150">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/raccoon-ml/aulas/arvore-de-decisao-gini/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/raccoon-ml/aulas/arvore-de-decisao-gini/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Árvore de decisão: como funciona o corte e o índice Gini · Raccoon.ml">
+<meta property="og:description" content="Uma árvore faz uma pergunta de sim ou não por vez. Veja como ela escolhe o corte que deixa os lados mais puros.">
+<meta property="og:url" content="https://yucavalcante.com/raccoon-ml/aulas/arvore-de-decisao-gini/">
+<meta property="og:image" content="https://yucavalcante.com/raccoon-ml/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mão-pelada de papel recortado na bancada de um laboratório de manguezal à noite, com uma prancha de pontos alfinetados e o nome Raccoon.ml.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Árvore de decisão: como funciona o corte e o índice Gini","description":"Uma árvore faz uma pergunta de sim ou não por vez. Veja como ela escolhe o corte que deixa os lados mais puros.","url":"https://yucavalcante.com/raccoon-ml/aulas/arvore-de-decisao-gini/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Corte (split)"],"image":"https://yucavalcante.com/raccoon-ml/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de machine learning grátis com Python · Raccoon.ml","url":"https://yucavalcante.com/raccoon-ml/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Raccoon.ml","item":"https://yucavalcante.com/raccoon-ml/"},{"@type":"ListItem","position":3,"name":"Árvore de decisão","item":"https://yucavalcante.com/raccoon-ml/aulas/arvore-de-decisao-gini/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Raccoon<b>.ml</b></span></a>
+  <a class="btn" href="../../#/licao/m06-1">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Raccoon.ml</a> › <a href="../">Aulas</a> › Mundo 06</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 06 · A árvore das perguntas</p>
+      <h1>Árvore de decisão: como funciona o corte e o índice Gini</h1>
+      <p class="lead">Uma árvore faz uma pergunta de sim ou não por vez. Veja como ela escolhe o corte que deixa os lados mais puros.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m06.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>A árvore das perguntas</h3>
+      <p>Começa o Ato 2. A estação agora quer modelos que expliquem o que fazem. Uma <strong>árvore de decisão</strong> faz perguntas de sim ou não sobre um atributo por vez: “a folha tem mais de 8 cm?”.</p>
+      <p>Cada resposta leva a outra pergunta, até uma <strong>folha</strong> da árvore, que dá a classe da maioria dos exemplos que chegaram ali.</p>
+      <h3>Gini: quão misturado está</h3>
+      <p>Para escolher o corte, a árvore mede a <strong>impureza</strong> de cada lado. A mais usada é o <strong>Gini</strong>: 1 menos a soma dos quadrados das proporções de cada classe.</p>
+      <p>Grupo puro (uma classe só): Gini 0. Metade de cada: Gini 0,5. A árvore testa vários cortes e fica com o que deixa os dois lados mais puros, na média ponderada pelo tamanho.</p>
+      <div class="rolagem" tabindex="0" role="region" aria-label="Tabela"><table><thead><tr><th scope="col">grupo</th><th scope="col">vermelhas</th><th scope="col">brancas</th><th scope="col">Gini</th></tr></thead><tbody><tr><td>A</td><td>10</td><td>0</td><td>0</td></tr><tr><td>B</td><td>5</td><td>5</td><td>0.5</td></tr><tr><td>C</td><td>8</td><td>2</td><td>0.32</td></tr></tbody></table></div>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Corte (split)</dt><dd>Uma pergunta do tipo “atributo ≤ valor?” que divide os exemplos em dois grupos. Em inglês, split.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Um galho da árvore recebeu 6 folhas vermelhas e 2 brancas. Qual é o <strong>Gini</strong> desse grupo?</p>
+      <p><strong>Resposta:</strong> 0,375</p>
+      <p class="conclusao">6/8 = 0,75 e 2/8 = 0,25. 1 − (0,5625 + 0,0625) = 0,375. Um grupo bem misturado ainda, mas longe do pior caso (0,5).</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>Uma <strong>árvore de decisão</strong> faz cortes “atributo ≤ valor?” e escolhe o que deixa os lados mais puros. <strong>Gini</strong> = 1 − Σp²: 0 é puro, 0,5 é meio a meio.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na bancada</h2>
+    <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m06-1">Jogar “Uma pergunta por vez”</a></p>
+  </section>
+  <details lang="en"><summary>In English: One question at a time</summary>
+      <p>Act 2 begins. The station now wants models that explain what they do. A <strong>decision tree</strong> asks yes-or-no questions about one feature at a time: “is the leaf longer than 8 cm?”.</p>
+      <p>Each answer leads to another question, until a <strong>leaf</strong> of the tree, which gives the majority class of the examples that ended up there.</p>
+      <p>To choose the split, the tree measures the <strong>impurity</strong> of each side. The most used is <strong>Gini</strong>: 1 minus the sum of the squared proportions of each class.</p>
+      <p>Pure group (one class only): Gini 0. Half and half: Gini 0.5. The tree tries many splits and keeps the one that leaves both sides purest, averaged by size.</p>
+    <p>A <strong>decision tree</strong> makes “feature ≤ value?” splits and picks the one that leaves the sides purest. <strong>Gini</strong> = 1 − Σp²: 0 is pure, 0.5 is half and half.</p>
+    <p><a href="../../?lang=en#/licao/m06-1">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../logisticregression-kneighbors-python/">LogisticRegression e KNeighborsClassifier em Python</a></li><li>Depois: <a href="../max-depth-e-random-forest/">max_depth e random forest: árvores fundas demais</a></li><li><a href="../">Todas as 54 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Raccoon.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/raccoon-ml">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

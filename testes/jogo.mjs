@@ -1,6 +1,7 @@
-// Turtle.geo · ponta a ponta: um navegador joga as 50 lições e missões até o fim, com as respostas tiradas do próprio
-// conteúdo, inclusive o Python de verdade (Pyodide) em cada missão de código. Confere também: errar faz a pergunta voltar,
-// XP sobe, o mapa libera em ordem, o projeto final dá nota e entrega o atlas, as telas abrem, e o console fica limpo.
+// Raccoon.ml · ponta a ponta: um navegador joga as 72 lições e missões até o fim, com as respostas tiradas do próprio
+// conteúdo, inclusive o Python de verdade (Pyodide + scikit-learn) em cada missão de código. Confere também: errar faz a
+// pergunta voltar, XP sobe, o mapa libera em ordem, o projeto final dá nota e entrega os arquivos, as telas abrem, e o
+// console fica limpo. As bancadas são resolvidas com as mesmas contas do jogo (js/jogo/logica.js).
 // Uso: node testes/jogo.mjs http://localhost:8765/   (servidor na raiz do repositório)
 //   FOTOS=/pasta guarda uma captura de cada bancada e missão · CELULAR=1 joga em tela de celular
 //   MUNDOS=03,07 joga só esses mundos · PYODIDE=/pasta usa uma cópia local do Pyodide em vez da CDN · LINGUA=en joga em inglês
@@ -10,6 +11,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 const require = createRequire(import.meta.url);
+const { confusao, mae, acuraciaKnn, corteArvore } = await import('../js/jogo/logica.js');
 const { chromium } = require('playwright');
 
 const BASE = (process.argv[2] || 'http://localhost:8765/').replace(/\/?$/, '/');
@@ -44,32 +46,18 @@ async function novaPagina(estado) {
   p.on('response', r => { if (r.status() >= 400 && !new URL(r.url()).pathname.startsWith('/code-fauna/')) erros.push(`${r.status()} ${r.url()}`); });
   p.on('pageerror', e => erros.push('PAGEERROR ' + e.message));
   p.on('request', r => { if (/supabase\.co\/rest\/v1\/eventos/.test(r.url())) envios.push(r.url()); });
-  if (estado) await ctx.addInitScript(e => { if (!localStorage.getItem('turtle-geo:v1')) localStorage.setItem('turtle-geo:v1', JSON.stringify(e)); }, estado);
+  if (estado) await ctx.addInitScript(e => { if (!localStorage.getItem('raccoon-ml:v1')) localStorage.setItem('raccoon-ml:v1', JSON.stringify(e)); }, estado);
   return p;
 }
 const comConcluidas = n => ({ v: 1, ajustes: { idioma: LG, sons: false, metricas: false }, licoes: Object.fromEntries(IDS.slice(0, n).map(id => [id, { concluida: true, concluidaEm: Date.now(), passo: 0 }])), xp: 0, dias: [], meta: { porSemana: 0 }, revisao: {}, revisoes: [], previsoes: [], diagnostico: null, antesVisto: true });
 
-// Menor caminho até o destino, para jogar a bancada das rotas
-function melhorRota(d) {
-  let melhor = null;
-  const anda = (cam, custo) => {
-    const aqui = cam.at(-1);
-    if (aqui === d.para) { if (!melhor || custo < melhor.custo) melhor = { cam, custo }; return; }
-    for (const v of d.vias) if (!v.fechada && [v.a, v.b].includes(aqui)) { const n = v.a === aqui ? v.b : v.a; if (!cam.includes(n)) anda([...cam, n], custo + v[d.criterio]); }
-  };
-  anda([d.de], 0);
-  return melhor.cam;
-}
-// Ordem dos cantos que não se cruza: gira em volta do centro
-function volta(ps) {
-  const cx = ps.reduce((s, q) => s + q[0], 0) / ps.length, cy = ps.reduce((s, q) => s + q[1], 0) / ps.length;
-  return ps.map((q, i) => [Math.atan2(q[1] - cy, q[0] - cx), i]).sort((a, c) => a[0] - c[0]).map(x => x[1]);
-}
+// Valores possíveis de um controle deslizante (mínimo + k passos)
+const passos = ({ min, max, passo }) => Array.from({ length: Math.round((max - min) / passo) + 1 }, (_, k) => +(min + k * passo).toFixed(6));
 
 async function resolverBancada(p, ex) {
   const d = ex.bancada, area = p.locator('.bancada').last();
   const conferir = () => p.locator('.foco-acoes .foco-btn:visible').click();
-  const deslizar = v => area.locator('input[type=range]').evaluate((el, x) => { el.value = String(x); el.dispatchEvent(new Event('input', { bubbles: true })); }, v);
+  const deslizar = (v, n = 0) => area.locator('input[type=range]').nth(n).evaluate((el, x) => { el.value = String(x); el.dispatchEvent(new Event('input', { bubbles: true })); }, v);
   const arrumar = async certos => {
     for (let pos = 0; pos < certos.length; pos++) for (let g = 0; g < 20; g++) {
       const atuais = (await area.locator('.cartao-txt').allInnerTexts()).map(soLetras);
@@ -79,19 +67,31 @@ async function resolverBancada(p, ex) {
   };
   if (d.tipo === 'ordenar') { await arrumar(d.cartoes.map(c => soLetras(tx(c.texto)))); await conferir(); await p.waitForTimeout(1900); }
   else if (d.tipo === 'classificar') { for (let i = 0; i < d.itens.length; i++) await area.locator('.cl-item').nth(i).locator(`input[value="${d.itens[i].certa}"]`).check(); await conferir(); }
-  else if (d.tipo === 'pino') {
-    for (const a of d.alvos) {
-      for (const [k, v] of [a.lat, a.lon].entries()) { const c = area.locator('.campo-num').nth(k); await c.fill(String(v)); await c.dispatchEvent('change'); }
-      await conferir();
+  else if (d.tipo === 'limiar') {
+    const m = d.meta || {}, custo = c => m.custo ? c.fn * m.custo.fn + c.fp * m.custo.fp : 0;
+    const passa = c => (m.recall_min == null || c.recall >= m.recall_min - 1e-9) && (m.precisao_min == null || c.precisao >= m.precisao_min - 1e-9) && (m.custo_max == null || custo(c) <= m.custo_max + 1e-9);
+    const v = passos({ min: 0, max: 1, passo: d.passo || 0.05 }).find(l => passa(confusao(d.itens, l)));
+    ok(v != null, `${ex.id}: nenhum limiar cumpre a meta`); await deslizar(v); await conferir();
+  } else if (d.tipo === 'reta') {
+    let melhor = null;
+    for (const a of passos(d.a)) for (const b of passos(d.b)) { const e = mae(d.pontos, a, b); if (!melhor || e < melhor[2]) melhor = [a, b, e]; }
+    ok(melhor[2] <= d.meta.mae_max + 1e-9, `${ex.id}: nenhuma reta dos controles cumpre a meta`);
+    await deslizar(melhor[0], 0); await deslizar(melhor[1], 1); await conferir();
+  } else if (d.tipo === 'vizinhos') {
+    const melhorK = Math.max(...d.ks.map(k => acuraciaKnn(d.treino, d.val, k)));
+    ok(d.aceita.every(k => acuraciaKnn(d.treino, d.val, k) === melhorK), `${ex.id}: "aceita" não bate com o melhor k da validação`);
+    await area.locator(`.k-op input[value="${d.aceita[0]}"]`).check(); await conferir();
+  } else if (d.tipo === 'corte') {
+    const xs = d.pontos.map(q => q[0]);
+    const v = passos({ min: Math.min(...xs), max: Math.max(...xs) + d.passo, passo: d.passo }).find(c => corteArvore(d.pontos, c).erros <= d.meta.erros_max);
+    ok(v != null, `${ex.id}: nenhum corte cumpre a meta`); await deslizar(v); await conferir();
+  } else if (d.tipo === 'centros') {
+    for (let g = 0; g < 40; g++) {
+      const bts = area.locator('.acoes-banc .btn');
+      if (await bts.first().isDisabled()) break;
+      await bts.nth(g % 2).click(); await p.waitForTimeout(30);
     }
-  } else if (d.tipo === 'raio' || d.tipo === 'corte') { await deslizar((Math.round((d.certo[0] + d.certo[1]) / 2 / d.passo) * d.passo).toFixed(4)); await conferir(); }
-  else if (d.tipo === 'comparar') { await area.locator('.cp-op input').nth(d.opcoes.findIndex(o => o.ok)).check(); await conferir(); }
-  else if (d.tipo === 'rota') {
-    const nomes = Object.fromEntries(d.nos.map(n => [n.id, tx(n.nome)]));
-    for (const id of melhorRota(d).slice(1)) await area.locator('.rota-ops .btn', { hasText: nomes[id] }).first().click();
-    await conferir();
-  } else if (d.tipo === 'vertices') { await arrumar(volta(d.pontos).map(i => soLetras(tx(d.pontos[i][2])))); await conferir(); }
-  else if (d.tipo === 'camadas') { await arrumar(d.certa.map(i => soLetras(tx(d.camadas[i].nome)))); await conferir(); }
+  }
 }
 
 const foto = async (p, nome) => { if (process.env.FOTOS) { await p.waitForTimeout(1200); await p.screenshot({ path: path.join(process.env.FOTOS, `${nome}.png`) }); } };
@@ -119,10 +119,12 @@ async function jogar(p, id, { errarPrimeira = false } = {}) {
       await p.locator('.foco textarea').fill(tx(ex.solucao)); await btn.click();
       await p.locator('.foco-rodape.ok, .foco-rodape.nao').waitFor({ timeout: 120000 });
       await foto(p, exId);
-      const passou = await p.locator('.foco-rodape.ok').count();
+      let passou = await p.locator('.foco-rodape.ok').count();
+      // SEM_PYTHON=1: sem acesso ao Pyodide (máquina sem rede), segue pela solução comentada para testar o resto
+      if (!passou && process.env.SEM_PYTHON) { await p.getByRole('button', { name: T('Ver a solução e seguir', 'See the solution and move on') }).click(); await p.waitForTimeout(80); passou = 1; continue; }
       ok(passou, `${exId}: a solução não passou no navegador: ${(await p.locator('.foco-retorno').innerText()).slice(0, 200)}`);
       if (!passou) return { travou: true };
-      if (!ex.semMapa && /imprimir\(|desenhar\(/.test(ex.solucao.pt)) ok(await p.locator('.mapa-missao svg .m-camada, .mapa-missao svg .m-pixel').count() > 0, `${exId}: o mapa ficou vazio`);
+      if (!ex.semPrancha && /plotar\(|fronteira\(/.test(ex.solucao.pt)) ok(await p.locator('.prancha-missao svg .pr-alfinete, .prancha-missao svg .pr-linha, .prancha-missao svg .pr-barra, .prancha-missao svg .pr-regiao').count() > 0, `${exId}: a prancha ficou vazia`);
     } else {
       if (ex.previsao) { await p.locator('.pv-op input').nth(ex.previsao.certa).check(); await p.locator('.pv-conf input').nth(1).check(); await btn.click(); await p.waitForSelector('.bancada'); }
       await foto(p, exId);
@@ -148,20 +150,20 @@ await Promise.all(Array.from({ length: Math.min(3, fila.length) }, async () => {
         if (id === 'm01-1') ok(r.viuRepetida, 'a pergunta errada não voltou no fim da lição');
         if (r.travou) break;
         if (id === m.desafio) await foto(p, `${id}-fim`);
-        if (DEF[id].projeto) {
+        if (DEF[id].projeto && !process.env.SEM_PYTHON) {
           ok(/100/.test(await p.locator('.rubrica caption').innerText()), 'a nota do projeto não apareceu');
           const baixado = {};
-          for (const [k, nome] of ['atlas.py', T('mapa.svg', 'map.svg'), 'README.md', T('municipios.csv', 'municipalities.csv')].entries()) {
+          for (const [k, nome] of ['pipeline.py', 'README.md'].entries()) {
             const [dl] = await Promise.all([p.waitForEvent('download'), p.locator('.atlas-arquivos .btn').nth(k).click()]);
-            ok(dl.suggestedFilename() === nome, `arquivo do atlas: ${dl.suggestedFilename()}`);
+            ok(dl.suggestedFilename() === nome, `arquivo do projeto: ${dl.suggestedFilename()}`);
             baixado[nome] = fs.readFileSync(await dl.path(), 'utf8');
             if (process.env.SAIDA) fs.writeFileSync(path.join(process.env.SAIDA, nome), baixado[nome]);
           }
-          ok(baixado['atlas.py'].includes('import geopandas') && !/undefined/.test(baixado['README.md']), 'os arquivos do atlas saíram incompletos');
+          ok(baixado['pipeline.py'].includes('sklearn') && !/undefined/.test(baixado['README.md']), 'os arquivos do projeto saíram incompletos');
         }
       }
-      const st = await p.evaluate(() => JSON.parse(localStorage.getItem('turtle-geo:v1')));
-      ok(ids.every(id => st.licoes[id]?.concluida), `mundo ${m.numero}: nem tudo ficou concluído`);
+      const st = await p.evaluate(() => JSON.parse(localStorage.getItem('raccoon-ml:v1')));
+      ok(ids.every(id => st.licoes[id]?.concluida || (process.env.SEM_PYTHON && DEF[id].projeto)), `mundo ${m.numero}: nem tudo ficou concluído`);
       ok(st.xp >= 80, `mundo ${m.numero}: XP baixo (${st.xp})`);
       console.log(`  ✓ mundo ${m.numero}`);
     } catch (e) { ok(false, `mundo ${m.numero}: ${e.message.split('\n')[0]}`); }
@@ -174,7 +176,7 @@ if (!quais) {
   let p = await novaPagina();
   await p.goto(`${BASE}?lang=pt`); await p.waitForSelector('.capa-cartela');
   ok(await p.locator('.voltar-cf').count() === 1, 'falta o botão "< Code Fauna" no topo');
-  ok(await p.locator('.marcos').count() === 10, 'o mapa não mostra os 10 mundos');
+  ok(await p.locator('.marcos').count() === 18, 'o mapa não mostra os 18 mundos');
   await p.goto(`${BASE}?lang=pt#/licao/${IDS[1]}`); await p.waitForTimeout(400);
   ok(!(await p.locator('.foco').count()), 'abriu uma lição travada pelo endereço');
   await p.context().close();
@@ -185,7 +187,7 @@ if (!quais) {
     ok(await p.locator(sel).count() > 0, `a tela ${rota || 'início'} não mostrou ${sel}`);
   }
   await p.goto(`${BASE}?lang=en#/`); await p.waitForSelector('.capa-cartela');
-  ok(/World 01/i.test(await p.locator('.atlas').textContent()), 'a versão em inglês não traduziu o mapa');
+  ok(/World 01/i.test(await p.locator('.alas').textContent()), 'a versão em inglês não traduziu o mapa');
   await p.context().close();
 
   // diagnóstico num navegador limpo: acertar tudo libera o mundo 01
@@ -196,7 +198,7 @@ if (!quais) {
     if (ex.tipo === 'escolha') await p.locator('.opcao').nth(ex.opcoes.findIndex(o => o.ok)).click(); else await p.locator('.campo-num').fill(String(ex.valor).replace('.', ','));
     await p.locator('.foco-btn').click(); await p.waitForTimeout(60); await p.locator('.foco-btn').click(); await p.waitForTimeout(60);
   }
-  const st = await p.evaluate(() => JSON.parse(localStorage.getItem('turtle-geo:v1')));
+  const st = await p.evaluate(() => JSON.parse(localStorage.getItem('raccoon-ml:v1')));
   ok(MUNDOS[0].licoes.every(id => st.licoes[id]?.concluida), 'o diagnóstico não liberou o Mundo 01');
 }
 ok(envios.length === 0, 'métricas foram enviadas em localhost');

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>DummyClassifier e DummyRegressor no scikit-learn · Raccoon.ml</title>
+<meta name="description" content="Calcule a baseline em Python com DummyClassifier e DummyRegressor: fit, predict e score em poucas linhas.">
+<meta name="theme-color" content="#1b2150">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/raccoon-ml/aulas/dummyclassifier-scikit-learn/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/raccoon-ml/aulas/dummyclassifier-scikit-learn/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="DummyClassifier e DummyRegressor no scikit-learn · Raccoon.ml">
+<meta property="og:description" content="Calcule a baseline em Python com DummyClassifier e DummyRegressor: fit, predict e score em poucas linhas.">
+<meta property="og:url" content="https://yucavalcante.com/raccoon-ml/aulas/dummyclassifier-scikit-learn/">
+<meta property="og:image" content="https://yucavalcante.com/raccoon-ml/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mão-pelada de papel recortado na bancada de um laboratório de manguezal à noite, com uma prancha de pontos alfinetados e o nome Raccoon.ml.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"DummyClassifier e DummyRegressor no scikit-learn","description":"Calcule a baseline em Python com DummyClassifier e DummyRegressor: fit, predict e score em poucas linhas.","url":"https://yucavalcante.com/raccoon-ml/aulas/dummyclassifier-scikit-learn/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["A baseline em Python"],"image":"https://yucavalcante.com/raccoon-ml/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de machine learning grátis com Python · Raccoon.ml","url":"https://yucavalcante.com/raccoon-ml/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Raccoon.ml","item":"https://yucavalcante.com/raccoon-ml/"},{"@type":"ListItem","position":3,"name":"DummyClassifier e DummyRegressor no scikit-learn","item":"https://yucavalcante.com/raccoon-ml/aulas/dummyclassifier-scikit-learn/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Raccoon<b>.ml</b></span></a>
+  <a class="btn" href="../../#/licao/m01-3">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Raccoon.ml</a> › <a href="../">Aulas</a> › Mundo 01</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 01 · A pergunta certa</p>
+      <h1>DummyClassifier e DummyRegressor no scikit-learn</h1>
+      <p class="lead">Calcule a baseline em Python com DummyClassifier e DummyRegressor: fit, predict e score em poucas linhas.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m01.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>O laboratório de código</h3>
+      <p>Aqui o Python roda de verdade, no seu navegador, com o <strong>scikit-learn</strong>, a biblioteca mais usada de ML clássico.</p>
+      <p>Todo modelo do scikit-learn segue o mesmo ritual: cria, <strong>fit</strong> (aprende com os exemplos) e <strong>predict</strong> (responde).</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código Python"><code>from sklearn.dummy import DummyClassifier
+
+modelo = DummyClassifier(strategy=&quot;most_frequent&quot;)
+modelo.fit(X, y)
+modelo.predict(X)</code></pre>
+      <h3>Um modelo que não olha</h3>
+      <p>O <code>DummyClassifier</code> é a baseline em forma de modelo: ele ignora os atributos e repete a classe mais comum. Para regressão existe o <code>DummyRegressor</code>, que repete a média.</p>
+      <p>Para desenhar na prancha, use <code>plotar(x, y, classes=...)</code>.</p>
+  </section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Calcule a acurácia da baseline nas 20 conchas: complete a estratégia e o <code>fit</code>.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Solução em Python"><code>from sklearn.dummy import DummyClassifier
+
+largura = [[41], [38], [44], [40], [39], [43], [45], [37], [42], [40], [44], [41], [39], [46], [38], [42], [43], [40], [36], [44]]
+doente = [0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0]
+
+modelo = DummyClassifier(strategy=&quot;most_frequent&quot;)
+modelo.fit(largura, doente)
+acuracia = modelo.score(largura, doente)
+print(&quot;acurácia da baseline:&quot;, acuracia)</code></pre>
+      <p class="conclusao">80% sem olhar nada: essa é a régua. Qualquer modelo daqui em diante precisa passar disso.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p><code>DummyClassifier(strategy=&quot;most_frequent&quot;)</code> e <code>DummyRegressor(strategy=&quot;mean&quot;)</code> são a baseline pronta. Ritual: <strong>fit</strong>, depois <strong>predict</strong> ou <strong>score</strong>.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na bancada</h2>
+    <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m01-3">Jogar “A baseline em Python”</a></p>
+  </section>
+  <details lang="en"><summary>In English: The baseline in Python</summary>
+      <p>Python really runs here, in your browser, with <strong>scikit-learn</strong>, the most used library for classic ML.</p>
+      <p>Every scikit-learn model follows the same ritual: create, <strong>fit</strong> (learn from examples) and <strong>predict</strong> (answer).</p>
+      <p><code>DummyClassifier</code> is the baseline as a model: it ignores the features and repeats the most common class. For regression there is <code>DummyRegressor</code>, which repeats the mean.</p>
+      <p>To draw on the board, use <code>plot(x, y, classes=...)</code>.</p>
+    <p><code>DummyClassifier(strategy=&quot;most_frequent&quot;)</code> and <code>DummyRegressor(strategy=&quot;mean&quot;)</code> are the ready-made baseline. Ritual: <strong>fit</strong>, then <strong>predict</strong> or <strong>score</strong>.</p>
+    <p><a href="../../?lang=en#/licao/m01-3">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../baseline-machine-learning/">Baseline em machine learning: o palpite que todo modelo precisa bater</a></li><li>Depois: <a href="../ruido-de-rotulo/">Ruído de rótulo: quando os dados de treino mentem</a></li><li><a href="../">Todas as 54 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Raccoon.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/raccoon-ml">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

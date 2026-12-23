@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>PCA no scikit-learn em Python · Raccoon.ml</title>
+<meta name="description" content="Reduza dimensões com PCA dentro de um pipeline, leia explained_variance_ratio_ e escolha quantos componentes manter.">
+<meta name="theme-color" content="#1b2150">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/raccoon-ml/aulas/pca-scikit-learn-python/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/raccoon-ml/aulas/pca-scikit-learn-python/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="PCA no scikit-learn em Python · Raccoon.ml">
+<meta property="og:description" content="Reduza dimensões com PCA dentro de um pipeline, leia explained_variance_ratio_ e escolha quantos componentes manter.">
+<meta property="og:url" content="https://yucavalcante.com/raccoon-ml/aulas/pca-scikit-learn-python/">
+<meta property="og:image" content="https://yucavalcante.com/raccoon-ml/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mão-pelada de papel recortado na bancada de um laboratório de manguezal à noite, com uma prancha de pontos alfinetados e o nome Raccoon.ml.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"PCA no scikit-learn em Python","description":"Reduza dimensões com PCA dentro de um pipeline, leia explained_variance_ratio_ e escolha quantos componentes manter.","url":"https://yucavalcante.com/raccoon-ml/aulas/pca-scikit-learn-python/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["PCA em Python"],"image":"https://yucavalcante.com/raccoon-ml/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de machine learning grátis com Python · Raccoon.ml","url":"https://yucavalcante.com/raccoon-ml/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Raccoon.ml","item":"https://yucavalcante.com/raccoon-ml/"},{"@type":"ListItem","position":3,"name":"PCA no scikit-learn em Python","item":"https://yucavalcante.com/raccoon-ml/aulas/pca-scikit-learn-python/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Raccoon<b>.ml</b></span></a>
+  <a class="btn" href="../../#/licao/m10-3">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Raccoon.ml</a> › <a href="../">Aulas</a> › Mundo 10</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 10 · Poucas direções que importam</p>
+      <h1>PCA no scikit-learn em Python</h1>
+      <p class="lead">Reduza dimensões com PCA dentro de um pipeline, leia explained_variance_ratio_ e escolha quantos componentes manter.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m10.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>PCA no scikit-learn</h3>
+      <p>Para treinar a mão, um conjunto clássico que vem no scikit-learn: 178 vinhos com 13 medições químicas cada, de três produtores. Nada de manguezal, mas é o mesmo problema: muitas colunas que contam histórias parecidas.</p>
+      <p><code>PCA()</code> depois do <code>fit</code> guarda <code>explained_variance_ratio_</code>. <code>np.cumsum</code> acumula: quanto as primeiras k componentes explicam juntas.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código Python"><code>from sklearn.decomposition import PCA
+
+pca = PCA().fit(Z)
+acumulada = np.cumsum(pca.explained_variance_ratio_)</code></pre>
+      <h3>PCA como passo</h3>
+      <p>No pipeline, o PCA fica entre o escalonador e o modelo: <code>make_pipeline(StandardScaler(), PCA(n_components=2), LogisticRegression())</code>. Tudo se ajusta no treino de uma vez.</p>
+      <p>Com 2 componentes, ainda dá para <strong>ver</strong> os dados num gráfico. Às vezes isso já vale o PCA.</p>
+  </section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Padronize os vinhos, rode o PCA e descubra quantas componentes guardam 80% da variação.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Solução em Python"><code>import numpy as np
+from sklearn.datasets import load_wine
+from sklearn.preprocessing import StandardScaler
+from sklearn.decomposition import PCA
+
+X, y = load_wine(return_X_y=True)
+Z = StandardScaler().fit_transform(X)
+pca = PCA().fit(Z)
+proporcoes = pca.explained_variance_ratio_
+acumulada = np.cumsum(proporcoes)
+n80 = int(np.argmax(acumulada &gt;= 0.8)) + 1
+
+print(&quot;por componente:&quot;, np.round(proporcoes, 3).tolist())
+print(&quot;componentes para 80%:&quot;, n80, &quot;de&quot;, X.shape[1])
+plotar(list(range(1, 14)), proporcoes, tipo=&quot;barras&quot;, nome=&quot;variância explicada&quot;)</code></pre>
+      <p class="conclusao">5 de 13 componentes guardam 80%. Sem padronizar, a prolina (em mg/L, números na casa dos mil) daria 99,8% à primeira componente sozinha.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p><code>StandardScaler</code> antes, <code>PCA().fit(Z)</code>, <code>explained_variance_ratio_</code> e <code>np.cumsum</code> para escolher k. Como passo: <code>make_pipeline(StandardScaler(), PCA(n_components=k), modelo)</code>.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na bancada</h2>
+    <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m10-3">Jogar “PCA em Python”</a></p>
+  </section>
+  <details lang="en"><summary>In English: PCA in Python</summary>
+      <p>To practise, a classic dataset that ships with scikit-learn: 178 wines with 13 chemical measurements each, from three producers. No mangrove, but the same problem: many columns telling similar stories.</p>
+      <p>After <code>fit</code>, <code>PCA()</code> holds <code>explained_variance_ratio_</code>. <code>np.cumsum</code> accumulates it: how much the first k components explain together.</p>
+      <p>In a pipeline, PCA sits between the scaler and the model: <code>make_pipeline(StandardScaler(), PCA(n_components=2), LogisticRegression())</code>. Everything is fitted on training in one go.</p>
+      <p>With 2 components, you can still <strong>see</strong> the data on a chart. Sometimes that alone makes PCA worth it.</p>
+    <p><code>StandardScaler</code> first, <code>PCA().fit(Z)</code>, <code>explained_variance_ratio_</code> and <code>np.cumsum</code> to choose k. As a step: <code>make_pipeline(StandardScaler(), PCA(n_components=k), model)</code>.</p>
+    <p><a href="../../?lang=en#/licao/m10-3">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../pca-padronizar-antes/">PCA sem padronizar dá errado: escala e dimensão</a></li><li>Depois: <a href="../mae-ou-rmse/">MAE ou RMSE: qual métrica de regressão usar</a></li><li><a href="../">Todas as 54 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Raccoon.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/raccoon-ml">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

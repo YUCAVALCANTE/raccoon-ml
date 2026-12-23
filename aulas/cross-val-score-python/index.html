@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>cross_val_score em Python: validação cruzada no scikit-learn · Raccoon.ml</title>
+<meta name="description" content="Use cross_val_score e cross_validate, com média e desvio, e escolha modelos sem tocar no teste.">
+<meta name="theme-color" content="#1b2150">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/raccoon-ml/aulas/cross-val-score-python/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/raccoon-ml/aulas/cross-val-score-python/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="cross_val_score em Python: validação cruzada no scikit-learn · Raccoon.ml">
+<meta property="og:description" content="Use cross_val_score e cross_validate, com média e desvio, e escolha modelos sem tocar no teste.">
+<meta property="og:url" content="https://yucavalcante.com/raccoon-ml/aulas/cross-val-score-python/">
+<meta property="og:image" content="https://yucavalcante.com/raccoon-ml/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mão-pelada de papel recortado na bancada de um laboratório de manguezal à noite, com uma prancha de pontos alfinetados e o nome Raccoon.ml.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"cross_val_score em Python: validação cruzada no scikit-learn","description":"Use cross_val_score e cross_validate, com média e desvio, e escolha modelos sem tocar no teste.","url":"https://yucavalcante.com/raccoon-ml/aulas/cross-val-score-python/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Validação cruzada em Python"],"image":"https://yucavalcante.com/raccoon-ml/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de machine learning grátis com Python · Raccoon.ml","url":"https://yucavalcante.com/raccoon-ml/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Raccoon.ml","item":"https://yucavalcante.com/raccoon-ml/"},{"@type":"ListItem","position":3,"name":"cross_val_score em Python","item":"https://yucavalcante.com/raccoon-ml/aulas/cross-val-score-python/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Raccoon<b>.ml</b></span></a>
+  <a class="btn" href="../../#/licao/m12-3">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Raccoon.ml</a> › <a href="../">Aulas</a> › Mundo 12</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 12 · Dobras honestas</p>
+      <h1>cross_val_score em Python: validação cruzada no scikit-learn</h1>
+      <p class="lead">Use cross_val_score e cross_validate, com média e desvio, e escolha modelos sem tocar no teste.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m12.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Uma linha, cinco notas</h3>
+      <p><code>cross_val_score(modelo, X, y, cv=5)</code> faz as 5 rodadas e devolve as 5 notas. Para classificação, <code>cv=5</code> já é estratificado.</p>
+      <p>Com as notas na mão: <code>notas.mean()</code> e <code>notas.std()</code>.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código Python"><code>from sklearn.model_selection import cross_val_score
+
+notas = cross_val_score(modelo, X, y, cv=5)
+print(notas.mean(), notas.std())</code></pre>
+      <h3>Escolhendo a divisão</h3>
+      <p>O <code>cv</code> também aceita um divisor: <code>KFold(5, shuffle=True, random_state=0)</code>, <code>StratifiedKFold(...)</code> ou <code>GroupKFold(n_splits=5)</code>.</p>
+      <p>Com <code>GroupKFold</code>, diga a quem cada linha pertence: <code>groups=caranguejo</code>.</p>
+  </section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Rode a validação cruzada de 5 dobras na árvore que separa mangue-vermelho de mangue-branco pelas folhas, e calcule média e desvio.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Solução em Python"><code>import numpy as np
+from sklearn.model_selection import cross_val_score
+from sklearn.tree import DecisionTreeClassifier
+
+rng = np.random.default_rng(12)
+# 120 folhas; especie 1 = mangue-branco, 0 = mangue-vermelho
+especie = rng.integers(0, 2, 120)
+comprimento = rng.normal(9 + 2.0 * especie, 1.6)
+largura = rng.normal(4 + 0.8 * especie, 0.9)
+X = np.column_stack([comprimento, largura])
+
+modelo = DecisionTreeClassifier(max_depth=3, random_state=0)
+notas = cross_val_score(modelo, X, especie, cv=5)
+desvio = notas.std()
+print(&quot;notas:&quot;, notas.round(2))
+print(&quot;média:&quot;, round(notas.mean(), 3), &quot;| desvio:&quot;, round(desvio, 3))
+
+plotar([&quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;4&quot;, &quot;5&quot;], notas, tipo=&quot;barras&quot;, nome=&quot;dobras&quot;)</code></pre>
+      <p class="conclusao">Média 0,80, mas as dobras vão de 0,67 a 0,96. Uma divisão só podia ter contado qualquer uma dessas histórias.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p><code>cross_val_score(modelo, X, y, cv=...)</code> devolve as notas das dobras. Fontes repetidas: <code>cv=GroupKFold(...)</code> com <code>groups=</code>.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na bancada</h2>
+    <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m12-3">Jogar “Validação cruzada em Python”</a></p>
+  </section>
+  <details lang="en"><summary>In English: Cross-validation in Python</summary>
+      <p><code>cross_val_score(model, X, y, cv=5)</code> runs the 5 rounds and returns the 5 scores. For classification, <code>cv=5</code> is already stratified.</p>
+      <p>With the scores in hand: <code>scores.mean()</code> and <code>scores.std()</code>.</p>
+      <p><code>cv</code> also accepts a splitter: <code>KFold(5, shuffle=True, random_state=0)</code>, <code>StratifiedKFold(...)</code> or <code>GroupKFold(n_splits=5)</code>.</p>
+      <p>With <code>GroupKFold</code>, say whom each row belongs to: <code>groups=crab</code>.</p>
+    <p><code>cross_val_score(model, X, y, cv=...)</code> returns the fold scores. Repeated sources: <code>cv=GroupKFold(...)</code> with <code>groups=</code>.</p>
+    <p><a href="../../?lang=en#/licao/m12-3">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../groupkfold-stratifiedkfold/">StratifiedKFold e GroupKFold: dobras que respeitam os dados</a></li><li>Depois: <a href="../hiperparametro-o-que-e/">Parâmetro ou hiperparâmetro? A diferença em machine learning</a></li><li><a href="../">Todas as 54 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Raccoon.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/raccoon-ml">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

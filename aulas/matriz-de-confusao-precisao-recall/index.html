@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Matriz de confusão, precisão e recall · Raccoon.ml</title>
+<meta name="description" content="Acurácia alta pode esconder o erro que importa. Leia a matriz de confusão e entenda precisão, recall e F1.">
+<meta name="theme-color" content="#1b2150">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/raccoon-ml/aulas/matriz-de-confusao-precisao-recall/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/raccoon-ml/aulas/matriz-de-confusao-precisao-recall/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Matriz de confusão, precisão e recall · Raccoon.ml">
+<meta property="og:description" content="Acurácia alta pode esconder o erro que importa. Leia a matriz de confusão e entenda precisão, recall e F1.">
+<meta property="og:url" content="https://yucavalcante.com/raccoon-ml/aulas/matriz-de-confusao-precisao-recall/">
+<meta property="og:image" content="https://yucavalcante.com/raccoon-ml/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mão-pelada de papel recortado na bancada de um laboratório de manguezal à noite, com uma prancha de pontos alfinetados e o nome Raccoon.ml.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Matriz de confusão, precisão e recall","description":"Acurácia alta pode esconder o erro que importa. Leia a matriz de confusão e entenda precisão, recall e F1.","url":"https://yucavalcante.com/raccoon-ml/aulas/matriz-de-confusao-precisao-recall/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Matriz de confusão","Recall (revocação, sensibilidade)"],"image":"https://yucavalcante.com/raccoon-ml/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de machine learning grátis com Python · Raccoon.ml","url":"https://yucavalcante.com/raccoon-ml/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Raccoon.ml","item":"https://yucavalcante.com/raccoon-ml/"},{"@type":"ListItem","position":3,"name":"Matriz de confusão, precisão e recall","item":"https://yucavalcante.com/raccoon-ml/aulas/matriz-de-confusao-precisao-recall/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Raccoon<b>.ml</b></span></a>
+  <a class="btn" href="../../#/licao/m11-2">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Raccoon.ml</a> › <a href="../">Aulas</a> › Mundo 11</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 11 · A régua certa</p>
+      <h1>Matriz de confusão, precisão e recall</h1>
+      <p class="lead">Acurácia alta pode esconder o erro que importa. Leia a matriz de confusão e entenda precisão, recall e F1.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m11.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>A matriz de confusão</h3>
+      <p>Num classificador de caranguejos doentes, cada previsão cai numa de quatro caixas. <strong>Verdadeiro positivo</strong>: disse doente e estava. <strong>Falso positivo</strong>: disse doente e não estava. <strong>Falso negativo</strong>: disse saudável e estava doente. <strong>Verdadeiro negativo</strong>: disse saudável e estava.</p>
+      <p>A acurácia junta tudo num número só. A matriz mostra <strong>onde</strong> o modelo erra.</p>
+      <div class="rolagem" tabindex="0" role="region" aria-label="Tabela"><table><thead><tr><th scope="col"></th><th scope="col">previu doente</th><th scope="col">previu saudável</th></tr></thead><tbody><tr><td>é doente</td><td>VP = 8</td><td>FN = 12</td></tr><tr><td>é saudável</td><td>FP = 2</td><td>VN = 178</td></tr></tbody></table></div>
+      <h3>Precisão, recall e F1</h3>
+      <p><strong>Precisão</strong>: dos que o modelo chamou de doentes, quantos eram? VP / (VP + FP). <strong>Recall</strong>: dos doentes que existiam, quantos ele achou? VP / (VP + FN).</p>
+      <p>Alarme falso caro pede precisão. Caso perdido caro pede recall. O <strong>F1</strong> junta os dois numa média harmônica, que só fica alta se os dois forem altos.</p>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Matriz de confusão</dt><dd>Tabela que cruza o real com o previsto. Em inglês, confusion matrix.</dd></div><div><dt>Recall (revocação, sensibilidade)</dt><dd>Fração dos positivos reais que o modelo encontrou: VP / (VP + FN).</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Na matriz do cartão (VP = 8, FP = 2, FN = 12, VN = 178), qual é o <strong>recall</strong>, em %?</p>
+      <p><strong>Resposta:</strong> 40 %</p>
+      <p class="conclusao">8 / (8 + 12) = 40%. A precisão é 80% e a acurácia é 93%, mas o modelo deixa passar 6 de cada 10 doentes.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p><strong>Precisão</strong> = VP / (VP + FP): dos alarmes, quantos eram reais. <strong>Recall</strong> = VP / (VP + FN): dos casos reais, quantos achei. <strong>F1</strong> só sobe com os dois.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na bancada</h2>
+    <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m11-2">Jogar “Achou quantos? Errou quantos?”</a></p>
+  </section>
+  <details lang="en"><summary>In English: Found how many? Missed how many?</summary>
+      <p>In a sick-crab classifier, each prediction lands in one of four boxes. <strong>True positive</strong>: said sick and it was. <strong>False positive</strong>: said sick and it was not. <strong>False negative</strong>: said healthy but it was sick. <strong>True negative</strong>: said healthy and it was.</p>
+      <p>Accuracy squeezes everything into one number. The matrix shows <strong>where</strong> the model goes wrong.</p>
+      <p><strong>Precision</strong>: of those the model called sick, how many were? TP / (TP + FP). <strong>Recall</strong>: of the sick ones that existed, how many did it find? TP / (TP + FN).</p>
+      <p>Costly false alarms call for precision. Costly misses call for recall. <strong>F1</strong> combines both in a harmonic mean, which is only high if both are high.</p>
+    <p><strong>Precision</strong> = TP / (TP + FP): of the alarms, how many were real. <strong>Recall</strong> = TP / (TP + FN): of the real cases, how many I found. <strong>F1</strong> only rises with both.</p>
+    <p><a href="../../?lang=en#/licao/m11-2">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../mae-ou-rmse/">MAE ou RMSE: qual métrica de regressão usar</a></li><li>Depois: <a href="../metricas-scikit-learn-auc/">Métricas no scikit-learn: classification_report e AUC</a></li><li><a href="../">Todas as 54 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Raccoon.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/raccoon-ml">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

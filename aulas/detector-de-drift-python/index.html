@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Detector de mudança de distribuição em Python · Raccoon.ml</title>
+<meta name="description" content="Monte um detector de drift com scikit-learn, ache a coluna que mudou e decida entre corrigir, retreinar e monitorar.">
+<meta name="theme-color" content="#1b2150">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/raccoon-ml/aulas/detector-de-drift-python/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/raccoon-ml/aulas/detector-de-drift-python/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Detector de mudança de distribuição em Python · Raccoon.ml">
+<meta property="og:description" content="Monte um detector de drift com scikit-learn, ache a coluna que mudou e decida entre corrigir, retreinar e monitorar.">
+<meta property="og:url" content="https://yucavalcante.com/raccoon-ml/aulas/detector-de-drift-python/">
+<meta property="og:image" content="https://yucavalcante.com/raccoon-ml/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mão-pelada de papel recortado na bancada de um laboratório de manguezal à noite, com uma prancha de pontos alfinetados e o nome Raccoon.ml.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Detector de mudança de distribuição em Python","description":"Monte um detector de drift com scikit-learn, ache a coluna que mudou e decida entre corrigir, retreinar e monitorar.","url":"https://yucavalcante.com/raccoon-ml/aulas/detector-de-drift-python/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["O detector em Python"],"image":"https://yucavalcante.com/raccoon-ml/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de machine learning grátis com Python · Raccoon.ml","url":"https://yucavalcante.com/raccoon-ml/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Raccoon.ml","item":"https://yucavalcante.com/raccoon-ml/"},{"@type":"ListItem","position":3,"name":"Detector de mudança de distribuição em Python","item":"https://yucavalcante.com/raccoon-ml/aulas/detector-de-drift-python/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Raccoon<b>.ml</b></span></a>
+  <a class="btn" href="../../#/licao/m17-3">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Raccoon.ml</a> › <a href="../">Aulas</a> › Mundo 17</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 17 · Os sensores novos</p>
+      <h1>Detector de mudança de distribuição em Python</h1>
+      <p class="lead">Monte um detector de drift com scikit-learn, ache a coluna que mudou e decida entre corrigir, retreinar e monitorar.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m17.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Antes e depois em uma tabela</h3>
+      <p>Com o pandas, uma tabela com a média de antes, a de depois e o salto em desvios já mostra o que mudou.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código Python"><code>comparacao = pd.DataFrame({&quot;antes&quot;: antigo.mean(), &quot;depois&quot;: novo.mean()})
+comparacao[&quot;salto&quot;] = (comparacao[&quot;depois&quot;] - comparacao[&quot;antes&quot;]) / antigo.std()</code></pre>
+      <h3>O detector com cross_val_score</h3>
+      <p>O detector é um classificador comum: o alvo é o período. <code>cross_val_score(..., scoring=&quot;roc_auc&quot;)</code> dá a AUC em dados que ele não viu.</p>
+      <p>Para achar o atributo, rode o detector com uma coluna de cada vez: a que sozinha separa os períodos é a que mudou.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código Python"><code>periodo = [0] * len(antigo) + [1] * len(novo)
+cross_val_score(detector, juntos, periodo, cv=5, scoring=&quot;roc_auc&quot;)</code></pre>
+  </section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Monte a tabela de antes e depois e calcule o salto de cada atributo em desvios-padrão do período antigo.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Solução em Python"><code>import numpy as np
+import pandas as pd
+
+rng = np.random.default_rng(1)
+
+def medir(n, desvio_turbidez):
+    temperatura = rng.normal(27, 2, n)
+    turbidez = rng.normal(20, 6, n)
+    oxigenio = rng.normal(6, 1, n)
+    risco = 0.8 * (temperatura - 27) + 0.25 * (turbidez - 20) - 0.9 * (oxigenio - 6)
+    floracao = (risco + rng.normal(0, 1, n) &gt; 1).astype(int)
+    return pd.DataFrame({&quot;temperatura&quot;: temperatura.round(1), &quot;turbidez&quot;: (turbidez + desvio_turbidez).round(1),
+                         &quot;oxigenio&quot;: oxigenio.round(2), &quot;floracao&quot;: floracao})
+
+antigo = medir(240, 0)  # antes da troca dos sensores
+novo = medir(60, 12)    # depois da troca: 60 amostras conferidas
+cols = [&quot;temperatura&quot;, &quot;turbidez&quot;, &quot;oxigenio&quot;]
+comparacao = pd.DataFrame({&quot;antes&quot;: antigo[cols].mean(), &quot;depois&quot;: novo[cols].mean()})
+comparacao[&quot;salto&quot;] = (comparacao[&quot;depois&quot;] - comparacao[&quot;antes&quot;]) / antigo[cols].std()
+mudou = comparacao[&quot;salto&quot;].abs().idxmax()
+print(comparacao.round(2))
+print(&quot;o que mais mudou:&quot;, mudou)
+plotar(cols, comparacao[&quot;salto&quot;], tipo=&quot;barras&quot;, nome=&quot;salto em desvios-padrão&quot;)</code></pre>
+      <p class="conclusao">Turbidez saltou 2.2 desvios; temperatura e oxigênio mal se mexeram. A suspeita recai sobre os sensores novos.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p><code>(novo.mean() - antigo.mean()) / antigo.std()</code> mostra o salto de cada atributo. O detector de período usa <code>cross_val_score(..., scoring=&quot;roc_auc&quot;)</code>, com todas as colunas e uma de cada vez.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na bancada</h2>
+    <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m17-3">Jogar “O detector em Python”</a></p>
+  </section>
+  <details lang="en"><summary>In English: The detector in Python</summary>
+      <p>With pandas, a table with the before mean, the after mean and the jump in standard deviations already shows what changed.</p>
+      <p>The detector is an ordinary classifier: the target is the period. <code>cross_val_score(..., scoring=&quot;roc_auc&quot;)</code> gives the AUC on data it has not seen.</p>
+      <p>To find the feature, run the detector on one column at a time: the one that separates the periods on its own is the one that changed.</p>
+    <p><code>(new.mean() - old.mean()) / old.std()</code> shows each feature&#x27;s jump. The period detector uses <code>cross_val_score(..., scoring=&quot;roc_auc&quot;)</code>, with all columns and one at a time.</p>
+    <p><a href="../../?lang=en#/licao/m17-3">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../detectar-drift-com-classificador/">Como detectar drift: comparar o antes e o depois</a></li><li>Depois: <a href="../reprodutibilidade-machine-learning/">Reprodutibilidade em machine learning: mesmo resultado amanhã</a></li><li><a href="../">Todas as 54 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Raccoon.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/raccoon-ml">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

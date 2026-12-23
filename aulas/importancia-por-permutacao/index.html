@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Importância por permutação e dependência parcial · Raccoon.ml</title>
+<meta name="description" content="Descubra o que pesa no modelo inteiro com permutation_importance e gráficos de dependência parcial, e seus limites.">
+<meta name="theme-color" content="#1b2150">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/raccoon-ml/aulas/importancia-por-permutacao/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/raccoon-ml/aulas/importancia-por-permutacao/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Importância por permutação e dependência parcial · Raccoon.ml">
+<meta property="og:description" content="Descubra o que pesa no modelo inteiro com permutation_importance e gráficos de dependência parcial, e seus limites.">
+<meta property="og:url" content="https://yucavalcante.com/raccoon-ml/aulas/importancia-por-permutacao/">
+<meta property="og:image" content="https://yucavalcante.com/raccoon-ml/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mão-pelada de papel recortado na bancada de um laboratório de manguezal à noite, com uma prancha de pontos alfinetados e o nome Raccoon.ml.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Importância por permutação e dependência parcial","description":"Descubra o que pesa no modelo inteiro com permutation_importance e gráficos de dependência parcial, e seus limites.","url":"https://yucavalcante.com/raccoon-ml/aulas/importancia-por-permutacao/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Importância por permutação","Dependência parcial"],"image":"https://yucavalcante.com/raccoon-ml/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de machine learning grátis com Python · Raccoon.ml","url":"https://yucavalcante.com/raccoon-ml/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Raccoon.ml","item":"https://yucavalcante.com/raccoon-ml/"},{"@type":"ListItem","position":3,"name":"Importância por permutação e dependência parcial","item":"https://yucavalcante.com/raccoon-ml/aulas/importancia-por-permutacao/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Raccoon<b>.ml</b></span></a>
+  <a class="btn" href="../../#/licao/m15-2">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Raccoon.ml</a> › <a href="../">Aulas</a> › Mundo 15</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 15 · Por que o alarme tocou?</p>
+      <h1>Importância por permutação e dependência parcial</h1>
+      <p class="lead">Descubra o que pesa no modelo inteiro com permutation_importance e gráficos de dependência parcial, e seus limites.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m15.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Duas réguas de importância</h3>
+      <p>Uma floresta traz pronta a <code>feature_importances_</code>: quanto cada atributo reduziu a impureza (o Gini) nos cortes, <strong>medido no treino</strong>. É rápida, mas favorece atributos com muitos valores diferentes, até ruído puro, como o número da ficha.</p>
+      <p>A <strong>importância por permutação</strong> embaralha uma coluna na <strong>validação</strong> e mede quanto o desempenho cai. Se embaralhar não muda nada, o modelo não precisa daquele atributo para prever dado novo.</p>
+      <h3>A curva de um atributo</h3>
+      <p>E se eu quiser ver <strong>como</strong> a chuva mexe na previsão? Faço a chuva variar de 0 a 80 mm em todas as amostras, deixo o resto como está e tiro a média das previsões. Isso é a <strong>dependência parcial</strong>.</p>
+      <p>A curva mostra o comportamento do modelo. Ela continua sendo associação: o modelo só sabe o que os dados mostraram juntos.</p>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Importância por permutação</dt><dd>A queda no desempenho quando uma coluna é embaralhada em dados que o modelo não viu.</dd></div><div><dt>Dependência parcial</dt><dd>A previsão média do modelo quando um atributo varia e os outros ficam como estão.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Compare as duas réguas: a floresta já calculou a importância por impureza. Calcule a por permutação <strong>na validação</strong>.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Solução em Python"><code>import numpy as np
+import pandas as pd
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.inspection import permutation_importance
+from sklearn.model_selection import train_test_split
+
+rng = np.random.default_rng(15)
+n = 240
+dados = pd.DataFrame({
+    &quot;coliformes&quot;: rng.normal(50, 20, n).round(1),
+    &quot;chuva&quot;: rng.gamma(2, 10, n).round(1),
+    &quot;salinidade&quot;: rng.normal(30, 4, n).round(1),
+    &quot;ficha&quot;: rng.permutation(n),  # número da ficha: não deveria importar
+})
+risco = 0.07 * (dados[&quot;coliformes&quot;] - 50) + 0.08 * (dados[&quot;chuva&quot;] - 20)
+dados[&quot;contaminada&quot;] = (risco + rng.normal(0, 0.8, n) &gt; 0.5).astype(int)
+
+x = dados.drop(columns=&quot;contaminada&quot;)
+y = dados[&quot;contaminada&quot;]
+x_treino, x_val, y_treino, y_val = train_test_split(x, y, test_size=0.3, random_state=0, stratify=y)
+modelo = RandomForestClassifier(n_estimators=50, random_state=0).fit(x_treino, y_treino)
+
+impureza = modelo.feature_importances_
+perm = permutation_importance(modelo, x_val, y_val, n_repeats=10, random_state=0)
+for nome, a, b in zip(x.columns, impureza, perm.importances_mean):
+    print(f&quot;{nome:11s} impureza={a:.3f}  permutação={b:.3f}&quot;)
+plotar(list(x.columns), perm.importances_mean, tipo=&quot;barras&quot;, nome=&quot;permutação&quot;)</code></pre>
+      <p class="conclusao">Pela impureza, a ficha pesa quase tanto quanto a salinidade (0.12). Pela permutação, ela vale zero: a floresta usou a ficha para decorar o treino, e isso não serve para dado novo.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>Importância por impureza vem do treino e infla ruído com muitos valores; <strong>permutação na validação</strong> mede o que serve para dado novo. Dependência parcial mostra o comportamento do modelo, não causa.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na bancada</h2>
+    <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m15-2">Jogar “O que pesa no modelo inteiro”</a></p>
+  </section>
+  <details lang="en"><summary>In English: What weighs across the whole model</summary>
+      <p>A forest ships with <code>feature_importances_</code>: how much each feature reduced impurity (Gini) in its splits, <strong>measured on training data</strong>. It is fast, but it favours features with many distinct values, even pure noise, like the record number.</p>
+      <p><strong>Permutation importance</strong> shuffles one column on the <strong>validation</strong> set and measures how much the score drops. If shuffling changes nothing, the model does not need that feature to predict new data.</p>
+      <p>And what if I want to see <strong>how</strong> rain moves the prediction? I make rain go from 0 to 80 mm in every sample, keep the rest as it is and average the predictions. That is <strong>partial dependence</strong>.</p>
+      <p>The curve shows the model&#x27;s behaviour. It is still association: the model only knows what the data showed together.</p>
+    <p>Impurity importance comes from training and inflates noisy many-valued features; <strong>permutation on validation</strong> measures what helps on new data. Partial dependence shows model behaviour, not cause.</p>
+    <p><a href="../../?lang=en#/licao/m15-2">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../interpretar-coeficientes/">Interpretabilidade: por que o modelo deu este alerta?</a></li><li>Depois: <a href="../equidade-erro-por-grupo/">Equidade em machine learning: o modelo erra mais para quem?</a></li><li><a href="../">Todas as 54 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Raccoon.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/raccoon-ml">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

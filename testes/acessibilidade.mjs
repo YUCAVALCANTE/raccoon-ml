@@ -1,6 +1,6 @@
-// Auditoria automática de acessibilidade do Turtle.geo com axe-core (regras WCAG 2.0, 2.1 e 2.2 A/AA e boas práticas),
+// Auditoria automática de acessibilidade do Raccoon.ml com axe-core (regras WCAG 2.0, 2.1 e 2.2 A/AA e boas práticas),
 // no computador, num celular emulado e em 320 px, em todas as telas: início, mapa, lição, cada tipo de bancada, missão de
-// código (editor, saída e erro), projeto final, revisão, caderno, coleção, diagnóstico, certificado, ajustes, conta, ementa,
+// código (editor, saída e erro), revisão, caderno, coleção, diagnóstico, certificado, ajustes, conta, ementa,
 // aulas e 404, em português e com uma passada em inglês. Confere também rolagem horizontal (reflow), alvos de toque menores
 // que 24 px e foco escondido atrás da faixa de baixo (WCAG 2.4.11). Não substitui teste com leitor de tela nem com pessoas.
 //
@@ -88,7 +88,7 @@ for (const [modo, opts] of TELAS) {
   const p = await ctx.newPage();
   const abrir = async (hash, st) => {
     await p.goto(BASE + '?lang=pt');
-    await p.evaluate(s => { localStorage.clear(); if (s) localStorage.setItem('turtle-geo:v1', JSON.stringify(s)); }, st || null);
+    await p.evaluate(s => { localStorage.clear(); if (s) localStorage.setItem('raccoon-ml:v1', JSON.stringify(s)); }, st || null);
     await p.goto('about:blank');
     await p.goto(BASE + '?lang=pt' + hash);
     await p.waitForSelector('#app > *:not(.vazio)');
@@ -111,7 +111,7 @@ for (const [modo, opts] of TELAS) {
   await auditar(p, 'lição: número com pistas abertas');
   await p.getByRole('button', { name: 'Revisar conceito' }).click(); await auditar(p, 'lição: janela "Revisar conceito"'); await p.keyboard.press('Escape');
 
-  for (const tipo of ['pino', 'ordenar', 'classificar', 'vertices', 'camadas', 'raio', 'comparar', 'rota', 'corte']) {
+  for (const tipo of ['ordenar', 'classificar', 'limiar', 'reta', 'vizinhos', 'corte', 'centros']) {
     const a = achar(tipo);
     await abrir(`#/licao/${a.id}`, estado(a));
     if (a.ex.previsao) {
@@ -127,7 +127,7 @@ for (const [modo, opts] of TELAS) {
   await p.route('https://cdn.jsdelivr.net/**', q => q.abort());
   const cod = achar('codigo');
   await abrir(`#/licao/${cod.id}`, estado(cod)); await auditar(p, 'missão de código'); await focoVisivel(p, 'missão de código');
-  const comDados = IDS.find(id => DEF[id].exercicios.some(e => e.tipo === 'codigo' && e.arquivos && !e.semMapa)), jd = DEF[comDados].exercicios.findIndex(e => e.tipo === 'codigo' && e.arquivos);
+  const comDados = IDS.find(id => DEF[id].exercicios.some(e => e.tipo === 'codigo' && e.arquivos && !e.semPrancha)), jd = DEF[comDados].exercicios.findIndex(e => e.tipo === 'codigo' && e.arquivos);
   await abrir(`#/licao/${comDados}`, estado({ ate: IDS.indexOf(comDados), id: comDados, passo: (DEF[comDados].cartoes || []).length + jd }));
   await p.locator('.ficha-dados summary').click(); await auditar(p, 'missão de código: dados abertos');
   await p.locator('.foco textarea').fill(DEF[comDados].exercicios[jd].solucao.pt); await p.click('.foco-btn'); await p.waitForSelector('.foco-rodape.nao'); await auditar(p, 'missão de código: Python sem conexão');
@@ -158,9 +158,9 @@ for (const [modo, opts] of TELAS) {
   await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { scrollTo(0, y); await new Promise(r => setTimeout(r, 60)); } scrollTo(0, 0); });
   await p.waitForTimeout(800);
   await auditar(p, 'ementa');
-  await p.goto(BASE + 'aulas/haversine-python/'); await auditar(p, 'página de aula');
+  await p.goto(BASE + 'aulas/baseline-machine-learning/'); await auditar(p, 'página de aula');
   await p.goto(BASE + 'aulas/'); await auditar(p, 'índice das aulas');
-  await p.route('**/turtle-geo/**', q => { const u = new URL(q.request().url()); return q.continue({ url: BASE + u.pathname.replace('/turtle-geo/', '') }); });
+  await p.route('**/raccoon-ml/**', q => { const u = new URL(q.request().url()); return q.continue({ url: BASE + u.pathname.replace('/raccoon-ml/', '') }); });
   await p.goto(BASE + '404.html'); await auditar(p, 'página 404');
   await ctx.close();
 }

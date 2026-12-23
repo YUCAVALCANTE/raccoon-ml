@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Validação cruzada k-fold: por que uma divisão só é sorte · Raccoon.ml</title>
+<meta name="description" content="Com várias dobras você vê a média e o quanto o resultado balança. Entenda a validação cruzada.">
+<meta name="theme-color" content="#1b2150">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/raccoon-ml/aulas/validacao-cruzada-k-fold/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/raccoon-ml/aulas/validacao-cruzada-k-fold/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Validação cruzada k-fold: por que uma divisão só é sorte · Raccoon.ml">
+<meta property="og:description" content="Com várias dobras você vê a média e o quanto o resultado balança. Entenda a validação cruzada.">
+<meta property="og:url" content="https://yucavalcante.com/raccoon-ml/aulas/validacao-cruzada-k-fold/">
+<meta property="og:image" content="https://yucavalcante.com/raccoon-ml/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mão-pelada de papel recortado na bancada de um laboratório de manguezal à noite, com uma prancha de pontos alfinetados e o nome Raccoon.ml.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Validação cruzada k-fold: por que uma divisão só é sorte","description":"Com várias dobras você vê a média e o quanto o resultado balança. Entenda a validação cruzada.","url":"https://yucavalcante.com/raccoon-ml/aulas/validacao-cruzada-k-fold/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Dobra"],"image":"https://yucavalcante.com/raccoon-ml/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de machine learning grátis com Python · Raccoon.ml","url":"https://yucavalcante.com/raccoon-ml/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Raccoon.ml","item":"https://yucavalcante.com/raccoon-ml/"},{"@type":"ListItem","position":3,"name":"Validação cruzada k-fold","item":"https://yucavalcante.com/raccoon-ml/aulas/validacao-cruzada-k-fold/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Raccoon<b>.ml</b></span></a>
+  <a class="btn" href="../../#/licao/m12-1">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Raccoon.ml</a> › <a href="../">Aulas</a> › Mundo 12</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 12 · Dobras honestas</p>
+      <h1>Validação cruzada k-fold: por que uma divisão só é sorte</h1>
+      <p class="lead">Com várias dobras você vê a média e o quanto o resultado balança. Entenda a validação cruzada.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m12.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>A nota que mudou sozinha</h3>
+      <p>Separei 20% das folhas para validar e minha árvore deu 0,92! Aí troquei a semente do sorteio e deu 0,81. O modelo é o mesmo!</p>
+      <p>Com poucos dados, a nota depende muito de <strong>quais</strong> exemplos caíram na validação. Uma divisão só é uma amostra de um.</p>
+      <h3>Validação cruzada</h3>
+      <p>Na <strong>validação cruzada</strong> com k dobras, os dados de treino viram k partes. Cada parte serve de validação uma vez, com o modelo treinado nas outras k − 1. Saem k notas.</p>
+      <p>Olho a <strong>média</strong> (quanto o modelo acerta) e o <strong>desvio</strong> (quanto a nota balança). O teste fica guardado fora disso tudo.</p>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Dobra</dt><dd>Cada uma das k partes da validação cruzada. Em inglês, fold.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>A floresta tirou 0,80, 0,84, 0,78, 0,86 e 0,82 nas 5 dobras. Qual é a <strong>nota média</strong> da validação cruzada?</p>
+      <p><strong>Resposta:</strong> 0,82</p>
+      <p class="conclusao">4,10 / 5 = 0,82. E as notas vão de 0,78 a 0,86: esse balanço também entra no relatório.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p><strong>Validação cruzada</strong>: k dobras, cada uma valida uma vez. Relate <strong>média e desvio</strong>; diferença menor que o desvio é empate.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na bancada</h2>
+    <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m12-1">Jogar “Uma divisão só é sorte”</a></p>
+  </section>
+  <details lang="en"><summary>In English: One split is luck</summary>
+      <p>I held out 20% of the leaves for validation and my tree scored 0.92! Then I changed the random seed and it scored 0.81. Same model!</p>
+      <p>With little data, the score depends a lot on <strong>which</strong> examples landed in validation. One split is a sample of one.</p>
+      <p>In <strong>k-fold cross-validation</strong>, the training data is cut into k parts. Each part serves as validation once, with the model trained on the other k − 1. You get k scores.</p>
+      <p>I look at the <strong>mean</strong> (how well the model does) and the <strong>spread</strong> (how much the score wobbles). The test set stays locked away from all of this.</p>
+    <p><strong>Cross-validation</strong>: k folds, each one validates once. Report the <strong>mean and the spread</strong>; a gap smaller than the spread is a tie.</p>
+    <p><a href="../../?lang=en#/licao/m12-1">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../metricas-scikit-learn-auc/">Métricas no scikit-learn: classification_report e AUC</a></li><li>Depois: <a href="../groupkfold-stratifiedkfold/">StratifiedKFold e GroupKFold: dobras que respeitam os dados</a></li><li><a href="../">Todas as 54 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Raccoon.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/raccoon-ml">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

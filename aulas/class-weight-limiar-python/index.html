@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>class_weight e limiar em Python com scikit-learn · Raccoon.ml</title>
+<meta name="description" content="Trate classes raras com class_weight e um limiar escolhido na validação, usando predict_proba.">
+<meta name="theme-color" content="#1b2150">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/raccoon-ml/aulas/class-weight-limiar-python/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/raccoon-ml/aulas/class-weight-limiar-python/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="class_weight e limiar em Python com scikit-learn · Raccoon.ml">
+<meta property="og:description" content="Trate classes raras com class_weight e um limiar escolhido na validação, usando predict_proba.">
+<meta property="og:url" content="https://yucavalcante.com/raccoon-ml/aulas/class-weight-limiar-python/">
+<meta property="og:image" content="https://yucavalcante.com/raccoon-ml/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mão-pelada de papel recortado na bancada de um laboratório de manguezal à noite, com uma prancha de pontos alfinetados e o nome Raccoon.ml.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"class_weight e limiar em Python com scikit-learn","description":"Trate classes raras com class_weight e um limiar escolhido na validação, usando predict_proba.","url":"https://yucavalcante.com/raccoon-ml/aulas/class-weight-limiar-python/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Pesos e limiares em Python"],"image":"https://yucavalcante.com/raccoon-ml/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de machine learning grátis com Python · Raccoon.ml","url":"https://yucavalcante.com/raccoon-ml/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Raccoon.ml","item":"https://yucavalcante.com/raccoon-ml/"},{"@type":"ListItem","position":3,"name":"class_weight e limiar em Python com scikit-learn","item":"https://yucavalcante.com/raccoon-ml/aulas/class-weight-limiar-python/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Raccoon<b>.ml</b></span></a>
+  <a class="btn" href="../../#/licao/m14-3">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Raccoon.ml</a> › <a href="../">Aulas</a> › Mundo 14</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 14 · Raro, mas caro</p>
+      <h1>class_weight e limiar em Python com scikit-learn</h1>
+      <p class="lead">Trate classes raras com class_weight e um limiar escolhido na validação, usando predict_proba.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m14.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>class_weight</h3>
+      <p><code>LogisticRegression(class_weight=&quot;balanced&quot;)</code> pesa cada exemplo pelo inverso da frequência da sua classe. Com 7% de falhas, cada falha pesa mais de 10 vezes uma leitura normal.</p>
+      <p>Árvores e florestas também aceitam <code>class_weight</code>.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código Python"><code>modelo = LogisticRegression(class_weight=&quot;balanced&quot;, max_iter=1000)
+modelo.fit(x_treino, y_treino)</code></pre>
+      <h3>Seu próprio limiar</h3>
+      <p><code>predict_proba(X)[:, 1]</code> dá a probabilidade da classe 1. Para decidir com outro limiar: <code>(proba &gt;= limiar).astype(int)</code>.</p>
+      <p>Varra vários limiares na validação, calcule o custo de cada um e guarde o menor.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código Python"><code>proba = modelo.predict_proba(x_val)[:, 1]
+previsto = (proba &gt;= 0.2).astype(int)</code></pre>
+  </section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Compare na validação a regressão logística comum com a de <code>class_weight=&quot;balanced&quot;</code>. Complete o peso e o recall da versão pesada.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Solução em Python"><code>import numpy as np
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import recall_score, precision_score
+
+rng = np.random.default_rng(7)
+# 500 leituras de bomba; falha = 1 em cerca de 7%
+vibracao = rng.gamma(2, 1.0, 500)
+temperatura = rng.normal(60, 6, 500)
+desgaste = 1.2 * (vibracao - 2) + 0.2 * (temperatura - 60) + rng.normal(0, 1, 500)
+falha = (desgaste &gt; 3.0).astype(int)
+X = np.column_stack([vibracao, temperatura])
+x_treino, x_val, y_treino, y_val = train_test_split(X, falha, test_size=0.3, stratify=falha, random_state=0)
+
+modelo_comum = LogisticRegression(max_iter=1000).fit(x_treino, y_treino)
+modelo_pesado = LogisticRegression(class_weight=&quot;balanced&quot;, max_iter=1000).fit(x_treino, y_treino)
+prev_comum = modelo_comum.predict(x_val)
+prev_pesado = modelo_pesado.predict(x_val)
+
+recall_comum = recall_score(y_val, prev_comum)
+recall_pesado = recall_score(y_val, prev_pesado)
+precisao_comum = precision_score(y_val, prev_comum)
+precisao_pesado = precision_score(y_val, prev_pesado)
+print(&quot;comum: recall&quot;, round(recall_comum, 2), &quot;| precisão&quot;, round(precisao_comum, 2))
+print(&quot;balanced: recall&quot;, round(recall_pesado, 2), &quot;| precisão&quot;, round(precisao_pesado, 2))
+
+plotar([&quot;recall comum&quot;, &quot;recall balanced&quot;, &quot;precisão comum&quot;, &quot;precisão balanced&quot;], [recall_comum, recall_pesado, precisao_comum, precisao_pesado], tipo=&quot;barras&quot;, tinta=&quot;ambar&quot;)</code></pre>
+      <p class="conclusao">Comum: recall 0,70 e precisão 0,88. Pesada: recall 1,00 e precisão 0,32. O peso fez o modelo alarmar muito mais: achou todas as falhas e pagou com alarmes falsos.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p><code>class_weight=&quot;balanced&quot;</code> muda o treino; <code>(proba &gt;= limiar)</code> muda a decisão. Os dois trocam precisão por recall, e o <strong>custo na validação</strong> escolhe.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na bancada</h2>
+    <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m14-3">Jogar “Pesos e limiares em Python”</a></p>
+  </section>
+  <details lang="en"><summary>In English: Weights and thresholds in Python</summary>
+      <p><code>LogisticRegression(class_weight=&quot;balanced&quot;)</code> weights each example by the inverse of its class frequency. With 7% failures, each failure weighs more than 10 times a normal reading.</p>
+      <p>Trees and forests accept <code>class_weight</code> too.</p>
+      <p><code>predict_proba(X)[:, 1]</code> gives the probability of class 1. To decide with another threshold: <code>(proba &gt;= threshold).astype(int)</code>.</p>
+      <p>Sweep several thresholds on validation, compute each one&#x27;s cost and keep the lowest.</p>
+    <p><code>class_weight=&quot;balanced&quot;</code> changes training; <code>(proba &gt;= threshold)</code> changes the decision. Both trade precision for recall, and <strong>cost on validation</strong> chooses.</p>
+    <p><a href="../../?lang=en#/licao/m14-3">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../matriz-de-custos-classes-desbalanceadas/">Classes desbalanceadas e matriz de custos</a></li><li>Depois: <a href="../interpretar-coeficientes/">Interpretabilidade: por que o modelo deu este alerta?</a></li><li><a href="../">Todas as 54 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Raccoon.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/raccoon-ml">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

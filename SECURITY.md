@@ -10,4 +10,4 @@ Encontrou uma falha? Não abra uma issue pública. Use **Security → Report a v
 - **O código do aluno roda isolado**, num worker sem acesso à página, à conta nem à rede, com limite de 15 segundos. Nada do que ele escreve sai do navegador.
 - **Fontes locais**, sem chamadas a serviços de terceiros.
 - **CI só de leitura** (`permissions: contents: read`), com a action de checkout fixada por hash e sem credenciais persistidas.
-- **Branch main protegida** por ruleset (`docs/github/ruleset-turtle-geo.json`): PR obrigatório, check `conteudo` verde, sem force push e sem exclusão.
+- **Branch main protegida** por ruleset (`docs/github/ruleset-raccoon-ml.json`): PR obrigatório, check `conteudo` verde, sem force push e sem exclusão.

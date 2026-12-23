@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Padronização de dados: por que escalas diferentes atrapalham · Raccoon.ml</title>
+<meta name="description" content="Colunas de 0 a 40 e de 0 a 300 não pesam igual para muitos modelos. Veja a padronização e por que ela aprende só no treino.">
+<meta name="theme-color" content="#1b2150">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/raccoon-ml/aulas/padronizacao-standardscaler/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/raccoon-ml/aulas/padronizacao-standardscaler/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Padronização de dados: por que escalas diferentes atrapalham · Raccoon.ml">
+<meta property="og:description" content="Colunas de 0 a 40 e de 0 a 300 não pesam igual para muitos modelos. Veja a padronização e por que ela aprende só no treino.">
+<meta property="og:url" content="https://yucavalcante.com/raccoon-ml/aulas/padronizacao-standardscaler/">
+<meta property="og:image" content="https://yucavalcante.com/raccoon-ml/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mão-pelada de papel recortado na bancada de um laboratório de manguezal à noite, com uma prancha de pontos alfinetados e o nome Raccoon.ml.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Padronização de dados: por que escalas diferentes atrapalham","description":"Colunas de 0 a 40 e de 0 a 300 não pesam igual para muitos modelos. Veja a padronização e por que ela aprende só no treino.","url":"https://yucavalcante.com/raccoon-ml/aulas/padronizacao-standardscaler/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Padronização"],"image":"https://yucavalcante.com/raccoon-ml/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de machine learning grátis com Python · Raccoon.ml","url":"https://yucavalcante.com/raccoon-ml/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Raccoon.ml","item":"https://yucavalcante.com/raccoon-ml/"},{"@type":"ListItem","position":3,"name":"Padronização de dados","item":"https://yucavalcante.com/raccoon-ml/aulas/padronizacao-standardscaler/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Raccoon<b>.ml</b></span></a>
+  <a class="btn" href="../../#/licao/m03-1">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Raccoon.ml</a> › <a href="../">Aulas</a> › Mundo 03</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 03 · Colunas que o modelo entende</p>
+      <h1>Padronização de dados: por que escalas diferentes atrapalham</h1>
+      <p class="lead">Colunas de 0 a 40 e de 0 a 300 não pesam igual para muitos modelos. Veja a padronização e por que ela aprende só no treino.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m03.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Gramas contra toneladas</h3>
+      <p>A salinidade da água vai de 0 a uns 40. A turbidez (quanto a água está turva) vai de 0 a centenas. Para um modelo que mede <strong>distâncias</strong>, uma diferença de 100 em turbidez parece muito maior que 10 em salinidade, mesmo que a salinidade importe mais.</p>
+      <p>A saída é <strong>padronizar</strong>: de cada valor, tirar a média da coluna e dividir pelo desvio padrão. Toda coluna passa a ter média 0 e desvio 1.</p>
+      <h3>Duas leituras, uma distância</h3>
+      <p>Calculei a distância entre duas leituras: salinidade 20 e 30, turbidez 100 e 140. Deu uns 41, e quase tudo veio da turbidez!</p>
+      <p>Depois de padronizar, as duas colunas passam a contar na mesma moeda.</p>
+      <div class="rolagem" tabindex="0" role="region" aria-label="Tabela"><table><thead><tr><th scope="col">leitura</th><th scope="col">salinidade</th><th scope="col">turbidez</th><th scope="col">salinidade padronizada</th><th scope="col">turbidez padronizada</th></tr></thead><tbody><tr><td>A</td><td>20</td><td>100</td><td>-1,0</td><td>-0,4</td></tr><tr><td>B</td><td>30</td><td>140</td><td>1,0</td><td>0,4</td></tr></tbody></table></div>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Padronização</dt><dd>Transformar cada valor em z = (x − média) / desvio padrão. Em inglês, standardization (ou standard scaling).</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>A salinidade no treino tem média 30 e desvio padrão 5. Quanto vale uma leitura de salinidade <strong>40</strong> depois de padronizada?</p>
+      <p><strong>Resposta:</strong> 2</p>
+      <p class="conclusao">(40 − 30) / 5 = 2: dois desvios acima da média.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p><strong>Padronizar</strong>: z = (x − média) / desvio. Modelos de distância (kNN) e com regularização precisam; árvores, não.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na bancada</h2>
+    <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m03-1">Jogar “Escalas diferentes”</a></p>
+  </section>
+  <details lang="en"><summary>In English: Different scales</summary>
+      <p>Water salinity runs from 0 to about 40. Turbidity (how cloudy the water is) runs from 0 into the hundreds. For a model that measures <strong>distances</strong>, a difference of 100 in turbidity looks far bigger than 10 in salinity, even if salinity matters more.</p>
+      <p>The fix is to <strong>standardise</strong>: from each value, subtract the column mean and divide by the standard deviation. Every column ends up with mean 0 and deviation 1.</p>
+      <p>I computed the distance between two readings: salinity 20 and 30, turbidity 100 and 140. It came out around 41, and almost all of it came from turbidity!</p>
+      <p>After standardising, both columns count in the same currency.</p>
+    <p><strong>Standardise</strong>: z = (x − mean) / deviation. Distance models (kNN) and regularised ones need it; trees do not.</p>
+    <p><a href="../../?lang=en#/licao/m03-1">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../train-test-split-python/">train_test_split em Python: como dividir os dados</a></li><li>Depois: <a href="../one-hot-encoding-e-imputacao/">One-hot encoding e imputação de valores faltando</a></li><li><a href="../">Todas as 54 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Raccoon.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/raccoon-ml">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

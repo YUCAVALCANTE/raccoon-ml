@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera as aulas abertas do Turtle.geo: aulas/<slug>/index.html, uma por lição (as missões ficam só no jogo), e o índice aulas/.
+"""Gera as aulas abertas do Raccoon.ml: aulas/<slug>/index.html, uma por lição (as missões ficam só no jogo), e o índice aulas/.
 
 Cada página é estática, legível sem JavaScript e indexável: a ideia da lição, as palavras, um exemplo resolvido, a regra do
 caderno e o convite para praticar no jogo. O texto vem de conteudo/jogo/ e os títulos de busca de ferramentas/aulas_seo.py.
@@ -34,7 +34,7 @@ def codigo(txt, rot="Código Python"):
 
 def tabela(d):
     def cel(x):
-        return rico(x["pt"] if isinstance(x, dict) else x)
+        return rico(x["pt"] if isinstance(x, dict) else str(x).replace(".", ",") if isinstance(x, (int, float)) else str(x))
     cab = "".join(f'<th scope="col">{cel(c)}</th>' for c in d.get("colunas", []))
     return ('      <div class="rolagem" tabindex="0" role="region" aria-label="Tabela"><table>' + (f"<thead><tr>{cab}</tr></thead>" if cab else "")
             + "<tbody>" + "".join("<tr>" + "".join(f"<td>{cel(c)}</td>" for c in l) + "</tr>" for l in d.get("linhas", [])) + "</tbody></table></div>")
@@ -55,10 +55,10 @@ def json_ld(d):
     dado = [{"@context": "https://schema.org", "@type": "LearningResource", "name": titulo, "description": desc, "url": url, "inLanguage": "pt-BR", "isAccessibleForFree": True,
              "learningResourceType": ["Lesson", "Game"], "educationalLevel": "Intermediário", "teaches": [c["termo"]["termo"]["pt"] for c in d["cartoes"] if c.get("termo")] or [d["titulo"]["pt"]],
              "image": URL + "img/og.png", "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-             "isPartOf": {"@type": "Course", "name": "Curso de geoprocessamento com Python grátis · Turtle.geo", "url": URL, "provider": {"@type": "Organization", "name": "Code Fauna", "url": "https://yucavalcante.com/code-fauna/"}}},
+             "isPartOf": {"@type": "Course", "name": "Curso de machine learning grátis com Python · Raccoon.ml", "url": URL, "provider": {"@type": "Organization", "name": "Code Fauna", "url": "https://yucavalcante.com/code-fauna/"}}},
             {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "Code Fauna", "item": "https://yucavalcante.com/code-fauna/"},
-                {"@type": "ListItem", "position": 2, "name": "Turtle.geo", "item": URL},
+                {"@type": "ListItem", "position": 2, "name": "Raccoon.ml", "item": URL},
                 {"@type": "ListItem", "position": 3, "name": titulo.split(":")[0], "item": url}]}]
     return '<script type="application/ld+json">' + json.dumps(dado, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>"
 
@@ -78,14 +78,14 @@ def topo(raiz, jogar, texto):
     return f"""<a class="pular" href="#aula">Pular para o conteúdo</a>
 <header class="topo"><div class="topo-in">
   <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
-  <a class="marca" href="{raiz}"><img src="{raiz}img/icone.svg" alt="" width="36" height="36"><span>Turtle<b>.geo</b></span></a>
+  <a class="marca" href="{raiz}"><img src="{raiz}img/icone.svg" alt="" width="36" height="36"><span>Raccoon<b>.ml</b></span></a>
   <a class="btn" href="{jogar}">{texto}</a>
 </div></header>"""
 
 
 RODAPE = """<footer class="rodape">
-  <p>Turtle.geo faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
-  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/turtle-geo">Código no GitHub</a></p>
+  <p>Raccoon.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/raccoon-ml">Código no GitHub</a></p>
 </footer>
 <script src="/code-fauna/js/medicao.js" defer></script>"""
 
@@ -108,8 +108,7 @@ def html_pagina(titulo, desc, url, raiz, corpo, extra="", tipo="article"):
 
 def cena(d, m, raiz):
     f = d.get("figura") or m["lugar"]
-    return (f'<div class="cena" aria-hidden="true"><img src="{raiz}img/cenas/{f}-cor.svg" alt="" width="560" height="420">'
-            f'<img class="matriz" src="{raiz}img/cenas/{f}-matriz.svg" alt="" width="560" height="420"></div>')
+    return f'<div class="cena" aria-hidden="true"><img src="{raiz}img/cenas/{f}.svg" alt="" width="560" height="420"></div>'
 
 
 def pagina(m, d, todas):
@@ -130,7 +129,7 @@ def pagina(m, d, todas):
     nl = "\n"
     corpo = f"""{topo("../../", jogar, "Praticar no jogo")}
 <main id="aula" class="folha">
-  <nav class="trilha" aria-label="Você está em"><a href="../../">Turtle.geo</a> › <a href="../">Aulas</a> › Mundo {m["numero"]}</nav>
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Raccoon.ml</a> › <a href="../">Aulas</a> › Mundo {m["numero"]}</nav>
   <div class="abre">
     <div>
       <p class="kicker">Aula grátis · Mundo {m["numero"]} · {e(m["titulo"]["pt"])}</p>
@@ -148,8 +147,8 @@ def pagina(m, d, todas):
   <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
     <p>{rico(d["diario"]["pt"])}</p>
   </section>
-  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, no mapa</h2>
-    <p>No jogo, esta lição vira prática: você mexe no mapa, escreve Python de verdade no navegador e vê a camada ser impressa. Grátis, sem instalar nada e sem precisar de conta.</p>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na bancada</h2>
+    <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e sem precisar de conta.</p>
     <p><a class="btn" href="{jogar}">Jogar “{e(d["titulo"]["pt"])}”</a></p>
   </section>
   <details lang="en"><summary>In English: {e(d["titulo"]["en"])}</summary>
@@ -157,9 +156,9 @@ def pagina(m, d, todas):
     <p>{rico(d["diario"]["en"])}</p>
     <p><a href="../../?lang=en#/licao/{d["id"]}">Practise it in the game</a></p>
   </details>
-  <nav class="vizinhas" aria-label="Outras aulas"><ul>{viz}<li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul>{viz}<li><a href="../">Todas as {len(todas)} aulas</a></li></ul></nav>
 </main>"""
-    return html_pagina(f"{titulo} · Turtle.geo", desc, f"{URL}aulas/{slug}/", "../../", corpo, json_ld(d))
+    return html_pagina(f"{titulo} · Raccoon.ml", desc, f"{URL}aulas/{slug}/", "../../", corpo, json_ld(d))
 
 
 def indice(todas):
@@ -169,11 +168,11 @@ def indice(todas):
         blocos.append(f'  <section class="mundo" aria-labelledby="m{m["numero"]}">{cena({}, m, "../")}<div><h2 id="m{m["numero"]}"><small>Mundo {m["numero"]}</small> {e(m["titulo"]["pt"])}</h2><ul>{itens}</ul></div></section>')
     corpo = f"""{topo("../", "../", "Jogar")}
 <main id="aula" class="folha">
-  <h1>40 aulas grátis de geoprocessamento com Python</h1>
+  <h1>{len(todas)} aulas grátis de machine learning com Python</h1>
   <p class="lead">Cada aula é uma lição do jogo escrita para ler: a ideia, um exemplo resolvido em Python e a regra para o caderno.</p>
 {chr(10).join(blocos)}
 </main>"""
-    return html_pagina("Aulas grátis de geoprocessamento com Python · Turtle.geo", "40 aulas curtas e gratuitas de geoprocessamento com Python: coordenadas, projeções, Shapely, GeoPandas, mapas temáticos, NetworkX e NDVI.", f"{URL}aulas/", "../", corpo, tipo="website")
+    return html_pagina("Aulas grátis de machine learning com Python · Raccoon.ml", f"{len(todas)} aulas curtas e gratuitas de machine learning com Python e scikit-learn: baseline, validação, regressão, árvores, SVM, k-means, PCA, métricas e pipeline.", f"{URL}aulas/", "../", corpo, tipo="website")
 
 
 def arquivos():

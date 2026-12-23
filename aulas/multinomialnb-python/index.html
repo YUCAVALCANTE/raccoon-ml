@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>MultinomialNB e GaussianNB em Python · Raccoon.ml</title>
+<meta name="description" content="Classifique texto com CountVectorizer e MultinomialNB no scikit-learn e entenda a suavização de Laplace.">
+<meta name="theme-color" content="#1b2150">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/raccoon-ml/aulas/multinomialnb-python/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/raccoon-ml/aulas/multinomialnb-python/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="MultinomialNB e GaussianNB em Python · Raccoon.ml">
+<meta property="og:description" content="Classifique texto com CountVectorizer e MultinomialNB no scikit-learn e entenda a suavização de Laplace.">
+<meta property="og:url" content="https://yucavalcante.com/raccoon-ml/aulas/multinomialnb-python/">
+<meta property="og:image" content="https://yucavalcante.com/raccoon-ml/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mão-pelada de papel recortado na bancada de um laboratório de manguezal à noite, com uma prancha de pontos alfinetados e o nome Raccoon.ml.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"MultinomialNB e GaussianNB em Python","description":"Classifique texto com CountVectorizer e MultinomialNB no scikit-learn e entenda a suavização de Laplace.","url":"https://yucavalcante.com/raccoon-ml/aulas/multinomialnb-python/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Bayes em Python"],"image":"https://yucavalcante.com/raccoon-ml/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de machine learning grátis com Python · Raccoon.ml","url":"https://yucavalcante.com/raccoon-ml/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Raccoon.ml","item":"https://yucavalcante.com/raccoon-ml/"},{"@type":"ListItem","position":3,"name":"MultinomialNB e GaussianNB em Python","item":"https://yucavalcante.com/raccoon-ml/aulas/multinomialnb-python/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Raccoon<b>.ml</b></span></a>
+  <a class="btn" href="../../#/licao/m08-3">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Raccoon.ml</a> › <a href="../">Aulas</a> › Mundo 08</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 08 · Contar para decidir</p>
+      <h1>MultinomialNB e GaussianNB em Python</h1>
+      <p class="lead">Classifique texto com CountVectorizer e MultinomialNB no scikit-learn e entenda a suavização de Laplace.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m08.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Texto vira contagem</h3>
+      <p>O <code>CountVectorizer</code> aprende o <strong>vocabulário</strong> do treino e transforma cada relatório numa linha de contagens: uma coluna por palavra. O <code>MultinomialNB</code> faz as contas da regra de Bayes nessas contagens.</p>
+      <p>Vocabulário se aprende só no treino (<code>fit_transform</code>); os relatórios novos só passam por <code>transform</code>.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código Python"><code>from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.naive_bayes import MultinomialNB
+
+vetor = CountVectorizer()
+x_treino = vetor.fit_transform(relatorios)
+modelo = MultinomialNB().fit(x_treino, rotulos)</code></pre>
+      <h3>Dois sabores</h3>
+      <p>Para palavras, <code>MultinomialNB</code>. Para medições contínuas, como largura e comprimento, <code>GaussianNB</code>: ele supõe que, em cada classe, cada medição segue uma curva normal com média e desvio próprios.</p>
+      <p>Nos dois, o treino é contar ou tirar médias. Rapidíssimo, ótimo como primeiro modelo depois da baseline.</p>
+  </section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Classifique três relatórios novos com Naive Bayes. Complete o modelo e o método que dá a resposta.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Solução em Python"><code>from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.naive_bayes import MultinomialNB
+
+# relatórios de campo (inventados); 1 = floração, 0 = normal
+relatorios = [
+    &quot;água verde, espuma, cheiro forte&quot;,
+    &quot;peixes mortos, água verde&quot;,
+    &quot;maré vermelha, espuma, calor&quot;,
+    &quot;água turva, cheiro forte, peixes mortos&quot;,
+    &quot;maré vermelha, peixes mortos&quot;,
+    &quot;espuma, água verde, calor&quot;,
+    &quot;água clara, garças, vento&quot;,
+    &quot;maré alta, caranguejos ativos&quot;,
+    &quot;chuva fraca, água clara&quot;,
+    &quot;garças, caranguejos ativos, maré baixa&quot;,
+    &quot;vento forte, maré alta&quot;,
+    &quot;céu aberto, água clara, garças&quot;,
+]
+rotulos = [1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0]
+relatorios_novos = [
+    &quot;espuma, peixes mortos, maré alta&quot;,
+    &quot;garças, água clara&quot;,
+    &quot;água verde, jacaré&quot;,
+]
+
+vetor = CountVectorizer()
+x_treino = vetor.fit_transform(relatorios)
+x_novos = vetor.transform(relatorios_novos)
+
+modelo = MultinomialNB()
+modelo.fit(x_treino, rotulos)
+previsoes = modelo.predict(x_novos)
+print(&quot;previsões:&quot;, previsoes.tolist())
+print(&quot;vocabulário:&quot;, len(vetor.vocabulary_), &quot;palavras&quot;)</code></pre>
+      <p class="conclusao">[1, 0, 1]. O terceiro tem “jacaré”, que não está no vocabulário: o vetorizador ignora, e “água verde” decide. Treinar levou milissegundos.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p><code>CountVectorizer</code> (vocabulário do treino) + <code>MultinomialNB</code> para texto; <code>GaussianNB</code> para medições. Rápidos e bons como primeiro modelo depois da baseline.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na bancada</h2>
+    <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m08-3">Jogar “Bayes em Python”</a></p>
+  </section>
+  <details lang="en"><summary>In English: Bayes in Python</summary>
+      <p><code>CountVectorizer</code> learns the training <strong>vocabulary</strong> and turns each report into a row of counts: one column per word. <code>MultinomialNB</code> runs Bayes&#x27; rule on those counts.</p>
+      <p>The vocabulary is learned on training only (<code>fit_transform</code>); new reports only go through <code>transform</code>.</p>
+      <p>For words, <code>MultinomialNB</code>. For continuous measurements, like width and length, <code>GaussianNB</code>: it assumes that, in each class, each measurement follows a normal curve with its own mean and deviation.</p>
+      <p>In both, training is counting or taking means. Very fast, great as a first model after the baseline.</p>
+    <p><code>CountVectorizer</code> (training vocabulary) + <code>MultinomialNB</code> for text; <code>GaussianNB</code> for measurements. Fast and good as a first model after the baseline.</p>
+    <p><a href="../../?lang=en#/licao/m08-3">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../naive-bayes-independencia/">Naive Bayes: o pressuposto ingênuo e quando ele quebra</a></li><li>Depois: <a href="../k-means-como-funciona/">K-means: como funciona o agrupamento passo a passo</a></li><li><a href="../">Todas as 54 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Raccoon.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/raccoon-ml">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

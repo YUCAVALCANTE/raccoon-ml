@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>PCA sem padronizar dá errado: escala e dimensão · Raccoon.ml</title>
+<meta name="description" content="Uma coluna em milhares domina o PCA. Padronize antes e entenda a maldição da dimensão.">
+<meta name="theme-color" content="#1b2150">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/raccoon-ml/aulas/pca-padronizar-antes/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/raccoon-ml/aulas/pca-padronizar-antes/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="PCA sem padronizar dá errado: escala e dimensão · Raccoon.ml">
+<meta property="og:description" content="Uma coluna em milhares domina o PCA. Padronize antes e entenda a maldição da dimensão.">
+<meta property="og:url" content="https://yucavalcante.com/raccoon-ml/aulas/pca-padronizar-antes/">
+<meta property="og:image" content="https://yucavalcante.com/raccoon-ml/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mão-pelada de papel recortado na bancada de um laboratório de manguezal à noite, com uma prancha de pontos alfinetados e o nome Raccoon.ml.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"PCA sem padronizar dá errado: escala e dimensão","description":"Uma coluna em milhares domina o PCA. Padronize antes e entenda a maldição da dimensão.","url":"https://yucavalcante.com/raccoon-ml/aulas/pca-padronizar-antes/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Maldição da dimensão"],"image":"https://yucavalcante.com/raccoon-ml/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de machine learning grátis com Python · Raccoon.ml","url":"https://yucavalcante.com/raccoon-ml/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Raccoon.ml","item":"https://yucavalcante.com/raccoon-ml/"},{"@type":"ListItem","position":3,"name":"PCA sem padronizar dá errado","item":"https://yucavalcante.com/raccoon-ml/aulas/pca-padronizar-antes/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Raccoon<b>.ml</b></span></a>
+  <a class="btn" href="../../#/licao/m10-2">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Raccoon.ml</a> › <a href="../">Aulas</a> › Mundo 10</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 10 · Poucas direções que importam</p>
+      <h1>PCA sem padronizar dá errado: escala e dimensão</h1>
+      <p class="lead">Uma coluna em milhares domina o PCA. Padronize antes e entenda a maldição da dimensão.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m10.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Unidades enganam o PCA</h3>
+      <p>O PCA persegue variância. Condutividade em µS/cm varia em milhares; pH varia em décimos. Sem padronizar, a primeira componente vira “condutividade” e explica 99%, só por causa da unidade.</p>
+      <p>Padronize antes (<code>StandardScaler</code>), e ajuste escalonador e PCA <strong>só no treino</strong>, num pipeline. Depois, treino, validação e teste passam pela mesma transformação.</p>
+      <h3>A maldição da dimensão</h3>
+      <p>Com muitas medições, o espaço fica enorme e os pontos ficam longe uns dos outros. Para cobrir o espaço com a mesma densidade, os dados precisariam crescer exponencialmente.</p>
+      <p>Pior: em dimensão alta, o vizinho mais perto e o mais longe ficam quase à mesma distância. kNN, k-means e SVM, que vivem de distância, sofrem. Reduzir dimensões ajuda.</p>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Maldição da dimensão</dt><dd>Conjunto de problemas que aparecem com muitas dimensões: dados esparsos, distâncias parecidas, necessidade de muito mais exemplos.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Para pegar uma faixa de 10% do alcance de <strong>cada</strong> medição, num espaço de 3 medições, que porcentagem do espaço essa caixa cobre?</p>
+      <p><strong>Resposta:</strong> 0,1 %</p>
+      <p class="conclusao">0,1³ = 0,001 = 0,1%. Com 40 medições seria 10⁻⁴⁰: nenhum ponto cai perto de outro. É a maldição da dimensão.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>Padronize antes do PCA (senão a maior unidade manda) e ajuste tudo <strong>só no treino</strong>, num pipeline. Muitas dimensões com poucos dados: <strong>maldição da dimensão</strong>.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na bancada</h2>
+    <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m10-2">Jogar “Padronize antes”</a></p>
+  </section>
+  <details lang="en"><summary>In English: Standardise first</summary>
+      <p>PCA chases variance. Conductivity in µS/cm varies by thousands; pH varies by tenths. Without standardising, the first component becomes “conductivity” and explains 99%, just because of the unit.</p>
+      <p>Standardise first (<code>StandardScaler</code>), and fit the scaler and PCA <strong>on training only</strong>, in a pipeline. Then training, validation and test go through the same transformation.</p>
+      <p>With many measurements, the space becomes huge and points end up far from each other. To cover the space with the same density, the data would have to grow exponentially.</p>
+      <p>Worse: in high dimensions, the nearest and the farthest neighbour end up at almost the same distance. kNN, k-means and SVMs, which live on distance, suffer. Reducing dimensions helps.</p>
+    <p>Standardise before PCA (or the biggest unit rules) and fit everything <strong>on training only</strong>, in a pipeline. Many dimensions with little data: <strong>curse of dimensionality</strong>.</p>
+    <p><a href="../../?lang=en#/licao/m10-2">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../pca-componente-principal/">PCA: o que é um componente principal</a></li><li>Depois: <a href="../pca-scikit-learn-python/">PCA no scikit-learn em Python</a></li><li><a href="../">Todas as 54 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Raccoon.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/raccoon-ml">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Pipeline no scikit-learn: como evitar vazamento de dados · Raccoon.ml</title>
+<meta name="description" content="Padronizar antes de dividir vaza o teste. Coloque o pré-processamento dentro do Pipeline e feche a porta.">
+<meta name="theme-color" content="#1b2150">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/raccoon-ml/aulas/pipeline-scikit-learn-vazamento/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/raccoon-ml/aulas/pipeline-scikit-learn-vazamento/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Pipeline no scikit-learn: como evitar vazamento de dados · Raccoon.ml">
+<meta property="og:description" content="Padronizar antes de dividir vaza o teste. Coloque o pré-processamento dentro do Pipeline e feche a porta.">
+<meta property="og:url" content="https://yucavalcante.com/raccoon-ml/aulas/pipeline-scikit-learn-vazamento/">
+<meta property="og:image" content="https://yucavalcante.com/raccoon-ml/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mão-pelada de papel recortado na bancada de um laboratório de manguezal à noite, com uma prancha de pontos alfinetados e o nome Raccoon.ml.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Pipeline no scikit-learn: como evitar vazamento de dados","description":"Padronizar antes de dividir vaza o teste. Coloque o pré-processamento dentro do Pipeline e feche a porta.","url":"https://yucavalcante.com/raccoon-ml/aulas/pipeline-scikit-learn-vazamento/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Pipeline"],"image":"https://yucavalcante.com/raccoon-ml/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de machine learning grátis com Python · Raccoon.ml","url":"https://yucavalcante.com/raccoon-ml/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Raccoon.ml","item":"https://yucavalcante.com/raccoon-ml/"},{"@type":"ListItem","position":3,"name":"Pipeline no scikit-learn","item":"https://yucavalcante.com/raccoon-ml/aulas/pipeline-scikit-learn-vazamento/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Raccoon<b>.ml</b></span></a>
+  <a class="btn" href="../../#/licao/m13-2">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Raccoon.ml</a> › <a href="../">Aulas</a> › Mundo 13</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 13 · Os botões do modelo</p>
+      <h1>Pipeline no scikit-learn: como evitar vazamento de dados</h1>
+      <p class="lead">Padronizar antes de dividir vaza o teste. Coloque o pré-processamento dentro do Pipeline e feche a porta.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m13.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Preparo e modelo numa peça só</h3>
+      <p>Um <strong>Pipeline</strong> encadeia passos: primeiro a escala, depois o modelo. Ele se comporta como um modelo só, com <code>fit</code> e <code>predict</code>.</p>
+      <p>A vantagem: dentro da validação cruzada, a escala é ajustada <strong>só no treino de cada dobra</strong>. O vazamento do mundo anterior some sem você pensar nele.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código Python"><code>from sklearn.pipeline import Pipeline
+
+pipe = Pipeline([(&quot;escala&quot;, StandardScaler()),
+                 (&quot;knn&quot;, KNeighborsClassifier())])</code></pre>
+      <h3>Colunas diferentes, preparos diferentes</h3>
+      <p>Números pedem escala; categorias como “rio”, “mar” e “canal” pedem <strong>one-hot</strong> (uma coluna 0/1 para cada valor). O <strong>ColumnTransformer</strong> aplica cada preparo às suas colunas.</p>
+      <p>Na grade, o hiperparâmetro leva o nome do passo e <strong>dois</strong> sublinhados: <code>knn__n_neighbors</code>. E lembre: a melhor nota da busca é a melhor de várias, então é um pouco otimista. Para estimar de verdade, use o teste uma vez, ou outra validação cruzada por fora da busca (validação aninhada).</p>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Pipeline</dt><dd>Sequência de passos (preparo e modelo) tratada como um modelo só.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>No pipeline, o passo da floresta se chama <code>&quot;floresta&quot;</code>. Como escrever <code>max_depth</code> na grade do <code>GridSearchCV</code>?</p>
+      <p><strong>Resposta:</strong> <code>&quot;floresta__max_depth&quot;</code></p>
+      <p class="conclusao">Isso: nome do passo, dois sublinhados, nome do hiperparâmetro.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>Escala, preenchimento e one-hot vão <strong>dentro do Pipeline</strong>. Na grade: <code>passo__hiperparametro</code>. O <code>best_score_</code> é otimista; quem estima é o teste.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na bancada</h2>
+    <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m13-2">Jogar “O pipeline fecha a porta do vazamento”</a></p>
+  </section>
+  <details lang="en"><summary>In English: The pipeline shuts the leak</summary>
+      <p>A <strong>Pipeline</strong> chains steps: first the scaler, then the model. It behaves like a single model, with <code>fit</code> and <code>predict</code>.</p>
+      <p>The upside: inside cross-validation, the scaler is fitted <strong>only on each fold&#x27;s training part</strong>. The leak from the previous world disappears without you thinking about it.</p>
+      <p>Numbers need scaling; categories like “river”, “ocean” and “channel” need <strong>one-hot</strong> (a 0/1 column for each value). The <strong>ColumnTransformer</strong> applies each preparation to its own columns.</p>
+      <p>In the grid, the hyperparameter takes the step&#x27;s name and <strong>two</strong> underscores: <code>knn__n_neighbors</code>. And remember: the search&#x27;s best score is the best of several, so it is a bit optimistic. To estimate for real, use the test set once, or another cross-validation outside the search (nested validation).</p>
+    <p>Scaling, filling and one-hot go <strong>inside the Pipeline</strong>. In the grid: <code>step__hyperparameter</code>. <code>best_score_</code> is optimistic; the test set is what estimates.</p>
+    <p><a href="../../?lang=en#/licao/m13-2">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../hiperparametro-o-que-e/">Parâmetro ou hiperparâmetro? A diferença em machine learning</a></li><li>Depois: <a href="../gridsearchcv-python/">GridSearchCV em Python: busca de hiperparâmetros</a></li><li><a href="../">Todas as 54 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Raccoon.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/raccoon-ml">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

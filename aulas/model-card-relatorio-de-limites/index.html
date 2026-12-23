@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Model card: como escrever o relatório de limites do modelo · Raccoon.ml</title>
+<meta name="description" content="Escreva o que o modelo faz, como foi avaliado e o que ele não sabe, num cartão do modelo honesto.">
+<meta name="theme-color" content="#1b2150">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/raccoon-ml/aulas/model-card-relatorio-de-limites/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/raccoon-ml/aulas/model-card-relatorio-de-limites/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Model card: como escrever o relatório de limites do modelo · Raccoon.ml">
+<meta property="og:description" content="Escreva o que o modelo faz, como foi avaliado e o que ele não sabe, num cartão do modelo honesto.">
+<meta property="og:url" content="https://yucavalcante.com/raccoon-ml/aulas/model-card-relatorio-de-limites/">
+<meta property="og:image" content="https://yucavalcante.com/raccoon-ml/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mão-pelada de papel recortado na bancada de um laboratório de manguezal à noite, com uma prancha de pontos alfinetados e o nome Raccoon.ml.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Model card: como escrever o relatório de limites do modelo","description":"Escreva o que o modelo faz, como foi avaliado e o que ele não sabe, num cartão do modelo honesto.","url":"https://yucavalcante.com/raccoon-ml/aulas/model-card-relatorio-de-limites/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Cartão do modelo (model card)"],"image":"https://yucavalcante.com/raccoon-ml/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de machine learning grátis com Python · Raccoon.ml","url":"https://yucavalcante.com/raccoon-ml/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Raccoon.ml","item":"https://yucavalcante.com/raccoon-ml/"},{"@type":"ListItem","position":3,"name":"Model card","item":"https://yucavalcante.com/raccoon-ml/aulas/model-card-relatorio-de-limites/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Raccoon<b>.ml</b></span></a>
+  <a class="btn" href="../../#/licao/m18-3">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Raccoon.ml</a> › <a href="../">Aulas</a> › Mundo 18</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 18 · Do dado ao relatório</p>
+      <h1>Model card: como escrever o relatório de limites do modelo</h1>
+      <p class="lead">Escreva o que o modelo faz, como foi avaliado e o que ele não sabe, num cartão do modelo honesto.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m18.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>O cartão do modelo</h3>
+      <p>Nenhum modelo sai da estação sem um <strong>cartão</strong>: para que serve, com que dados foi feito (fonte, licença, período), que métrica e que baseline, onde erra mais e para que <strong>não</strong> deve ser usado.</p>
+      <p>Junto vão a semente e as versões, para quem quiser refazer.</p>
+      <h3>Números com contexto</h3>
+      <p>Um número sem contexto engana. Com 45 vinhos no teste, cada erro mexe mais de 2 pontos na acurácia. Por isso reporto também a média e o desvio da validação cruzada.</p>
+      <p>Limite bom é concreto: diz o que ficou de fora dos dados e o que acontece se alguém usar o modelo lá.</p>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Cartão do modelo (model card)</dt><dd>Um documento curto que acompanha o modelo: uso previsto, dados, avaliação, limites e versões.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>O teste tem 45 vinhos. Quantos <strong>pontos percentuais</strong> de acurácia vale um único erro a mais?</p>
+      <p><strong>Resposta:</strong> 2,22 pontos</p>
+      <p class="conclusao">100 / 45 ≈ 2.2 pontos. Com um teste pequeno, 98% e 96% podem ser a mesma coisa: por isso o relatório traz a validação cruzada com o desvio.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>O cartão do modelo diz: para quê, com que dados (fonte e licença), quão bem (com baseline e incerteza), onde não usar, e com que versões e sementes.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na bancada</h2>
+    <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m18-3">Jogar “O relatório de limites”</a></p>
+  </section>
+  <details lang="en"><summary>In English: The limitations report</summary>
+      <p>No model leaves the station without a <strong>card</strong>: what it is for, what data built it (source, licence, period), which metric and which baseline, where it fails most and what it must <strong>not</strong> be used for.</p>
+      <p>The seed and the versions go along, for anyone who wants to redo it.</p>
+      <p>A number without context misleads. With 45 wines in the test, each error moves accuracy by more than 2 points. That is why I also report the cross-validation mean and spread.</p>
+      <p>A good limit is concrete: it says what was left out of the data and what happens if someone uses the model there.</p>
+    <p>The model card says: what for, with what data (source and licence), how well (with baseline and uncertainty), where not to use it, and with which versions and seeds.</p>
+    <p><a href="../../?lang=en#/licao/m18-3">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../pipeline-completo-scikit-learn/">Pipeline completo no scikit-learn: do dado cru à previsão</a></li><li><a href="../">Todas as 54 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Raccoon.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/raccoon-ml">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

@@ -201,6 +201,7 @@ function rodape() {
     h('p', {}, L('Raccoon.ml faz parte da Code Fauna: jogos gratuitos e open source para aprender tecnologia.', 'Raccoon.ml is part of Code Fauna: free, open-source games to learn technology.')),
     h('p', { class: 'rodape-links' },
       h('a', { href: 'ementa/' }, L('Ementa completa', 'Full syllabus')), ' · ',
+      h('a', { href: 'aulas/' }, L('Aulas abertas', 'Free lessons')), ' · ',
       h('a', { href: '/code-fauna/privacidade/' + L('', '#en') }, L('Privacidade', 'Privacy')), ' · ',
       h('a', { href: '/code-fauna/termos/' + L('', '#en') }, L('Termos de uso', 'Terms of use')), ' · ',
       h('a', { href: 'https://github.com/YUCAVALCANTE/raccoon-ml' }, 'GitHub'), ' · ',

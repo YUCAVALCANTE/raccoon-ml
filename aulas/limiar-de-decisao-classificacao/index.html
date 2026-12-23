@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Limiar de decisão: 0,5 não é sagrado · Raccoon.ml</title>
+<meta name="description" content="Baixar o limiar acha mais casos raros e alarma mais à toa. Escolha o limiar pela meta do problema.">
+<meta name="theme-color" content="#1b2150">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/raccoon-ml/aulas/limiar-de-decisao-classificacao/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/raccoon-ml/aulas/limiar-de-decisao-classificacao/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Limiar de decisão: 0,5 não é sagrado · Raccoon.ml">
+<meta property="og:description" content="Baixar o limiar acha mais casos raros e alarma mais à toa. Escolha o limiar pela meta do problema.">
+<meta property="og:url" content="https://yucavalcante.com/raccoon-ml/aulas/limiar-de-decisao-classificacao/">
+<meta property="og:image" content="https://yucavalcante.com/raccoon-ml/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mão-pelada de papel recortado na bancada de um laboratório de manguezal à noite, com uma prancha de pontos alfinetados e o nome Raccoon.ml.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Limiar de decisão: 0,5 não é sagrado","description":"Baixar o limiar acha mais casos raros e alarma mais à toa. Escolha o limiar pela meta do problema.","url":"https://yucavalcante.com/raccoon-ml/aulas/limiar-de-decisao-classificacao/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Limiar de decisão"],"image":"https://yucavalcante.com/raccoon-ml/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de machine learning grátis com Python · Raccoon.ml","url":"https://yucavalcante.com/raccoon-ml/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Raccoon.ml","item":"https://yucavalcante.com/raccoon-ml/"},{"@type":"ListItem","position":3,"name":"Limiar de decisão","item":"https://yucavalcante.com/raccoon-ml/aulas/limiar-de-decisao-classificacao/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Raccoon<b>.ml</b></span></a>
+  <a class="btn" href="../../#/licao/m14-1">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Raccoon.ml</a> › <a href="../">Aulas</a> › Mundo 14</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 14 · Raro, mas caro</p>
+      <h1>Limiar de decisão: 0,5 não é sagrado</h1>
+      <p class="lead">Baixar o limiar acha mais casos raros e alarma mais à toa. Escolha o limiar pela meta do problema.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m14.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>A bomba que avisa tarde</h3>
+      <p>O modelo das bombas d&#x27;água da estação dá uma <strong>probabilidade</strong> de falha para cada leitura. O <code>predict</code> corta em 0,5: acima disso, alarme.</p>
+      <p>Só que a bomba queimou duas vezes este mês, e as duas leituras estavam em 0,4. O modelo desconfiou, mas o corte não deixou alarmar!</p>
+      <h3>Mover o limiar</h3>
+      <p>O 0,5 é só um padrão. <strong>Baixar o limiar</strong> gera mais alarmes: o recall sobe e a precisão costuma cair. <strong>Subir</strong> faz o contrário.</p>
+      <p>O limiar é uma decisão, não um parâmetro do modelo. Decida com os dados de <strong>validação</strong>, nunca com o teste.</p>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Limiar de decisão</dt><dd>A probabilidade a partir da qual o modelo diz “positivo”. Em inglês, threshold.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>O limiar desce de 0,5 para 0,2. O que acontece, em geral?</p>
+      <p><strong>Resposta:</strong> Mais alarmes: o recall sobe ou fica igual, e a precisão tende a cair</p>
+      <p class="conclusao">Isso. Mais leituras viram alarme: entram falhas reais e também alarmes falsos.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>O <strong>limiar</strong> transforma probabilidade em decisão. Mais baixo: mais recall, menos precisão. Escolha na <strong>validação</strong>.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na bancada</h2>
+    <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m14-1">Jogar “O limiar não é sagrado”</a></p>
+  </section>
+  <details lang="en"><summary>In English: The threshold is not sacred</summary>
+      <p>The model for the station&#x27;s water pumps gives a <strong>probability</strong> of failure for each reading. <code>predict</code> cuts at 0.5: above that, alarm.</p>
+      <p>But the pump burnt out twice this month, and both readings were at 0.4. The model was suspicious, but the cut-off did not let it alarm!</p>
+      <p>0.5 is just a default. <strong>Lowering the threshold</strong> makes more alarms: recall goes up and precision usually drops. <strong>Raising</strong> it does the opposite.</p>
+      <p>The threshold is a decision, not a model parameter. Decide it with the <strong>validation</strong> data, never with the test set.</p>
+    <p>The <strong>threshold</strong> turns probability into a decision. Lower: more recall, less precision. Choose it on <strong>validation</strong>.</p>
+    <p><a href="../../?lang=en#/licao/m14-1">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../gridsearchcv-python/">GridSearchCV em Python: busca de hiperparâmetros</a></li><li>Depois: <a href="../matriz-de-custos-classes-desbalanceadas/">Classes desbalanceadas e matriz de custos</a></li><li><a href="../">Todas as 54 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Raccoon.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/raccoon-ml">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

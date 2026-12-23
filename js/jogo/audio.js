@@ -1,50 +1,46 @@
-// Raccoon.ml: sons sintetizados na hora (WebAudio), sem arquivos. O tema é a feira de cordel: viola de corda dupla na
-// escala nordestina (com a quarta aumentada e a sétima menor), batida de zabumba e o "toc" do bloco de madeira na prensa.
-// Ligados por padrão; o botão do topo desliga. Nada toca antes da primeira interação (regra dos navegadores).
+// Raccoon.ml: sons sintetizados na hora (WebAudio), sem arquivos. O tema é o laboratório da estação à noite:
+// frascos de vidro tocados de leve (senoides com harmônicos inarmônicos), uma marimba macia na escala pentatônica
+// e o "tic" do alfinete entrando na cortiça. Ligados por padrão; o botão do topo desliga. Nada toca antes da primeira
+// interação (regra dos navegadores).
 let ligado = true, AC = null, saida = null;
 export const somLigado = () => ligado;
 export function ligarSom(v) { ligado = !!v; }
 
-const G = 196, r = n => G * 2 ** (n / 12); // semitons a partir do sol
-const N = { sol: r(0), la: r(2), si: r(4), dos: r(6), re: r(7), mi: r(9), fa: r(10), sol2: r(12), la2: r(14), si2: r(16), dos2: r(18), re2: r(19), sol3: r(24) };
+const D = 293.66, r = n => D * 2 ** (n / 12); // semitons a partir do ré
+const N = { re: r(0), mi: r(2), fas: r(4), la: r(7), si: r(9), re2: r(12), mi2: r(14), fas2: r(16), la2: r(19), si2: r(21), re3: r(24) };
 
 function ctx() {
   if (!AC) {
     AC = new (window.AudioContext || window.webkitAudioContext)();
-    saida = AC.createGain(); saida.gain.value = 0.13; saida.connect(AC.destination);
+    saida = AC.createGain(); saida.gain.value = 0.14; saida.connect(AC.destination);
   }
   if (AC.state === 'suspended') AC.resume();
   return AC;
 }
-// Corda de viola: duas ondas quase iguais, com o brilho sumindo depressa
-function corda(f, t, dur = 0.7, vol = 0.8) {
-  const lp = AC.createBiquadFilter(), e = AC.createGain();
-  lp.type = 'lowpass'; lp.frequency.setValueAtTime(5200, t); lp.frequency.exponentialRampToValueAtTime(700, t + dur * 0.7);
-  e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(vol * 0.6, t + 0.004); e.gain.exponentialRampToValueAtTime(0.0008, t + dur);
-  lp.connect(e).connect(saida);
-  [f, f * 1.004].forEach(q => { const o = AC.createOscillator(); o.type = 'sawtooth'; o.frequency.value = q; o.connect(lp); o.start(t); o.stop(t + dur + 0.05); });
-}
-function batida(t, f, dur, vol, tipo = 'sine') {
+function tom(f, t, dur, vol, tipo = 'sine') {
   const o = AC.createOscillator(), e = AC.createGain();
-  o.type = tipo; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 0.5, t + dur);
-  e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(vol, t + 0.004); e.gain.exponentialRampToValueAtTime(0.0008, t + dur);
-  o.connect(e).connect(saida); o.start(t); o.stop(t + dur + 0.03);
+  o.type = tipo; o.frequency.value = f;
+  e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(vol, t + 0.006); e.gain.exponentialRampToValueAtTime(0.0006, t + dur);
+  o.connect(e).connect(saida); o.start(t); o.stop(t + dur + 0.05);
 }
-const zabumba = (t, v = 1.2) => batida(t, 120, 0.24, v);
-const madeira = (t, f = 720, v = 0.7) => batida(t, f, 0.05, v, 'triangle');
-const frase = (t, ns, passo = 0.09) => ns.forEach((n, i) => corda(N[n], t + i * passo, 0.7));
+// frasco de vidro: fundamental longa e dois parciais inarmônicos que somem antes
+const vidro = (f, t, dur = 1.1, v = 0.5) => { tom(f, t, dur, v); tom(f * 2.76, t, dur * 0.45, v * 0.22); tom(f * 5.4, t, dur * 0.2, v * 0.1); };
+// marimba: corpo curto com o quarto harmônico batendo junto
+const marimba = (f, t, v = 0.7) => { tom(f, t, 0.5, v); tom(f * 4, t, 0.09, v * 0.25, 'triangle'); };
+const alfinete = (t, f = 1900, v = 0.35) => tom(f, t, 0.035, v, 'triangle');
+const frase = (t, ns, passo = 0.09, fn = marimba) => ns.forEach((n, i) => fn(N[n], t + i * passo));
 
 const SONS = {
-  clique: t => madeira(t),
-  mover: t => { madeira(t, 520); madeira(t + 0.05, 640, 0.4); },
-  passo: t => corda(N.re, t, 0.4, 0.5),
-  virar: t => { madeira(t, 420, 0.5); corda(N.sol, t + 0.03, 0.4, 0.4); },
-  prensa: t => { zabumba(t); madeira(t + 0.1, 300, 0.7); },
-  ok: t => { frase(t, ['si', 're', 'sol2'], 0.07); zabumba(t + 0.14, 0.7); },
-  erro: t => { zabumba(t, 0.8); corda(N.la, t + 0.07, 0.45, 0.5); },
-  fim: t => { frase(t, ['sol', 'si', 'dos', 're', 'fa', 'mi', 're', 'sol2']); [0, 0.27, 0.36, 0.63].forEach(d => zabumba(t + d, 0.8)); },
-  conquista: t => { frase(t, ['re', 'mi', 'fa', 'sol2', 'la2', 'si2']); zabumba(t + 0.45); },
-  nivel: t => { frase(t, ['sol', 're', 'sol2', 'si2', 'dos2', 're2', 'sol3'], 0.08); [0, 0.24, 0.32, 0.56].forEach(d => zabumba(t + d, 0.9)); },
+  clique: t => alfinete(t),
+  mover: t => { alfinete(t, 1500, 0.25); alfinete(t + 0.04, 1800, 0.18); },
+  passo: t => marimba(N.la, t, 0.45),
+  virar: t => { alfinete(t, 1200, 0.3); marimba(N.re, t + 0.03, 0.35); },
+  prensa: t => { marimba(N.re, t, 0.6); alfinete(t + 0.08, 2200, 0.3); },
+  ok: t => { frase(t, ['fas', 'la', 're2'], 0.07); vidro(N.re3, t + 0.2, 0.9, 0.25); },
+  erro: t => { marimba(N.mi, t, 0.55); marimba(N.re, t + 0.11, 0.45); },
+  fim: t => { frase(t, ['re', 'fas', 'la', 'si', 're2', 'fas2', 'la2']); vidro(N.re2, t + 0.62, 1.6, 0.35); vidro(N.la2, t + 0.66, 1.4, 0.2); },
+  conquista: t => { frase(t, ['la', 'si', 're2', 'mi2', 'fas2', 'la2'], 0.08, (f, q) => vidro(f, q, 0.8, 0.35)); },
+  nivel: t => { frase(t, ['re', 'la', 're2', 'fas2', 'la2', 'si2', 're3'], 0.08); [0.6, 0.66].forEach((d, i) => vidro(i ? N.fas2 : N.re2, t + d, 1.6, 0.3)); },
 };
 export function som(tipo) {
   if (!ligado || !SONS[tipo]) return;

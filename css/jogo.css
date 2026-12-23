@@ -346,3 +346,8 @@ input[type='radio']:disabled { opacity: .6; }
   .ficha-cab { margin: 0 -1.2rem .8rem; }
   .pr-num { font-size: 24px; } .pr-rot { font-size: 22px; }
 }
+.diploma-nome { color: #5f5b6c; border-bottom-color: #5f5b6c; }
+.pagina-cert .cartao, .pagina-cert .cert-emitir { color: var(--tinta); background: var(--papel); padding: 1.1rem 1.3rem; margin: 0 0 1.2rem; clip-path: var(--corte); filter: drop-shadow(var(--sombra)); }
+.pagina-cert .cartao .small, .pagina-cert .cert-emitir .small, .pagina-cert .certificado .small { color: var(--suave); }
+@media (max-width: 600px) { .conq:nth-child(n) { translate: none; } }
+@media (max-width: 380px) { .seq-pil { display: none; } .botao-icone { min-width: 38px; padding: 0 .2rem; } .idioma button { min-width: 32px; } .topo-linha { width: calc(100% - .8rem); } }

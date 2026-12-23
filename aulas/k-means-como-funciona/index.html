@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>K-means: como funciona o agrupamento passo a passo · Raccoon.ml</title>
+<meta name="description" content="Atribuir cada ponto ao centro mais perto, mover os centros para a média, repetir. Veja o k-means à mão.">
+<meta name="theme-color" content="#1b2150">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/raccoon-ml/aulas/k-means-como-funciona/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/raccoon-ml/aulas/k-means-como-funciona/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="K-means: como funciona o agrupamento passo a passo · Raccoon.ml">
+<meta property="og:description" content="Atribuir cada ponto ao centro mais perto, mover os centros para a média, repetir. Veja o k-means à mão.">
+<meta property="og:url" content="https://yucavalcante.com/raccoon-ml/aulas/k-means-como-funciona/">
+<meta property="og:image" content="https://yucavalcante.com/raccoon-ml/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mão-pelada de papel recortado na bancada de um laboratório de manguezal à noite, com uma prancha de pontos alfinetados e o nome Raccoon.ml.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"K-means: como funciona o agrupamento passo a passo","description":"Atribuir cada ponto ao centro mais perto, mover os centros para a média, repetir. Veja o k-means à mão.","url":"https://yucavalcante.com/raccoon-ml/aulas/k-means-como-funciona/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Aprendizado não supervisionado"],"image":"https://yucavalcante.com/raccoon-ml/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de machine learning grátis com Python · Raccoon.ml","url":"https://yucavalcante.com/raccoon-ml/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Raccoon.ml","item":"https://yucavalcante.com/raccoon-ml/"},{"@type":"ListItem","position":3,"name":"K-means","item":"https://yucavalcante.com/raccoon-ml/aulas/k-means-como-funciona/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Raccoon<b>.ml</b></span></a>
+  <a class="btn" href="../../#/licao/m09-1">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Raccoon.ml</a> › <a href="../">Aulas</a> › Mundo 09</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 09 · Grupos sem rótulo</p>
+      <h1>K-means: como funciona o agrupamento passo a passo</h1>
+      <p class="lead">Atribuir cada ponto ao centro mais perto, mover os centros para a média, repetir. Veja o k-means à mão.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m09.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Sem alvo nenhum</h3>
+      <p>Até aqui toda ficha tinha um alvo para imitar. Agora não: a estação tem tocas de caranguejo espalhadas no lodo e quer saber se elas formam <strong>colônias</strong>. Ninguém rotulou nada.</p>
+      <p><strong>Clustering</strong> é juntar exemplos parecidos em grupos, sem rótulo. Sem resposta certa, não há acurácia: o grupo é bom se for compacto, separado dos outros e útil para quem conhece o campo.</p>
+      <h3>O k-means em dois passos</h3>
+      <p>Escolha <strong>k</strong> centros iniciais. Passo 1: cada ponto vai para o centro mais perto. Passo 2: cada centro se muda para a média dos seus pontos. Repita até nada mudar.</p>
+      <p>Então sou eu que digo quantos grupos existem? E se eu errar o k?</p>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Aprendizado não supervisionado</dt><dd>Aprender a estrutura dos dados sem alvo. Clustering é o exemplo mais comum.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Um grupo ficou com as tocas (1, 7), (4, 3) e (7, 8). No passo “mover”, qual será a coordenada <strong>norte</strong> (y) do novo centro?</p>
+      <p><strong>Resposta:</strong> 6 m</p>
+      <p class="conclusao">(7 + 3 + 8) / 3 = 6. O centro vai para (4, 6).</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p><strong>Clustering</strong> agrupa sem rótulo. <strong>K-means</strong>: atribui cada ponto ao centro mais perto, move cada centro para a média, repete. Avalia-se pela forma dos grupos e pelo sentido, não por acurácia.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na bancada</h2>
+    <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m09-1">Jogar “Agrupar sem resposta”</a></p>
+  </section>
+  <details lang="en"><summary>In English: Grouping without answers</summary>
+      <p>Until now every record had a target to imitate. Not any more: the station has crab burrows scattered across the mud and wants to know whether they form <strong>colonies</strong>. Nobody labelled anything.</p>
+      <p><strong>Clustering</strong> is putting similar examples into groups, with no labels. With no right answer, there is no accuracy: a group is good if it is compact, apart from the others and useful to people who know the field.</p>
+      <p>Choose <strong>k</strong> starting centres. Step 1: each point goes to the nearest centre. Step 2: each centre moves to the mean of its points. Repeat until nothing changes.</p>
+      <p>So I am the one who says how many groups there are? What if I get k wrong?</p>
+    <p><strong>Clustering</strong> groups without labels. <strong>K-means</strong>: assign each point to the nearest centre, move each centre to the mean, repeat. Judge by group shape and meaning, not by accuracy.</p>
+    <p><a href="../../?lang=en#/licao/m09-1">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../multinomialnb-python/">MultinomialNB e GaussianNB em Python</a></li><li>Depois: <a href="../quantos-clusters-silhueta/">Quantos clusters? Inércia, cotovelo e silhueta</a></li><li><a href="../">Todas as 54 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Raccoon.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/raccoon-ml">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

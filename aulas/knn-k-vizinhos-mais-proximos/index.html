@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>kNN: como escolher o k dos vizinhos mais próximos · Raccoon.ml</title>
+<meta name="description" content="Com k = 1 o treino dá 100%, mas quem decide é a validação. Entenda o kNN e escolha k sem se enganar.">
+<meta name="theme-color" content="#1b2150">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/raccoon-ml/aulas/knn-k-vizinhos-mais-proximos/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/raccoon-ml/aulas/knn-k-vizinhos-mais-proximos/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="kNN: como escolher o k dos vizinhos mais próximos · Raccoon.ml">
+<meta property="og:description" content="Com k = 1 o treino dá 100%, mas quem decide é a validação. Entenda o kNN e escolha k sem se enganar.">
+<meta property="og:url" content="https://yucavalcante.com/raccoon-ml/aulas/knn-k-vizinhos-mais-proximos/">
+<meta property="og:image" content="https://yucavalcante.com/raccoon-ml/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mão-pelada de papel recortado na bancada de um laboratório de manguezal à noite, com uma prancha de pontos alfinetados e o nome Raccoon.ml.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"kNN: como escolher o k dos vizinhos mais próximos","description":"Com k = 1 o treino dá 100%, mas quem decide é a validação. Entenda o kNN e escolha k sem se enganar.","url":"https://yucavalcante.com/raccoon-ml/aulas/knn-k-vizinhos-mais-proximos/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["kNN (k vizinhos mais próximos)"],"image":"https://yucavalcante.com/raccoon-ml/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de machine learning grátis com Python · Raccoon.ml","url":"https://yucavalcante.com/raccoon-ml/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Raccoon.ml","item":"https://yucavalcante.com/raccoon-ml/"},{"@type":"ListItem","position":3,"name":"kNN","item":"https://yucavalcante.com/raccoon-ml/aulas/knn-k-vizinhos-mais-proximos/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Raccoon<b>.ml</b></span></a>
+  <a class="btn" href="../../#/licao/m05-2">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Raccoon.ml</a> › <a href="../">Aulas</a> › Mundo 05</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 05 · A linha entre normal e suspeito</p>
+      <h1>kNN: como escolher o k dos vizinhos mais próximos</h1>
+      <p class="lead">Com k = 1 o treino dá 100%, mas quem decide é a validação. Entenda o kNN e escolha k sem se enganar.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m05.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Diga com quem andas</h3>
+      <p>O <strong>kNN</strong> não aprende fórmula nenhuma: guarda o treino. Para uma leitura nova, procura as <code>k</code> leituras mais parecidas e faz uma votação.</p>
+      <p>Como “parecido” é medido por distância, a escala importa: padronize antes, como no mundo 03.</p>
+      <h3>O tamanho da turma</h3>
+      <p>Com k = 1, cada ponto de treino manda na sua vizinhança, até os rótulos errados: a fronteira fica cheia de ilhas e o modelo decora. Com k enorme, a votação vira “a classe mais comum” e a fronteira some.</p>
+      <p>O k bom fica no meio, e quem mostra onde é a validação.</p>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>kNN (k vizinhos mais próximos)</dt><dd>Classifica cada exemplo pela classe mais comum entre os k exemplos de treino mais próximos.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Por que o kNN com k = 1 sempre acerta 100% no <strong>treino</strong>?</p>
+      <p><strong>Resposta:</strong> Cada ponto de treino é o próprio vizinho mais perto</p>
+      <p class="conclusao">Isso. A distância dele para ele mesmo é zero, então ele vota na própria classe.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>O <strong>kNN</strong> vota entre os k vizinhos mais próximos. k pequeno decora, k grande apaga a fronteira; escolha k na validação e padronize antes.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na bancada</h2>
+    <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m05-2">Jogar “Vizinhos mais próximos”</a></p>
+  </section>
+  <details lang="en"><summary>In English: Nearest neighbours</summary>
+      <p><strong>kNN</strong> learns no formula at all: it stores the training set. For a new reading, it looks for the <code>k</code> most similar readings and holds a vote.</p>
+      <p>Since “similar” is measured by distance, scale matters: standardise first, as in world 03.</p>
+      <p>With k = 1, every training point rules its neighbourhood, even the mislabelled ones: the boundary fills with islands and the model memorises. With a huge k, the vote becomes “the most common class” and the boundary vanishes.</p>
+      <p>The good k sits in the middle, and validation shows where.</p>
+    <p><strong>kNN</strong> votes among the k nearest neighbours. Small k memorises, large k erases the boundary; choose k on validation and standardise first.</p>
+    <p><a href="../../?lang=en#/licao/m05-2">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../regressao-logistica-fronteira-de-decisao/">Regressão logística e fronteira de decisão</a></li><li>Depois: <a href="../logisticregression-kneighbors-python/">LogisticRegression e KNeighborsClassifier em Python</a></li><li><a href="../">Todas as 54 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Raccoon.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/raccoon-ml">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>
