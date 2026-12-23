@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>PCA: o que é um componente principal · Raccoon.ml</title>
+<meta name="description" content="O PCA acha as direções em que os dados mais variam. Veja componentes principais e variância explicada.">
+<meta name="theme-color" content="#1b2150">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/raccoon-ml/aulas/pca-componente-principal/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/raccoon-ml/aulas/pca-componente-principal/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="PCA: o que é um componente principal · Raccoon.ml">
+<meta property="og:description" content="O PCA acha as direções em que os dados mais variam. Veja componentes principais e variância explicada.">
+<meta property="og:url" content="https://yucavalcante.com/raccoon-ml/aulas/pca-componente-principal/">
+<meta property="og:image" content="https://yucavalcante.com/raccoon-ml/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mão-pelada de papel recortado na bancada de um laboratório de manguezal à noite, com uma prancha de pontos alfinetados e o nome Raccoon.ml.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"PCA: o que é um componente principal","description":"O PCA acha as direções em que os dados mais variam. Veja componentes principais e variância explicada.","url":"https://yucavalcante.com/raccoon-ml/aulas/pca-componente-principal/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Componente principal"],"image":"https://yucavalcante.com/raccoon-ml/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de machine learning grátis com Python · Raccoon.ml","url":"https://yucavalcante.com/raccoon-ml/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Raccoon.ml","item":"https://yucavalcante.com/raccoon-ml/"},{"@type":"ListItem","position":3,"name":"PCA","item":"https://yucavalcante.com/raccoon-ml/aulas/pca-componente-principal/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Raccoon<b>.ml</b></span></a>
+  <a class="btn" href="../../#/licao/m10-1">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Raccoon.ml</a> › <a href="../">Aulas</a> › Mundo 10</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 10 · Poucas direções que importam</p>
+      <h1>PCA: o que é um componente principal</h1>
+      <p class="lead">O PCA acha as direções em que os dados mais variam. Veja componentes principais e variância explicada.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m10.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Duas medições que andam juntas</h3>
+      <p>Folha comprida costuma ser folha larga. No gráfico de comprimento por largura, os pontos formam uma nuvem esticada na diagonal. Quase toda a variação está numa direção só: “tamanho da folha”.</p>
+      <p>O <strong>PCA</strong> (análise de componentes principais) acha essas direções. A primeira componente aponta para onde os dados mais se espalham; a segunda, perpendicular a ela, para onde sobra mais espalhamento; e assim por diante.</p>
+      <h3>Variância explicada</h3>
+      <p>Cada componente explica uma fração da variação total. Somadas, todas explicam 100%. Se as duas primeiras já explicam 95%, dá para trocar muitas colunas por duas, perdendo pouco.</p>
+      <p>Então o PCA escolhe as melhores colunas e joga as outras fora?</p>
+      <p>Não: cada componente mistura <strong>todas</strong> as colunas, com pesos. Nenhuma medição é descartada; elas são recombinadas.</p>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Componente principal</dt><dd>Uma direção nova, combinação das medições originais, ao longo da qual os dados variam muito. Elas vêm em ordem: da que mais varia à que menos varia.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>O que é a <strong>primeira componente principal</strong>?</p>
+      <p><strong>Resposta:</strong> A direção, misturando as medições, em que os dados mais se espalham</p>
+      <p class="conclusao">Isso: uma combinação das colunas, escolhida pela variância.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>O <strong>PCA</strong> acha direções novas (misturas das colunas) em ordem de variância. A <strong>variância explicada</strong> diz quanto cada uma guarda; poucas componentes podem guardar quase tudo.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na bancada</h2>
+    <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m10-1">Jogar “Para onde os dados se espalham”</a></p>
+  </section>
+  <details lang="en"><summary>In English: Where the data spreads</summary>
+      <p>A long leaf is usually a wide leaf. On a length-by-width chart, the points form a cloud stretched along the diagonal. Almost all the variation lies in one direction: “leaf size”.</p>
+      <p><strong>PCA</strong> (principal component analysis) finds those directions. The first component points where the data spreads the most; the second, perpendicular to it, where the most spread is left; and so on.</p>
+      <p>Each component explains a share of the total variation. All together, they explain 100%. If the first two already explain 95%, you can swap many columns for two, losing little.</p>
+      <p>So PCA picks the best columns and throws the others away?</p>
+      <p>No: each component mixes <strong>all</strong> the columns, with weights. No measurement is thrown away; they are recombined.</p>
+    <p><strong>PCA</strong> finds new directions (mixes of the columns) in order of variance. <strong>Explained variance</strong> says how much each one keeps; a few components can keep almost everything.</p>
+    <p><a href="../../?lang=en#/licao/m10-1">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../kmeans-agglomerative-python/">KMeans e clustering hierárquico em Python</a></li><li>Depois: <a href="../pca-padronizar-antes/">PCA sem padronizar dá errado: escala e dimensão</a></li><li><a href="../">Todas as 54 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Raccoon.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/raccoon-ml">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

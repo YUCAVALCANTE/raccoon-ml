@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Parâmetro C do SVM e por que escalonar antes · Raccoon.ml</title>
+<meta name="description" content="O C troca margem larga por menos erros no treino. E sem padronizar as colunas, o SVM mede distância torta.">
+<meta name="theme-color" content="#1b2150">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/raccoon-ml/aulas/svm-parametro-c-e-escala/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/raccoon-ml/aulas/svm-parametro-c-e-escala/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Parâmetro C do SVM e por que escalonar antes · Raccoon.ml">
+<meta property="og:description" content="O C troca margem larga por menos erros no treino. E sem padronizar as colunas, o SVM mede distância torta.">
+<meta property="og:url" content="https://yucavalcante.com/raccoon-ml/aulas/svm-parametro-c-e-escala/">
+<meta property="og:image" content="https://yucavalcante.com/raccoon-ml/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mão-pelada de papel recortado na bancada de um laboratório de manguezal à noite, com uma prancha de pontos alfinetados e o nome Raccoon.ml.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Parâmetro C do SVM e por que escalonar antes","description":"O C troca margem larga por menos erros no treino. E sem padronizar as colunas, o SVM mede distância torta.","url":"https://yucavalcante.com/raccoon-ml/aulas/svm-parametro-c-e-escala/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["C (regularização do SVM)"],"image":"https://yucavalcante.com/raccoon-ml/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de machine learning grátis com Python · Raccoon.ml","url":"https://yucavalcante.com/raccoon-ml/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Raccoon.ml","item":"https://yucavalcante.com/raccoon-ml/"},{"@type":"ListItem","position":3,"name":"Parâmetro C do SVM e por que escalonar antes","item":"https://yucavalcante.com/raccoon-ml/aulas/svm-parametro-c-e-escala/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Raccoon<b>.ml</b></span></a>
+  <a class="btn" href="../../#/licao/m07-2">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Raccoon.ml</a> › <a href="../">Aulas</a> › Mundo 07</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 07 · A rua mais larga</p>
+      <h1>Parâmetro C do SVM e por que escalonar antes</h1>
+      <p class="lead">O C troca margem larga por menos erros no treino. E sem padronizar as colunas, o SVM mede distância torta.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m07.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Margem macia</h3>
+      <p>Dados de verdade se misturam: sempre tem uma leitura do rio no meio do mar. O parâmetro <strong>C</strong> decide o preço de cada erro de treino.</p>
+      <p><strong>C pequeno</strong>: erros baratos, rua larga, fronteira calma. <strong>C grande</strong>: erros caros, rua estreita que se contorce para acertar o treino, e pode decorar. Escolha C pela validação.</p>
+      <h3>A régua das unidades</h3>
+      <p>O SVM mede distâncias. Turbidez vai de 0 a 200; pH, de 7 a 8,5. Sem ajuste, a turbidez manda em tudo e o pH, que separa as águas, quase não conta.</p>
+      <p>Padronize: subtraia a média e divida pelo desvio padrão (<code>StandardScaler</code>). E ajuste o escalonador só no treino, dentro de um <strong>pipeline</strong>, para a validação não vazar.</p>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>C (regularização do SVM)</dt><dd>Quanto custa cada ponto de treino do lado errado ou dentro da rua. C maior, menos tolerância, margem mais estreita.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Com C = 1000, o SVM da Nina acerta 100% no treino e 74% na validação. Com C = 1, 89% e 87%. O que está acontecendo?</p>
+      <p><strong>Resposta:</strong> C alto deixou a rua estreita e torta para acertar cada ponto: decorou</p>
+      <p class="conclusao">Isso: erro caro demais faz a fronteira seguir o ruído do treino.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p><strong>C</strong> pequeno: rua larga e tolerante; C grande: rua estreita que pode decorar. O SVM mede distâncias: <strong>padronize</strong> antes, ajustando o escalonador só no treino (pipeline).</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na bancada</h2>
+    <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m07-2">Jogar “C e escala”</a></p>
+  </section>
+  <details lang="en"><summary>In English: C and scale</summary>
+      <p>Real data overlaps: there is always a river reading in the middle of the sea. The <strong>C</strong> parameter sets the price of each training error.</p>
+      <p><strong>Small C</strong>: cheap errors, wide street, calm boundary. <strong>Large C</strong>: expensive errors, a narrow street that twists to get training right, and may memorise. Choose C on validation.</p>
+      <p>An SVM measures distances. Turbidity goes from 0 to 200; pH, from 7 to 8.5. Without adjusting, turbidity rules everything and pH, which actually separates the waters, barely counts.</p>
+      <p>Standardise: subtract the mean and divide by the standard deviation (<code>StandardScaler</code>). And fit the scaler on training data only, inside a <strong>pipeline</strong>, so validation does not leak.</p>
+    <p>Small <strong>C</strong>: wide, tolerant street; large C: narrow street that may memorise. An SVM measures distances: <strong>standardise</strong> first, fitting the scaler on training only (pipeline).</p>
+    <p><a href="../../?lang=en#/licao/m07-2">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../svm-margem/">SVM: a reta com a margem mais larga</a></li><li>Depois: <a href="../svc-kernel-rbf-python/">SVC com kernel RBF em Python: C e gamma</a></li><li><a href="../">Todas as 54 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Raccoon.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/raccoon-ml">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

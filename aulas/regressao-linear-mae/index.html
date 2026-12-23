@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Regressão linear e MAE: a reta que erra menos · Raccoon.ml</title>
+<meta name="description" content="Inclinação, intercepto e erro absoluto médio: ajuste uma reta aos pontos e entenda o que o MAE mede.">
+<meta name="theme-color" content="#1b2150">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/raccoon-ml/aulas/regressao-linear-mae/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/raccoon-ml/aulas/regressao-linear-mae/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Regressão linear e MAE: a reta que erra menos · Raccoon.ml">
+<meta property="og:description" content="Inclinação, intercepto e erro absoluto médio: ajuste uma reta aos pontos e entenda o que o MAE mede.">
+<meta property="og:url" content="https://yucavalcante.com/raccoon-ml/aulas/regressao-linear-mae/">
+<meta property="og:image" content="https://yucavalcante.com/raccoon-ml/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mão-pelada de papel recortado na bancada de um laboratório de manguezal à noite, com uma prancha de pontos alfinetados e o nome Raccoon.ml.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Regressão linear e MAE: a reta que erra menos","description":"Inclinação, intercepto e erro absoluto médio: ajuste uma reta aos pontos e entenda o que o MAE mede.","url":"https://yucavalcante.com/raccoon-ml/aulas/regressao-linear-mae/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["MAE (erro absoluto médio)"],"image":"https://yucavalcante.com/raccoon-ml/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de machine learning grátis com Python · Raccoon.ml","url":"https://yucavalcante.com/raccoon-ml/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Raccoon.ml","item":"https://yucavalcante.com/raccoon-ml/"},{"@type":"ListItem","position":3,"name":"Regressão linear e MAE","item":"https://yucavalcante.com/raccoon-ml/aulas/regressao-linear-mae/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Raccoon<b>.ml</b></span></a>
+  <a class="btn" href="../../#/licao/m04-1">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Raccoon.ml</a> › <a href="../">Aulas</a> › Mundo 04</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 04 · A conta de energia</p>
+      <h1>Regressão linear e MAE: a reta que erra menos</h1>
+      <p class="lead">Inclinação, intercepto e erro absoluto médio: ajuste uma reta aos pontos e entenda o que o MAE mede.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m04.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Uma reta que prevê</h3>
+      <p>Quanto mais quente o dia, mais a estação gasta. A <strong>regressão linear</strong> procura a reta y = a·x + b que passa mais perto dos pontos: <code>a</code> é a inclinação (quantos kWh a mais por grau) e <code>b</code> é o intercepto.</p>
+      <p>“Mais perto” precisa de uma régua. A mais simples é o <strong>MAE</strong>: a média dos erros, sem o sinal.</p>
+      <h3>O erro ao quadrado</h3>
+      <p>E se eu elevar cada erro ao quadrado antes da média? Aí um erro de 10 vale 100, e um de 1 vale 1!</p>
+      <p>Esse é o <strong>MSE</strong>. Ele castiga os erros grandes muito mais que os pequenos, e é o que a regressão linear minimiza por dentro.</p>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>MAE (erro absoluto médio)</dt><dd>A média de |real − previsto|. Fica na mesma unidade do alvo: aqui, kWh.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Numa semana, os erros da previsão (real − previsto) foram 2, −4, 3 e −1 kWh. Qual é o <strong>MAE</strong>?</p>
+      <p><strong>Resposta:</strong> 2,5 kWh</p>
+      <p class="conclusao">(2 + 4 + 3 + 1) / 4 = 2,5 kWh: em média, a previsão erra 2,5 kWh para um lado ou para o outro.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>A regressão linear acha a reta y = a·x + b. <strong>MAE</strong> é o erro médio sem sinal; <strong>MSE</strong> eleva ao quadrado e castiga os erros grandes.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na bancada</h2>
+    <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m04-1">Jogar “A reta e o erro”</a></p>
+  </section>
+  <details lang="en"><summary>In English: The line and the error</summary>
+      <p>The hotter the day, the more the station uses. <strong>Linear regression</strong> looks for the line y = a·x + b that passes closest to the points: <code>a</code> is the slope (how many more kWh per degree) and <code>b</code> is the intercept.</p>
+      <p>“Closest” needs a ruler. The simplest is <strong>MAE</strong>: the average of the errors, ignoring their sign.</p>
+      <p>What if I square each error before averaging? Then an error of 10 is worth 100, and an error of 1 is worth 1!</p>
+      <p>That is <strong>MSE</strong>. It punishes big errors far more than small ones, and it is what linear regression minimises under the hood.</p>
+    <p>Linear regression finds the line y = a·x + b. <strong>MAE</strong> is the average unsigned error; <strong>MSE</strong> squares it and punishes big errors.</p>
+    <p><a href="../../?lang=en#/licao/m04-1">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../columntransformer-scikit-learn/">ColumnTransformer no scikit-learn: preparar colunas em Python</a></li><li>Depois: <a href="../overfitting-e-regularizacao/">Overfitting e regularização: quando o modelo decora</a></li><li><a href="../">Todas as 54 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Raccoon.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/raccoon-ml">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>max_depth e random forest: árvores fundas demais · Raccoon.ml</title>
+<meta name="description" content="Árvores fundas decoram o treino. Limite a profundidade e junte muitas árvores com bagging numa random forest.">
+<meta name="theme-color" content="#1b2150">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/raccoon-ml/aulas/max-depth-e-random-forest/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/raccoon-ml/aulas/max-depth-e-random-forest/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="max_depth e random forest: árvores fundas demais · Raccoon.ml">
+<meta property="og:description" content="Árvores fundas decoram o treino. Limite a profundidade e junte muitas árvores com bagging numa random forest.">
+<meta property="og:url" content="https://yucavalcante.com/raccoon-ml/aulas/max-depth-e-random-forest/">
+<meta property="og:image" content="https://yucavalcante.com/raccoon-ml/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mão-pelada de papel recortado na bancada de um laboratório de manguezal à noite, com uma prancha de pontos alfinetados e o nome Raccoon.ml.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"max_depth e random forest: árvores fundas demais","description":"Árvores fundas decoram o treino. Limite a profundidade e junte muitas árvores com bagging numa random forest.","url":"https://yucavalcante.com/raccoon-ml/aulas/max-depth-e-random-forest/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Profundidade máxima (max_depth)","Bagging"],"image":"https://yucavalcante.com/raccoon-ml/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de machine learning grátis com Python · Raccoon.ml","url":"https://yucavalcante.com/raccoon-ml/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Raccoon.ml","item":"https://yucavalcante.com/raccoon-ml/"},{"@type":"ListItem","position":3,"name":"max_depth e random forest","item":"https://yucavalcante.com/raccoon-ml/aulas/max-depth-e-random-forest/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Raccoon<b>.ml</b></span></a>
+  <a class="btn" href="../../#/licao/m06-2">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Raccoon.ml</a> › <a href="../">Aulas</a> › Mundo 06</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 06 · A árvore das perguntas</p>
+      <h1>max_depth e random forest: árvores fundas demais</h1>
+      <p class="lead">Árvores fundas decoram o treino. Limite a profundidade e junte muitas árvores com bagging numa random forest.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m06.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>A árvore que decora</h3>
+      <p>Sem limite, a árvore continua cortando até cada folha ficar pura. No treino ela acerta 100%: decorou até o ruído, aquela folha de 11 cm que era exceção.</p>
+      <p>Fiz uma árvore sem limite: 100% no treino e 71% na validação. Com <code>max_depth=3</code>, 88% no treino e 85% na validação. A menor ganhou!</p>
+      <h3>Muitas árvores, um voto</h3>
+      <p>Uma árvore funda muda muito se você trocar alguns exemplos. Ideia do <strong>bagging</strong>: treine várias árvores, cada uma num sorteio com reposição dos exemplos, e faça elas votarem.</p>
+      <p>A <strong>floresta aleatória</strong> (random forest) vai além: em cada corte, cada árvore só pode olhar um sorteio dos atributos. As árvores erram de jeitos diferentes, e no voto os erros se cancelam. O <strong>boosting</strong> é outro jeito de juntar árvores: cada nova árvore corrige os erros das anteriores.</p>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Profundidade máxima (max_depth)</dt><dd>Quantas perguntas seguidas a árvore pode fazer. Menos perguntas, árvore mais simples. Também existe min_samples_leaf: o mínimo de exemplos numa folha.</dd></div><div><dt>Bagging</dt><dd>Bootstrap aggregating: treinar vários modelos em sorteios com reposição dos dados e juntar as respostas por voto ou média.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>A Nina testou várias profundidades. Validação: 1 → 68%, 2 → 81%, 3 → 86%, 4 → 87%, 6 → 84%, 12 → 77%. Treino: chega a 100% em 12. Qual <strong>max_depth</strong> você escolhe?</p>
+      <p><strong>Resposta:</strong> 4</p>
+      <p class="conclusao">Profundidade 4: 87% na validação. Depois dela a árvore começa a decorar e a validação cai. (A 3 dá quase o mesmo e é mais simples: também seria uma boa defesa.)</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>Árvore sem limite decora o treino: controle com <code>max_depth</code> e escolha pela validação. <strong>Floresta</strong>: muitas árvores diferentes (bagging + sorteio de atributos) votando.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na bancada</h2>
+    <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m06-2">Jogar “Fundo demais”</a></p>
+  </section>
+  <details lang="en"><summary>In English: Too deep</summary>
+      <p>With no limit, the tree keeps splitting until every leaf is pure. On training data it scores 100%: it memorised even the noise, like that 11 cm leaf that was an exception.</p>
+      <p>I made a tree with no limit: 100% on training and 71% on validation. With <code>max_depth=3</code>, 88% on training and 85% on validation. The smaller one won!</p>
+      <p>A deep tree changes a lot if you swap a few examples. The idea of <strong>bagging</strong>: train many trees, each on a sample drawn with replacement, and let them vote.</p>
+      <p>A <strong>random forest</strong> goes further: at each split, each tree may only look at a random subset of the features. The trees make different mistakes, and in the vote the mistakes cancel out. <strong>Boosting</strong> is another way to combine trees: each new tree fixes the errors of the previous ones.</p>
+    <p>A tree with no limit memorises training data: control it with <code>max_depth</code> and choose by validation. <strong>Forest</strong>: many different trees (bagging + feature sampling) voting.</p>
+    <p><a href="../../?lang=en#/licao/m06-2">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../arvore-de-decisao-gini/">Árvore de decisão: como funciona o corte e o índice Gini</a></li><li>Depois: <a href="../decisiontree-randomforest-python/">DecisionTreeClassifier e RandomForest em Python</a></li><li><a href="../">Todas as 54 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Raccoon.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/raccoon-ml">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

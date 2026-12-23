@@ -1,0 +1,1131 @@
+[
+ {
+  "id": "m08-1",
+  "mundo": "08",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Contar para decidir",
+   "en": "Count to decide"
+  },
+  "minutos": 4,
+  "quem": "raccoon",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "A regra de Bayes com contagens",
+     "en": "Bayes' rule with counts"
+    },
+    "texto": [
+     {
+      "pt": "A equipe de campo escreve relatórios curtos: “água verde, espuma”. Alguns viram alerta de **floração de algas**. Pergunta: se um relatório fala em espuma, qual a chance de ser floração?",
+      "en": "The field team writes short reports: “green water, foam”. Some become **algae bloom** alerts. Question: if a report mentions foam, what is the chance it is a bloom?"
+     },
+     {
+      "pt": "Sem fórmula: conte. Entre os relatórios **com espuma**, quantos eram floração? P(floração | espuma) = floração com espuma ÷ total com espuma.",
+      "en": "No formula needed: count. Among the reports **with foam**, how many were blooms? P(bloom | foam) = blooms with foam ÷ all reports with foam."
+     }
+    ],
+    "tabela": {
+     "colunas": [
+      {
+       "pt": "relatórios",
+       "en": "reports"
+      },
+      {
+       "pt": "com espuma",
+       "en": "with foam"
+      },
+      {
+       "pt": "sem espuma",
+       "en": "without foam"
+      },
+      {
+       "pt": "total",
+       "en": "total"
+      }
+     ],
+     "linhas": [
+      [
+       {
+        "pt": "floração",
+        "en": "bloom"
+       },
+       30,
+       10,
+       40
+      ],
+      [
+       {
+        "pt": "normal",
+        "en": "normal"
+       },
+       20,
+       140,
+       160
+      ],
+      [
+       {
+        "pt": "total",
+        "en": "total"
+       },
+       50,
+       150,
+       200
+      ]
+     ],
+     "legenda": {
+      "pt": "200 relatórios de campo (inventados)",
+      "en": "200 field reports (made up)"
+     }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "O prior pesa",
+     "en": "The prior matters"
+    },
+    "texto": [
+     {
+      "pt": "75% das florações têm espuma! Então todo relatório com espuma tem 75% de chance de ser floração, certo?",
+      "en": "75% of blooms have foam! So every report with foam has a 75% chance of being a bloom, right?"
+     },
+     {
+      "pt": "Não. Floração é rara: só 40 de 200. Essa chance de base, antes de ler o relatório, é o **prior**. Como os normais são muitos, até os poucos normais com espuma pesam na conta.",
+      "en": "No. Blooms are rare: only 40 out of 200. That base chance, before reading the report, is the **prior**. Since normal reports are many, even the few normal ones with foam weigh in."
+     }
+    ],
+    "quem": "nina",
+    "termo": {
+     "termo": {
+      "pt": "Prior (probabilidade a priori)",
+      "en": "Prior (prior probability)"
+     },
+     "def": {
+      "pt": "A chance de cada classe antes de olhar os atributos do exemplo. Aqui, 40/200 = 20% de floração.",
+      "en": "Each class's chance before looking at the example's features. Here, 40/200 = 20% bloom."
+     }
+    }
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "Pela tabela: entre os relatórios **com espuma**, qual a porcentagem de floração?",
+     "en": "From the table: among the reports **with foam**, what percentage are blooms?"
+    },
+    "valor": 60,
+    "tol": 0.5,
+    "erros": [
+     {
+      "valor": 75,
+      "fb": {
+       "pt": "Essa é a chance de ter espuma **dado** que é floração (30/40). A pergunta é o contrário.",
+       "en": "That is the chance of foam **given** a bloom (30/40). The question is the reverse."
+      }
+     },
+     {
+      "valor": 15,
+      "fb": {
+       "pt": "Você dividiu pelo total de 200. Conte só os relatórios com espuma.",
+       "en": "You divided by all 200. Count only the reports with foam."
+      }
+     },
+     {
+      "valor": 0.6,
+      "fb": {
+       "pt": "Certo como fração. Escreva em porcentagem: 60.",
+       "en": "Right as a fraction. Write it as a percentage: 60."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Olhe só a coluna “com espuma”. Quantos são, e quantos desses são floração?",
+      "en": "Look only at the “with foam” column. How many are there, and how many of them are blooms?"
+     },
+     {
+      "pt": "P(floração | espuma) = florações com espuma ÷ todos os relatórios com espuma.",
+      "en": "P(bloom | foam) = blooms with foam ÷ all reports with foam."
+     },
+     {
+      "pt": "Se 12 de 20 alunos de óculos usam lente de contato à noite, a chance entre os de óculos é 12/20 = 60%.",
+      "en": "If 12 of 20 students who wear glasses use contacts at night, the chance among the glasses-wearers is 12/20 = 60%."
+     }
+    ],
+    "explicacao": {
+     "pt": "30 de 50: 60%. Menos que os 75% da Nina, porque os normais com espuma (20) também entram no denominador.",
+     "en": "30 out of 50: 60%. Less than Nina's 75%, because normal reports with foam (20) also go into the denominator."
+    },
+    "unidade": {
+     "pt": "%",
+     "en": "%"
+    },
+    "id": "m08-1.1"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Por que o raciocínio da Nina (“75% das florações têm espuma, então espuma dá 75% de floração”) está errado?",
+     "en": "Why is Nina's reasoning (“75% of blooms have foam, so foam means a 75% bloom chance”) wrong?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Ela devia ter somado as chances de espuma nas duas classes em vez de dividir uma pela outra",
+       "en": "She should have added the foam chances of both classes instead of dividing one by the other"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Somar chances de classes diferentes não dá a resposta. A conta é florações com espuma sobre todos com espuma.",
+       "en": "Adding chances from different classes does not give the answer. It is blooms with foam over all with foam."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Nada errado: com 200 relatórios a diferença entre as duas chances desaparece sozinha",
+       "en": "Nothing wrong: with 200 reports the gap between the two chances disappears on its own"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Mais dados não igualam as duas chances. Elas medem coisas diferentes.",
+       "en": "More data does not make the two chances equal. They measure different things."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O erro é usar contagens em vez de médias",
+       "en": "The mistake is using counts instead of means"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Contar é exatamente o jeito certo aqui. O problema foi qual contagem dividir por qual.",
+       "en": "Counting is exactly right here. The problem was which count to divide by which."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Ela trocou P(espuma | floração) por P(floração | espuma) e esqueceu o prior",
+       "en": "She swapped P(foam | bloom) for P(bloom | foam) and forgot the prior"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: as duas chances são diferentes, e a raridade da floração muda a conta.",
+       "en": "Yes: the two chances are different, and how rare blooms are changes the result."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "“Espuma entre florações” e “floração entre os com espuma” são o mesmo grupo?",
+      "en": "Are “foam among blooms” and “blooms among those with foam” the same group?"
+     },
+     {
+      "pt": "A regra de Bayes liga as duas: P(floração | espuma) depende de P(espuma | floração) **e** do prior de floração.",
+      "en": "Bayes' rule links them: P(bloom | foam) depends on P(foam | bloom) **and** on the bloom prior."
+     },
+     {
+      "pt": "Quase todo jogador de basquete é alto, mas a maioria das pessoas altas não joga basquete.",
+      "en": "Almost every basketball player is tall, but most tall people do not play basketball."
+     }
+    ],
+    "explicacao": {
+     "pt": "P(A | B) não é P(B | A). Para passar de uma à outra, entra o prior.",
+     "en": "P(A | B) is not P(B | A). To go from one to the other, the prior comes in."
+    },
+    "id": "m08-1.2"
+   },
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "Coloque em ordem os passos do Naive Bayes para classificar um relatório novo.",
+     "en": "Put the steps of Naive Bayes in order to classify a new report."
+    },
+    "bancada": {
+     "tipo": "ordenar",
+     "cartoes": [
+      {
+       "texto": {
+        "pt": "Contar quantos relatórios de treino há de cada classe (o prior)",
+        "en": "Count how many training reports there are of each class (the prior)"
+       },
+       "fb": {
+        "pt": "Primeiro a chance de base de cada classe.",
+        "en": "First, each class's base chance."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Em cada classe, contar com que frequência cada palavra aparece",
+        "en": "Within each class, count how often each word appears"
+       },
+       "fb": {
+        "pt": "As contagens por classe viram P(palavra | classe).",
+        "en": "Per-class counts become P(word | class)."
+       }
+      },
+      {
+       "texto": {
+        "pt": "No relatório novo, multiplicar o prior pelas chances das palavras dele, classe por classe",
+        "en": "For the new report, multiply the prior by the chances of its words, class by class"
+       },
+       "fb": {
+        "pt": "A multiplicação é onde entra a suposição ingênua.",
+        "en": "The multiplication is where the naive assumption comes in."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Comparar as pontuações das classes",
+        "en": "Compare the class scores"
+       },
+       "fb": {
+        "pt": "As pontuações só fazem sentido lado a lado.",
+        "en": "The scores only make sense side by side."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Responder a classe de maior pontuação",
+        "en": "Answer the class with the highest score"
+       },
+       "fb": {
+        "pt": "A maior pontuação é a previsão.",
+        "en": "The highest score is the prediction."
+       }
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "O que dá para fazer antes de ver o relatório novo?",
+      "en": "What can you do before seeing the new report?"
+     },
+     {
+      "pt": "Treino: contar classes e palavras. Previsão: multiplicar, comparar, escolher.",
+      "en": "Training: count classes and words. Prediction: multiply, compare, choose."
+     },
+     {
+      "pt": "Para escolher um restaurante pelas avaliações: veja quantos de cada tipo existem, quantas notas boas cada um tem, combine e fique com o melhor.",
+      "en": "To pick a restaurant from reviews: see how many of each kind there are, how many good reviews each has, combine them and keep the best."
+     }
+    ],
+    "explicacao": {
+     "pt": "Treinar um Naive Bayes é só contar. Prever é multiplicar as contagens e ficar com a maior.",
+     "en": "Training a Naive Bayes is just counting. Predicting is multiplying the counts and keeping the largest."
+    },
+    "previsao": {
+     "pergunta": {
+      "pt": "Antes de ordenar: treinar um Naive Bayes é demorado?",
+      "en": "Before ordering: is training a Naive Bayes slow?"
+     },
+     "opcoes": [
+      {
+       "pt": "Não: é basicamente contar",
+       "en": "No: it is basically counting"
+      },
+      {
+       "pt": "Sim: ele ajusta pesos em várias rodadas",
+       "en": "Yes: it adjusts weights over many rounds"
+      },
+      {
+       "pt": "Depende só do número de classes",
+       "en": "It depends only on the number of classes"
+      }
+     ],
+     "certa": 0,
+     "explica": {
+      "pt": "O treino é uma passada nos dados contando classes e palavras. Por isso o Naive Bayes é tão rápido.",
+      "en": "Training is one pass over the data counting classes and words. That is why Naive Bayes is so fast."
+     }
+    },
+    "id": "m08-1.3"
+   }
+  ],
+  "diario": {
+   "pt": "P(classe | palavra) = contagem da palavra na classe ÷ contagem total da palavra. Não confunda com P(palavra | classe). O **prior** (chance de base) sempre entra.",
+   "en": "P(class | word) = count of the word in the class ÷ total count of the word. Do not confuse it with P(word | class). The **prior** (base chance) always comes in."
+  }
+ },
+ {
+  "id": "m08-2",
+  "mundo": "08",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Ingênuo de propósito",
+   "en": "Naive on purpose"
+  },
+  "minutos": 5,
+  "quem": "raccoon",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "A suposição ingênua",
+     "en": "The naive assumption"
+    },
+    "texto": [
+     {
+      "pt": "Para juntar várias palavras, o Naive Bayes **multiplica** as chances de cada uma, como se fossem independentes dentro da classe. Por isso “ingênuo”.",
+      "en": "To combine several words, Naive Bayes **multiplies** the chance of each one, as if they were independent within the class. Hence “naive”."
+     },
+     {
+      "pt": "Pontuação de floração = prior × P(espuma | floração) × P(verde | floração) × … A classe de maior pontuação vence.",
+      "en": "Bloom score = prior × P(foam | bloom) × P(green | bloom) × … The class with the highest score wins."
+     }
+    ],
+    "termo": {
+     "termo": {
+      "pt": "Independência condicional",
+      "en": "Conditional independence"
+     },
+     "def": {
+      "pt": "Dentro de cada classe, saber um atributo não muda a chance do outro. É o que o Naive Bayes supõe, quase sempre de forma exagerada.",
+      "en": "Within each class, knowing one feature does not change the chance of another. It is what Naive Bayes assumes, almost always too strongly."
+     }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "Quando quebra, e quando não importa",
+     "en": "When it breaks, and when it does not matter"
+    },
+    "texto": [
+     {
+      "pt": "“Maré” e “vermelha” quase sempre chegam juntas. O modelo conta a mesma pista duas vezes e fica **confiante demais**: probabilidades perto de 0 ou de 1.",
+      "en": "“Tide” and “red” almost always come together. The model counts the same clue twice and becomes **overconfident**: probabilities close to 0 or 1."
+     },
+     {
+      "pt": "Mesmo assim, a classe de maior pontuação costuma continuar certa. Use o Naive Bayes para classificar e desconfie das probabilidades. E palavra nunca vista numa classe daria chance zero: a **suavização** (`alpha`) soma 1 em toda contagem.",
+      "en": "Even so, the highest-scoring class is often still right. Use Naive Bayes to classify and distrust its probabilities. And a word never seen in a class would give zero chance: **smoothing** (`alpha`) adds 1 to every count."
+     }
+    ],
+    "quem": "tavares"
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "Prior de floração 0,2; P(espuma | floração) = 0,6; P(verde | floração) = 0,5. Qual é a pontuação ingênua de floração para “espuma, verde” (sem normalizar)?",
+     "en": "Bloom prior 0.2; P(foam | bloom) = 0.6; P(green | bloom) = 0.5. What is the naive bloom score for “foam, green” (unnormalised)?"
+    },
+    "valor": 0.06,
+    "tol": 0.0005,
+    "erros": [
+     {
+      "valor": 0.3,
+      "fb": {
+       "pt": "Faltou o prior: multiplique também por 0,2.",
+       "en": "The prior is missing: also multiply by 0.2."
+      }
+     },
+     {
+      "valor": 1.3,
+      "fb": {
+       "pt": "Você somou. O Naive Bayes multiplica.",
+       "en": "You added. Naive Bayes multiplies."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "O Naive Bayes soma ou multiplica as pistas?",
+      "en": "Does Naive Bayes add or multiply the clues?"
+     },
+     {
+      "pt": "Pontuação = prior × P(palavra 1 | classe) × P(palavra 2 | classe).",
+      "en": "Score = prior × P(word 1 | class) × P(word 2 | class)."
+     },
+     {
+      "pt": "Prior 0,5, chances 0,4 e 0,5: 0,5 × 0,4 × 0,5 = 0,1.",
+      "en": "Prior 0.5, chances 0.4 and 0.5: 0.5 × 0.4 × 0.5 = 0.1."
+     }
+    ],
+    "explicacao": {
+     "pt": "0,2 × 0,6 × 0,5 = 0,06. Faz a mesma conta para “normal” e compara: a maior vence.",
+     "en": "0.2 × 0.6 × 0.5 = 0.06. Do the same for “normal” and compare: the larger wins."
+    },
+    "id": "m08-2.1"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Em qual par de atributos a suposição de independência, dentro da classe, quebra mais feio?",
+     "en": "For which pair of features does the within-class independence assumption break the worst?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "A palavra “garças” e a palavra “espuma” num relatório escrito pela equipe de campo",
+       "en": "The word “herons” and the word “foam” in a report written by the field team"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Não há motivo forte para uma puxar a outra. Esse par está mais perto da suposição.",
+       "en": "There is no strong reason for one to pull in the other. This pair is closer to the assumption."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O dia da semana e a altura da maré",
+       "en": "The weekday and the tide height"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Dia da semana não muda a maré: essas duas quase não dependem uma da outra.",
+       "en": "The weekday does not change the tide: these two barely depend on each other."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Temperatura da água e temperatura do ar, medidas na mesma hora",
+       "en": "Water temperature and air temperature, measured at the same time"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: uma acompanha a outra. Somar as duas é contar a mesma pista duas vezes.",
+       "en": "Yes: one tracks the other. Using both counts the same clue twice."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O número da ficha e a cor da tampa do frasco usado para guardar a amostra de água",
+       "en": "The record number and the colour of the cap of the jar used to store the water sample"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "São quase aleatórios um em relação ao outro. Inúteis, talvez, mas não dependentes.",
+       "en": "They are nearly random with respect to each other. Useless, perhaps, but not dependent."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Em qual par saber um valor já quase diz o outro?",
+      "en": "In which pair does knowing one value almost give away the other?"
+     },
+     {
+      "pt": "A suposição quebra quando os atributos andam juntos dentro da mesma classe.",
+      "en": "The assumption breaks when features move together within the same class."
+     },
+     {
+      "pt": "Altura e tamanho do sapato andam juntos: um modelo ingênuo que use os dois conta “pessoa grande” duas vezes.",
+      "en": "Height and shoe size move together: a naive model using both counts “big person” twice."
+     }
+    ],
+    "explicacao": {
+     "pt": "Atributos que repetem a mesma informação deixam o Naive Bayes confiante demais.",
+     "en": "Features that repeat the same information make Naive Bayes overconfident."
+    },
+    "id": "m08-2.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "A palavra “roxa” nunca apareceu nos relatórios normais de treino. Sem suavização, o que acontece com um relatório normal novo que diz “roxa”?",
+     "en": "The word “purple” never appeared in normal training reports. Without smoothing, what happens to a new normal report that says “purple”?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "A pontuação de normal vira zero, não importa o resto do relatório",
+       "en": "The normal score becomes zero, whatever the rest of the report says"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: P(roxa | normal) = 0 zera o produto inteiro. O `alpha` evita isso.",
+       "en": "Yes: P(purple | normal) = 0 wipes out the whole product. `alpha` prevents it."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O modelo ignora a palavra “roxa”",
+       "en": "The model ignores the word “purple”"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Ignorar é o que acontece com palavra fora do vocabulário. “Roxa” está no vocabulário, e em normal a chance dela é zero, que zera o produto.",
+       "en": "Ignoring is what happens to words outside the vocabulary. “Purple” is in the vocabulary, and its chance in normal reports is zero, which wipes out the product."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O modelo dá metade da chance para cada classe, porque a palavra não decide nada sozinha",
+       "en": "The model gives each class half the chance, because the word decides nothing by itself"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Não há esse empate automático. O zero derruba só a classe normal.",
+       "en": "There is no such automatic tie. The zero knocks out only the normal class."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O relatório vira normal com certeza, porque a palavra desconhecida reforça a classe maior",
+       "en": "The report becomes normal for sure, because the unknown word reinforces the larger class"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "É o contrário: a palavra nunca vista em normal derruba a chance de normal.",
+       "en": "It is the opposite: a word never seen in normal reports kills the normal chance."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Quanto vale P(roxa | normal) se a contagem é zero? E o produto?",
+      "en": "What is P(purple | normal) if the count is zero? And the product?"
+     },
+     {
+      "pt": "Suavização de Laplace: soma `alpha` (em geral 1) a todas as contagens, para nenhuma chance ser zero.",
+      "en": "Laplace smoothing: add `alpha` (usually 1) to all counts, so no chance is zero."
+     },
+     {
+      "pt": "Uma média feita multiplicando notas: um zero numa matéria zera tudo, mesmo com 10 nas outras.",
+      "en": "An average made by multiplying grades: one zero in a subject wipes out everything, even with 10 in the others."
+     }
+    ],
+    "explicacao": {
+     "pt": "Contagem zero zera o produto. O `alpha` do Naive Bayes do scikit-learn já vem 1 por isso.",
+     "en": "A zero count wipes out the product. scikit-learn's Naive Bayes `alpha` defaults to 1 for that reason."
+    },
+    "id": "m08-2.3"
+   }
+  ],
+  "diario": {
+   "pt": "O Naive Bayes **multiplica** as chances supondo independência dentro da classe. Atributos que andam juntos deixam as probabilidades exageradas. Contagem zero zera tudo: use **suavização** (`alpha`).",
+   "en": "Naive Bayes **multiplies** the chances, assuming independence within the class. Features that move together exaggerate the probabilities. A zero count wipes everything out: use **smoothing** (`alpha`)."
+  }
+ },
+ {
+  "id": "m08-3",
+  "mundo": "08",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Bayes em Python",
+   "en": "Bayes in Python"
+  },
+  "minutos": 7,
+  "quem": "raccoon",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Texto vira contagem",
+     "en": "Text becomes counts"
+    },
+    "texto": [
+     {
+      "pt": "O `CountVectorizer` aprende o **vocabulário** do treino e transforma cada relatório numa linha de contagens: uma coluna por palavra. O `MultinomialNB` faz as contas da regra de Bayes nessas contagens.",
+      "en": "`CountVectorizer` learns the training **vocabulary** and turns each report into a row of counts: one column per word. `MultinomialNB` runs Bayes' rule on those counts."
+     },
+     {
+      "pt": "Vocabulário se aprende só no treino (`fit_transform`); os relatórios novos só passam por `transform`.",
+      "en": "The vocabulary is learned on training only (`fit_transform`); new reports only go through `transform`."
+     }
+    ],
+    "trecho": {
+     "pt": "from sklearn.feature_extraction.text import CountVectorizer\nfrom sklearn.naive_bayes import MultinomialNB\n\nvetor = CountVectorizer()\nx_treino = vetor.fit_transform(relatorios)\nmodelo = MultinomialNB().fit(x_treino, rotulos)",
+     "en": "from sklearn.feature_extraction.text import CountVectorizer\nfrom sklearn.naive_bayes import MultinomialNB\n\nvectorizer = CountVectorizer()\nX_train = vectorizer.fit_transform(reports)\nmodel = MultinomialNB().fit(X_train, labels)"
+    }
+   },
+   {
+    "titulo": {
+     "pt": "Dois sabores",
+     "en": "Two flavours"
+    },
+    "texto": [
+     {
+      "pt": "Para palavras, `MultinomialNB`. Para medições contínuas, como largura e comprimento, `GaussianNB`: ele supõe que, em cada classe, cada medição segue uma curva normal com média e desvio próprios.",
+      "en": "For words, `MultinomialNB`. For continuous measurements, like width and length, `GaussianNB`: it assumes that, in each class, each measurement follows a normal curve with its own mean and deviation."
+     },
+     {
+      "pt": "Nos dois, o treino é contar ou tirar médias. Rapidíssimo, ótimo como primeiro modelo depois da baseline.",
+      "en": "In both, training is counting or taking means. Very fast, great as a first model after the baseline."
+     }
+    ],
+    "quem": "tavares"
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Classifique três relatórios novos com Naive Bayes. Complete o modelo e o método que dá a resposta.",
+     "en": "Classify three new reports with Naive Bayes. Fill in the model and the method that gives the answer."
+    },
+    "base": {
+     "pt": "from sklearn.feature_extraction.text import CountVectorizer\nfrom sklearn.naive_bayes import MultinomialNB\n\n# relatórios de campo (inventados); 1 = floração, 0 = normal\nrelatorios = [\n    \"água verde, espuma, cheiro forte\",\n    \"peixes mortos, água verde\",\n    \"maré vermelha, espuma, calor\",\n    \"água turva, cheiro forte, peixes mortos\",\n    \"maré vermelha, peixes mortos\",\n    \"espuma, água verde, calor\",\n    \"água clara, garças, vento\",\n    \"maré alta, caranguejos ativos\",\n    \"chuva fraca, água clara\",\n    \"garças, caranguejos ativos, maré baixa\",\n    \"vento forte, maré alta\",\n    \"céu aberto, água clara, garças\",\n]\nrotulos = [1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0]\nrelatorios_novos = [\n    \"espuma, peixes mortos, maré alta\",\n    \"garças, água clara\",\n    \"água verde, jacaré\",\n]\n\nvetor = CountVectorizer()\nx_treino = vetor.fit_transform(relatorios)\nx_novos = vetor.transform(relatorios_novos)\n\nmodelo = ___()\nmodelo.fit(x_treino, rotulos)\nprevisoes = modelo.___(x_novos)\nprint(\"previsões:\", previsoes.tolist())\nprint(\"vocabulário:\", len(vetor.vocabulary_), \"palavras\")",
+     "en": "from sklearn.feature_extraction.text import CountVectorizer\nfrom sklearn.naive_bayes import MultinomialNB\n\n# field reports (made up); 1 = bloom, 0 = normal\nreports = [\n    \"green water, foam, strong smell\",\n    \"dead fish, green water\",\n    \"red tide, foam, heat\",\n    \"murky water, strong smell, dead fish\",\n    \"red tide, dead fish\",\n    \"foam, green water, heat\",\n    \"clear water, herons, wind\",\n    \"high tide, active crabs\",\n    \"light rain, clear water\",\n    \"herons, active crabs, low tide\",\n    \"strong wind, high tide\",\n    \"open sky, clear water, herons\",\n]\nlabels = [1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0]\nreports_new = [\n    \"foam, dead fish, high tide\",\n    \"herons, clear water\",\n    \"green water, alligator\",\n]\n\nvectorizer = CountVectorizer()\nX_train = vectorizer.fit_transform(reports)\nX_new = vectorizer.transform(reports_new)\n\nmodel = ___()\nmodel.fit(X_train, labels)\npredictions = model.___(X_new)\nprint(\"predictions:\", predictions.tolist())\nprint(\"vocabulary:\", len(vectorizer.vocabulary_), \"words\")"
+    },
+    "solucao": {
+     "pt": "from sklearn.feature_extraction.text import CountVectorizer\nfrom sklearn.naive_bayes import MultinomialNB\n\n# relatórios de campo (inventados); 1 = floração, 0 = normal\nrelatorios = [\n    \"água verde, espuma, cheiro forte\",\n    \"peixes mortos, água verde\",\n    \"maré vermelha, espuma, calor\",\n    \"água turva, cheiro forte, peixes mortos\",\n    \"maré vermelha, peixes mortos\",\n    \"espuma, água verde, calor\",\n    \"água clara, garças, vento\",\n    \"maré alta, caranguejos ativos\",\n    \"chuva fraca, água clara\",\n    \"garças, caranguejos ativos, maré baixa\",\n    \"vento forte, maré alta\",\n    \"céu aberto, água clara, garças\",\n]\nrotulos = [1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0]\nrelatorios_novos = [\n    \"espuma, peixes mortos, maré alta\",\n    \"garças, água clara\",\n    \"água verde, jacaré\",\n]\n\nvetor = CountVectorizer()\nx_treino = vetor.fit_transform(relatorios)\nx_novos = vetor.transform(relatorios_novos)\n\nmodelo = MultinomialNB()\nmodelo.fit(x_treino, rotulos)\nprevisoes = modelo.predict(x_novos)\nprint(\"previsões:\", previsoes.tolist())\nprint(\"vocabulário:\", len(vetor.vocabulary_), \"palavras\")",
+     "en": "from sklearn.feature_extraction.text import CountVectorizer\nfrom sklearn.naive_bayes import MultinomialNB\n\n# field reports (made up); 1 = bloom, 0 = normal\nreports = [\n    \"green water, foam, strong smell\",\n    \"dead fish, green water\",\n    \"red tide, foam, heat\",\n    \"murky water, strong smell, dead fish\",\n    \"red tide, dead fish\",\n    \"foam, green water, heat\",\n    \"clear water, herons, wind\",\n    \"high tide, active crabs\",\n    \"light rain, clear water\",\n    \"herons, active crabs, low tide\",\n    \"strong wind, high tide\",\n    \"open sky, clear water, herons\",\n]\nlabels = [1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0]\nreports_new = [\n    \"foam, dead fish, high tide\",\n    \"herons, clear water\",\n    \"green water, alligator\",\n]\n\nvectorizer = CountVectorizer()\nX_train = vectorizer.fit_transform(reports)\nX_new = vectorizer.transform(reports_new)\n\nmodel = MultinomialNB()\nmodel.fit(X_train, labels)\npredictions = model.predict(X_new)\nprint(\"predictions:\", predictions.tolist())\nprint(\"vocabulary:\", len(vectorizer.vocabulary_), \"words\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "_usa(_codigo, \"MultinomialNB\") and type(modelo).__name__ == \"MultinomialNB\"",
+       "fb": "Para contagens de palavras, use `MultinomialNB()`."
+      },
+      {
+       "teste": "len(previsoes) == 3 and set(previsoes) <= {0, 1}",
+       "fb": "A resposta de cada relatório vem de `modelo.predict(x_novos)`."
+      },
+      {
+       "teste": "list(previsoes) == [1, 0, 1]",
+       "fb": "As previsões deveriam ser [1, 0, 1]. Não mude os relatórios."
+      },
+      {
+       "teste": "\"previsões\" in _saida",
+       "fb": "Não apague o `print` das previsões."
+      }
+     ],
+     "en": [
+      {
+       "teste": "_usa(_codigo, \"MultinomialNB\") and type(model).__name__ == \"MultinomialNB\"",
+       "fb": "For word counts, use `MultinomialNB()`."
+      },
+      {
+       "teste": "len(predictions) == 3 and set(predictions) <= {0, 1}",
+       "fb": "Each report's answer comes from `model.predict(X_new)`."
+      },
+      {
+       "teste": "list(predictions) == [1, 0, 1]",
+       "fb": "The predictions should be [1, 0, 1]. Do not change the reports."
+      },
+      {
+       "teste": "\"predictions\" in _saida",
+       "fb": "Do not delete the predictions `print`."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Qual Naive Bayes trabalha com contagens de palavras?",
+      "en": "Which Naive Bayes works with word counts?"
+     },
+     {
+      "pt": "`MultinomialNB()` para contagens; `predict` devolve a classe de cada linha.",
+      "en": "`MultinomialNB()` for counts; `predict` returns each row's class."
+     },
+     {
+      "pt": "Com o DummyClassifier era `modelo.predict(X)`. O ritual é o mesmo.",
+      "en": "With DummyClassifier it was `model.predict(X)`. Same ritual."
+     }
+    ],
+    "certo": {
+     "pt": "[1, 0, 1]. O terceiro tem “jacaré”, que não está no vocabulário: o vetorizador ignora, e “água verde” decide. Treinar levou milissegundos.",
+     "en": "[1, 0, 1]. The third has “alligator”, which is not in the vocabulary: the vectorizer ignores it, and “green water” decides. Training took milliseconds."
+    },
+    "pecas": {
+     "pt": [
+      "MultinomialNB",
+      "GaussianNB",
+      "predict",
+      "fit"
+     ],
+     "en": [
+      "MultinomialNB",
+      "GaussianNB",
+      "predict",
+      "fit"
+     ]
+    },
+    "pacotes": [
+     "sklearn"
+    ],
+    "semPrancha": true,
+    "id": "m08-3.1"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Agora medições: separe chama-maré de aratu pela largura da carapaça e pelo tamanho da garra, com `GaussianNB`, e compare com a baseline.",
+     "en": "Now measurements: tell fiddler crabs from mangrove tree crabs by shell width and claw size, with `GaussianNB`, and compare with the baseline."
+    },
+    "base": {
+     "pt": "import numpy as np\nfrom sklearn.naive_bayes import GaussianNB\nfrom sklearn.dummy import DummyClassifier\nfrom sklearn.model_selection import train_test_split\n\n# caranguejos inventados: 1 = chama-maré (garra grande), 0 = aratu\nrng = np.random.default_rng(28)\nn = 120\nchama = (rng.random(n) < 0.4).astype(int)\nlargura = np.where(chama == 1, rng.normal(22, 3, n), rng.normal(30, 4, n))\ngarra = np.where(chama == 1, rng.normal(28, 5, n), rng.normal(14, 4, n))\nX = np.column_stack([largura, garra])\nx_treino, x_val, y_treino, y_val = train_test_split(X, chama, test_size=0.3, random_state=0)\n\nmodelo = ___\nmodelo.fit(x_treino, y_treino)\nacuracia = modelo.score(___, ___)\nbase = DummyClassifier(strategy=\"most_frequent\").fit(x_treino, y_treino).score(x_val, y_val)\nprint(\"GaussianNB:\", round(acuracia, 3), \"| baseline:\", round(base, 3))\nprint(\"médias por classe:\", modelo.theta_.round(1).tolist())\n\nfronteira(modelo, X)\nplotar(X[:, 0], X[:, 1], classes=chama)",
+     "en": "import numpy as np\nfrom sklearn.naive_bayes import GaussianNB\nfrom sklearn.dummy import DummyClassifier\nfrom sklearn.model_selection import train_test_split\n\n# made-up crabs: 1 = fiddler crab (big claw), 0 = mangrove tree crab\nrng = np.random.default_rng(28)\nn = 120\nfiddler = (rng.random(n) < 0.4).astype(int)\nwidth = np.where(fiddler == 1, rng.normal(22, 3, n), rng.normal(30, 4, n))\nclaw = np.where(fiddler == 1, rng.normal(28, 5, n), rng.normal(14, 4, n))\nX = np.column_stack([width, claw])\nX_train, X_val, y_train, y_val = train_test_split(X, fiddler, test_size=0.3, random_state=0)\n\nmodel = ___\nmodel.fit(X_train, y_train)\naccuracy = model.score(___, ___)\nbaseline = DummyClassifier(strategy=\"most_frequent\").fit(X_train, y_train).score(X_val, y_val)\nprint(\"GaussianNB:\", round(accuracy, 3), \"| baseline:\", round(baseline, 3))\nprint(\"means per class:\", model.theta_.round(1).tolist())\n\nboundary(model, X)\nplot(X[:, 0], X[:, 1], classes=fiddler)"
+    },
+    "solucao": {
+     "pt": "import numpy as np\nfrom sklearn.naive_bayes import GaussianNB\nfrom sklearn.dummy import DummyClassifier\nfrom sklearn.model_selection import train_test_split\n\n# caranguejos inventados: 1 = chama-maré (garra grande), 0 = aratu\nrng = np.random.default_rng(28)\nn = 120\nchama = (rng.random(n) < 0.4).astype(int)\nlargura = np.where(chama == 1, rng.normal(22, 3, n), rng.normal(30, 4, n))\ngarra = np.where(chama == 1, rng.normal(28, 5, n), rng.normal(14, 4, n))\nX = np.column_stack([largura, garra])\nx_treino, x_val, y_treino, y_val = train_test_split(X, chama, test_size=0.3, random_state=0)\n\nmodelo = GaussianNB()\nmodelo.fit(x_treino, y_treino)\nacuracia = modelo.score(x_val, y_val)\nbase = DummyClassifier(strategy=\"most_frequent\").fit(x_treino, y_treino).score(x_val, y_val)\nprint(\"GaussianNB:\", round(acuracia, 3), \"| baseline:\", round(base, 3))\nprint(\"médias por classe:\", modelo.theta_.round(1).tolist())\n\nfronteira(modelo, X)\nplotar(X[:, 0], X[:, 1], classes=chama)",
+     "en": "import numpy as np\nfrom sklearn.naive_bayes import GaussianNB\nfrom sklearn.dummy import DummyClassifier\nfrom sklearn.model_selection import train_test_split\n\n# made-up crabs: 1 = fiddler crab (big claw), 0 = mangrove tree crab\nrng = np.random.default_rng(28)\nn = 120\nfiddler = (rng.random(n) < 0.4).astype(int)\nwidth = np.where(fiddler == 1, rng.normal(22, 3, n), rng.normal(30, 4, n))\nclaw = np.where(fiddler == 1, rng.normal(28, 5, n), rng.normal(14, 4, n))\nX = np.column_stack([width, claw])\nX_train, X_val, y_train, y_val = train_test_split(X, fiddler, test_size=0.3, random_state=0)\n\nmodel = GaussianNB()\nmodel.fit(X_train, y_train)\naccuracy = model.score(X_val, y_val)\nbaseline = DummyClassifier(strategy=\"most_frequent\").fit(X_train, y_train).score(X_val, y_val)\nprint(\"GaussianNB:\", round(accuracy, 3), \"| baseline:\", round(baseline, 3))\nprint(\"means per class:\", model.theta_.round(1).tolist())\n\nboundary(model, X)\nplot(X[:, 0], X[:, 1], classes=fiddler)"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "type(modelo).__name__ == \"GaussianNB\"",
+       "fb": "Para medições contínuas, use `GaussianNB()`."
+      },
+      {
+       "teste": "acuracia < 0.99",
+       "fb": "A acurácia deve ser medida na validação: `x_val, y_val`."
+      },
+      {
+       "teste": "acuracia > base + 0.2",
+       "fb": "O GaussianNB deveria ganhar com folga da baseline. Confira o `score(x_val, y_val)`."
+      },
+      {
+       "teste": "len(_camadas) == 2",
+       "fb": "Deixe a fronteira e os pontos na prancha."
+      }
+     ],
+     "en": [
+      {
+       "teste": "type(model).__name__ == \"GaussianNB\"",
+       "fb": "For continuous measurements, use `GaussianNB()`."
+      },
+      {
+       "teste": "accuracy < 0.99",
+       "fb": "Accuracy must be measured on validation: `X_val, y_val`."
+      },
+      {
+       "teste": "accuracy > baseline + 0.2",
+       "fb": "GaussianNB should beat the baseline comfortably. Check `score(X_val, y_val)`."
+      },
+      {
+       "teste": "len(_camadas) == 2",
+       "fb": "Keep the boundary and the points on the board."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Qual Naive Bayes supõe curvas normais em cada classe?",
+      "en": "Which Naive Bayes assumes normal curves in each class?"
+     },
+     {
+      "pt": "`GaussianNB()`; a acurácia é `modelo.score(x_val, y_val)`.",
+      "en": "`GaussianNB()`; accuracy is `model.score(X_val, y_val)`."
+     },
+     {
+      "pt": "No exercício anterior era `MultinomialNB()`. Troque o sabor, mantenha o ritual.",
+      "en": "In the previous exercise it was `MultinomialNB()`. Change the flavour, keep the ritual."
+     }
+    ],
+    "certo": {
+     "pt": "Perto de 97% contra 64% da baseline. As médias por classe mostram o que o modelo aprendeu: chama-maré tem carapaça menor e garra bem maior.",
+     "en": "About 97% against the baseline's 64%. The per-class means show what the model learned: fiddler crabs have a smaller shell and a much bigger claw."
+    },
+    "pecas": {
+     "pt": [
+      "GaussianNB()",
+      "MultinomialNB()",
+      "x_val, y_val",
+      "x_treino, y_treino"
+     ],
+     "en": [
+      "GaussianNB()",
+      "MultinomialNB()",
+      "X_val, y_val",
+      "X_train, y_train"
+     ]
+    },
+    "pacotes": [
+     "sklearn"
+    ],
+    "painel": {
+     "eixos": {
+      "x": {
+       "pt": "largura da carapaça (mm)",
+       "en": "shell width (mm)"
+      },
+      "y": {
+       "pt": "garra (mm)",
+       "en": "claw (mm)"
+      }
+     }
+    },
+    "id": "m08-3.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Um relatório novo diz “água verde, jacaré”, e “jacaré” nunca apareceu no treino. O que o `CountVectorizer` faz com essa palavra?",
+     "en": "A new report says “green water, alligator”, and “alligator” never appeared in training. What does `CountVectorizer` do with that word?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Cria uma coluna nova para “jacaré” e treina o modelo outra vez com o relatório novo",
+       "en": "Creates a new column for “alligator” and retrains the model with the new report"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Isso mudaria o modelo a cada relatório. `transform` usa só o vocabulário do treino.",
+       "en": "That would change the model with every report. `transform` only uses the training vocabulary."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Dá erro, porque o vetorizador não aceita nenhuma palavra que não tenha visto antes",
+       "en": "Raises an error, because the vectorizer accepts no word it has not seen before"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Não dá erro: palavras desconhecidas são simplesmente descartadas.",
+       "en": "No error: unknown words are simply dropped."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Troca “jacaré” por “caranguejos”, a palavra mais parecida",
+       "en": "Swaps “alligator” for “crabs”, the closest word"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O vetorizador não sabe nada de significado: ele só conta palavras exatas.",
+       "en": "The vectorizer knows nothing about meaning: it only counts exact words."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Ignora: só existem colunas para palavras do vocabulário aprendido no treino",
+       "en": "Ignores it: there are only columns for the words learned in training"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: `transform` não cria colunas novas. A palavra some, e o resto decide.",
+       "en": "Yes: `transform` creates no new columns. The word disappears, and the rest decides."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Quantas colunas tem a matriz depois do `fit_transform` no treino? Ela muda depois?",
+      "en": "How many columns does the matrix have after `fit_transform` on training? Does it change later?"
+     },
+     {
+      "pt": "O vocabulário é fixado no `fit`. No `transform`, palavra fora do vocabulário não conta.",
+      "en": "The vocabulary is fixed at `fit`. At `transform`, a word outside the vocabulary does not count."
+     },
+     {
+      "pt": "Uma planilha com colunas fixas: se chega um dado sem coluna, ele simplesmente não entra.",
+      "en": "A spreadsheet with fixed columns: if a value arrives with no column for it, it simply does not go in."
+     }
+    ],
+    "explicacao": {
+     "pt": "O vocabulário vem do treino. Palavra nova é ignorada, e isso é bom: nada da validação vaza para o modelo.",
+     "en": "The vocabulary comes from training. A new word is ignored, and that is good: nothing from validation leaks into the model."
+    },
+    "id": "m08-3.3"
+   }
+  ],
+  "diario": {
+   "pt": "`CountVectorizer` (vocabulário do treino) + `MultinomialNB` para texto; `GaussianNB` para medições. Rápidos e bons como primeiro modelo depois da baseline.",
+   "en": "`CountVectorizer` (training vocabulary) + `MultinomialNB` for text; `GaussianNB` for measurements. Fast and good as a first model after the baseline."
+  }
+ },
+ {
+  "id": "m08-missao",
+  "mundo": "08",
+  "tipo": "desafio",
+  "titulo": {
+   "pt": "Relatórios de campo",
+   "en": "Field reports"
+  },
+  "minutos": 9,
+  "quem": "raccoon",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Classificar e conferir",
+     "en": "Classify and check"
+    },
+    "texto": [
+     {
+      "pt": "Quero um classificador de relatórios de campo: floração ou normal. E quero que você confira a suposição ingênua numa palavra que me preocupa: “maré vermelha” sempre vem junto.",
+      "en": "I want a field-report classifier: bloom or normal. And I want you to check the naive assumption on a phrase that worries me: “red tide” always comes as a pair."
+     },
+     {
+      "pt": "Se as palavras fossem independentes dentro da classe floração, a chance de aparecerem juntas seria o produto das chances de cada uma. Compare com a frequência de verdade.",
+      "en": "If the words were independent within the bloom class, the chance of seeing them together would be the product of each one's chance. Compare that with the actual frequency."
+     }
+    ],
+    "quem": "tavares"
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Complete o vetorizador na validação, o modelo e a conta de “se fossem independentes”.",
+     "en": "Fill in the vectorizer on validation, the model and the “if they were independent” calculation."
+    },
+    "base": {
+     "pt": "import numpy as np\nfrom sklearn.feature_extraction.text import CountVectorizer\nfrom sklearn.naive_bayes import MultinomialNB\nfrom sklearn.dummy import DummyClassifier\n\n# 1 = floração, 0 = normal\nrelatorios_treino = [\n    \"maré vermelha, espuma, cheiro forte\",\n    \"maré vermelha, peixes mortos\",\n    \"água verde, espuma\",\n    \"maré vermelha, água turva, calor\",\n    \"peixes mortos, cheiro forte, calor\",\n    \"maré vermelha, água verde\",\n    \"maré vermelha, espuma, peixes mortos\",\n    \"água turva, espuma, calor\",\n    \"maré vermelha, cheiro forte\",\n    \"maré vermelha, calor, água verde\",\n    \"peixes mortos, água turva\",\n    \"maré vermelha, espuma\",\n    \"água clara, garças, vento\",\n    \"maré alta, caranguejos ativos\",\n    \"chuva fraca, água clara\",\n    \"garças, maré baixa\",\n    \"vento forte, maré alta, chuva\",\n    \"céu aberto, água clara\",\n    \"caranguejos ativos, garças, céu aberto\",\n    \"maré baixa, água clara, vento\",\n    \"chuva, água turva\",\n    \"garças, caranguejos ativos\",\n    \"maré alta, céu aberto\",\n    \"água clara, chuva fraca, garças\",\n]\ny_treino = [1] * 12 + [0] * 12\nrelatorios_val = [\n    \"maré vermelha, peixes mortos, calor\",\n    \"espuma, água verde, cheiro forte\",\n    \"água turva, peixes mortos\",\n    \"maré vermelha, água turva\",\n    \"garças, água clara, vento\",\n    \"maré alta, caranguejos ativos, chuva\",\n    \"céu aberto, maré baixa\",\n    \"chuva, água turva, garças\",\n]\ny_val = [1, 1, 1, 1, 0, 0, 0, 0]\n\nvetor = CountVectorizer(binary=True)  # 1 se a palavra aparece, 0 se não\nx_treino = vetor.fit_transform(relatorios_treino)\nx_val = vetor.___(relatorios_val)\n\nmodelo = ___()\nmodelo.fit(x_treino, y_treino)\nacuracia = modelo.score(x_val, y_val)\nbase = DummyClassifier(strategy=\"most_frequent\").fit(x_treino, y_treino).score(x_val, y_val)\nprint(\"Naive Bayes:\", acuracia, \"| baseline:\", base)\n\n# a suposição: dentro da classe floração, \"maré\" e \"vermelha\" aparecem de forma independente?\nm = x_treino.toarray()[np.array(y_treino) == 1]\nvocab = vetor.vocabulary_\np_mare = m[:, vocab[\"maré\"]].mean()\np_vermelha = m[:, vocab[\"vermelha\"]].mean()\np_juntas = (m[:, vocab[\"maré\"]] * m[:, vocab[\"vermelha\"]]).mean()\nindependentes = ___\nprint(\"se fossem independentes:\", round(independentes, 3), \"| de verdade:\", round(p_juntas, 3))",
+     "en": "import numpy as np\nfrom sklearn.feature_extraction.text import CountVectorizer\nfrom sklearn.naive_bayes import MultinomialNB\nfrom sklearn.dummy import DummyClassifier\n\n# 1 = bloom, 0 = normal\nreports_train = [\n    \"red tide, foam, strong smell\",\n    \"red tide, dead fish\",\n    \"green water, foam\",\n    \"red tide, murky water, heat\",\n    \"dead fish, strong smell, heat\",\n    \"red tide, green water\",\n    \"red tide, foam, dead fish\",\n    \"murky water, foam, heat\",\n    \"red tide, strong smell\",\n    \"red tide, heat, green water\",\n    \"dead fish, murky water\",\n    \"red tide, foam\",\n    \"clear water, herons, wind\",\n    \"high tide, active crabs\",\n    \"light rain, clear water\",\n    \"herons, low tide\",\n    \"strong wind, high tide, rain\",\n    \"open sky, clear water\",\n    \"active crabs, herons, open sky\",\n    \"low tide, clear water, wind\",\n    \"rain, murky water\",\n    \"herons, active crabs\",\n    \"high tide, open sky\",\n    \"clear water, light rain, herons\",\n]\ny_train = [1] * 12 + [0] * 12\nreports_val = [\n    \"red tide, dead fish, heat\",\n    \"foam, green water, strong smell\",\n    \"murky water, dead fish\",\n    \"red tide, murky water\",\n    \"herons, clear water, wind\",\n    \"high tide, active crabs, rain\",\n    \"open sky, low tide\",\n    \"rain, murky water, herons\",\n]\ny_val = [1, 1, 1, 1, 0, 0, 0, 0]\n\nvectorizer = CountVectorizer(binary=True)  # 1 if the word appears, 0 if not\nX_train = vectorizer.fit_transform(reports_train)\nX_val = vectorizer.___(reports_val)\n\nmodel = ___()\nmodel.fit(X_train, y_train)\naccuracy = model.score(X_val, y_val)\nbaseline = DummyClassifier(strategy=\"most_frequent\").fit(X_train, y_train).score(X_val, y_val)\nprint(\"Naive Bayes:\", accuracy, \"| baseline:\", baseline)\n\n# the assumption: within the bloom class, do \"tide\" and \"red\" appear independently?\nm = X_train.toarray()[np.array(y_train) == 1]\nvocab = vectorizer.vocabulary_\np_tide = m[:, vocab[\"tide\"]].mean()\np_red = m[:, vocab[\"red\"]].mean()\np_together = (m[:, vocab[\"tide\"]] * m[:, vocab[\"red\"]]).mean()\nindependent = ___\nprint(\"if they were independent:\", round(independent, 3), \"| actually:\", round(p_together, 3))"
+    },
+    "solucao": {
+     "pt": "import numpy as np\nfrom sklearn.feature_extraction.text import CountVectorizer\nfrom sklearn.naive_bayes import MultinomialNB\nfrom sklearn.dummy import DummyClassifier\n\n# 1 = floração, 0 = normal\nrelatorios_treino = [\n    \"maré vermelha, espuma, cheiro forte\",\n    \"maré vermelha, peixes mortos\",\n    \"água verde, espuma\",\n    \"maré vermelha, água turva, calor\",\n    \"peixes mortos, cheiro forte, calor\",\n    \"maré vermelha, água verde\",\n    \"maré vermelha, espuma, peixes mortos\",\n    \"água turva, espuma, calor\",\n    \"maré vermelha, cheiro forte\",\n    \"maré vermelha, calor, água verde\",\n    \"peixes mortos, água turva\",\n    \"maré vermelha, espuma\",\n    \"água clara, garças, vento\",\n    \"maré alta, caranguejos ativos\",\n    \"chuva fraca, água clara\",\n    \"garças, maré baixa\",\n    \"vento forte, maré alta, chuva\",\n    \"céu aberto, água clara\",\n    \"caranguejos ativos, garças, céu aberto\",\n    \"maré baixa, água clara, vento\",\n    \"chuva, água turva\",\n    \"garças, caranguejos ativos\",\n    \"maré alta, céu aberto\",\n    \"água clara, chuva fraca, garças\",\n]\ny_treino = [1] * 12 + [0] * 12\nrelatorios_val = [\n    \"maré vermelha, peixes mortos, calor\",\n    \"espuma, água verde, cheiro forte\",\n    \"água turva, peixes mortos\",\n    \"maré vermelha, água turva\",\n    \"garças, água clara, vento\",\n    \"maré alta, caranguejos ativos, chuva\",\n    \"céu aberto, maré baixa\",\n    \"chuva, água turva, garças\",\n]\ny_val = [1, 1, 1, 1, 0, 0, 0, 0]\n\nvetor = CountVectorizer(binary=True)  # 1 se a palavra aparece, 0 se não\nx_treino = vetor.fit_transform(relatorios_treino)\nx_val = vetor.transform(relatorios_val)\n\nmodelo = MultinomialNB()\nmodelo.fit(x_treino, y_treino)\nacuracia = modelo.score(x_val, y_val)\nbase = DummyClassifier(strategy=\"most_frequent\").fit(x_treino, y_treino).score(x_val, y_val)\nprint(\"Naive Bayes:\", acuracia, \"| baseline:\", base)\n\n# a suposição: dentro da classe floração, \"maré\" e \"vermelha\" aparecem de forma independente?\nm = x_treino.toarray()[np.array(y_treino) == 1]\nvocab = vetor.vocabulary_\np_mare = m[:, vocab[\"maré\"]].mean()\np_vermelha = m[:, vocab[\"vermelha\"]].mean()\np_juntas = (m[:, vocab[\"maré\"]] * m[:, vocab[\"vermelha\"]]).mean()\nindependentes = p_mare * p_vermelha\nprint(\"se fossem independentes:\", round(independentes, 3), \"| de verdade:\", round(p_juntas, 3))",
+     "en": "import numpy as np\nfrom sklearn.feature_extraction.text import CountVectorizer\nfrom sklearn.naive_bayes import MultinomialNB\nfrom sklearn.dummy import DummyClassifier\n\n# 1 = bloom, 0 = normal\nreports_train = [\n    \"red tide, foam, strong smell\",\n    \"red tide, dead fish\",\n    \"green water, foam\",\n    \"red tide, murky water, heat\",\n    \"dead fish, strong smell, heat\",\n    \"red tide, green water\",\n    \"red tide, foam, dead fish\",\n    \"murky water, foam, heat\",\n    \"red tide, strong smell\",\n    \"red tide, heat, green water\",\n    \"dead fish, murky water\",\n    \"red tide, foam\",\n    \"clear water, herons, wind\",\n    \"high tide, active crabs\",\n    \"light rain, clear water\",\n    \"herons, low tide\",\n    \"strong wind, high tide, rain\",\n    \"open sky, clear water\",\n    \"active crabs, herons, open sky\",\n    \"low tide, clear water, wind\",\n    \"rain, murky water\",\n    \"herons, active crabs\",\n    \"high tide, open sky\",\n    \"clear water, light rain, herons\",\n]\ny_train = [1] * 12 + [0] * 12\nreports_val = [\n    \"red tide, dead fish, heat\",\n    \"foam, green water, strong smell\",\n    \"murky water, dead fish\",\n    \"red tide, murky water\",\n    \"herons, clear water, wind\",\n    \"high tide, active crabs, rain\",\n    \"open sky, low tide\",\n    \"rain, murky water, herons\",\n]\ny_val = [1, 1, 1, 1, 0, 0, 0, 0]\n\nvectorizer = CountVectorizer(binary=True)  # 1 if the word appears, 0 if not\nX_train = vectorizer.fit_transform(reports_train)\nX_val = vectorizer.transform(reports_val)\n\nmodel = MultinomialNB()\nmodel.fit(X_train, y_train)\naccuracy = model.score(X_val, y_val)\nbaseline = DummyClassifier(strategy=\"most_frequent\").fit(X_train, y_train).score(X_val, y_val)\nprint(\"Naive Bayes:\", accuracy, \"| baseline:\", baseline)\n\n# the assumption: within the bloom class, do \"tide\" and \"red\" appear independently?\nm = X_train.toarray()[np.array(y_train) == 1]\nvocab = vectorizer.vocabulary_\np_tide = m[:, vocab[\"tide\"]].mean()\np_red = m[:, vocab[\"red\"]].mean()\np_together = (m[:, vocab[\"tide\"]] * m[:, vocab[\"red\"]]).mean()\nindependent = p_tide * p_red\nprint(\"if they were independent:\", round(independent, 3), \"| actually:\", round(p_together, 3))"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "type(modelo).__name__ == \"MultinomialNB\"",
+       "fb": "Para palavras, `MultinomialNB()`."
+      },
+      {
+       "teste": "_usa(_codigo, \"transform\") and len(vetor.vocabulary_) == x_treino.shape[1]",
+       "fb": "Na validação, só `transform`: o vocabulário é o do treino."
+      },
+      {
+       "teste": "acuracia > base",
+       "fb": "O modelo deveria ganhar da baseline na validação."
+      },
+      {
+       "teste": "_perto(independentes, p_mare * p_vermelha)",
+       "fb": "Se fossem independentes, a chance de virem juntas seria o produto: `p_mare * p_vermelha`."
+      },
+      {
+       "teste": "p_juntas > independentes + 0.1",
+       "fb": "Não mude os relatórios: “maré vermelha” precisa continuar vindo junta."
+      }
+     ],
+     "en": [
+      {
+       "teste": "type(model).__name__ == \"MultinomialNB\"",
+       "fb": "For words, `MultinomialNB()`."
+      },
+      {
+       "teste": "_usa(_codigo, \"transform\") and len(vectorizer.vocabulary_) == X_train.shape[1]",
+       "fb": "On validation, only `transform`: the vocabulary is the training one."
+      },
+      {
+       "teste": "accuracy > baseline",
+       "fb": "The model should beat the baseline on validation."
+      },
+      {
+       "teste": "_perto(independent, p_tide * p_red)",
+       "fb": "If they were independent, the chance of both would be the product: `p_tide * p_red`."
+      },
+      {
+       "teste": "p_together > independent + 0.1",
+       "fb": "Do not change the reports: “red tide” must keep coming as a pair."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Que método usa o vocabulário já aprendido, sem aprender outro?",
+      "en": "Which method uses the vocabulary already learned, without learning a new one?"
+     },
+     {
+      "pt": "`vetor.transform(relatorios_val)`, `MultinomialNB()` e, para independentes, P(A e B) = P(A) × P(B).",
+      "en": "`vectorizer.transform(reports_val)`, `MultinomialNB()` and, for independent events, P(A and B) = P(A) × P(B)."
+     },
+     {
+      "pt": "Duas moedas independentes: P(cara e cara) = 0,5 × 0,5 = 0,25.",
+      "en": "Two independent coins: P(heads and heads) = 0.5 × 0.5 = 0.25."
+     }
+    ],
+    "certo": {
+     "pt": "Acurácia de 100% na validação contra 50% da baseline (são só 8 relatórios, então é cedo para festa). E a suposição quebra: independentes dariam 0,44, mas juntas aparecem em 0,67 dos relatórios de floração.",
+     "en": "100% accuracy on validation against the baseline's 50% (only 8 reports, so it is early to celebrate). And the assumption breaks: independent would give 0.44, but they appear together in 0.67 of bloom reports."
+    },
+    "pecas": {
+     "pt": [
+      "transform",
+      "fit_transform",
+      "MultinomialNB",
+      "p_mare * p_vermelha",
+      "p_mare + p_vermelha"
+     ],
+     "en": [
+      "transform",
+      "fit_transform",
+      "MultinomialNB",
+      "p_tide * p_red",
+      "p_tide + p_red"
+     ]
+    },
+    "pacotes": [
+     "sklearn"
+    ],
+    "semPrancha": true,
+    "id": "m08-missao.1"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Independentes dariam 0,44; juntas aparecem em 0,67. O que vai para o relatório?",
+     "en": "Independent would give 0.44; together they appear in 0.67. What goes into the report?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "O modelo está errado e precisa ser descartado, porque o Naive Bayes só funciona com independência perfeita",
+       "en": "The model is wrong and must be thrown away, because Naive Bayes only works with perfect independence"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A independência perfeita quase nunca existe, e o modelo classificou bem. O cuidado é com as probabilidades.",
+       "en": "Perfect independence almost never exists, and the model classified well. The caution is about the probabilities."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Nada a relatar: 0,44 e 0,67 estão perto o bastante",
+       "en": "Nothing to report: 0.44 and 0.67 are close enough"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "É uma diferença grande, e vem da língua: “maré vermelha” é uma expressão, não duas pistas.",
+       "en": "It is a big gap, and it comes from language: “red tide” is one expression, not two clues."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A suposição quebra: as probabilidades saem exageradas, mesmo com a classificação boa",
+       "en": "The assumption breaks: the probabilities come out exaggerated, even with good classification"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: a pista “maré vermelha” é contada duas vezes. Classifica bem, mas a confiança é inflada.",
+       "en": "Yes: the “red tide” clue is counted twice. It classifies well, but the confidence is inflated."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A acurácia de 100% prova que a suposição vale, então as probabilidades do modelo podem ir direto para o alerta",
+       "en": "The 100% accuracy proves the assumption holds, so the model's probabilities can go straight into the alert"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Acurácia mede acerto da classe, não calibração. E 8 relatórios são poucos.",
+       "en": "Accuracy measures getting the class right, not calibration. And 8 reports are few."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Se as palavras andam juntas, o modelo está contando a mesma pista quantas vezes?",
+      "en": "If the words move together, how many times is the model counting the same clue?"
+     },
+     {
+      "pt": "Dependência entre atributos infla as probabilidades do Naive Bayes, mas a classe vencedora costuma continuar certa. Dá para juntar a expressão num token só (`ngram_range=(1, 2)`).",
+      "en": "Dependence between features inflates Naive Bayes probabilities, but the winning class often stays right. You can merge the phrase into one token (`ngram_range=(1, 2)`)."
+     },
+     {
+      "pt": "Duas testemunhas que só repetem o que a primeira disse não valem como três testemunhas.",
+      "en": "Two witnesses who only repeat what the first one said are not worth three witnesses."
+     }
+    ],
+    "explicacao": {
+     "pt": "Relatório honesto: classifica bem, a suposição quebra em “maré vermelha”, e as probabilidades não servem como confiança sem ajuste.",
+     "en": "Honest report: it classifies well, the assumption breaks on “red tide”, and the probabilities are not usable as confidence without adjustment."
+    },
+    "id": "m08-missao.2"
+   }
+  ],
+  "diario": {
+   "pt": "Naive Bayes classifica rápido e bem, mas confira a suposição: palavras que andam juntas inflam as probabilidades.",
+   "en": "Naive Bayes classifies quickly and well, but check the assumption: words that move together inflate the probabilities."
+  },
+  "entrega": {
+   "pt": "Os relatórios de campo agora chegam já classificados. O alerta usa a classe do Naive Bayes, e o relatório avisa: a probabilidade é exagerada porque “maré vermelha” conta duas vezes.",
+   "en": "Field reports now arrive already classified. The alert uses the Naive Bayes class, and the report warns: the probability is exaggerated because “red tide” counts twice."
+  }
+ }
+]

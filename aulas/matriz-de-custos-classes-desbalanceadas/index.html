@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Classes desbalanceadas e matriz de custos · Raccoon.ml</title>
+<meta name="description" content="Quando um falso negativo custa muito mais que um falso positivo, escolha o modelo e o limiar pelo custo total.">
+<meta name="theme-color" content="#1b2150">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/raccoon-ml/aulas/matriz-de-custos-classes-desbalanceadas/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/raccoon-ml/aulas/matriz-de-custos-classes-desbalanceadas/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Classes desbalanceadas e matriz de custos · Raccoon.ml">
+<meta property="og:description" content="Quando um falso negativo custa muito mais que um falso positivo, escolha o modelo e o limiar pelo custo total.">
+<meta property="og:url" content="https://yucavalcante.com/raccoon-ml/aulas/matriz-de-custos-classes-desbalanceadas/">
+<meta property="og:image" content="https://yucavalcante.com/raccoon-ml/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mão-pelada de papel recortado na bancada de um laboratório de manguezal à noite, com uma prancha de pontos alfinetados e o nome Raccoon.ml.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Classes desbalanceadas e matriz de custos","description":"Quando um falso negativo custa muito mais que um falso positivo, escolha o modelo e o limiar pelo custo total.","url":"https://yucavalcante.com/raccoon-ml/aulas/matriz-de-custos-classes-desbalanceadas/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Matriz de custos"],"image":"https://yucavalcante.com/raccoon-ml/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de machine learning grátis com Python · Raccoon.ml","url":"https://yucavalcante.com/raccoon-ml/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Raccoon.ml","item":"https://yucavalcante.com/raccoon-ml/"},{"@type":"ListItem","position":3,"name":"Classes desbalanceadas e matriz de custos","item":"https://yucavalcante.com/raccoon-ml/aulas/matriz-de-custos-classes-desbalanceadas/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Raccoon<b>.ml</b></span></a>
+  <a class="btn" href="../../#/licao/m14-2">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Raccoon.ml</a> › <a href="../">Aulas</a> › Mundo 14</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 14 · Raro, mas caro</p>
+      <h1>Classes desbalanceadas e matriz de custos</h1>
+      <p class="lead">Quando um falso negativo custa muito mais que um falso positivo, escolha o modelo e o limiar pelo custo total.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m14.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>A matriz de custos</h3>
+      <p>Perder uma falha (falso negativo) é uma bomba queimada e a estação sem água. Um alarme falso (falso positivo) é um técnico que desce à casa de máquinas à toa. Não custam o mesmo.</p>
+      <p>Custo total = FN × custo de perder + FP × custo do alarme. Calcule para cada limiar na validação e fique com o <strong>menor custo</strong>.</p>
+      <div class="rolagem" tabindex="0" role="region" aria-label="Tabela"><table><thead><tr><th scope="col"></th><th scope="col">alarmou</th><th scope="col">não alarmou</th></tr></thead><tbody><tr><td>falhou</td><td>custo 0 (salvou a bomba)</td><td>custo 10 (bomba queimada)</td></tr><tr><td>não falhou</td><td>custo 1 (visita à toa)</td><td>custo 0</td></tr></tbody></table></div>
+      <h3>Pesos, reamostragem e o que não se mexe</h3>
+      <p>Outra saída é mexer no treino: <code>class_weight=&quot;balanced&quot;</code> faz cada erro na classe rara pesar mais, e reamostrar (copiar falhas ou descartar normais) faz algo parecido.</p>
+      <p>Mas só no <strong>treino</strong>. Validação e teste ficam como o mundo real, com as falhas raras. Senão, precisão e custo medidos viram ficção.</p>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Matriz de custos</dt><dd>Quanto custa cada caixa da matriz de confusão. Ela decide o limiar, não a acurácia.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Perder uma falha custa 50 e um alarme falso custa 2. O limiar A perde 3 falhas e dá 10 alarmes falsos (custo 170). O limiar B perde 1 falha e dá <strong>40 alarmes falsos</strong>. Qual é o custo de B?</p>
+      <p><strong>Resposta:</strong> 130</p>
+      <p class="conclusao">1 × 50 + 40 × 2 = 130, menos que os 170 de A. Quatro vezes mais alarmes, e mesmo assim B sai mais barato.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>Custo total = <strong>FN × custo de perder + FP × custo do alarme</strong>. O menor custo na validação escolhe o limiar. Reamostrar, só no treino.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na bancada</h2>
+    <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m14-2">Jogar “Quanto custa cada erro”</a></p>
+  </section>
+  <details lang="en"><summary>In English: What each error costs</summary>
+      <p>Missing a failure (false negative) means a burnt pump and the station without water. A false alarm (false positive) means a technician walking down to the engine room for nothing. They do not cost the same.</p>
+      <p>Total cost = FN × cost of a miss + FP × cost of an alarm. Compute it for each threshold on validation and keep the <strong>lowest cost</strong>.</p>
+      <p>Another way out is to change training: <code>class_weight=&quot;balanced&quot;</code> makes each error on the rare class weigh more, and resampling (copying failures or dropping normal readings) does something similar.</p>
+      <p>But only on <strong>training</strong>. Validation and test stay like the real world, with failures rare. Otherwise, the measured precision and cost become fiction.</p>
+    <p>Total cost = <strong>FN × cost of a miss + FP × cost of an alarm</strong>. The lowest cost on validation picks the threshold. Resample on training only.</p>
+    <p><a href="../../?lang=en#/licao/m14-2">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../limiar-de-decisao-classificacao/">Limiar de decisão: 0,5 não é sagrado</a></li><li>Depois: <a href="../class-weight-limiar-python/">class_weight e limiar em Python com scikit-learn</a></li><li><a href="../">Todas as 54 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Raccoon.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/raccoon-ml">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

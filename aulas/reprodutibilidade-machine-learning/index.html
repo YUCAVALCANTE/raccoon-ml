@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Reprodutibilidade em machine learning: mesmo resultado amanhã · Raccoon.ml</title>
+<meta name="description" content="Sementes fixas, versões anotadas e dados guardados: o que faz um experimento de ML dar o mesmo resultado.">
+<meta name="theme-color" content="#1b2150">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/raccoon-ml/aulas/reprodutibilidade-machine-learning/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/raccoon-ml/aulas/reprodutibilidade-machine-learning/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Reprodutibilidade em machine learning: mesmo resultado amanhã · Raccoon.ml">
+<meta property="og:description" content="Sementes fixas, versões anotadas e dados guardados: o que faz um experimento de ML dar o mesmo resultado.">
+<meta property="og:url" content="https://yucavalcante.com/raccoon-ml/aulas/reprodutibilidade-machine-learning/">
+<meta property="og:image" content="https://yucavalcante.com/raccoon-ml/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mão-pelada de papel recortado na bancada de um laboratório de manguezal à noite, com uma prancha de pontos alfinetados e o nome Raccoon.ml.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Reprodutibilidade em machine learning: mesmo resultado amanhã","description":"Sementes fixas, versões anotadas e dados guardados: o que faz um experimento de ML dar o mesmo resultado.","url":"https://yucavalcante.com/raccoon-ml/aulas/reprodutibilidade-machine-learning/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Reprodutibilidade"],"image":"https://yucavalcante.com/raccoon-ml/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de machine learning grátis com Python · Raccoon.ml","url":"https://yucavalcante.com/raccoon-ml/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Raccoon.ml","item":"https://yucavalcante.com/raccoon-ml/"},{"@type":"ListItem","position":3,"name":"Reprodutibilidade em machine learning","item":"https://yucavalcante.com/raccoon-ml/aulas/reprodutibilidade-machine-learning/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Raccoon<b>.ml</b></span></a>
+  <a class="btn" href="../../#/licao/m18-1">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Raccoon.ml</a> › <a href="../">Aulas</a> › Mundo 18</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 18 · Do dado ao relatório</p>
+      <h1>Reprodutibilidade em machine learning: mesmo resultado amanhã</h1>
+      <p class="lead">Sementes fixas, versões anotadas e dados guardados: o que faz um experimento de ML dar o mesmo resultado.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m18.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>O 0.94 que virou 0.91</h3>
+      <p>Rodei meu caderno de novo para mostrar ao Dr. Tavares e a acurácia mudou de 0.94 para 0.91. Eu não mexi em nada!</p>
+      <p>Mexeu, sim: o acaso. A divisão de treino e teste, as árvores da floresta e o embaralhamento das dobras são sorteios. Sem <code>random_state</code>, cada rodada sorteia de novo.</p>
+      <h3>O que anotar</h3>
+      <p>Um resultado reproduzível leva junto: a semente de cada sorteio, as <strong>versões</strong> do Python e das bibliotecas, a fonte e a data dos dados, e um código que roda de cima a baixo sem ajuda.</p>
+      <p>Versões importam: um padrão que muda de uma versão para outra muda o número no fim.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código Python"><code>import sklearn
+print(&quot;scikit-learn&quot;, sklearn.__version__)
+modelo = RandomForestClassifier(n_estimators=30, random_state=42)</code></pre>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Reprodutibilidade</dt><dd>Outra pessoa, com o mesmo código e os mesmos dados, chega aos mesmos números.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Fixe a semente nos dois sorteios para que as duas rodadas deem o mesmo número, e imprima as versões.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Solução em Python"><code>import numpy as np
+import sklearn
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import train_test_split
+
+rng = np.random.default_rng(18)
+x = rng.normal(0, 1, (200, 4))
+y = (x[:, 0] + 0.5 * x[:, 1] + rng.normal(0, 1, 200) &gt; 0).astype(int)
+
+def rodar():
+    x_treino, x_teste, y_treino, y_teste = train_test_split(x, y, test_size=0.3, random_state=42)
+    modelo = RandomForestClassifier(n_estimators=30, random_state=42).fit(x_treino, y_treino)
+    return modelo.score(x_teste, y_teste)
+
+primeira, segunda = rodar(), rodar()
+print(&quot;primeira rodada:&quot;, round(primeira, 3), &quot;| segunda rodada:&quot;, round(segunda, 3))
+print(&quot;numpy&quot;, np.__version__, &quot;| scikit-learn&quot;, sklearn.__version__)</code></pre>
+      <p class="conclusao">Duas rodadas, o mesmo número, e as versões impressas ao lado. Qualquer pessoa com esse código chega ao mesmo resultado.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>Fixe <code>random_state</code> em tudo que sorteia, anote as versões e a origem dos dados, e deixe um código que roda de cima a baixo.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na bancada</h2>
+    <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m18-1">Jogar “Mesmo resultado amanhã”</a></p>
+  </section>
+  <details lang="en"><summary>In English: Same result tomorrow</summary>
+      <p>I ran my notebook again to show Dr. Tavares and the accuracy changed from 0.94 to 0.91. I did not touch anything!</p>
+      <p>Something did change: chance. The train/test split, the forest&#x27;s trees and fold shuffling are all random draws. Without <code>random_state</code>, every run draws again.</p>
+      <p>A reproducible result comes with: the seed of every random draw, the <strong>versions</strong> of Python and the libraries, the data source and date, and code that runs top to bottom unaided.</p>
+      <p>Versions matter: a default that changes between versions changes the final number.</p>
+    <p>Fix <code>random_state</code> in everything that draws, record versions and the data&#x27;s origin, and leave code that runs top to bottom.</p>
+    <p><a href="../../?lang=en#/licao/m18-1">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../detector-de-drift-python/">Detector de mudança de distribuição em Python</a></li><li>Depois: <a href="../pipeline-completo-scikit-learn/">Pipeline completo no scikit-learn: do dado cru à previsão</a></li><li><a href="../">Todas as 54 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Raccoon.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/raccoon-ml">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

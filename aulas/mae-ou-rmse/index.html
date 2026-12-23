@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>MAE ou RMSE: qual métrica de regressão usar · Raccoon.ml</title>
+<meta name="description" content="O RMSE pune erros grandes mais do que o MAE. Escolha a métrica de regressão pelo custo do erro.">
+<meta name="theme-color" content="#1b2150">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/raccoon-ml/aulas/mae-ou-rmse/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/raccoon-ml/aulas/mae-ou-rmse/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="MAE ou RMSE: qual métrica de regressão usar · Raccoon.ml">
+<meta property="og:description" content="O RMSE pune erros grandes mais do que o MAE. Escolha a métrica de regressão pelo custo do erro.">
+<meta property="og:url" content="https://yucavalcante.com/raccoon-ml/aulas/mae-ou-rmse/">
+<meta property="og:image" content="https://yucavalcante.com/raccoon-ml/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mão-pelada de papel recortado na bancada de um laboratório de manguezal à noite, com uma prancha de pontos alfinetados e o nome Raccoon.ml.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"MAE ou RMSE: qual métrica de regressão usar","description":"O RMSE pune erros grandes mais do que o MAE. Escolha a métrica de regressão pelo custo do erro.","url":"https://yucavalcante.com/raccoon-ml/aulas/mae-ou-rmse/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["MAE (erro médio absoluto)","RMSE (raiz do erro quadrático médio)"],"image":"https://yucavalcante.com/raccoon-ml/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de machine learning grátis com Python · Raccoon.ml","url":"https://yucavalcante.com/raccoon-ml/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Raccoon.ml","item":"https://yucavalcante.com/raccoon-ml/"},{"@type":"ListItem","position":3,"name":"MAE ou RMSE","item":"https://yucavalcante.com/raccoon-ml/aulas/mae-ou-rmse/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Raccoon<b>.ml</b></span></a>
+  <a class="btn" href="../../#/licao/m11-1">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Raccoon.ml</a> › <a href="../">Aulas</a> › Mundo 11</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 11 · A régua certa</p>
+      <h1>MAE ou RMSE: qual métrica de regressão usar</h1>
+      <p class="lead">O RMSE pune erros grandes mais do que o MAE. Escolha a métrica de regressão pelo custo do erro.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m11.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>O erro médio absoluto</h3>
+      <p>A estação prevê a altura da maré todo dia. Para saber se a previsão presta, olho o <strong>erro</strong> de cada dia: real menos previsto. Uns são positivos, outros negativos.</p>
+      <p>O <strong>MAE</strong> tira o sinal (valor absoluto) e faz a média. Ele fica na mesma unidade do alvo: “erramos, em média, 3 cm”.</p>
+      <h3>Quando o erro grande dói mais</h3>
+      <p>O <strong>RMSE</strong> eleva cada erro ao quadrado, tira a média e depois a raiz. Um erro de 10 vira 100 antes da média: os erros grandes pesam muito mais.</p>
+      <p>Errar a maré por 30 cm num dia de ressaca alaga o depósito. Se um erro grande é muito pior que vários pequenos, o RMSE conta melhor essa história.</p>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>MAE (erro médio absoluto)</dt><dd>Média dos erros sem sinal. Em inglês, mean absolute error. Cada centímetro de erro pesa igual.</dd></div><div><dt>RMSE (raiz do erro quadrático médio)</dt><dd>Raiz da média dos erros ao quadrado. Em inglês, root mean squared error. Está na unidade do alvo e pune erros grandes.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>A previsão da maré errou por +2, −4, +1 e −3 cm em quatro dias. Qual é o <strong>MAE</strong>, em cm?</p>
+      <p><strong>Resposta:</strong> 2,5 cm</p>
+      <p class="conclusao">(2 + 4 + 1 + 3) / 4 = 2,5 cm. Sem o valor absoluto, os erros se cancelam e parece que a previsão é perfeita.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p><strong>MAE</strong>: erro médio, na unidade do alvo, cada erro pesa igual. <strong>RMSE</strong>: eleva ao quadrado, então pune os erros grandes. Escolha pelo que o erro grande custa.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na bancada</h2>
+    <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m11-1">Jogar “Quanto erra, em centímetros?”</a></p>
+  </section>
+  <details lang="en"><summary>In English: How far off, in centimetres?</summary>
+      <p>The station forecasts the tide height every day. To know if the forecast is any good, I look at each day&#x27;s <strong>error</strong>: actual minus forecast. Some are positive, some negative.</p>
+      <p><strong>MAE</strong> drops the sign (absolute value) and takes the mean. It stays in the target&#x27;s unit: “on average, we are off by 3 cm”.</p>
+      <p><strong>RMSE</strong> squares each error, takes the mean and then the square root. An error of 10 becomes 100 before the mean: big errors weigh much more.</p>
+      <p>Missing the tide by 30 cm on a storm-surge day floods the storeroom. If one big error is much worse than several small ones, RMSE tells that story better.</p>
+    <p><strong>MAE</strong>: mean error, in the target&#x27;s unit, every error weighs the same. <strong>RMSE</strong>: squares first, so it punishes big errors. Choose by what a big error costs.</p>
+    <p><a href="../../?lang=en#/licao/m11-1">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../pca-scikit-learn-python/">PCA no scikit-learn em Python</a></li><li>Depois: <a href="../matriz-de-confusao-precisao-recall/">Matriz de confusão, precisão e recall</a></li><li><a href="../">Todas as 54 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Raccoon.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/raccoon-ml">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

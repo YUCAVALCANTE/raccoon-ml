@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Pipeline completo no scikit-learn: do dado cru à previsão · Raccoon.ml</title>
+<meta name="description" content="Monte um Pipeline com pré-processamento e modelo, compare candidatos na validação e use o teste uma vez.">
+<meta name="theme-color" content="#1b2150">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/raccoon-ml/aulas/pipeline-completo-scikit-learn/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/raccoon-ml/aulas/pipeline-completo-scikit-learn/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Pipeline completo no scikit-learn: do dado cru à previsão · Raccoon.ml">
+<meta property="og:description" content="Monte um Pipeline com pré-processamento e modelo, compare candidatos na validação e use o teste uma vez.">
+<meta property="og:url" content="https://yucavalcante.com/raccoon-ml/aulas/pipeline-completo-scikit-learn/">
+<meta property="og:image" content="https://yucavalcante.com/raccoon-ml/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mão-pelada de papel recortado na bancada de um laboratório de manguezal à noite, com uma prancha de pontos alfinetados e o nome Raccoon.ml.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Pipeline completo no scikit-learn: do dado cru à previsão","description":"Monte um Pipeline com pré-processamento e modelo, compare candidatos na validação e use o teste uma vez.","url":"https://yucavalcante.com/raccoon-ml/aulas/pipeline-completo-scikit-learn/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Pipeline"],"image":"https://yucavalcante.com/raccoon-ml/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de machine learning grátis com Python · Raccoon.ml","url":"https://yucavalcante.com/raccoon-ml/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Raccoon.ml","item":"https://yucavalcante.com/raccoon-ml/"},{"@type":"ListItem","position":3,"name":"Pipeline completo no scikit-learn","item":"https://yucavalcante.com/raccoon-ml/aulas/pipeline-completo-scikit-learn/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Raccoon<b>.ml</b></span></a>
+  <a class="btn" href="../../#/licao/m18-2">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Raccoon.ml</a> › <a href="../">Aulas</a> › Mundo 18</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 18 · Do dado ao relatório</p>
+      <h1>Pipeline completo no scikit-learn: do dado cru à previsão</h1>
+      <p class="lead">Monte um Pipeline com pré-processamento e modelo, compare candidatos na validação e use o teste uma vez.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m18.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Uma peça só</h3>
+      <p>Um <code>Pipeline</code> encadeia as etapas: preencher faltantes, padronizar, modelo. No <code>fit</code>, cada etapa aprende <strong>só com o treino</strong>; no <code>predict</code>, aplica o que aprendeu ao dado novo.</p>
+      <p>Dentro do <code>cross_val_score</code>, o pipeline inteiro é reajustado em cada dobra. A média do imputador e a escala nunca veem a validação. E o que vai para a estação é um objeto só, do dado cru à previsão.</p>
+      <h3>A ordem do projeto</h3>
+      <p>A ordem importa tanto quanto as peças. O teste vai para a gaveta logo no começo e só sai no fim, uma vez.</p>
+      <p>Entre uma coisa e outra: baseline, pipeline, comparação por validação cruzada no treino, e o escolhido treinado com o treino inteiro.</p>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Pipeline</dt><dd>Uma sequência de etapas de pré-processamento e um modelo que se comporta como um modelo só: fit, predict, score.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>A balança falhou em 20 fichas de conchas. Monte um pipeline que preencha os faltantes com a mediana, padronize e classifique, e valide o pipeline inteiro.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Solução em Python"><code>import numpy as np
+import pandas as pd
+from sklearn.impute import SimpleImputer
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import cross_val_score
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
+
+rng = np.random.default_rng(18)
+n = 200
+dados = pd.DataFrame({&quot;largura&quot;: rng.normal(42, 4, n).round(1), &quot;peso&quot;: rng.normal(9, 1.5, n).round(2), &quot;salinidade&quot;: rng.normal(30, 4, n).round(1)})
+doente = (((dados[&quot;largura&quot;] - 42) / 4 - (dados[&quot;peso&quot;] - 9) / 1.5 + rng.normal(0, 0.8, n)) &gt; 0.8).astype(int)
+dados.loc[rng.choice(n, 20, replace=False), &quot;peso&quot;] = np.nan  # a balança falhou
+
+pipeline = Pipeline([
+    (&quot;imputar&quot;, SimpleImputer(strategy=&quot;median&quot;)),
+    (&quot;escala&quot;, StandardScaler()),
+    (&quot;modelo&quot;, LogisticRegression()),
+])
+notas = cross_val_score(pipeline, dados, doente, cv=5)
+print(&quot;faltantes:&quot;, int(dados[&quot;peso&quot;].isna().sum()), &quot;| acurácia por dobra:&quot;, notas.round(3), &quot;| média:&quot;, round(notas.mean(), 3))</code></pre>
+      <p class="conclusao">86% por validação cruzada, contra 75.5% de quem diz sempre “saudável”. A mediana e a escala foram recalculadas em cada dobra, só com o treino dela.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>Um <code>Pipeline</code> junta pré-processamento e modelo numa peça só; validado inteiro, ele não vaza. O teste fica na gaveta até o fim.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na bancada</h2>
+    <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m18-2">Jogar “Um Pipeline do dado cru à previsão”</a></p>
+  </section>
+  <details lang="en"><summary>In English: One Pipeline from raw data to prediction</summary>
+      <p>A <code>Pipeline</code> chains the steps: fill missing values, standardise, model. On <code>fit</code>, each step learns <strong>from training only</strong>; on <code>predict</code>, it applies what it learned to new data.</p>
+      <p>Inside <code>cross_val_score</code>, the whole pipeline is refitted on every fold. The imputer&#x27;s median and the scaler never see validation. And what ships to the station is a single object, from raw data to prediction.</p>
+      <p>The order matters as much as the pieces. The test goes in a drawer at the very start and only comes out at the end, once.</p>
+      <p>In between: baseline, pipeline, comparison by cross-validation on training, and the winner trained on the whole training set.</p>
+    <p>A <code>Pipeline</code> joins preprocessing and model in one piece; validated as a whole, it does not leak. The test stays in the drawer until the end.</p>
+    <p><a href="../../?lang=en#/licao/m18-2">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../reprodutibilidade-machine-learning/">Reprodutibilidade em machine learning: mesmo resultado amanhã</a></li><li>Depois: <a href="../model-card-relatorio-de-limites/">Model card: como escrever o relatório de limites do modelo</a></li><li><a href="../">Todas as 54 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Raccoon.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/raccoon-ml">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

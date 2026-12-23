@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Regressão logística e fronteira de decisão · Raccoon.ml</title>
+<meta name="description" content="A regressão logística dá uma probabilidade e um limiar a transforma em classe. Veja onde passa a fronteira de decisão.">
+<meta name="theme-color" content="#1b2150">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/raccoon-ml/aulas/regressao-logistica-fronteira-de-decisao/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/raccoon-ml/aulas/regressao-logistica-fronteira-de-decisao/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Regressão logística e fronteira de decisão · Raccoon.ml">
+<meta property="og:description" content="A regressão logística dá uma probabilidade e um limiar a transforma em classe. Veja onde passa a fronteira de decisão.">
+<meta property="og:url" content="https://yucavalcante.com/raccoon-ml/aulas/regressao-logistica-fronteira-de-decisao/">
+<meta property="og:image" content="https://yucavalcante.com/raccoon-ml/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mão-pelada de papel recortado na bancada de um laboratório de manguezal à noite, com uma prancha de pontos alfinetados e o nome Raccoon.ml.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Regressão logística e fronteira de decisão","description":"A regressão logística dá uma probabilidade e um limiar a transforma em classe. Veja onde passa a fronteira de decisão.","url":"https://yucavalcante.com/raccoon-ml/aulas/regressao-logistica-fronteira-de-decisao/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Regressão logística","Fronteira de decisão"],"image":"https://yucavalcante.com/raccoon-ml/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de machine learning grátis com Python · Raccoon.ml","url":"https://yucavalcante.com/raccoon-ml/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Raccoon.ml","item":"https://yucavalcante.com/raccoon-ml/"},{"@type":"ListItem","position":3,"name":"Regressão logística e fronteira de decisão","item":"https://yucavalcante.com/raccoon-ml/aulas/regressao-logistica-fronteira-de-decisao/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Raccoon<b>.ml</b></span></a>
+  <a class="btn" href="../../#/licao/m05-1">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Raccoon.ml</a> › <a href="../">Aulas</a> › Mundo 05</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 05 · A linha entre normal e suspeito</p>
+      <h1>Regressão logística e fronteira de decisão</h1>
+      <p class="lead">A regressão logística dá uma probabilidade e um limiar a transforma em classe. Veja onde passa a fronteira de decisão.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m05.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Uma regressão que classifica</h3>
+      <p>A <strong>regressão logística</strong> combina os atributos como uma reta e depois espreme o resultado entre 0 e 1. Sai uma <strong>probabilidade</strong>: “0,8 de chance de esta leitura ser suspeita”.</p>
+      <p>Para virar classe, entra um <strong>limiar</strong>: no padrão, acima de 0,5 é suspeita. No scikit-learn, <code>predict_proba</code> dá as probabilidades e <code>predict</code> já aplica o limiar.</p>
+      <h3>Onde passa a fronteira</h3>
+      <p>Se eu juntar todos os pontos onde o modelo fica em dúvida, exatamente 0,5, sai uma linha no gráfico!</p>
+      <p>Essa é a <strong>fronteira de decisão</strong>. De um lado, o modelo diz normal; do outro, suspeita. Na logística, ela é sempre uma reta.</p>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Regressão logística</dt><dd>Apesar do nome, é um classificador: dá a probabilidade de cada classe a partir de uma combinação linear dos atributos.</dd></div><div><dt>Fronteira de decisão</dt><dd>A linha (ou curva) que separa as regiões onde o modelo prevê cada classe.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>O modelo deu <strong>0,62</strong> de chance de suspeita para uma leitura. Com o limiar padrão, o que acontece?</p>
+      <p><strong>Resposta:</strong> Vira suspeita, mas o modelo não está muito seguro</p>
+      <p class="conclusao">Isso. Passa do limiar de 0,5, mas 0,62 está longe de certeza.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>A <strong>logística</strong> dá probabilidades (<code>predict_proba</code>); o <strong>limiar</strong> transforma em classe. A <strong>fronteira de decisão</strong> é onde a probabilidade vale 0,5.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na bancada</h2>
+    <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m05-1">Jogar “Probabilidade de suspeita”</a></p>
+  </section>
+  <details lang="en"><summary>In English: Probability of suspicion</summary>
+      <p><strong>Logistic regression</strong> combines the features like a line and then squeezes the result between 0 and 1. Out comes a <strong>probability</strong>: “0.8 chance that this reading is suspicious”.</p>
+      <p>To become a class, a <strong>threshold</strong> comes in: by default, above 0.5 is suspicious. In scikit-learn, <code>predict_proba</code> gives the probabilities and <code>predict</code> already applies the threshold.</p>
+      <p>If I gather all the points where the model is torn, exactly 0.5, I get a line on the chart!</p>
+      <p>That is the <strong>decision boundary</strong>. On one side, the model says normal; on the other, suspicious. In logistic regression, it is always a straight line.</p>
+    <p><strong>Logistic regression</strong> gives probabilities (<code>predict_proba</code>); the <strong>threshold</strong> turns them into a class. The <strong>decision boundary</strong> is where the probability equals 0.5.</p>
+    <p><a href="../../?lang=en#/licao/m05-1">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../linearregression-ridge-python/">LinearRegression e Ridge em Python com scikit-learn</a></li><li>Depois: <a href="../knn-k-vizinhos-mais-proximos/">kNN: como escolher o k dos vizinhos mais próximos</a></li><li><a href="../">Todas as 54 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Raccoon.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/raccoon-ml">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

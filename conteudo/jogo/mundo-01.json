@@ -1,0 +1,1096 @@
+[
+ {
+  "id": "m01-1",
+  "mundo": "01",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Prever o quê?",
+   "en": "Predict what?"
+  },
+  "minutos": 3,
+  "quem": "raccoon",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Bem-vindo à estação Mosaic",
+     "en": "Welcome to Mosaic station"
+    },
+    "texto": [
+     {
+      "pt": "Aqui a gente cataloga o que a maré traz: folhas, conchas, caranguejos. São milhares de fichas, e ninguém dá conta de olhar uma por uma.",
+      "en": "Here we catalogue what the tide brings in: leaves, shells, crabs. There are thousands of records, and nobody can look at them one by one."
+     },
+     {
+      "pt": "**Machine learning** é ensinar o computador a responder uma pergunta olhando exemplos que já têm resposta. Mas primeiro a pergunta precisa ser bem feita.",
+      "en": "**Machine learning** is teaching a computer to answer a question by looking at examples that already have the answer. But first the question has to be well posed."
+     }
+    ],
+    "termo": {
+     "termo": {
+      "pt": "Alvo (ou rótulo)",
+      "en": "Target (or label)"
+     },
+     "def": {
+      "pt": "A resposta que o modelo deve prever, para cada exemplo. Em inglês, target ou label.",
+      "en": "The answer the model must predict for each example."
+     }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "Exemplo, atributo, alvo",
+     "en": "Example, feature, target"
+    },
+    "texto": [
+     {
+      "pt": "Cada **exemplo** é uma linha: uma concha. Os **atributos** são o que medimos nela: largura, peso, cor. O **alvo** é o que queremos saber: está doente ou não?",
+      "en": "Each **example** is a row: one shell. The **features** are what we measure on it: width, weight, colour. The **target** is what we want to know: is it sick or not?"
+     },
+     {
+      "pt": "Se o alvo é uma categoria, a tarefa é de **classificação**. Se é um número, é de **regressão**.",
+      "en": "If the target is a category, the task is **classification**. If it is a number, it is **regression**."
+     }
+    ],
+    "quem": "nina",
+    "tabela": {
+     "colunas": [
+      {
+       "pt": "largura (mm)",
+       "en": "width (mm)"
+      },
+      {
+       "pt": "peso (g)",
+       "en": "weight (g)"
+      },
+      {
+       "pt": "cor",
+       "en": "colour"
+      },
+      {
+       "pt": "doente?",
+       "en": "sick?"
+      }
+     ],
+     "linhas": [
+      [
+       42,
+       9.1,
+       {
+        "pt": "creme",
+        "en": "cream"
+       },
+       {
+        "pt": "não",
+        "en": "no"
+       }
+      ],
+      [
+       38,
+       7.4,
+       {
+        "pt": "parda",
+        "en": "brown"
+       },
+       {
+        "pt": "sim",
+        "en": "yes"
+       }
+      ],
+      [
+       45,
+       10.2,
+       {
+        "pt": "creme",
+        "en": "cream"
+       },
+       {
+        "pt": "não",
+        "en": "no"
+       }
+      ]
+     ],
+     "legenda": {
+      "pt": "Três fichas de concha: atributos e alvo",
+      "en": "Three shell records: features and target"
+     }
+    }
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "Separe cada pedido da estação pelo tipo de tarefa.",
+     "en": "Sort each station request by task type."
+    },
+    "bancada": {
+     "tipo": "classificar",
+     "categorias": [
+      {
+       "id": "cl",
+       "texto": {
+        "pt": "Classificação",
+        "en": "Classification"
+       }
+      },
+      {
+       "id": "rg",
+       "texto": {
+        "pt": "Regressão",
+        "en": "Regression"
+       }
+      },
+      {
+       "id": "nao",
+       "texto": {
+        "pt": "Não precisa de ML",
+        "en": "No ML needed"
+       }
+      }
+     ],
+     "itens": [
+      {
+       "texto": {
+        "pt": "Dizer se uma folha é de **mangue-vermelho** ou de **mangue-branco**",
+        "en": "Say whether a leaf is **red mangrove** or **white mangrove**"
+       },
+       "certa": "cl",
+       "fb": {
+        "pt": "O alvo é uma de duas categorias: classificação.",
+        "en": "The target is one of two categories: classification."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Estimar o **peso em gramas** de um caranguejo pela largura da carapaça",
+        "en": "Estimate a crab's **weight in grams** from its shell width"
+       },
+       "certa": "rg",
+       "fb": {
+        "pt": "Peso é um número contínuo: regressão.",
+        "en": "Weight is a continuous number: regression."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Prever a **altura da maré** de amanhã, em centímetros",
+        "en": "Predict tomorrow's **tide height**, in centimetres"
+       },
+       "certa": "rg",
+       "fb": {
+        "pt": "Centímetros são um número: regressão.",
+        "en": "Centimetres are a number: regression."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Somar quantas conchas entraram hoje no catálogo",
+        "en": "Add up how many shells entered the catalogue today"
+       },
+       "certa": "nao",
+       "fb": {
+        "pt": "É só uma conta. Não há nada a prever.",
+        "en": "It is just a sum. There is nothing to predict."
+       }
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "O que se quer saber em cada pedido: um nome ou um número?",
+      "en": "What does each request want to know: a name or a number?"
+     },
+     {
+      "pt": "Categoria é classificação; número é regressão; conta pronta não precisa de modelo.",
+      "en": "Category is classification; number is regression; a plain count needs no model."
+     },
+     {
+      "pt": "“Esta foto é de gato ou cachorro?” é classificação. “Quanto custa esta casa?” é regressão.",
+      "en": "“Is this photo a cat or a dog?” is classification. “How much is this house?” is regression."
+     }
+    ],
+    "explicacao": {
+     "pt": "A pergunta decide a tarefa, e a tarefa decide tudo o que vem depois.",
+     "en": "The question decides the task, and the task decides everything after it."
+    },
+    "id": "m01-1.1"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Dr. Tavares pediu: **“quero saber se a água está boa”**. O que falta para virar uma tarefa de ML?",
+     "en": "Dr. Tavares asked: **“I want to know if the water is good”**. What is missing to turn this into an ML task?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Escolher o algoritmo mais moderno disponível",
+       "en": "Pick the most modern algorithm available"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O algoritmo vem depois. Com a pergunta vaga, nenhum algoritmo sabe o que acertar.",
+       "en": "The algorithm comes later. With a vague question, no algorithm knows what to get right."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Juntar o máximo possível de colunas na tabela",
+       "en": "Gather as many columns in the table as possible"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Mais colunas não definem o que prever. Primeiro o alvo.",
+       "en": "More columns do not define what to predict. Target first."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Treinar um modelo e ver o que ele descobre",
+       "en": "Train a model and see what it discovers"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Treinar exige um alvo. Sem ele, o modelo não tem resposta para imitar.",
+       "en": "Training needs a target. Without one, the model has no answer to imitate."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Definir o alvo e ter exemplos rotulados",
+       "en": "Define the target and have labelled examples"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Sem saber o que é “boa” (e sem exemplos com essa resposta) não há o que aprender.",
+       "en": "Without knowing what “good” means (and examples with that answer) there is nothing to learn."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "O modelo aprende a imitar uma resposta. Qual é a resposta aqui?",
+      "en": "The model learns to imitate an answer. What is the answer here?"
+     },
+     {
+      "pt": "“Boa” precisa virar algo medido: potável sim ou não, ou um índice.",
+      "en": "“Good” must become something measured: drinkable yes or no, or an index."
+     },
+     {
+      "pt": "“Quero saber se o cliente vai sair” vira “cancelou no mês seguinte: sim/não”, com histórico rotulado.",
+      "en": "“I want to know if the customer will leave” becomes “cancelled next month: yes/no”, with labelled history."
+     }
+    ],
+    "explicacao": {
+     "pt": "Uma tarefa de ML começa com um alvo claro e exemplos rotulados.",
+     "en": "An ML task starts with a clear target and labelled examples."
+    },
+    "id": "m01-1.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Na tabela de conchas, o que é **atributo** e não alvo?",
+     "en": "In the shell table, what is a **feature** and not the target?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "A largura em milímetros",
+       "en": "The width in millimetres"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Largura é medida em cada concha e ajuda a prever. É atributo.",
+       "en": "Width is measured on every shell and helps predict. It is a feature."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A coluna “doente?”, que é o que se quer prever",
+       "en": "The “sick?” column, which is what we want to predict"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Essa é exatamente o alvo: a resposta que o modelo deve dar.",
+       "en": "That is exactly the target: the answer the model must give."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A linha inteira de uma concha específica",
+       "en": "The whole row of one specific shell"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A linha inteira é um exemplo, não um atributo.",
+       "en": "The whole row is an example, not a feature."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O total de conchas guardadas no catálogo",
+       "en": "The total number of shells in the catalogue"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Isso descreve a tabela, não uma concha. Não é atributo de exemplo.",
+       "en": "That describes the table, not one shell. It is not a feature of an example."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Atributo é algo medido em cada exemplo.",
+      "en": "A feature is something measured on each example."
+     },
+     {
+      "pt": "O alvo é o que se quer prever; o resto das colunas medidas são atributos.",
+      "en": "The target is what we want to predict; the other measured columns are features."
+     },
+     {
+      "pt": "Numa tabela de casas, “área” é atributo e “preço” é alvo.",
+      "en": "In a house table, “area” is a feature and “price” is the target."
+     }
+    ],
+    "explicacao": {
+     "pt": "Linha = exemplo. Coluna medida = atributo. A coluna que se quer prever = alvo.",
+     "en": "Row = example. Measured column = feature. The column to predict = target."
+    },
+    "id": "m01-1.3"
+   }
+  ],
+  "diario": {
+   "pt": "**Exemplo** é a linha, **atributo** é a medida, **alvo** é a resposta. Categoria: classificação. Número: regressão.",
+   "en": "**Example** is the row, **feature** is the measurement, **target** is the answer. Category: classification. Number: regression."
+  }
+ },
+ {
+  "id": "m01-2",
+  "mundo": "01",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "O palpite mais simples",
+   "en": "The simplest guess"
+  },
+  "minutos": 4,
+  "quem": "raccoon",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Quanto acerta quem só chuta?",
+     "en": "How often is a plain guess right?"
+    },
+    "texto": [
+     {
+      "pt": "Antes de treinar qualquer coisa, a gente mede uma **baseline**: o resultado de uma regra boba. Na classificação, dizer sempre a classe mais comum. Na regressão, prever sempre a média.",
+      "en": "Before training anything, we measure a **baseline**: the result of a silly rule. In classification, always say the most common class. In regression, always predict the mean."
+     },
+     {
+      "pt": "Um modelo só vale alguma coisa se **ganhar da baseline**.",
+      "en": "A model is only worth something if it **beats the baseline**."
+     }
+    ],
+    "termo": {
+     "termo": {
+      "pt": "Baseline",
+      "en": "Baseline"
+     },
+     "def": {
+      "pt": "O resultado de uma regra simples, sem aprender nada. É a régua mínima para qualquer modelo.",
+      "en": "The score of a simple rule that learns nothing. It is the minimum bar for any model."
+     }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "O caso da Nina",
+     "en": "Nina's case"
+    },
+    "texto": [
+     {
+      "pt": "Treinei um modelo que acerta **99%** das conchas! Das 1000 do catálogo, só 10 estão doentes.",
+      "en": "I trained a model that gets **99%** of the shells right! Of the 1000 in the catalogue, only 10 are sick."
+     },
+     {
+      "pt": "Hum. E quanto acerta quem diz “saudável” para todas, sem olhar nada?",
+      "en": "Hmm. And how often is someone right who says “healthy” for all of them, without looking?"
+     }
+    ],
+    "quem": "nina"
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "Das 1000 conchas, 990 são saudáveis. Qual é a **acurácia**, em %, de quem diz “saudável” para todas?",
+     "en": "Of the 1000 shells, 990 are healthy. What is the **accuracy**, in %, of someone who says “healthy” for all of them?"
+    },
+    "valor": 99,
+    "tol": 0.01,
+    "erros": [
+     {
+      "valor": 1,
+      "fb": {
+       "pt": "Essa é a fração de doentes. A pergunta é quantas o chute acerta.",
+       "en": "That is the share of sick ones. The question is how many the guess gets right."
+      }
+     },
+     {
+      "valor": 0.99,
+      "fb": {
+       "pt": "Certo como fração. Escreva em porcentagem: 99.",
+       "en": "Right as a fraction. Write it as a percentage: 99."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Acurácia é a fração de acertos.",
+      "en": "Accuracy is the fraction of hits."
+     },
+     {
+      "pt": "Quem diz “saudável” acerta todas as saudáveis e erra todas as doentes.",
+      "en": "Saying “healthy” gets every healthy one right and every sick one wrong."
+     },
+     {
+      "pt": "Com 80 de 100 iguais, chutar a maioria dá 80%.",
+      "en": "With 80 of 100 alike, guessing the majority gives 80%."
+     }
+    ],
+    "explicacao": {
+     "pt": "990 de 1000: 99%. O modelo da Nina empata com quem não olha nada.",
+     "en": "990 out of 1000: 99%. Nina's model ties with someone who looks at nothing."
+    },
+    "unidade": {
+     "pt": "%",
+     "en": "%"
+    },
+    "id": "m01-2.1"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Então o modelo de 99% da Nina…",
+     "en": "So Nina's 99% model…"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "é excelente, porque 99% é quase perfeito",
+       "en": "is excellent, because 99% is almost perfect"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "99% só impressiona se o chute desse bem menos. Aqui o chute dá o mesmo.",
+       "en": "99% only impresses if guessing scored much less. Here guessing scores the same."
+      }
+     },
+     {
+      "texto": {
+       "pt": "está com defeito, porque modelos nunca passam de 95%",
+       "en": "is broken, because models never go above 95%"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Não existe esse teto. O problema é a comparação, não o número.",
+       "en": "There is no such ceiling. The problem is the comparison, not the number."
+      }
+     },
+     {
+      "texto": {
+       "pt": "pode não ter aprendido nada: a baseline também dá 99%",
+       "en": "may have learned nothing: the baseline also scores 99%"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Sem comparar com a baseline, 99% parece ótimo e pode ser só a maioria.",
+       "en": "Yes. Without comparing to the baseline, 99% looks great and may be just the majority."
+      }
+     },
+     {
+      "texto": {
+       "pt": "é ruim, porque acurácia alta sempre indica erro de código",
+       "en": "is bad, because high accuracy always signals a code bug"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Acurácia alta pode ser real. Aqui ela só não prova nada sozinha.",
+       "en": "High accuracy can be real. Here it just proves nothing on its own."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Compare o 99% do modelo com o 99% do chute.",
+      "en": "Compare the model's 99% with the guess's 99%."
+     },
+     {
+      "pt": "Um modelo precisa ganhar da regra boba.",
+      "en": "A model needs to beat the silly rule."
+     },
+     {
+      "pt": "Num teste em que 9 de 10 respostas são “verdadeiro”, marcar tudo “verdadeiro” já dá 90%.",
+      "en": "On a quiz where 9 of 10 answers are “true”, marking everything “true” already gives 90%."
+     }
+    ],
+    "explicacao": {
+     "pt": "Número sozinho não diz nada: compare sempre com a baseline.",
+     "en": "A number alone says nothing: always compare with the baseline."
+    },
+    "id": "m01-2.2"
+   },
+   {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "Os pesos de cinco caranguejos são 120, 150, 130, 160 e 140 gramas. Qual é a previsão da **baseline de regressão** para o próximo?",
+     "en": "Five crabs weigh 120, 150, 130, 160 and 140 grams. What does the **regression baseline** predict for the next one?"
+    },
+    "valor": 140,
+    "tol": 0.5,
+    "erros": [
+     {
+      "valor": 160,
+      "fb": {
+       "pt": "Esse é o maior peso. A baseline usa a média.",
+       "en": "That is the largest weight. The baseline uses the mean."
+      }
+     },
+     {
+      "valor": 700,
+      "fb": {
+       "pt": "Essa é a soma. Divida pelo número de caranguejos.",
+       "en": "That is the sum. Divide by the number of crabs."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Na regressão, a baseline prevê sempre o mesmo número.",
+      "en": "In regression, the baseline always predicts the same number."
+     },
+     {
+      "pt": "Esse número é a média dos alvos de treino.",
+      "en": "That number is the mean of the training targets."
+     },
+     {
+      "pt": "Para 10, 20 e 30, a baseline prevê 20.",
+      "en": "For 10, 20 and 30, the baseline predicts 20."
+     }
+    ],
+    "explicacao": {
+     "pt": "A média dá 140 g: é o que a baseline prevê para qualquer caranguejo.",
+     "en": "The mean is 140 g: that is what the baseline predicts for any crab."
+    },
+    "unidade": {
+     "pt": "gramas",
+     "en": "grams"
+    },
+    "id": "m01-2.3"
+   }
+  ],
+  "diario": {
+   "pt": "Meça sempre a **baseline** primeiro: a classe mais comum (classificação) ou a média (regressão).",
+   "en": "Always measure the **baseline** first: the most common class (classification) or the mean (regression)."
+  }
+ },
+ {
+  "id": "m01-3",
+  "mundo": "01",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "A baseline em Python",
+   "en": "The baseline in Python"
+  },
+  "minutos": 6,
+  "quem": "raccoon",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "O laboratório de código",
+     "en": "The code lab"
+    },
+    "texto": [
+     {
+      "pt": "Aqui o Python roda de verdade, no seu navegador, com o **scikit-learn**, a biblioteca mais usada de ML clássico.",
+      "en": "Python really runs here, in your browser, with **scikit-learn**, the most used library for classic ML."
+     },
+     {
+      "pt": "Todo modelo do scikit-learn segue o mesmo ritual: cria, **fit** (aprende com os exemplos) e **predict** (responde).",
+      "en": "Every scikit-learn model follows the same ritual: create, **fit** (learn from examples) and **predict** (answer)."
+     }
+    ],
+    "trecho": {
+     "pt": "from sklearn.dummy import DummyClassifier\n\nmodelo = DummyClassifier(strategy=\"most_frequent\")\nmodelo.fit(X, y)\nmodelo.predict(X)",
+     "en": "from sklearn.dummy import DummyClassifier\n\nmodel = DummyClassifier(strategy=\"most_frequent\")\nmodel.fit(X, y)\nmodel.predict(X)"
+    }
+   },
+   {
+    "titulo": {
+     "pt": "Um modelo que não olha",
+     "en": "A model that does not look"
+    },
+    "texto": [
+     {
+      "pt": "O `DummyClassifier` é a baseline em forma de modelo: ele ignora os atributos e repete a classe mais comum. Para regressão existe o `DummyRegressor`, que repete a média.",
+      "en": "`DummyClassifier` is the baseline as a model: it ignores the features and repeats the most common class. For regression there is `DummyRegressor`, which repeats the mean."
+     },
+     {
+      "pt": "Para desenhar na prancha, use `plotar(x, y, classes=...)`.",
+      "en": "To draw on the board, use `plot(x, y, classes=...)`."
+     }
+    ],
+    "quem": "tavares"
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Calcule a acurácia da baseline nas 20 conchas: complete a estratégia e o `fit`.",
+     "en": "Compute the baseline accuracy on the 20 shells: fill in the strategy and the `fit`."
+    },
+    "base": {
+     "pt": "from sklearn.dummy import DummyClassifier\n\nlargura = [[41], [38], [44], [40], [39], [43], [45], [37], [42], [40], [44], [41], [39], [46], [38], [42], [43], [40], [36], [44]]\ndoente = [0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0]\n\nmodelo = DummyClassifier(strategy=\"___\")\nmodelo.___(largura, doente)\nacuracia = modelo.score(largura, doente)\nprint(\"acurácia da baseline:\", acuracia)",
+     "en": "from sklearn.dummy import DummyClassifier\n\nwidth = [[41], [38], [44], [40], [39], [43], [45], [37], [42], [40], [44], [41], [39], [46], [38], [42], [43], [40], [36], [44]]\nsick = [0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0]\n\nmodel = DummyClassifier(strategy=\"___\")\nmodel.___(width, sick)\naccuracy = model.score(width, sick)\nprint(\"baseline accuracy:\", accuracy)"
+    },
+    "solucao": {
+     "pt": "from sklearn.dummy import DummyClassifier\n\nlargura = [[41], [38], [44], [40], [39], [43], [45], [37], [42], [40], [44], [41], [39], [46], [38], [42], [43], [40], [36], [44]]\ndoente = [0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0]\n\nmodelo = DummyClassifier(strategy=\"most_frequent\")\nmodelo.fit(largura, doente)\nacuracia = modelo.score(largura, doente)\nprint(\"acurácia da baseline:\", acuracia)",
+     "en": "from sklearn.dummy import DummyClassifier\n\nwidth = [[41], [38], [44], [40], [39], [43], [45], [37], [42], [40], [44], [41], [39], [46], [38], [42], [43], [40], [36], [44]]\nsick = [0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0]\n\nmodel = DummyClassifier(strategy=\"most_frequent\")\nmodel.fit(width, sick)\naccuracy = model.score(width, sick)\nprint(\"baseline accuracy:\", accuracy)"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "_usa(_codigo, \"fit\")",
+       "fb": "O modelo precisa aprender antes de responder: chame `modelo.fit(largura, doente)`."
+      },
+      {
+       "teste": "modelo.strategy == \"most_frequent\"",
+       "fb": "A baseline de classificação repete a classe **mais frequente**: `\"most_frequent\"`."
+      },
+      {
+       "teste": "_perto(acuracia, 0.8)",
+       "fb": "A acurácia deveria ser 0.8: 16 saudáveis em 20."
+      },
+      {
+       "teste": "\"0.8\" in _saida",
+       "fb": "Falta escrever a acurácia com `print`."
+      }
+     ],
+     "en": [
+      {
+       "teste": "_usa(_codigo, \"fit\")",
+       "fb": "The model has to learn before answering: call `model.fit(width, sick)`."
+      },
+      {
+       "teste": "model.strategy == \"most_frequent\"",
+       "fb": "The classification baseline repeats the **most frequent** class: `\"most_frequent\"`."
+      },
+      {
+       "teste": "_perto(accuracy, 0.8)",
+       "fb": "Accuracy should be 0.8: 16 healthy out of 20."
+      },
+      {
+       "teste": "\"0.8\" in _saida",
+       "fb": "The accuracy still has to be printed with `print`."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Qual estratégia repete a classe que mais aparece?",
+      "en": "Which strategy repeats the class that appears most?"
+     },
+     {
+      "pt": "As estratégias do DummyClassifier têm nomes em inglês: `\"most_frequent\"`, `\"uniform\"`, `\"stratified\"`…",
+      "en": "DummyClassifier strategies have English names: `\"most_frequent\"`, `\"uniform\"`, `\"stratified\"`…"
+     },
+     {
+      "pt": "O ritual é sempre `modelo.fit(X, y)`. Aqui o X é `largura` e o y é `doente`.",
+      "en": "The ritual is always `model.fit(X, y)`. Here X is `width` and y is `sick`."
+     }
+    ],
+    "certo": {
+     "pt": "80% sem olhar nada: essa é a régua. Qualquer modelo daqui em diante precisa passar disso.",
+     "en": "80% without looking at anything: that is the bar. Any model from now on has to beat it."
+    },
+    "pecas": {
+     "pt": [
+      "\"most_frequent\"",
+      "\"uniform\"",
+      "fit",
+      "predict"
+     ],
+     "en": [
+      "\"most_frequent\"",
+      "\"uniform\"",
+      "fit",
+      "predict"
+     ]
+    },
+    "pacotes": [
+     "sklearn"
+    ],
+    "id": "m01-3.1"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Agora regressão: preveja o peso dos caranguejos com a baseline da **média** e desenhe os pontos e a previsão na prancha.",
+     "en": "Now regression: predict the crabs' weight with the **mean** baseline and draw the points and the prediction on the board."
+    },
+    "base": {
+     "pt": "from sklearn.dummy import DummyRegressor\n\nlargura = [[52], [58], [61], [55], [66], [70], [63], [57]]\npeso = [118, 141, 150, 127, 172, 190, 160, 138]\n\nmodelo = DummyRegressor(strategy=\"___\")\nmodelo.fit(largura, peso)\nprevisao = modelo.predict(largura)\nprint(\"previsão:\", previsao[0])\n\nplotar(largura, peso, nome=\"caranguejos\")\nplotar(largura, previsao, tipo=\"linha\", tinta=\"ambar\", nome=\"baseline\")",
+     "en": "from sklearn.dummy import DummyRegressor\n\nwidth = [[52], [58], [61], [55], [66], [70], [63], [57]]\nweight = [118, 141, 150, 127, 172, 190, 160, 138]\n\nmodel = DummyRegressor(strategy=\"___\")\nmodel.fit(width, weight)\nprediction = model.predict(width)\nprint(\"prediction:\", prediction[0])\n\nplot(width, weight, name=\"crabs\")\nplot(width, prediction, kind=\"line\", ink=\"amber\", name=\"baseline\")"
+    },
+    "solucao": {
+     "pt": "from sklearn.dummy import DummyRegressor\n\nlargura = [[52], [58], [61], [55], [66], [70], [63], [57]]\npeso = [118, 141, 150, 127, 172, 190, 160, 138]\n\nmodelo = DummyRegressor(strategy=\"mean\")\nmodelo.fit(largura, peso)\nprevisao = modelo.predict(largura)\nprint(\"previsão:\", previsao[0])\n\nplotar(largura, peso, nome=\"caranguejos\")\nplotar(largura, previsao, tipo=\"linha\", tinta=\"ambar\", nome=\"baseline\")",
+     "en": "from sklearn.dummy import DummyRegressor\n\nwidth = [[52], [58], [61], [55], [66], [70], [63], [57]]\nweight = [118, 141, 150, 127, 172, 190, 160, 138]\n\nmodel = DummyRegressor(strategy=\"mean\")\nmodel.fit(width, weight)\nprediction = model.predict(width)\nprint(\"prediction:\", prediction[0])\n\nplot(width, weight, name=\"crabs\")\nplot(width, prediction, kind=\"line\", ink=\"amber\", name=\"baseline\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "modelo.strategy == \"mean\"",
+       "fb": "A baseline de regressão prevê a **média**: `\"mean\"`."
+      },
+      {
+       "teste": "_perto(previsao[0], 149.5)",
+       "fb": "A previsão deveria ser a média dos pesos, 149.5 g."
+      },
+      {
+       "teste": "len(_camadas) == 2",
+       "fb": "Faltam as duas camadas na prancha: os pontos e a linha."
+      }
+     ],
+     "en": [
+      {
+       "teste": "model.strategy == \"mean\"",
+       "fb": "The regression baseline predicts the **mean**: `\"mean\"`."
+      },
+      {
+       "teste": "_perto(prediction[0], 149.5)",
+       "fb": "The prediction should be the mean weight, 149.5 g."
+      },
+      {
+       "teste": "len(_camadas) == 2",
+       "fb": "The board needs both layers: the points and the line."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Qual palavra em inglês quer dizer média?",
+      "en": "Which English word means average?"
+     },
+     {
+      "pt": "As estratégias do DummyRegressor incluem `\"mean\"` e `\"median\"`.",
+      "en": "DummyRegressor strategies include `\"mean\"` and `\"median\"`."
+     },
+     {
+      "pt": "É igual ao exercício anterior, trocando a estratégia: `strategy=\"mean\"`.",
+      "en": "It is like the previous exercise, changing the strategy: `strategy=\"mean\"`."
+     }
+    ],
+    "certo": {
+     "pt": "Uma linha reta e deitada: a baseline ignora a largura. Os pontos sobem, então um modelo de verdade tem espaço para ganhar.",
+     "en": "A flat line: the baseline ignores the width. The points go up, so a real model has room to win."
+    },
+    "pecas": {
+     "pt": [
+      "\"mean\"",
+      "\"median\"",
+      "\"most_frequent\""
+     ],
+     "en": [
+      "\"mean\"",
+      "\"median\"",
+      "\"most_frequent\""
+     ]
+    },
+    "pacotes": [
+     "sklearn"
+    ],
+    "painel": {
+     "eixos": {
+      "x": {
+       "pt": "largura da carapaça (mm)",
+       "en": "shell width (mm)"
+      },
+      "y": {
+       "pt": "peso (g)",
+       "en": "weight (g)"
+      }
+     }
+    },
+    "id": "m01-3.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Na prancha, os pontos sobem da esquerda para a direita e a baseline é uma linha deitada. O que isso sugere?",
+     "en": "On the board, the points rise from left to right and the baseline is a flat line. What does this suggest?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "A baseline já é o melhor modelo possível para esses dados",
+       "en": "The baseline is already the best possible model for this data"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Ela ignora a largura, que claramente acompanha o peso.",
+       "en": "It ignores the width, which clearly tracks the weight."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A largura informa: um modelo que a use deve errar menos",
+       "en": "Width is informative: a model using it should err less"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: quando o alvo muda junto com o atributo, há o que aprender.",
+       "en": "Yes: when the target moves with the feature, there is something to learn."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Os dados estão errados, porque a linha não toca os pontos",
+       "en": "The data is wrong, because the line does not touch the points"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A linha deitada é a baseline. Os dados podem estar ótimos.",
+       "en": "The flat line is the baseline. The data can be fine."
+      }
+     },
+     {
+      "texto": {
+       "pt": "É preciso juntar mais caranguejos antes de olhar para o gráfico",
+       "en": "More crabs must be collected before looking at the chart"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Oito já mostram a tendência. Olhar cedo ajuda a decidir.",
+       "en": "Eight already show the trend. Looking early helps decide."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "O peso muda quando a largura muda?",
+      "en": "Does the weight change when the width changes?"
+     },
+     {
+      "pt": "A baseline usa só a média e ignora a largura.",
+      "en": "The baseline uses only the mean and ignores the width."
+     },
+     {
+      "pt": "Se as notas sobem com as horas de estudo, saber as horas ajuda a prever a nota.",
+      "en": "If grades rise with study hours, knowing the hours helps predict the grade."
+     }
+    ],
+    "explicacao": {
+     "pt": "Atributo que acompanha o alvo é onde o modelo pode ganhar da baseline.",
+     "en": "A feature that tracks the target is where a model can beat the baseline."
+    },
+    "id": "m01-3.3"
+   }
+  ],
+  "diario": {
+   "pt": "`DummyClassifier(strategy=\"most_frequent\")` e `DummyRegressor(strategy=\"mean\")` são a baseline pronta. Ritual: **fit**, depois **predict** ou **score**.",
+   "en": "`DummyClassifier(strategy=\"most_frequent\")` and `DummyRegressor(strategy=\"mean\")` are the ready-made baseline. Ritual: **fit**, then **predict** or **score**."
+  }
+ },
+ {
+  "id": "m01-missao",
+  "mundo": "01",
+  "tipo": "desafio",
+  "titulo": {
+   "pt": "Os 99% da Nina",
+   "en": "Nina's 99%"
+  },
+  "minutos": 8,
+  "quem": "raccoon",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "O relatório que não convenceu",
+     "en": "The report that did not convince"
+    },
+    "texto": [
+     {
+      "pt": "A Nina vai apresentar o modelo de conchas doentes ao conselho da estação: “acurácia de 99%”. Antes, quero dois números ao lado: a baseline e **quantas doentes o modelo realmente achou**.",
+      "en": "Nina is about to present the sick-shell model to the station board: “99% accuracy”. Before that, I want two numbers beside it: the baseline and **how many sick shells the model actually found**."
+     },
+     {
+      "pt": "Acurácia mede acertos no total. Mas a estação existe para achar as doentes.",
+      "en": "Accuracy measures hits overall. But the station exists to find the sick ones."
+     }
+    ],
+    "quem": "tavares"
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "O modelo da Nina respondeu `previsao` para as 200 conchas. Calcule a acurácia dele, a da baseline e quantas das doentes ele achou.",
+     "en": "Nina's model answered `prediction` for the 200 shells. Compute its accuracy, the baseline's, and how many of the sick ones it found."
+    },
+    "base": {
+     "pt": "# 200 conchas: 1 = doente. Só as posições 17 e 143 estão doentes.\ndoente = [0] * 200\ndoente[17] = 1\ndoente[143] = 1\n\n# o modelo da Nina errou só uma concha (disse 1 para a 60)\nprevisao = [0] * 200\nprevisao[60] = 1\n\nacertos = sum(1 for real, prev in zip(doente, previsao) if real == prev)\nacuracia_modelo = acertos / len(doente)\n\n# baseline: dizer 0 (saudável) para todas\nacuracia_base = ___\n\n# quantas conchas doentes o modelo marcou como doentes?\nachadas = sum(1 for real, prev in zip(doente, previsao) if real == 1 and prev == ___)\n\nprint(\"modelo:\", acuracia_modelo, \"| baseline:\", acuracia_base, \"| doentes achadas:\", achadas, \"de\", sum(doente))",
+     "en": "# 200 shells: 1 = sick. Only positions 17 and 143 are sick.\nsick = [0] * 200\nsick[17] = 1\nsick[143] = 1\n\n# Nina's model got only one shell wrong (said 1 for number 60)\nprediction = [0] * 200\nprediction[60] = 1\n\nhits = sum(1 for real, pred in zip(sick, prediction) if real == pred)\naccuracy_model = hits / len(sick)\n\n# baseline: say 0 (healthy) for all\naccuracy_baseline = ___\n\n# how many sick shells did the model mark as sick?\nfound = sum(1 for real, pred in zip(sick, prediction) if real == 1 and pred == ___)\n\nprint(\"model:\", accuracy_model, \"| baseline:\", accuracy_baseline, \"| sick found:\", found, \"of\", sum(sick))"
+    },
+    "solucao": {
+     "pt": "# 200 conchas: 1 = doente. Só as posições 17 e 143 estão doentes.\ndoente = [0] * 200\ndoente[17] = 1\ndoente[143] = 1\n\n# o modelo da Nina errou só uma concha (disse 1 para a 60)\nprevisao = [0] * 200\nprevisao[60] = 1\n\nacertos = sum(1 for real, prev in zip(doente, previsao) if real == prev)\nacuracia_modelo = acertos / len(doente)\n\n# baseline: dizer 0 (saudável) para todas\nacuracia_base = doente.count(0) / len(doente)\n\n# quantas conchas doentes o modelo marcou como doentes?\nachadas = sum(1 for real, prev in zip(doente, previsao) if real == 1 and prev == 1)\n\nprint(\"modelo:\", acuracia_modelo, \"| baseline:\", acuracia_base, \"| doentes achadas:\", achadas, \"de\", sum(doente))",
+     "en": "# 200 shells: 1 = sick. Only positions 17 and 143 are sick.\nsick = [0] * 200\nsick[17] = 1\nsick[143] = 1\n\n# Nina's model got only one shell wrong (said 1 for number 60)\nprediction = [0] * 200\nprediction[60] = 1\n\nhits = sum(1 for real, pred in zip(sick, prediction) if real == pred)\naccuracy_model = hits / len(sick)\n\n# baseline: say 0 (healthy) for all\naccuracy_baseline = sick.count(0) / len(sick)\n\n# how many sick shells did the model mark as sick?\nfound = sum(1 for real, pred in zip(sick, prediction) if real == 1 and pred == 1)\n\nprint(\"model:\", accuracy_model, \"| baseline:\", accuracy_baseline, \"| sick found:\", found, \"of\", sum(sick))"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "_perto(acuracia_base, 0.99)",
+       "fb": "A baseline acerta todas as saudáveis: 198 de 200, ou 0.99. Conte os zeros e divida pelo total."
+      },
+      {
+       "teste": "achadas == 0",
+       "fb": "Conte só as conchas que são doentes **e** que o modelo chamou de doentes (`prev == 1`)."
+      },
+      {
+       "teste": "_perto(acuracia_modelo, 0.985)",
+       "fb": "Não mude a conta da acurácia do modelo."
+      }
+     ],
+     "en": [
+      {
+       "teste": "_perto(accuracy_baseline, 0.99)",
+       "fb": "The baseline gets every healthy one right: 198 of 200, or 0.99. Count the zeros and divide by the total."
+      },
+      {
+       "teste": "found == 0",
+       "fb": "Count only shells that are sick **and** that the model called sick (`prev == 1`)."
+      },
+      {
+       "teste": "_perto(accuracy_model, 0.985)",
+       "fb": "Do not change the model accuracy calculation."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "A baseline acerta toda concha saudável. Quantas são?",
+      "en": "The baseline gets every healthy shell right. How many are there?"
+     },
+     {
+      "pt": "`doente.count(0)` conta as saudáveis; divida por `len(doente)`.",
+      "en": "`sick.count(0)` counts the healthy ones; divide by `len(sick)`."
+     },
+     {
+      "pt": "Para contar acertos de uma classe: `real == 1 and prev == 1`.",
+      "en": "To count hits of one class: `real == 1 and prev == 1`."
+     }
+    ],
+    "certo": {
+     "pt": "98,5% de acurácia, abaixo dos 99% da baseline, e nenhuma doente achada. O relatório agora conta a verdade.",
+     "en": "98.5% accuracy, below the baseline's 99%, and not a single sick shell found. The report now tells the truth."
+    },
+    "pecas": {
+     "pt": [
+      "doente.count(0) / len(doente)",
+      "1",
+      "0",
+      "len(doente)"
+     ],
+     "en": [
+      "sick.count(0) / len(sick)",
+      "1",
+      "0",
+      "len(sick)"
+     ]
+    },
+    "id": "m01-missao.1"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "O que a Nina deve escrever no relatório?",
+     "en": "What should Nina write in the report?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "O modelo tem 98,5% de acurácia e está pronto para uso",
+       "en": "The model has 98.5% accuracy and is ready for use"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O número é verdadeiro, mas esconde que ele não acha nenhuma doente.",
+       "en": "The number is true, but it hides that it finds no sick shell."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O modelo é quase tão bom quanto a baseline, então serve",
+       "en": "The model is almost as good as the baseline, so it will do"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Empatar com quem não olha nada não é servir.",
+       "en": "Tying with someone who looks at nothing is not good enough."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Perde da baseline e não achou doente: precisa de outra abordagem",
+       "en": "Loses to the baseline, found no sick shell: needs a new approach"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Honesto e útil: diz o número, a comparação e o que importa para a estação.",
+       "en": "Honest and useful: it gives the number, the comparison and what matters to the station."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A acurácia é baixa demais; basta treinar por mais tempo",
+       "en": "Accuracy is too low; just train for longer"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O problema não é tempo de treino: é que a acurácia não mede o que importa aqui.",
+       "en": "The problem is not training time: accuracy does not measure what matters here."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Qual era o objetivo da estação?",
+      "en": "What was the station's goal?"
+     },
+     {
+      "pt": "Compare com a baseline e com as doentes achadas.",
+      "en": "Compare with the baseline and with the sick shells found."
+     },
+     {
+      "pt": "Um detector de incêndio que nunca apita acerta quase todos os dias, e falha no único que importa.",
+      "en": "A smoke alarm that never beeps is right almost every day, and fails on the only one that matters."
+     }
+    ],
+    "explicacao": {
+     "pt": "Relatório bom mostra a baseline e a métrica que importa para o problema.",
+     "en": "A good report shows the baseline and the metric that matters for the problem."
+    },
+    "id": "m01-missao.2"
+   }
+  ],
+  "diario": {
+   "pt": "Todo resultado vem com a **baseline** ao lado. E acurácia alta numa classe rara pode esconder um modelo que não acha nada.",
+   "en": "Every result comes with the **baseline** beside it. And high accuracy on a rare class can hide a model that finds nothing."
+  },
+  "entrega": {
+   "pt": "O relatório da Nina agora mostra a baseline e as doentes achadas. O conselho pediu um modelo que ache as raras: é para lá que a estação vai.",
+   "en": "Nina's report now shows the baseline and the sick shells found. The board asked for a model that finds the rare ones: that is where the station is heading."
+  }
+ }
+]

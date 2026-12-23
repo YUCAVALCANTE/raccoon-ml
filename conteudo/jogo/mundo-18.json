@@ -1,0 +1,1460 @@
+[
+ {
+  "id": "m18-1",
+  "mundo": "18",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Mesmo resultado amanhã",
+   "en": "Same result tomorrow"
+  },
+  "minutos": 4,
+  "quem": "raccoon",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "O 0.94 que virou 0.91",
+     "en": "The 0.94 that became 0.91"
+    },
+    "texto": [
+     {
+      "pt": "Rodei meu caderno de novo para mostrar ao Dr. Tavares e a acurácia mudou de 0.94 para 0.91. Eu não mexi em nada!",
+      "en": "I ran my notebook again to show Dr. Tavares and the accuracy changed from 0.94 to 0.91. I did not touch anything!"
+     },
+     {
+      "pt": "Mexeu, sim: o acaso. A divisão de treino e teste, as árvores da floresta e o embaralhamento das dobras são sorteios. Sem `random_state`, cada rodada sorteia de novo.",
+      "en": "Something did change: chance. The train/test split, the forest's trees and fold shuffling are all random draws. Without `random_state`, every run draws again."
+     }
+    ],
+    "quem": "nina",
+    "termo": {
+     "termo": {
+      "pt": "Reprodutibilidade",
+      "en": "Reproducibility"
+     },
+     "def": {
+      "pt": "Outra pessoa, com o mesmo código e os mesmos dados, chega aos mesmos números.",
+      "en": "Someone else, with the same code and data, gets the same numbers."
+     }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "O que anotar",
+     "en": "What to write down"
+    },
+    "texto": [
+     {
+      "pt": "Um resultado reproduzível leva junto: a semente de cada sorteio, as **versões** do Python e das bibliotecas, a fonte e a data dos dados, e um código que roda de cima a baixo sem ajuda.",
+      "en": "A reproducible result comes with: the seed of every random draw, the **versions** of Python and the libraries, the data source and date, and code that runs top to bottom unaided."
+     },
+     {
+      "pt": "Versões importam: um padrão que muda de uma versão para outra muda o número no fim.",
+      "en": "Versions matter: a default that changes between versions changes the final number."
+     }
+    ],
+    "quem": "tavares",
+    "trecho": {
+     "pt": "import sklearn\nprint(\"scikit-learn\", sklearn.__version__)\nmodelo = RandomForestClassifier(n_estimators=30, random_state=42)",
+     "en": "import sklearn\nprint(\"scikit-learn\", sklearn.__version__)\nmodel = RandomForestClassifier(n_estimators=30, random_state=42)"
+    }
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Por que a acurácia da Nina mudou de 0.94 para 0.91 sem ela mexer no código?",
+     "en": "Why did Nina's accuracy change from 0.94 to 0.91 without her touching the code?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "O modelo continuou aprendendo entre uma rodada e outra, com os dados da primeira",
+       "en": "The model kept learning between runs, using data from the first one"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Um modelo do scikit-learn não guarda nada entre rodadas de um caderno reiniciado.",
+       "en": "A scikit-learn model keeps nothing between runs of a restarted notebook."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O computador fez uma conta errada, o que acontece com números de ponto flutuante",
+       "en": "The computer miscalculated, which happens with floating-point numbers"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Arredondamento não mexe 3 pontos na acurácia. O acaso dos sorteios, sim.",
+       "en": "Rounding does not move accuracy by 3 points. Random draws do."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O teste vazou na primeira rodada, e a segunda mostra o número verdadeiro",
+       "en": "The test leaked in the first run, and the second shows the true number"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Nada vazou. As duas são estimativas legítimas com sorteios diferentes.",
+       "en": "Nothing leaked. Both are legitimate estimates with different draws."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Os sorteios da divisão e das árvores não tinham semente fixa",
+       "en": "The split and tree draws had no fixed seed"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Cada rodada sorteou outro teste e outras árvores.",
+       "en": "Yes. Each run drew a different test set and different trees."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Quais etapas do código sorteiam alguma coisa?",
+      "en": "Which steps of the code draw something at random?"
+     },
+     {
+      "pt": "Divisão, bootstrap das árvores, embaralhamento: todos precisam de `random_state` para repetir.",
+      "en": "Splitting, tree bootstrapping, shuffling: all need `random_state` to repeat."
+     },
+     {
+      "pt": "Embaralhar um baralho duas vezes dá ordens diferentes, a menos que você sempre comece da mesma semente.",
+      "en": "Shuffling a deck twice gives different orders, unless you always start from the same seed."
+     }
+    ],
+    "explicacao": {
+     "pt": "Fixe `random_state` em tudo que sorteia. E lembre: a diferença entre 0.94 e 0.91 também mostra quanto o número varia com o acaso.",
+     "en": "Fix `random_state` in everything that draws. And remember: the gap between 0.94 and 0.91 also shows how much the number varies by chance."
+    },
+    "id": "m18-1.1"
+   },
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "Cada hábito ajuda ou atrapalha a reproduzir o resultado?",
+     "en": "Does each habit help or hurt reproducing the result?"
+    },
+    "bancada": {
+     "tipo": "classificar",
+     "categorias": [
+      {
+       "id": "sim",
+       "texto": {
+        "pt": "Ajuda a reproduzir",
+        "en": "Helps reproduce"
+       }
+      },
+      {
+       "id": "nao",
+       "texto": {
+        "pt": "Atrapalha",
+        "en": "Hurts"
+       }
+      }
+     ],
+     "itens": [
+      {
+       "texto": {
+        "pt": "`random_state` fixo na divisão e no modelo",
+        "en": "`random_state` fixed in the split and the model"
+       },
+       "certa": "sim",
+       "fb": {
+        "pt": "Mesmos sorteios, mesmos números.",
+        "en": "Same draws, same numbers."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Imprimir as versões do scikit-learn e do numpy no relatório",
+        "en": "Printing the scikit-learn and numpy versions in the report"
+       },
+       "certa": "sim",
+       "fb": {
+        "pt": "Quem repetir sabe com que ferramentas o número saiu.",
+        "en": "Whoever repeats it knows which tools produced the number."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Um script que lê o arquivo cru e roda de cima a baixo",
+        "en": "A script that reads the raw file and runs top to bottom"
+       },
+       "certa": "sim",
+       "fb": {
+        "pt": "Nada depende de passos feitos à mão e esquecidos.",
+        "en": "Nothing depends on manual, forgotten steps."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Células do caderno rodadas fora de ordem até dar certo",
+        "en": "Notebook cells run out of order until it works"
+       },
+       "certa": "nao",
+       "fb": {
+        "pt": "A ordem que deu certo não fica registrada em lugar nenhum.",
+        "en": "The order that worked is not recorded anywhere."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Baixar “a versão mais nova” dos dados, sem anotar data nem versão",
+        "en": "Downloading “the latest version” of the data, without noting date or version"
+       },
+       "certa": "nao",
+       "fb": {
+        "pt": "Amanhã a versão mais nova é outra, e o número muda.",
+        "en": "Tomorrow the latest version is different, and the number changes."
+       }
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Daqui a um ano, outra pessoa conseguiria refazer exatamente isso?",
+      "en": "A year from now, could someone else redo exactly this?"
+     },
+     {
+      "pt": "Ajuda: sementes, versões, dados identificados, código que roda sozinho. Atrapalha: passos manuais e coisas sem registro.",
+      "en": "Helps: seeds, versions, identified data, code that runs on its own. Hurts: manual steps and unrecorded things."
+     },
+     {
+      "pt": "Uma receita que diz “farinha, um pouco” não se repete; “200 g de farinha de trigo tipo 1” se repete.",
+      "en": "A recipe saying “some flour” cannot be repeated; “200 g of plain wheat flour” can."
+     }
+    ],
+    "explicacao": {
+     "pt": "Reproduzir é poder refazer: sementes fixas, versões anotadas, dados identificados e um código que roda do início ao fim.",
+     "en": "Reproducing means being able to redo: fixed seeds, recorded versions, identified data and code that runs from start to finish."
+    },
+    "id": "m18-1.2"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Fixe a semente nos dois sorteios para que as duas rodadas deem o mesmo número, e imprima as versões.",
+     "en": "Fix the seed in both random draws so the two runs give the same number, and print the versions."
+    },
+    "base": {
+     "pt": "import numpy as np\nimport sklearn\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.model_selection import train_test_split\n\nrng = np.random.default_rng(18)\nx = rng.normal(0, 1, (200, 4))\ny = (x[:, 0] + 0.5 * x[:, 1] + rng.normal(0, 1, 200) > 0).astype(int)\n\ndef rodar():\n    x_treino, x_teste, y_treino, y_teste = train_test_split(x, y, test_size=0.3, ___)\n    modelo = RandomForestClassifier(n_estimators=30, ___).fit(x_treino, y_treino)\n    return modelo.score(x_teste, y_teste)\n\nprimeira, segunda = rodar(), rodar()\nprint(\"primeira rodada:\", round(primeira, 3), \"| segunda rodada:\", round(segunda, 3))\nprint(\"numpy\", np.__version__, \"| scikit-learn\", sklearn.__version__)",
+     "en": "import numpy as np\nimport sklearn\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.model_selection import train_test_split\n\nrng = np.random.default_rng(18)\nx = rng.normal(0, 1, (200, 4))\ny = (x[:, 0] + 0.5 * x[:, 1] + rng.normal(0, 1, 200) > 0).astype(int)\n\ndef run():\n    X_train, X_test, y_train, y_test = train_test_split(x, y, test_size=0.3, ___)\n    model = RandomForestClassifier(n_estimators=30, ___).fit(X_train, y_train)\n    return model.score(X_test, y_test)\n\nfirst, second = run(), run()\nprint(\"first run:\", round(first, 3), \"| second run:\", round(second, 3))\nprint(\"numpy\", np.__version__, \"| scikit-learn\", sklearn.__version__)"
+    },
+    "solucao": {
+     "pt": "import numpy as np\nimport sklearn\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.model_selection import train_test_split\n\nrng = np.random.default_rng(18)\nx = rng.normal(0, 1, (200, 4))\ny = (x[:, 0] + 0.5 * x[:, 1] + rng.normal(0, 1, 200) > 0).astype(int)\n\ndef rodar():\n    x_treino, x_teste, y_treino, y_teste = train_test_split(x, y, test_size=0.3, random_state=42)\n    modelo = RandomForestClassifier(n_estimators=30, random_state=42).fit(x_treino, y_treino)\n    return modelo.score(x_teste, y_teste)\n\nprimeira, segunda = rodar(), rodar()\nprint(\"primeira rodada:\", round(primeira, 3), \"| segunda rodada:\", round(segunda, 3))\nprint(\"numpy\", np.__version__, \"| scikit-learn\", sklearn.__version__)",
+     "en": "import numpy as np\nimport sklearn\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.model_selection import train_test_split\n\nrng = np.random.default_rng(18)\nx = rng.normal(0, 1, (200, 4))\ny = (x[:, 0] + 0.5 * x[:, 1] + rng.normal(0, 1, 200) > 0).astype(int)\n\ndef run():\n    X_train, X_test, y_train, y_test = train_test_split(x, y, test_size=0.3, random_state=42)\n    model = RandomForestClassifier(n_estimators=30, random_state=42).fit(X_train, y_train)\n    return model.score(X_test, y_test)\n\nfirst, second = run(), run()\nprint(\"first run:\", round(first, 3), \"| second run:\", round(second, 3))\nprint(\"numpy\", np.__version__, \"| scikit-learn\", sklearn.__version__)"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "len(re.findall(r\"random_state *=\", _codigo)) >= 2",
+       "fb": "Os dois sorteiam: a divisão e a floresta. Fixe `random_state` nos dois."
+      },
+      {
+       "teste": "primeira == segunda",
+       "fb": "As duas rodadas ainda deram números diferentes. Use a semente nos dois lugares."
+      },
+      {
+       "teste": "\"scikit-learn\" in _saida and sklearn.__version__ in _saida",
+       "fb": "Mantenha a linha que imprime as versões."
+      }
+     ],
+     "en": [
+      {
+       "teste": "len(re.findall(r\"random_state *=\", _codigo)) >= 2",
+       "fb": "Both draw at random: the split and the forest. Fix `random_state` in both."
+      },
+      {
+       "teste": "first == second",
+       "fb": "The two runs still gave different numbers. Use the seed in both places."
+      },
+      {
+       "teste": "\"scikit-learn\" in _saida and sklearn.__version__ in _saida",
+       "fb": "Keep the line that prints the versions."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Quais duas chamadas sorteiam alguma coisa?",
+      "en": "Which two calls draw something at random?"
+     },
+     {
+      "pt": "As duas aceitam o mesmo argumento: `random_state=` com um número inteiro.",
+      "en": "Both accept the same argument: `random_state=` with an integer."
+     },
+     {
+      "pt": "Num `KFold(n_splits=5, shuffle=True, random_state=0)`, a semente também fixa o embaralhamento.",
+      "en": "In `KFold(n_splits=5, shuffle=True, random_state=0)`, the seed also fixes the shuffle."
+     }
+    ],
+    "certo": {
+     "pt": "Duas rodadas, o mesmo número, e as versões impressas ao lado. Qualquer pessoa com esse código chega ao mesmo resultado.",
+     "en": "Two runs, the same number, and the versions printed beside it. Anyone with this code gets the same result."
+    },
+    "pecas": {
+     "pt": [
+      "random_state=42",
+      "shuffle=True",
+      "n_jobs=1"
+     ],
+     "en": [
+      "random_state=42",
+      "shuffle=True",
+      "n_jobs=1"
+     ]
+    },
+    "pacotes": [
+     "sklearn"
+    ],
+    "semPrancha": true,
+    "id": "m18-1.3"
+   }
+  ],
+  "diario": {
+   "pt": "Fixe `random_state` em tudo que sorteia, anote as versões e a origem dos dados, e deixe um código que roda de cima a baixo.",
+   "en": "Fix `random_state` in everything that draws, record versions and the data's origin, and leave code that runs top to bottom."
+  }
+ },
+ {
+  "id": "m18-2",
+  "mundo": "18",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Um Pipeline do dado cru à previsão",
+   "en": "One Pipeline from raw data to prediction"
+  },
+  "minutos": 5,
+  "quem": "raccoon",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Uma peça só",
+     "en": "A single piece"
+    },
+    "texto": [
+     {
+      "pt": "Um `Pipeline` encadeia as etapas: preencher faltantes, padronizar, modelo. No `fit`, cada etapa aprende **só com o treino**; no `predict`, aplica o que aprendeu ao dado novo.",
+      "en": "A `Pipeline` chains the steps: fill missing values, standardise, model. On `fit`, each step learns **from training only**; on `predict`, it applies what it learned to new data."
+     },
+     {
+      "pt": "Dentro do `cross_val_score`, o pipeline inteiro é reajustado em cada dobra. A média do imputador e a escala nunca veem a validação. E o que vai para a estação é um objeto só, do dado cru à previsão.",
+      "en": "Inside `cross_val_score`, the whole pipeline is refitted on every fold. The imputer's median and the scaler never see validation. And what ships to the station is a single object, from raw data to prediction."
+     }
+    ],
+    "termo": {
+     "termo": {
+      "pt": "Pipeline",
+      "en": "Pipeline"
+     },
+     "def": {
+      "pt": "Uma sequência de etapas de pré-processamento e um modelo que se comporta como um modelo só: fit, predict, score.",
+      "en": "A sequence of preprocessing steps and a model that behaves as one model: fit, predict, score."
+     }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "A ordem do projeto",
+     "en": "The project's order"
+    },
+    "texto": [
+     {
+      "pt": "A ordem importa tanto quanto as peças. O teste vai para a gaveta logo no começo e só sai no fim, uma vez.",
+      "en": "The order matters as much as the pieces. The test goes in a drawer at the very start and only comes out at the end, once."
+     },
+     {
+      "pt": "Entre uma coisa e outra: baseline, pipeline, comparação por validação cruzada no treino, e o escolhido treinado com o treino inteiro.",
+      "en": "In between: baseline, pipeline, comparison by cross-validation on training, and the winner trained on the whole training set."
+     }
+    ],
+    "quem": "tavares"
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "Ponha em ordem as etapas do projeto final.",
+     "en": "Put the final project's steps in order."
+    },
+    "bancada": {
+     "tipo": "ordenar",
+     "cartoes": [
+      {
+       "texto": {
+        "pt": "Definir a pergunta, o alvo e a métrica",
+        "en": "Define the question, the target and the metric"
+       },
+       "fb": {
+        "pt": "Sem saber o que é acertar, nenhum número quer dizer nada.",
+        "en": "Without knowing what success is, no number means anything."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Separar o teste e guardar na gaveta",
+        "en": "Split off the test set and put it in a drawer"
+       },
+       "fb": {
+        "pt": "Antes de olhar qualquer coisa que possa influenciar escolhas.",
+        "en": "Before looking at anything that could influence choices."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Medir a baseline no treino",
+        "en": "Measure the baseline on training"
+       },
+       "fb": {
+        "pt": "A régua mínima, medida com a mesma métrica.",
+        "en": "The minimum bar, measured with the same metric."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Comparar pipelines por validação cruzada no treino",
+        "en": "Compare pipelines by cross-validation on training"
+       },
+       "fb": {
+        "pt": "Cada pipeline traz o próprio pré-processamento, reajustado em cada dobra.",
+        "en": "Each pipeline carries its own preprocessing, refitted on every fold."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Treinar o escolhido com o treino inteiro",
+        "en": "Train the winner on the whole training set"
+       },
+       "fb": {
+        "pt": "A escolha está feita; agora ele aprende com tudo o que pode.",
+        "en": "The choice is made; now it learns from everything it can."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Avaliar no teste uma vez e escrever o relatório",
+        "en": "Evaluate on the test once and write the report"
+       },
+       "fb": {
+        "pt": "O teste confirma; o relatório conta o resultado e os limites.",
+        "en": "The test confirms; the report gives the result and the limits."
+       }
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Qual etapa precisa vir antes de qualquer escolha?",
+      "en": "Which step must come before any choice?"
+     },
+     {
+      "pt": "Pergunta, gaveta do teste, baseline, comparação no treino, treino final, teste e relatório.",
+      "en": "Question, test in the drawer, baseline, comparison on training, final training, test and report."
+     },
+     {
+      "pt": "Numa prova: estudar com exercícios (treino), fazer simulados (validação), e a prova de verdade uma vez só (teste).",
+      "en": "For an exam: study with exercises (training), take mock exams (validation), and the real exam only once (test)."
+     }
+    ],
+    "explicacao": {
+     "pt": "O teste sai da gaveta uma vez, no fim. Todas as escolhas acontecem antes, só com o treino.",
+     "en": "The test comes out of the drawer once, at the end. Every choice happens before, with training only."
+    },
+    "previsao": {
+     "pergunta": {
+      "pt": "Em que momento o conjunto de teste deve ser separado?",
+      "en": "When should the test set be split off?"
+     },
+     "opcoes": [
+      {
+       "pt": "logo no começo, antes de qualquer escolha",
+       "en": "at the very start, before any choice"
+      },
+      {
+       "pt": "depois de escolher o modelo",
+       "en": "after choosing the model"
+      },
+      {
+       "pt": "no fim, junto com o relatório",
+       "en": "at the end, with the report"
+      }
+     ],
+     "certa": 0,
+     "explica": {
+      "pt": "Separado cedo, ele não influencia nenhuma escolha e continua sendo dado novo de verdade.",
+      "en": "Split early, it influences no choice and stays truly new data."
+     }
+    },
+    "id": "m18-2.1"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Nina padronizou a tabela inteira com `StandardScaler().fit(x)` e só depois rodou a validação cruzada. Qual é o problema?",
+     "en": "Nina standardised the whole table with `StandardScaler().fit(x)` and only then ran cross-validation. What is the problem?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Padronizar antes deixa o modelo mais lento, porque os números ficam todos decimais",
+       "en": "Standardising first makes the model slower, because every number becomes a decimal"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Velocidade não é o problema. O problema é o que a escala aprendeu.",
+       "en": "Speed is not the problem. The problem is what the scaler learned."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A média e o desvio já incluíam as dobras de validação",
+       "en": "The mean and std already included the validation folds"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Um pouco da validação entrou no treino. Dentro do Pipeline, a escala se reajusta em cada dobra.",
+       "en": "Yes. A bit of validation got into training. Inside a Pipeline, scaling is refitted on every fold."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O StandardScaler só pode ser usado com regressão, nunca com classificação",
+       "en": "StandardScaler can only be used for regression, never for classification"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Ele serve para os dois. O problema é ajustar com dados que deviam ser novos.",
+       "en": "It works for both. The problem is fitting it on data that should be new."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Nenhum: padronizar não usa o alvo, então não há como vazar informação",
+       "en": "None: standardising does not use the target, so nothing can leak"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Não usa o alvo, mas usa os X da validação. Isso já é ver um pouco do que devia ser novo.",
+       "en": "It does not use the target, but it uses validation X. That is already seeing some of what should be new."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Quais linhas entraram no cálculo da média?",
+      "en": "Which rows went into computing the mean?"
+     },
+     {
+      "pt": "Toda etapa que aprende com os dados (imputar, escalar, selecionar) precisa aprender só com o treino de cada dobra.",
+      "en": "Every step that learns from data (impute, scale, select) must learn only from each fold's training part."
+     },
+     {
+      "pt": "Calcular a nota de corte de um vestibular usando também as notas de quem ainda vai fazer a prova.",
+      "en": "Setting an exam's pass mark using the scores of people who have not taken it yet."
+     }
+    ],
+    "explicacao": {
+     "pt": "Pré-processamento que aprende com dados vai dentro do Pipeline: assim ele é reajustado em cada dobra e nunca vê a validação.",
+     "en": "Preprocessing that learns from data goes inside the Pipeline: then it is refitted on every fold and never sees validation."
+    },
+    "id": "m18-2.2"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "A balança falhou em 20 fichas de conchas. Monte um pipeline que preencha os faltantes com a mediana, padronize e classifique, e valide o pipeline inteiro.",
+     "en": "The scale failed on 20 shell records. Build a pipeline that fills the gaps with the median, standardises and classifies, and validate the whole pipeline."
+    },
+    "base": {
+     "pt": "import numpy as np\nimport pandas as pd\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import cross_val_score\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import StandardScaler\n\nrng = np.random.default_rng(18)\nn = 200\ndados = pd.DataFrame({\"largura\": rng.normal(42, 4, n).round(1), \"peso\": rng.normal(9, 1.5, n).round(2), \"salinidade\": rng.normal(30, 4, n).round(1)})\ndoente = (((dados[\"largura\"] - 42) / 4 - (dados[\"peso\"] - 9) / 1.5 + rng.normal(0, 0.8, n)) > 0.8).astype(int)\ndados.loc[rng.choice(n, 20, replace=False), \"peso\"] = np.nan  # a balança falhou\n\npipeline = Pipeline([\n    (\"imputar\", ___),\n    (\"escala\", StandardScaler()),\n    (\"modelo\", LogisticRegression()),\n])\nnotas = cross_val_score(___, dados, doente, cv=5)\nprint(\"faltantes:\", int(dados[\"peso\"].isna().sum()), \"| acurácia por dobra:\", notas.round(3), \"| média:\", round(notas.mean(), 3))",
+     "en": "import numpy as np\nimport pandas as pd\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import cross_val_score\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import StandardScaler\n\nrng = np.random.default_rng(18)\nn = 200\ndata = pd.DataFrame({\"width\": rng.normal(42, 4, n).round(1), \"weight\": rng.normal(9, 1.5, n).round(2), \"salinity\": rng.normal(30, 4, n).round(1)})\nsick = (((data[\"width\"] - 42) / 4 - (data[\"weight\"] - 9) / 1.5 + rng.normal(0, 0.8, n)) > 0.8).astype(int)\ndata.loc[rng.choice(n, 20, replace=False), \"weight\"] = np.nan  # the scale failed\n\npipeline = Pipeline([\n    (\"impute\", ___),\n    (\"scaler\", StandardScaler()),\n    (\"model\", LogisticRegression()),\n])\nscores = cross_val_score(___, data, sick, cv=5)\nprint(\"missing:\", int(data[\"weight\"].isna().sum()), \"| accuracy per fold:\", scores.round(3), \"| mean:\", round(scores.mean(), 3))"
+    },
+    "solucao": {
+     "pt": "import numpy as np\nimport pandas as pd\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import cross_val_score\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import StandardScaler\n\nrng = np.random.default_rng(18)\nn = 200\ndados = pd.DataFrame({\"largura\": rng.normal(42, 4, n).round(1), \"peso\": rng.normal(9, 1.5, n).round(2), \"salinidade\": rng.normal(30, 4, n).round(1)})\ndoente = (((dados[\"largura\"] - 42) / 4 - (dados[\"peso\"] - 9) / 1.5 + rng.normal(0, 0.8, n)) > 0.8).astype(int)\ndados.loc[rng.choice(n, 20, replace=False), \"peso\"] = np.nan  # a balança falhou\n\npipeline = Pipeline([\n    (\"imputar\", SimpleImputer(strategy=\"median\")),\n    (\"escala\", StandardScaler()),\n    (\"modelo\", LogisticRegression()),\n])\nnotas = cross_val_score(pipeline, dados, doente, cv=5)\nprint(\"faltantes:\", int(dados[\"peso\"].isna().sum()), \"| acurácia por dobra:\", notas.round(3), \"| média:\", round(notas.mean(), 3))",
+     "en": "import numpy as np\nimport pandas as pd\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import cross_val_score\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import StandardScaler\n\nrng = np.random.default_rng(18)\nn = 200\ndata = pd.DataFrame({\"width\": rng.normal(42, 4, n).round(1), \"weight\": rng.normal(9, 1.5, n).round(2), \"salinity\": rng.normal(30, 4, n).round(1)})\nsick = (((data[\"width\"] - 42) / 4 - (data[\"weight\"] - 9) / 1.5 + rng.normal(0, 0.8, n)) > 0.8).astype(int)\ndata.loc[rng.choice(n, 20, replace=False), \"weight\"] = np.nan  # the scale failed\n\npipeline = Pipeline([\n    (\"impute\", SimpleImputer(strategy=\"median\")),\n    (\"scaler\", StandardScaler()),\n    (\"model\", LogisticRegression()),\n])\nscores = cross_val_score(pipeline, data, sick, cv=5)\nprint(\"missing:\", int(data[\"weight\"].isna().sum()), \"| accuracy per fold:\", scores.round(3), \"| mean:\", round(scores.mean(), 3))"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "isinstance(pipeline.steps[0][1], SimpleImputer)",
+       "fb": "A primeira etapa preenche os faltantes: `SimpleImputer(strategy=\"median\")`."
+      },
+      {
+       "teste": "pipeline.steps[0][1].strategy == \"median\"",
+       "fb": "Use a mediana: `strategy=\"median\"`."
+      },
+      {
+       "teste": "_perto(notas.mean(), 0.86, 0.01)",
+       "fb": "Valide o pipeline inteiro: `cross_val_score(pipeline, dados, doente, cv=5)`."
+      }
+     ],
+     "en": [
+      {
+       "teste": "isinstance(pipeline.steps[0][1], SimpleImputer)",
+       "fb": "The first step fills the gaps: `SimpleImputer(strategy=\"median\")`."
+      },
+      {
+       "teste": "pipeline.steps[0][1].strategy == \"median\"",
+       "fb": "Use the median: `strategy=\"median\"`."
+      },
+      {
+       "teste": "_perto(scores.mean(), 0.86, 0.01)",
+       "fb": "Validate the whole pipeline: `cross_val_score(pipeline, data, sick, cv=5)`."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Que etapa vem antes da escala quando há buracos na tabela? E o que vai para o `cross_val_score`?",
+      "en": "Which step comes before scaling when the table has holes? And what goes into `cross_val_score`?"
+     },
+     {
+      "pt": "`SimpleImputer(strategy=\"median\")` preenche; o `cross_val_score` recebe o `pipeline`, não só o modelo.",
+      "en": "`SimpleImputer(strategy=\"median\")` fills in; `cross_val_score` gets the `pipeline`, not just the model."
+     },
+     {
+      "pt": "Com a média em vez da mediana seria `SimpleImputer(strategy=\"mean\")`; a mediana aguenta melhor valores extremos.",
+      "en": "With the mean instead of the median it would be `SimpleImputer(strategy=\"mean\")`; the median copes better with extreme values."
+     }
+    ],
+    "certo": {
+     "pt": "86% por validação cruzada, contra 75.5% de quem diz sempre “saudável”. A mediana e a escala foram recalculadas em cada dobra, só com o treino dela.",
+     "en": "86% by cross-validation, against 75.5% for always saying “healthy”. The median and the scaling were recomputed on every fold, from its training part only."
+    },
+    "pecas": {
+     "pt": [
+      "SimpleImputer(strategy=\"median\")",
+      "pipeline",
+      "SimpleImputer(strategy=\"most_frequent\")",
+      "LogisticRegression()"
+     ],
+     "en": [
+      "SimpleImputer(strategy=\"median\")",
+      "pipeline",
+      "SimpleImputer(strategy=\"most_frequent\")",
+      "LogisticRegression()"
+     ]
+    },
+    "pacotes": [
+     "sklearn"
+    ],
+    "semPrancha": true,
+    "id": "m18-2.3"
+   }
+  ],
+  "diario": {
+   "pt": "Um `Pipeline` junta pré-processamento e modelo numa peça só; validado inteiro, ele não vaza. O teste fica na gaveta até o fim.",
+   "en": "A `Pipeline` joins preprocessing and model in one piece; validated as a whole, it does not leak. The test stays in the drawer until the end."
+  }
+ },
+ {
+  "id": "m18-3",
+  "mundo": "18",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "O relatório de limites",
+   "en": "The limitations report"
+  },
+  "minutos": 5,
+  "quem": "raccoon",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "O cartão do modelo",
+     "en": "The model card"
+    },
+    "texto": [
+     {
+      "pt": "Nenhum modelo sai da estação sem um **cartão**: para que serve, com que dados foi feito (fonte, licença, período), que métrica e que baseline, onde erra mais e para que **não** deve ser usado.",
+      "en": "No model leaves the station without a **card**: what it is for, what data built it (source, licence, period), which metric and which baseline, where it fails most and what it must **not** be used for."
+     },
+     {
+      "pt": "Junto vão a semente e as versões, para quem quiser refazer.",
+      "en": "The seed and the versions go along, for anyone who wants to redo it."
+     }
+    ],
+    "quem": "tavares",
+    "termo": {
+     "termo": {
+      "pt": "Cartão do modelo (model card)",
+      "en": "Model card"
+     },
+     "def": {
+      "pt": "Um documento curto que acompanha o modelo: uso previsto, dados, avaliação, limites e versões.",
+      "en": "A short document that goes with the model: intended use, data, evaluation, limits and versions."
+     }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "Números com contexto",
+     "en": "Numbers with context"
+    },
+    "texto": [
+     {
+      "pt": "Um número sem contexto engana. Com 45 vinhos no teste, cada erro mexe mais de 2 pontos na acurácia. Por isso reporto também a média e o desvio da validação cruzada.",
+      "en": "A number without context misleads. With 45 wines in the test, each error moves accuracy by more than 2 points. That is why I also report the cross-validation mean and spread."
+     },
+     {
+      "pt": "Limite bom é concreto: diz o que ficou de fora dos dados e o que acontece se alguém usar o modelo lá.",
+      "en": "A good limit is concrete: it says what was left out of the data and what happens if someone uses the model there."
+     }
+    ]
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "Em que parte do cartão do modelo vai cada frase?",
+     "en": "Which part of the model card does each sentence go in?"
+    },
+    "bancada": {
+     "tipo": "classificar",
+     "categorias": [
+      {
+       "id": "uso",
+       "texto": {
+        "pt": "Uso previsto",
+        "en": "Intended use"
+       }
+      },
+      {
+       "id": "dados",
+       "texto": {
+        "pt": "Dados",
+        "en": "Data"
+       }
+      },
+      {
+       "id": "aval",
+       "texto": {
+        "pt": "Avaliação",
+        "en": "Evaluation"
+       }
+      },
+      {
+       "id": "lim",
+       "texto": {
+        "pt": "Limites",
+        "en": "Limits"
+       }
+      }
+     ],
+     "itens": [
+      {
+       "texto": {
+        "pt": "Dizer o cultivar de um vinho da mesma região a partir da análise química",
+        "en": "Tell a wine's cultivar, from the same region, from its chemical analysis"
+       },
+       "certa": "uso",
+       "fb": {
+        "pt": "Para que o modelo serve, e em que contexto.",
+        "en": "What the model is for, and in which context."
+       }
+      },
+      {
+       "texto": {
+        "pt": "UCI Wine: 178 vinhos, 13 medidas químicas, licença CC BY 4.0",
+        "en": "UCI Wine: 178 wines, 13 chemical measurements, licence CC BY 4.0"
+       },
+       "certa": "dados",
+       "fb": {
+        "pt": "Fonte, tamanho e licença dos dados.",
+        "en": "The data's source, size and licence."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Acurácia balanceada de 0.98 na validação cruzada, contra 0.33 da baseline",
+        "en": "Balanced accuracy of 0.98 in cross-validation, against 0.33 for the baseline"
+       },
+       "certa": "aval",
+       "fb": {
+        "pt": "Métrica, validação e baseline ao lado.",
+        "en": "Metric, validation and the baseline beside it."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Um vinho de outro cultivar vai ser forçado a uma das três classes",
+        "en": "A wine from another cultivar will be forced into one of the three classes"
+       },
+       "certa": "lim",
+       "fb": {
+        "pt": "O que acontece fora do que os dados cobrem.",
+        "en": "What happens outside what the data covers."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Não serve para avaliar qualidade nem preço do vinho",
+        "en": "It is not for judging the wine's quality or price"
+       },
+       "certa": "lim",
+       "fb": {
+        "pt": "Um uso que alguém poderia tentar, e que o modelo não sustenta.",
+        "en": "A use someone might try, which the model does not support."
+       }
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "A frase responde “para quê?”, “com o quê?”, “quão bem?” ou “onde não?”?",
+      "en": "Does the sentence answer “what for?”, “with what?”, “how well?” or “where not?”?"
+     },
+     {
+      "pt": "Uso: para que serve. Dados: fonte e licença. Avaliação: métrica e baseline. Limites: o que fica fora e o que não fazer.",
+      "en": "Use: what it is for. Data: source and licence. Evaluation: metric and baseline. Limits: what is left out and what not to do."
+     },
+     {
+      "pt": "Na bula de um remédio: indicação (uso), composição (dados), estudos (avaliação), contraindicações (limites).",
+      "en": "On a medicine leaflet: indication (use), composition (data), trials (evaluation), contraindications (limits)."
+     }
+    ],
+    "explicacao": {
+     "pt": "Um cartão do modelo responde: para quê, com que dados, quão bem (com baseline) e onde não usar.",
+     "en": "A model card answers: what for, with what data, how well (with a baseline) and where not to use it."
+    },
+    "id": "m18-3.1"
+   },
+   {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "O teste tem 45 vinhos. Quantos **pontos percentuais** de acurácia vale um único erro a mais?",
+     "en": "The test has 45 wines. How many **percentage points** of accuracy is one extra error worth?"
+    },
+    "valor": 2.22,
+    "tol": 0.03,
+    "erros": [
+     {
+      "valor": 0.022,
+      "fb": {
+       "pt": "Isso é a fração. Em pontos percentuais, multiplique por 100.",
+       "en": "That is the fraction. In percentage points, multiply by 100."
+      }
+     },
+     {
+      "valor": 45,
+      "fb": {
+       "pt": "Esse é o tamanho do teste. Quanto vale cada um dos 45?",
+       "en": "That is the test size. How much is each of the 45 worth?"
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Cada vinho é que fração do teste?",
+      "en": "Each wine is what fraction of the test?"
+     },
+     {
+      "pt": "Um erro muda a acurácia em 1/45; em pontos percentuais, 100/45.",
+      "en": "One error changes accuracy by 1/45; in percentage points, 100/45."
+     },
+     {
+      "pt": "Com 20 exemplos no teste, cada erro vale 100/20 = 5 pontos.",
+      "en": "With 20 test examples, each error is worth 100/20 = 5 points."
+     }
+    ],
+    "explicacao": {
+     "pt": "100 / 45 ≈ 2.2 pontos. Com um teste pequeno, 98% e 96% podem ser a mesma coisa: por isso o relatório traz a validação cruzada com o desvio.",
+     "en": "100 / 45 ≈ 2.2 points. With a small test, 98% and 96% can be the same thing: that is why the report includes cross-validation with its spread."
+    },
+    "unidade": {
+     "pt": "pontos",
+     "en": "points"
+    },
+    "id": "m18-3.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Qual frase de limite é a mais útil no cartão do modelo de vinhos?",
+     "en": "Which limitation sentence is most useful on the wine model's card?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Só viu 3 cultivares de uma região: outro cultivar vira um dos 3, sem aviso",
+       "en": "Saw only 3 cultivars from one region: any other becomes one of the 3, silently"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: concreta, diz o que ficou fora e o que acontece se alguém insistir.",
+       "en": "Yes: concrete, it says what was left out and what happens if someone insists."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Como qualquer modelo de machine learning, este modelo também pode errar às vezes",
+       "en": "Like any machine learning model, this model can also be wrong sometimes"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Verdade, mas vaga: não diz onde, quanto, nem para quem.",
+       "en": "True, but vague: it does not say where, how much, or for whom."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O modelo acertou 98% e por isso funciona para qualquer vinho do mundo",
+       "en": "The model scored 98% and therefore works for any wine in the world"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Isso é o contrário de um limite: uma promessa que os dados não sustentam.",
+       "en": "That is the opposite of a limit: a promise the data does not support."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A regressão logística usou o solver lbfgs com no máximo mil iterações",
+       "en": "The logistic regression used the lbfgs solver with at most a thousand iterations"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Detalhe de configuração, útil na seção de versões, mas não diz nada sobre limites de uso.",
+       "en": "A configuration detail, useful in the versions section, but it says nothing about limits of use."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Qual frase ajuda alguém a decidir se pode usar o modelo no caso dele?",
+      "en": "Which sentence helps someone decide whether they can use the model in their case?"
+     },
+     {
+      "pt": "Limite útil: concreto, ligado aos dados, e diz a consequência.",
+      "en": "A useful limit: concrete, tied to the data, and states the consequence."
+     },
+     {
+      "pt": "“Testado só em adultos; em crianças a dose não foi estudada” ajuda. “Pode ter efeitos colaterais” quase não ajuda.",
+      "en": "“Tested only in adults; the dose has not been studied in children” helps. “May have side effects” barely helps."
+     }
+    ],
+    "explicacao": {
+     "pt": "Um bom limite diz o que os dados não cobrem e o que acontece se o modelo for usado ali.",
+     "en": "A good limit says what the data does not cover and what happens if the model is used there."
+    },
+    "id": "m18-3.3"
+   }
+  ],
+  "diario": {
+   "pt": "O cartão do modelo diz: para quê, com que dados (fonte e licença), quão bem (com baseline e incerteza), onde não usar, e com que versões e sementes.",
+   "en": "The model card says: what for, with what data (source and licence), how well (with baseline and uncertainty), where not to use it, and with which versions and seeds."
+  }
+ },
+ {
+  "id": "m18-missao",
+  "mundo": "18",
+  "tipo": "desafio",
+  "titulo": {
+   "pt": "O pipeline da estação",
+   "en": "The station's pipeline"
+  },
+  "minutos": 15,
+  "quem": "raccoon",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "O projeto que vai para as outras estações",
+     "en": "The project that goes to the other stations"
+    },
+    "texto": [
+     {
+      "pt": "Nosso catálogo é inventado, então o exemplo que vamos publicar para outras estações copiarem usa dados públicos: o **UCI Wine**, 178 vinhos de três cultivares de uma mesma região, com 13 medidas químicas. Fonte: Aeberhard e Forina (1991), UCI Machine Learning Repository, licença **CC BY 4.0**. Ele já vem no scikit-learn.",
+      "en": "Our catalogue is made up, so the example we will publish for other stations to copy uses public data: **UCI Wine**, 178 wines from three cultivars of the same region, with 13 chemical measurements. Source: Aeberhard and Forina (1991), UCI Machine Learning Repository, licence **CC BY 4.0**. It ships with scikit-learn."
+     },
+     {
+      "pt": "A pergunta: dá para dizer o cultivar a partir da análise química? Quero baseline, pré-processamento dentro do Pipeline, dois modelos comparados por validação cruzada só no treino, uma métrica justificada, o teste usado uma vez e o relatório de limites.",
+      "en": "The question: can we tell the cultivar from the chemical analysis? I want a baseline, preprocessing inside the Pipeline, two models compared by cross-validation on training only, a justified metric, the test used once and the limitations report."
+     }
+    ],
+    "quem": "tavares"
+   },
+   {
+    "titulo": {
+     "pt": "A métrica",
+     "en": "The metric"
+    },
+    "texto": [
+     {
+      "pt": "As três classes têm tamanhos diferentes (59, 71 e 48 vinhos), e errar qualquer cultivar custa o mesmo. Vou usar a **acurácia balanceada**: a média do recall de cada classe. Assim a classe menor pesa tanto quanto a maior, e a baseline fica em 1/3.",
+      "en": "The three classes have different sizes (59, 71 and 48 wines), and getting any cultivar wrong costs the same. I will use **balanced accuracy**: the mean recall over classes. That way the smallest class weighs as much as the largest, and the baseline sits at 1/3."
+     }
+    ]
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Formulação: veja o tamanho e as classes, separe o teste **estratificado** e meça a baseline por validação cruzada **só no treino**.",
+     "en": "Framing: check the size and the classes, split off a **stratified** test set and measure the baseline by cross-validation **on training only**."
+    },
+    "base": {
+     "pt": "from sklearn.datasets import load_wine\nfrom sklearn.model_selection import cross_val_score, train_test_split\n\n# UCI Wine (Aeberhard e Forina, 1991), licença CC BY 4.0, vem com o scikit-learn\ndados = load_wine(as_frame=True)\nx, y = dados.data, dados.target\nfrom sklearn.dummy import DummyClassifier\n\nprint(\"linhas e colunas:\", x.shape)\nprint(\"vinhos por classe:\", y.value_counts().sort_index().to_dict())\n\nx_treino, x_teste, y_treino, y_teste = train_test_split(x, y, test_size=0.25, stratify=___, random_state=1)\nbase = DummyClassifier(strategy=\"most_frequent\")\nbase_cv = cross_val_score(base, ___, ___, cv=5, scoring=\"balanced_accuracy\").mean()\nprint(\"treino:\", len(x_treino), \"| teste (na gaveta):\", len(x_teste))\nprint(\"baseline, acurácia balanceada:\", round(base_cv, 3))",
+     "en": "from sklearn.datasets import load_wine\nfrom sklearn.model_selection import cross_val_score, train_test_split\n\n# UCI Wine (Aeberhard and Forina, 1991), licence CC BY 4.0, ships with scikit-learn\ndata = load_wine(as_frame=True)\nx, y = data.data, data.target\nfrom sklearn.dummy import DummyClassifier\n\nprint(\"rows and columns:\", x.shape)\nprint(\"wines per class:\", y.value_counts().sort_index().to_dict())\n\nX_train, X_test, y_train, y_test = train_test_split(x, y, test_size=0.25, stratify=___, random_state=1)\nbaseline = DummyClassifier(strategy=\"most_frequent\")\nbaseline_cv = cross_val_score(baseline, ___, ___, cv=5, scoring=\"balanced_accuracy\").mean()\nprint(\"train:\", len(X_train), \"| test (in the drawer):\", len(X_test))\nprint(\"baseline, balanced accuracy:\", round(baseline_cv, 3))"
+    },
+    "solucao": {
+     "pt": "from sklearn.datasets import load_wine\nfrom sklearn.model_selection import cross_val_score, train_test_split\n\n# UCI Wine (Aeberhard e Forina, 1991), licença CC BY 4.0, vem com o scikit-learn\ndados = load_wine(as_frame=True)\nx, y = dados.data, dados.target\nfrom sklearn.dummy import DummyClassifier\n\nprint(\"linhas e colunas:\", x.shape)\nprint(\"vinhos por classe:\", y.value_counts().sort_index().to_dict())\n\nx_treino, x_teste, y_treino, y_teste = train_test_split(x, y, test_size=0.25, stratify=y, random_state=1)\nbase = DummyClassifier(strategy=\"most_frequent\")\nbase_cv = cross_val_score(base, x_treino, y_treino, cv=5, scoring=\"balanced_accuracy\").mean()\nprint(\"treino:\", len(x_treino), \"| teste (na gaveta):\", len(x_teste))\nprint(\"baseline, acurácia balanceada:\", round(base_cv, 3))",
+     "en": "from sklearn.datasets import load_wine\nfrom sklearn.model_selection import cross_val_score, train_test_split\n\n# UCI Wine (Aeberhard and Forina, 1991), licence CC BY 4.0, ships with scikit-learn\ndata = load_wine(as_frame=True)\nx, y = data.data, data.target\nfrom sklearn.dummy import DummyClassifier\n\nprint(\"rows and columns:\", x.shape)\nprint(\"wines per class:\", y.value_counts().sort_index().to_dict())\n\nX_train, X_test, y_train, y_test = train_test_split(x, y, test_size=0.25, stratify=y, random_state=1)\nbaseline = DummyClassifier(strategy=\"most_frequent\")\nbaseline_cv = cross_val_score(baseline, X_train, y_train, cv=5, scoring=\"balanced_accuracy\").mean()\nprint(\"train:\", len(X_train), \"| test (in the drawer):\", len(X_test))\nprint(\"baseline, balanced accuracy:\", round(baseline_cv, 3))"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "y_teste.value_counts().sort_index().tolist() == [15, 18, 12]",
+       "fb": "Estratifique pela classe: `stratify=y`, para o teste ter a mesma proporção de cultivares."
+      },
+      {
+       "teste": "re.search(r\"cross_val_score\\(base, *x_treino, *y_treino\", _codigo)",
+       "fb": "A baseline também se mede só no treino: `cross_val_score(base, x_treino, y_treino, ...)`. O teste fica na gaveta."
+      },
+      {
+       "teste": "_perto(base_cv, 1 / 3, 0.01)",
+       "fb": "A baseline da acurácia balanceada deveria dar 0.333."
+      }
+     ],
+     "en": [
+      {
+       "teste": "y_test.value_counts().sort_index().tolist() == [15, 18, 12]",
+       "fb": "Stratify by class: `stratify=y`, so the test has the same cultivar proportions."
+      },
+      {
+       "teste": "re.search(r\"cross_val_score\\(baseline, *X_train, *y_train\", _codigo)",
+       "fb": "The baseline is also measured on training only: `cross_val_score(baseline, X_train, y_train, ...)`. The test stays in the drawer."
+      },
+      {
+       "teste": "_perto(baseline_cv, 1 / 3, 0.01)",
+       "fb": "The balanced-accuracy baseline should come out at 0.333."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Qual coluna o teste precisa imitar na proporção? E quais dados podem entrar na validação cruzada?",
+      "en": "Which column should the test mimic in proportion? And which data may go into cross-validation?"
+     },
+     {
+      "pt": "`stratify=y` mantém as proporções. A validação cruzada só recebe `x_treino, y_treino`.",
+      "en": "`stratify=y` keeps the proportions. Cross-validation only gets `X_train, y_train`."
+     },
+     {
+      "pt": "Num projeto de regressão, a baseline seria `DummyRegressor()` com `cross_val_score(base, x_treino, y_treino, ...)`.",
+      "en": "In a regression project, the baseline would be `DummyRegressor()` with `cross_val_score(baseline, X_train, y_train, ...)`."
+     }
+    ],
+    "certo": {
+     "pt": "178 vinhos, 13 medidas, 3 classes. O teste (45 vinhos) foi para a gaveta com as mesmas proporções, e a régua é 0.333: quem chuta a classe mais comum acerta uma classe em três.",
+     "en": "178 wines, 13 measurements, 3 classes. The test (45 wines) went into the drawer with the same proportions, and the bar is 0.333: guessing the most common class gets one class in three."
+    },
+    "pecas": {
+     "pt": [
+      "y",
+      "x_treino, y_treino",
+      "x, y",
+      "x_teste, y_teste"
+     ],
+     "en": [
+      "y",
+      "X_train, y_train",
+      "x, y",
+      "X_test, y_test"
+     ]
+    },
+    "pacotes": [
+     "sklearn"
+    ],
+    "semPrancha": true,
+    "criterio": "formulacao",
+    "id": "m18-missao.1"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Pipeline: monte os dois candidatos com a padronização **dentro** do Pipeline e veja, na validação cruzada do treino, o que acontece com o kNN sem ela.",
+     "en": "Pipeline: build both candidates with standardisation **inside** the Pipeline and see, in cross-validation on training, what happens to kNN without it."
+    },
+    "base": {
+     "pt": "from sklearn.datasets import load_wine\nfrom sklearn.model_selection import cross_val_score, train_test_split\n\n# UCI Wine (Aeberhard e Forina, 1991), licença CC BY 4.0, vem com o scikit-learn\ndados = load_wine(as_frame=True)\nx, y = dados.data, dados.target\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import StandardScaler\n\nx_treino, x_teste, y_treino, y_teste = train_test_split(x, y, test_size=0.25, stratify=y, random_state=1)\ncandidatos = {\n    \"logistica\": Pipeline([(\"escala\", StandardScaler()), (\"modelo\", ___)]),\n    \"knn\": Pipeline([(\"escala\", ___), (\"modelo\", KNeighborsClassifier(n_neighbors=5))]),\n}\nsem_escala = KNeighborsClassifier(n_neighbors=5)\nnota_sem = cross_val_score(sem_escala, x_treino, y_treino, cv=5, scoring=\"balanced_accuracy\").mean()\nnota_com = cross_val_score(candidatos[\"knn\"], x_treino, y_treino, cv=5, scoring=\"balanced_accuracy\").mean()\nprint(\"kNN sem escala:\", round(nota_sem, 3), \"| kNN no Pipeline:\", round(nota_com, 3))\nplotar([\"sem escala\", \"Pipeline\"], [nota_sem, nota_com], tipo=\"barras\", nome=\"kNN\")",
+     "en": "from sklearn.datasets import load_wine\nfrom sklearn.model_selection import cross_val_score, train_test_split\n\n# UCI Wine (Aeberhard and Forina, 1991), licence CC BY 4.0, ships with scikit-learn\ndata = load_wine(as_frame=True)\nx, y = data.data, data.target\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import StandardScaler\n\nX_train, X_test, y_train, y_test = train_test_split(x, y, test_size=0.25, stratify=y, random_state=1)\ncandidates = {\n    \"logistic\": Pipeline([(\"scaler\", StandardScaler()), (\"model\", ___)]),\n    \"knn\": Pipeline([(\"scaler\", ___), (\"model\", KNeighborsClassifier(n_neighbors=5))]),\n}\nunscaled = KNeighborsClassifier(n_neighbors=5)\nscore_unscaled = cross_val_score(unscaled, X_train, y_train, cv=5, scoring=\"balanced_accuracy\").mean()\nscore_scaled = cross_val_score(candidates[\"knn\"], X_train, y_train, cv=5, scoring=\"balanced_accuracy\").mean()\nprint(\"kNN unscaled:\", round(score_unscaled, 3), \"| kNN in the Pipeline:\", round(score_scaled, 3))\nplot([\"unscaled\", \"Pipeline\"], [score_unscaled, score_scaled], kind=\"bars\", name=\"kNN\")"
+    },
+    "solucao": {
+     "pt": "from sklearn.datasets import load_wine\nfrom sklearn.model_selection import cross_val_score, train_test_split\n\n# UCI Wine (Aeberhard e Forina, 1991), licença CC BY 4.0, vem com o scikit-learn\ndados = load_wine(as_frame=True)\nx, y = dados.data, dados.target\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import StandardScaler\n\nx_treino, x_teste, y_treino, y_teste = train_test_split(x, y, test_size=0.25, stratify=y, random_state=1)\ncandidatos = {\n    \"logistica\": Pipeline([(\"escala\", StandardScaler()), (\"modelo\", LogisticRegression(max_iter=1000))]),\n    \"knn\": Pipeline([(\"escala\", StandardScaler()), (\"modelo\", KNeighborsClassifier(n_neighbors=5))]),\n}\nsem_escala = KNeighborsClassifier(n_neighbors=5)\nnota_sem = cross_val_score(sem_escala, x_treino, y_treino, cv=5, scoring=\"balanced_accuracy\").mean()\nnota_com = cross_val_score(candidatos[\"knn\"], x_treino, y_treino, cv=5, scoring=\"balanced_accuracy\").mean()\nprint(\"kNN sem escala:\", round(nota_sem, 3), \"| kNN no Pipeline:\", round(nota_com, 3))\nplotar([\"sem escala\", \"Pipeline\"], [nota_sem, nota_com], tipo=\"barras\", nome=\"kNN\")",
+     "en": "from sklearn.datasets import load_wine\nfrom sklearn.model_selection import cross_val_score, train_test_split\n\n# UCI Wine (Aeberhard and Forina, 1991), licence CC BY 4.0, ships with scikit-learn\ndata = load_wine(as_frame=True)\nx, y = data.data, data.target\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import StandardScaler\n\nX_train, X_test, y_train, y_test = train_test_split(x, y, test_size=0.25, stratify=y, random_state=1)\ncandidates = {\n    \"logistic\": Pipeline([(\"scaler\", StandardScaler()), (\"model\", LogisticRegression(max_iter=1000))]),\n    \"knn\": Pipeline([(\"scaler\", StandardScaler()), (\"model\", KNeighborsClassifier(n_neighbors=5))]),\n}\nunscaled = KNeighborsClassifier(n_neighbors=5)\nscore_unscaled = cross_val_score(unscaled, X_train, y_train, cv=5, scoring=\"balanced_accuracy\").mean()\nscore_scaled = cross_val_score(candidates[\"knn\"], X_train, y_train, cv=5, scoring=\"balanced_accuracy\").mean()\nprint(\"kNN unscaled:\", round(score_unscaled, 3), \"| kNN in the Pipeline:\", round(score_scaled, 3))\nplot([\"unscaled\", \"Pipeline\"], [score_unscaled, score_scaled], kind=\"bars\", name=\"kNN\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "all(isinstance(m.steps[0][1], StandardScaler) for m in candidatos.values())",
+       "fb": "Os dois pipelines começam pela padronização: `(\"escala\", StandardScaler())`."
+      },
+      {
+       "teste": "isinstance(candidatos[\"logistica\"].steps[-1][1], LogisticRegression)",
+       "fb": "O modelo do primeiro candidato é a regressão logística: `LogisticRegression(max_iter=1000)`."
+      },
+      {
+       "teste": "_perto(nota_sem, 0.671, 0.02) and _perto(nota_com, 0.947, 0.02)",
+       "fb": "O kNN sem escala deveria dar cerca de 0.67 e o do Pipeline, 0.95. Não mude o resto."
+      },
+      {
+       "teste": "len(_camadas) == 1",
+       "fb": "Deixe as barras na prancha."
+      }
+     ],
+     "en": [
+      {
+       "teste": "all(isinstance(m.steps[0][1], StandardScaler) for m in candidates.values())",
+       "fb": "Both pipelines start with standardisation: `(\"scaler\", StandardScaler())`."
+      },
+      {
+       "teste": "isinstance(candidates[\"logistic\"].steps[-1][1], LogisticRegression)",
+       "fb": "The first candidate's model is logistic regression: `LogisticRegression(max_iter=1000)`."
+      },
+      {
+       "teste": "_perto(score_unscaled, 0.671, 0.02) and _perto(score_scaled, 0.947, 0.02)",
+       "fb": "Unscaled kNN should give about 0.67 and the Pipeline one 0.95. Do not change the rest."
+      },
+      {
+       "teste": "len(_camadas) == 1",
+       "fb": "Keep the bars on the board."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Que etapa vem antes do modelo nos dois pipelines? E qual é o modelo do candidato \"logistica\"?",
+      "en": "Which step comes before the model in both pipelines? And what is the \"logistic\" candidate's model?"
+     },
+     {
+      "pt": "A etapa é `StandardScaler()`; o modelo é `LogisticRegression(max_iter=1000)`.",
+      "en": "The step is `StandardScaler()`; the model is `LogisticRegression(max_iter=1000)`."
+     },
+     {
+      "pt": "Um terceiro candidato seria `Pipeline([(\"escala\", StandardScaler()), (\"modelo\", SVC())])`.",
+      "en": "A third candidate would be `Pipeline([(\"scaler\", StandardScaler()), (\"model\", SVC())])`."
+     }
+    ],
+    "certo": {
+     "pt": "Sem escala, o kNN mede distância quase só pela prolina, que vai até 1680, e cai para 0.67. No Pipeline, a escala é reajustada em cada dobra, só com o treino dela, e ele sobe para 0.95.",
+     "en": "Unscaled, kNN measures distance almost only by proline, which goes up to 1680, and drops to 0.67. In the Pipeline, scaling is refitted on every fold, from its training part only, and it rises to 0.95."
+    },
+    "pecas": {
+     "pt": [
+      "StandardScaler()",
+      "LogisticRegression(max_iter=1000)",
+      "StandardScaler().fit(x)",
+      "KNeighborsClassifier()"
+     ],
+     "en": [
+      "StandardScaler()",
+      "LogisticRegression(max_iter=1000)",
+      "StandardScaler().fit(x)",
+      "KNeighborsClassifier()"
+     ]
+    },
+    "pacotes": [
+     "sklearn"
+    ],
+    "painel": {
+     "eixos": {
+      "x": {
+       "pt": "kNN",
+       "en": "kNN"
+      },
+      "y": {
+       "pt": "acurácia balanceada",
+       "en": "balanced accuracy"
+      }
+     }
+    },
+    "criterio": "pipeline",
+    "id": "m18-missao.2"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Avaliação: compare os candidatos por validação cruzada no treino, escolha o melhor, treine com o treino inteiro e use o teste **uma vez**.",
+     "en": "Evaluation: compare the candidates by cross-validation on training, pick the best, train it on the whole training set and use the test **once**."
+    },
+    "base": {
+     "pt": "from sklearn.datasets import load_wine\nfrom sklearn.model_selection import cross_val_score, train_test_split\n\n# UCI Wine (Aeberhard e Forina, 1991), licença CC BY 4.0, vem com o scikit-learn\ndados = load_wine(as_frame=True)\nx, y = dados.data, dados.target\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import balanced_accuracy_score\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import StandardScaler\n\nx_treino, x_teste, y_treino, y_teste = train_test_split(x, y, test_size=0.25, stratify=y, random_state=1)\ncandidatos = {\n    \"logistica\": Pipeline([(\"escala\", StandardScaler()), (\"modelo\", LogisticRegression(max_iter=1000))]),\n    \"knn\": Pipeline([(\"escala\", StandardScaler()), (\"modelo\", KNeighborsClassifier(n_neighbors=5))]),\n}\nnotas = {}\nfor nome, m in candidatos.items():\n    notas[nome] = cross_val_score(m, x_treino, y_treino, cv=5, scoring=\"___\").mean()\nescolhido = max(notas, key=notas.get)\n\nfinal = candidatos[escolhido].fit(x_treino, y_treino)\nnota_teste = balanced_accuracy_score(y_teste, final.predict(___))  # a única vez\nprint(\"validação cruzada no treino:\", {k: round(float(v), 3) for k, v in notas.items()})\nprint(\"escolhido:\", escolhido, \"| teste, uma vez:\", round(nota_teste, 3))\nplotar(list(notas), list(notas.values()), tipo=\"barras\", nome=\"validação cruzada\")",
+     "en": "from sklearn.datasets import load_wine\nfrom sklearn.model_selection import cross_val_score, train_test_split\n\n# UCI Wine (Aeberhard and Forina, 1991), licence CC BY 4.0, ships with scikit-learn\ndata = load_wine(as_frame=True)\nx, y = data.data, data.target\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import balanced_accuracy_score\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import StandardScaler\n\nX_train, X_test, y_train, y_test = train_test_split(x, y, test_size=0.25, stratify=y, random_state=1)\ncandidates = {\n    \"logistic\": Pipeline([(\"scaler\", StandardScaler()), (\"model\", LogisticRegression(max_iter=1000))]),\n    \"knn\": Pipeline([(\"scaler\", StandardScaler()), (\"model\", KNeighborsClassifier(n_neighbors=5))]),\n}\nscores = {}\nfor name, m in candidates.items():\n    scores[name] = cross_val_score(m, X_train, y_train, cv=5, scoring=\"___\").mean()\nchosen = max(scores, key=scores.get)\n\nfinal = candidates[chosen].fit(X_train, y_train)\ntest_score = balanced_accuracy_score(y_test, final.predict(___))  # the only time\nprint(\"cross-validation on training:\", {k: round(float(v), 3) for k, v in scores.items()})\nprint(\"chosen:\", chosen, \"| test, once:\", round(test_score, 3))\nplot(list(scores), list(scores.values()), kind=\"bars\", name=\"cross-validation\")"
+    },
+    "solucao": {
+     "pt": "from sklearn.datasets import load_wine\nfrom sklearn.model_selection import cross_val_score, train_test_split\n\n# UCI Wine (Aeberhard e Forina, 1991), licença CC BY 4.0, vem com o scikit-learn\ndados = load_wine(as_frame=True)\nx, y = dados.data, dados.target\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import balanced_accuracy_score\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import StandardScaler\n\nx_treino, x_teste, y_treino, y_teste = train_test_split(x, y, test_size=0.25, stratify=y, random_state=1)\ncandidatos = {\n    \"logistica\": Pipeline([(\"escala\", StandardScaler()), (\"modelo\", LogisticRegression(max_iter=1000))]),\n    \"knn\": Pipeline([(\"escala\", StandardScaler()), (\"modelo\", KNeighborsClassifier(n_neighbors=5))]),\n}\nnotas = {}\nfor nome, m in candidatos.items():\n    notas[nome] = cross_val_score(m, x_treino, y_treino, cv=5, scoring=\"balanced_accuracy\").mean()\nescolhido = max(notas, key=notas.get)\n\nfinal = candidatos[escolhido].fit(x_treino, y_treino)\nnota_teste = balanced_accuracy_score(y_teste, final.predict(x_teste))  # a única vez\nprint(\"validação cruzada no treino:\", {k: round(float(v), 3) for k, v in notas.items()})\nprint(\"escolhido:\", escolhido, \"| teste, uma vez:\", round(nota_teste, 3))\nplotar(list(notas), list(notas.values()), tipo=\"barras\", nome=\"validação cruzada\")",
+     "en": "from sklearn.datasets import load_wine\nfrom sklearn.model_selection import cross_val_score, train_test_split\n\n# UCI Wine (Aeberhard and Forina, 1991), licence CC BY 4.0, ships with scikit-learn\ndata = load_wine(as_frame=True)\nx, y = data.data, data.target\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import balanced_accuracy_score\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import StandardScaler\n\nX_train, X_test, y_train, y_test = train_test_split(x, y, test_size=0.25, stratify=y, random_state=1)\ncandidates = {\n    \"logistic\": Pipeline([(\"scaler\", StandardScaler()), (\"model\", LogisticRegression(max_iter=1000))]),\n    \"knn\": Pipeline([(\"scaler\", StandardScaler()), (\"model\", KNeighborsClassifier(n_neighbors=5))]),\n}\nscores = {}\nfor name, m in candidates.items():\n    scores[name] = cross_val_score(m, X_train, y_train, cv=5, scoring=\"balanced_accuracy\").mean()\nchosen = max(scores, key=scores.get)\n\nfinal = candidates[chosen].fit(X_train, y_train)\ntest_score = balanced_accuracy_score(y_test, final.predict(X_test))  # the only time\nprint(\"cross-validation on training:\", {k: round(float(v), 3) for k, v in scores.items()})\nprint(\"chosen:\", chosen, \"| test, once:\", round(test_score, 3))\nplot(list(scores), list(scores.values()), kind=\"bars\", name=\"cross-validation\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "_usa(_codigo, \"balanced_accuracy\")",
+       "fb": "Use a métrica justificada no cartão: `scoring=\"balanced_accuracy\"`."
+      },
+      {
+       "teste": "_perto(notas[\"logistica\"], 0.978, 0.01) and _perto(notas[\"knn\"], 0.947, 0.01)",
+       "fb": "As notas de validação cruzada deveriam ser 0.978 e 0.947."
+      },
+      {
+       "teste": "escolhido == \"logistica\"",
+       "fb": "Não mude a escolha: o melhor na validação cruzada é o escolhido."
+      },
+      {
+       "teste": "_perto(nota_teste, 0.981, 0.01)",
+       "fb": "O teste entra só no fim: `final.predict(x_teste)`."
+      },
+      {
+       "teste": "len(_camadas) == 1",
+       "fb": "Deixe as barras na prancha."
+      }
+     ],
+     "en": [
+      {
+       "teste": "_usa(_codigo, \"balanced_accuracy\")",
+       "fb": "Use the metric justified on the card: `scoring=\"balanced_accuracy\"`."
+      },
+      {
+       "teste": "_perto(scores[\"logistic\"], 0.978, 0.01) and _perto(scores[\"knn\"], 0.947, 0.01)",
+       "fb": "The cross-validation scores should be 0.978 and 0.947."
+      },
+      {
+       "teste": "chosen == \"logistic\"",
+       "fb": "Do not change the choice: the best in cross-validation is the chosen one."
+      },
+      {
+       "teste": "_perto(test_score, 0.981, 0.01)",
+       "fb": "The test only comes in at the end: `final.predict(X_test)`."
+      },
+      {
+       "teste": "len(_camadas) == 1",
+       "fb": "Keep the bars on the board."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Qual métrica o cartão justificou? E quais dados ainda não foram usados?",
+      "en": "Which metric did the card justify? And which data has not been used yet?"
+     },
+     {
+      "pt": "`scoring=\"balanced_accuracy\"` na validação cruzada; no fim, `final.predict(x_teste)`.",
+      "en": "`scoring=\"balanced_accuracy\"` in cross-validation; at the end, `final.predict(X_test)`."
+     },
+     {
+      "pt": "Numa regressão seria `scoring=\"neg_mean_absolute_error\"` e, no fim, `mean_absolute_error(y_teste, final.predict(x_teste))`.",
+      "en": "In a regression it would be `scoring=\"neg_mean_absolute_error\"` and, at the end, `mean_absolute_error(y_test, final.predict(X_test))`."
+     }
+    ],
+    "certo": {
+     "pt": "Logística 0.978 contra kNN 0.947 na validação cruzada; a logística foi escolhida sem o teste. No teste, usado uma vez, 0.981: confirma o que a validação dizia.",
+     "en": "Logistic 0.978 against kNN 0.947 in cross-validation; logistic was chosen without the test. On the test, used once, 0.981: it confirms what validation said."
+    },
+    "pecas": {
+     "pt": [
+      "\"balanced_accuracy\"",
+      "\"accuracy\"",
+      "x_teste",
+      "x_treino"
+     ],
+     "en": [
+      "\"balanced_accuracy\"",
+      "\"accuracy\"",
+      "X_test",
+      "X_train"
+     ]
+    },
+    "pacotes": [
+     "sklearn"
+    ],
+    "painel": {
+     "eixos": {
+      "x": {
+       "pt": "candidato",
+       "en": "candidate"
+      },
+      "y": {
+       "pt": "acurácia balanceada",
+       "en": "balanced accuracy"
+      }
+     }
+    },
+    "criterio": "avaliacao",
+    "id": "m18-missao.3"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Relatório: rode o projeto de ponta a ponta e imprima o relatório final. Complete a previsão do teste e escreva o **terceiro limite**.",
+     "en": "Report: run the project end to end and print the final report. Complete the test prediction and write the **third limitation**."
+    },
+    "base": {
+     "pt": "from sklearn.datasets import load_wine\nfrom sklearn.model_selection import cross_val_score, train_test_split\n\n# UCI Wine (Aeberhard e Forina, 1991), licença CC BY 4.0, vem com o scikit-learn\ndados = load_wine(as_frame=True)\nx, y = dados.data, dados.target\nimport sklearn\nfrom sklearn.dummy import DummyClassifier\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import balanced_accuracy_score\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import StandardScaler\n\nx_treino, x_teste, y_treino, y_teste = train_test_split(x, y, test_size=0.25, stratify=y, random_state=1)\nmetrica = \"balanced_accuracy\"\nbase_cv = cross_val_score(DummyClassifier(strategy=\"most_frequent\"), x_treino, y_treino, cv=5, scoring=metrica).mean()\ncandidatos = {\n    \"logistica\": Pipeline([(\"escala\", StandardScaler()), (\"modelo\", LogisticRegression(max_iter=1000))]),\n    \"knn\": Pipeline([(\"escala\", StandardScaler()), (\"modelo\", KNeighborsClassifier(n_neighbors=5))]),\n}\nnotas = {nome: cross_val_score(m, x_treino, y_treino, cv=5, scoring=metrica) for nome, m in candidatos.items()}\nescolhido = max(notas, key=lambda k: notas[k].mean())\nfinal = candidatos[escolhido].fit(x_treino, y_treino)\nnota_teste = balanced_accuracy_score(y_teste, final.___(x_teste))\n\nlimites = [\n    \"Só 178 vinhos de 3 cultivares de uma região; um cultivar novo será forçado a uma das 3 classes.\",\n    \"O teste tem 45 vinhos: cada erro vale 2.2 pontos, então 0.98 e 0.96 são quase o mesmo resultado.\",\n    ___,\n]\nprint(\"RELATÓRIO: cultivar do vinho pela análise química\")\nprint(\"Dados: UCI Wine (Aeberhard e Forina, 1991), licença CC BY 4.0;\", len(x), \"vinhos,\", x.shape[1], \"medidas\")\nprint(\"Métrica: acurácia balanceada (3 classes de tamanhos diferentes, erros com o mesmo custo)\")\nprint(\"Baseline (classe mais comum):\", round(base_cv, 3))\nfor nome, n in notas.items():\n    print(f\"Validação cruzada no treino, {nome}: {n.mean():.3f} ± {n.std():.3f}\")\nprint(\"Escolhido:\", escolhido, \"| teste, usado uma vez:\", round(nota_teste, 3))\nprint(\"Limites:\")\nfor item in limites:\n    print(\"-\", item)\nprint(\"Reprodução: random_state=1, scikit-learn\", sklearn.__version__)",
+     "en": "from sklearn.datasets import load_wine\nfrom sklearn.model_selection import cross_val_score, train_test_split\n\n# UCI Wine (Aeberhard and Forina, 1991), licence CC BY 4.0, ships with scikit-learn\ndata = load_wine(as_frame=True)\nx, y = data.data, data.target\nimport sklearn\nfrom sklearn.dummy import DummyClassifier\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import balanced_accuracy_score\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import StandardScaler\n\nX_train, X_test, y_train, y_test = train_test_split(x, y, test_size=0.25, stratify=y, random_state=1)\nmetric = \"balanced_accuracy\"\nbaseline_cv = cross_val_score(DummyClassifier(strategy=\"most_frequent\"), X_train, y_train, cv=5, scoring=metric).mean()\ncandidates = {\n    \"logistic\": Pipeline([(\"scaler\", StandardScaler()), (\"model\", LogisticRegression(max_iter=1000))]),\n    \"knn\": Pipeline([(\"scaler\", StandardScaler()), (\"model\", KNeighborsClassifier(n_neighbors=5))]),\n}\nscores = {name: cross_val_score(m, X_train, y_train, cv=5, scoring=metric) for name, m in candidates.items()}\nchosen = max(scores, key=lambda k: scores[k].mean())\nfinal = candidates[chosen].fit(X_train, y_train)\ntest_score = balanced_accuracy_score(y_test, final.___(X_test))\n\nlimits = [\n    \"Only 178 wines from 3 cultivars of one region; a new cultivar will be forced into one of the 3 classes.\",\n    \"The test has 45 wines: each error is worth 2.2 points, so 0.98 and 0.96 are almost the same result.\",\n    ___,\n]\nprint(\"REPORT: wine cultivar from chemical analysis\")\nprint(\"Data: UCI Wine (Aeberhard and Forina, 1991), licence CC BY 4.0;\", len(x), \"wines,\", x.shape[1], \"measurements\")\nprint(\"Metric: balanced accuracy (3 classes of different sizes, errors with equal cost)\")\nprint(\"Baseline (most common class):\", round(baseline_cv, 3))\nfor name, n in scores.items():\n    print(f\"Cross-validation on training, {name}: {n.mean():.3f} ± {n.std():.3f}\")\nprint(\"Chosen:\", chosen, \"| test, used once:\", round(test_score, 3))\nprint(\"Limitations:\")\nfor item in limits:\n    print(\"-\", item)\nprint(\"Reproduction: random_state=1, scikit-learn\", sklearn.__version__)"
+    },
+    "solucao": {
+     "pt": "from sklearn.datasets import load_wine\nfrom sklearn.model_selection import cross_val_score, train_test_split\n\n# UCI Wine (Aeberhard e Forina, 1991), licença CC BY 4.0, vem com o scikit-learn\ndados = load_wine(as_frame=True)\nx, y = dados.data, dados.target\nimport sklearn\nfrom sklearn.dummy import DummyClassifier\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import balanced_accuracy_score\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import StandardScaler\n\nx_treino, x_teste, y_treino, y_teste = train_test_split(x, y, test_size=0.25, stratify=y, random_state=1)\nmetrica = \"balanced_accuracy\"\nbase_cv = cross_val_score(DummyClassifier(strategy=\"most_frequent\"), x_treino, y_treino, cv=5, scoring=metrica).mean()\ncandidatos = {\n    \"logistica\": Pipeline([(\"escala\", StandardScaler()), (\"modelo\", LogisticRegression(max_iter=1000))]),\n    \"knn\": Pipeline([(\"escala\", StandardScaler()), (\"modelo\", KNeighborsClassifier(n_neighbors=5))]),\n}\nnotas = {nome: cross_val_score(m, x_treino, y_treino, cv=5, scoring=metrica) for nome, m in candidatos.items()}\nescolhido = max(notas, key=lambda k: notas[k].mean())\nfinal = candidatos[escolhido].fit(x_treino, y_treino)\nnota_teste = balanced_accuracy_score(y_teste, final.predict(x_teste))\n\nlimites = [\n    \"Só 178 vinhos de 3 cultivares de uma região; um cultivar novo será forçado a uma das 3 classes.\",\n    \"O teste tem 45 vinhos: cada erro vale 2.2 pontos, então 0.98 e 0.96 são quase o mesmo resultado.\",\n    \"O modelo mostra associação entre química e cultivar; não serve para julgar qualidade nem preço.\",\n]\nprint(\"RELATÓRIO: cultivar do vinho pela análise química\")\nprint(\"Dados: UCI Wine (Aeberhard e Forina, 1991), licença CC BY 4.0;\", len(x), \"vinhos,\", x.shape[1], \"medidas\")\nprint(\"Métrica: acurácia balanceada (3 classes de tamanhos diferentes, erros com o mesmo custo)\")\nprint(\"Baseline (classe mais comum):\", round(base_cv, 3))\nfor nome, n in notas.items():\n    print(f\"Validação cruzada no treino, {nome}: {n.mean():.3f} ± {n.std():.3f}\")\nprint(\"Escolhido:\", escolhido, \"| teste, usado uma vez:\", round(nota_teste, 3))\nprint(\"Limites:\")\nfor item in limites:\n    print(\"-\", item)\nprint(\"Reprodução: random_state=1, scikit-learn\", sklearn.__version__)",
+     "en": "from sklearn.datasets import load_wine\nfrom sklearn.model_selection import cross_val_score, train_test_split\n\n# UCI Wine (Aeberhard and Forina, 1991), licence CC BY 4.0, ships with scikit-learn\ndata = load_wine(as_frame=True)\nx, y = data.data, data.target\nimport sklearn\nfrom sklearn.dummy import DummyClassifier\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import balanced_accuracy_score\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import StandardScaler\n\nX_train, X_test, y_train, y_test = train_test_split(x, y, test_size=0.25, stratify=y, random_state=1)\nmetric = \"balanced_accuracy\"\nbaseline_cv = cross_val_score(DummyClassifier(strategy=\"most_frequent\"), X_train, y_train, cv=5, scoring=metric).mean()\ncandidates = {\n    \"logistic\": Pipeline([(\"scaler\", StandardScaler()), (\"model\", LogisticRegression(max_iter=1000))]),\n    \"knn\": Pipeline([(\"scaler\", StandardScaler()), (\"model\", KNeighborsClassifier(n_neighbors=5))]),\n}\nscores = {name: cross_val_score(m, X_train, y_train, cv=5, scoring=metric) for name, m in candidates.items()}\nchosen = max(scores, key=lambda k: scores[k].mean())\nfinal = candidates[chosen].fit(X_train, y_train)\ntest_score = balanced_accuracy_score(y_test, final.predict(X_test))\n\nlimits = [\n    \"Only 178 wines from 3 cultivars of one region; a new cultivar will be forced into one of the 3 classes.\",\n    \"The test has 45 wines: each error is worth 2.2 points, so 0.98 and 0.96 are almost the same result.\",\n    \"The model shows an association between chemistry and cultivar; it is not for judging quality or price.\",\n]\nprint(\"REPORT: wine cultivar from chemical analysis\")\nprint(\"Data: UCI Wine (Aeberhard and Forina, 1991), licence CC BY 4.0;\", len(x), \"wines,\", x.shape[1], \"measurements\")\nprint(\"Metric: balanced accuracy (3 classes of different sizes, errors with equal cost)\")\nprint(\"Baseline (most common class):\", round(baseline_cv, 3))\nfor name, n in scores.items():\n    print(f\"Cross-validation on training, {name}: {n.mean():.3f} ± {n.std():.3f}\")\nprint(\"Chosen:\", chosen, \"| test, used once:\", round(test_score, 3))\nprint(\"Limitations:\")\nfor item in limits:\n    print(\"-\", item)\nprint(\"Reproduction: random_state=1, scikit-learn\", sklearn.__version__)"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "_perto(nota_teste, 0.981, 0.01)",
+       "fb": "Complete a previsão do teste: `final.predict(x_teste)`."
+      },
+      {
+       "teste": "len(limites) == 3 and all(isinstance(t, str) and len(t) >= 20 for t in limites)",
+       "fb": "O terceiro limite precisa ser uma frase (entre aspas) que diga algo concreto que o modelo não sabe ou não deve fazer."
+      },
+      {
+       "teste": "\"CC BY 4.0\" in _saida and \"0.333\" in _saida",
+       "fb": "Mantenha no relatório a fonte com a licença e a baseline."
+      }
+     ],
+     "en": [
+      {
+       "teste": "_perto(test_score, 0.981, 0.01)",
+       "fb": "Complete the test prediction: `final.predict(X_test)`."
+      },
+      {
+       "teste": "len(limits) == 3 and all(isinstance(t, str) and len(t) >= 20 for t in limits)",
+       "fb": "The third limitation must be a sentence (in quotes) saying something concrete the model does not know or must not do."
+      },
+      {
+       "teste": "\"CC BY 4.0\" in _saida and \"0.333\" in _saida",
+       "fb": "Keep the source with its licence and the baseline in the report."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Que método do modelo final dá as previsões? E que limite um usuário do modelo precisaria saber?",
+      "en": "Which method of the final model gives the predictions? And which limitation would a user of the model need to know?"
+     },
+     {
+      "pt": "`final.predict(x_teste)`. O limite é uma string: algo concreto sobre os dados, o uso ou a interpretação.",
+      "en": "`final.predict(X_test)`. The limitation is a string: something concrete about the data, the use or the interpretation."
+     },
+     {
+      "pt": "Exemplo de outro projeto: `\"Medido só no verão; no inverno o erro não foi avaliado.\"`",
+      "en": "An example from another project: `\"Measured only in summer; the error in winter was not evaluated.\"`"
+     }
+    ],
+    "certo": {
+     "pt": "O relatório está pronto: pergunta, dados com fonte e licença, métrica justificada, baseline, validação cruzada com desvio, teste usado uma vez, limites e versões. Qualquer estação pode refazer e chegar aos mesmos números.",
+     "en": "The report is ready: question, data with source and licence, justified metric, baseline, cross-validation with spread, test used once, limitations and versions. Any station can redo it and get the same numbers."
+    },
+    "pecas": {
+     "pt": [
+      "predict",
+      "score",
+      "\"Não serve para vinhos de outras regiões.\""
+     ],
+     "en": [
+      "predict",
+      "score",
+      "\"Not for wines from other regions.\""
+     ]
+    },
+    "pacotes": [
+     "sklearn"
+    ],
+    "semPrancha": true,
+    "criterio": "relatorio",
+    "exporta": true,
+    "fonte": {
+     "pt": "UCI Wine: Aeberhard e Forina (1991), UCI Machine Learning Repository, doi:10.24432/C5PC7J. Licença CC BY 4.0. Vem com o scikit-learn (`load_wine`).",
+     "en": "UCI Wine: Aeberhard and Forina (1991), UCI Machine Learning Repository, doi:10.24432/C5PC7J. Licence CC BY 4.0. Ships with scikit-learn (`load_wine`)."
+    },
+    "id": "m18-missao.4"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Para fechar a estação: qual explicação resume melhor o **raciocínio** do projeto?",
+     "en": "To close the station: which explanation best sums up the project's **reasoning**?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Testamos os dois modelos no teste e ficamos com o melhor, porque o teste é o dado mais honesto que existe",
+       "en": "We tried both models on the test and kept the best, because the test is the most honest data there is"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Escolher pelo teste o transforma em validação: o número final fica otimista.",
+       "en": "Choosing by the test turns it into validation: the final number becomes optimistic."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Padronizamos a tabela inteira antes de separar, para que treino e teste ficassem na mesma escala",
+       "en": "We standardised the whole table before splitting, so that train and test were on the same scale"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Assim a escala aprende com o teste. No Pipeline, ela aprende só com o treino e aplica ao resto.",
+       "en": "That way the scaler learns from the test. In the Pipeline, it learns from training only and applies to the rest."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Usamos a acurácia comum porque o 0.98 dela dispensa baseline e deixa claro que o modelo é ótimo",
+       "en": "We used plain accuracy because its 0.98 needs no baseline and makes it clear the model is great"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Nenhum número dispensa a baseline, e com classes desiguais a acurácia balanceada é a escolha justificada.",
+       "en": "No number skips the baseline, and with uneven classes balanced accuracy is the justified choice."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O teste ficou guardado; escolhas por validação no treino, com o pré-processamento no Pipeline e a baseline como régua",
+       "en": "The test stayed put; choices by validation on training, preprocessing in the Pipeline and the baseline as the bar"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: cada número foi medido em dado que não influenciou a escolha, e a baseline dá a régua.",
+       "en": "Yes: every number was measured on data that did not influence the choice, and the baseline gives the bar."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Em que momento cada conjunto de dados foi usado, e para quê?",
+      "en": "When was each set of data used, and for what?"
+     },
+     {
+      "pt": "Bom raciocínio: teste guardado, escolhas na validação do treino, pré-processamento no Pipeline, métrica justificada e baseline ao lado.",
+      "en": "Good reasoning: test kept aside, choices on training validation, preprocessing in the Pipeline, a justified metric and the baseline beside it."
+     },
+     {
+      "pt": "Um juiz que vê as provas antes do julgamento não julga melhor; julga com vantagem que ninguém mais tem.",
+      "en": "A judge who sees the evidence before the trial does not judge better; they judge with an advantage nobody else has."
+     }
+    ],
+    "explicacao": {
+     "pt": "Um pipeline que não se engana: pergunta e métrica claras, baseline, pré-processamento no Pipeline, escolhas na validação do treino, teste uma vez e limites escritos.",
+     "en": "A pipeline that does not fool itself: clear question and metric, baseline, preprocessing in the Pipeline, choices on training validation, the test once and written limitations."
+    },
+    "criterio": "avaliacao",
+    "id": "m18-missao.5"
+   }
+  ],
+  "diario": {
+   "pt": "Projeto reproduzível: pergunta e métrica, teste na gaveta, baseline, Pipeline sem vazamento, comparação por validação cruzada no treino, teste uma vez e relatório de limites com fonte, licença e versões.",
+   "en": "A reproducible project: question and metric, test in the drawer, baseline, leak-free Pipeline, comparison by cross-validation on training, the test once and a limitations report with source, licence and versions."
+  },
+  "projeto": true,
+  "entrega": {
+   "pt": "O pipeline da estação está publicado: do dado cru ao relatório, com fonte, licença, sementes e limites. Outras estações já estão refazendo e chegando aos mesmos números. A Mosaic agora entrega modelos que não se enganam.",
+   "en": "The station's pipeline is published: from raw data to report, with source, licence, seeds and limitations. Other stations are already redoing it and getting the same numbers. Mosaic now delivers models that do not fool themselves."
+  }
+ }
+]

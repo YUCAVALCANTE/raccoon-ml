@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Métricas no scikit-learn: classification_report e AUC · Raccoon.ml</title>
+<meta name="description" content="Calcule precisão, recall, F1, matriz de confusão e AUC em Python com sklearn.metrics.">
+<meta name="theme-color" content="#1b2150">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/raccoon-ml/aulas/metricas-scikit-learn-auc/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/raccoon-ml/aulas/metricas-scikit-learn-auc/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Métricas no scikit-learn: classification_report e AUC · Raccoon.ml">
+<meta property="og:description" content="Calcule precisão, recall, F1, matriz de confusão e AUC em Python com sklearn.metrics.">
+<meta property="og:url" content="https://yucavalcante.com/raccoon-ml/aulas/metricas-scikit-learn-auc/">
+<meta property="og:image" content="https://yucavalcante.com/raccoon-ml/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mão-pelada de papel recortado na bancada de um laboratório de manguezal à noite, com uma prancha de pontos alfinetados e o nome Raccoon.ml.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Métricas no scikit-learn: classification_report e AUC","description":"Calcule precisão, recall, F1, matriz de confusão e AUC em Python com sklearn.metrics.","url":"https://yucavalcante.com/raccoon-ml/aulas/metricas-scikit-learn-auc/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["AUC (área sob a curva ROC)"],"image":"https://yucavalcante.com/raccoon-ml/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de machine learning grátis com Python · Raccoon.ml","url":"https://yucavalcante.com/raccoon-ml/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Raccoon.ml","item":"https://yucavalcante.com/raccoon-ml/"},{"@type":"ListItem","position":3,"name":"Métricas no scikit-learn","item":"https://yucavalcante.com/raccoon-ml/aulas/metricas-scikit-learn-auc/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Raccoon<b>.ml</b></span></a>
+  <a class="btn" href="../../#/licao/m11-3">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Raccoon.ml</a> › <a href="../">Aulas</a> › Mundo 11</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 11 · A régua certa</p>
+      <h1>Métricas no scikit-learn: classification_report e AUC</h1>
+      <p class="lead">Calcule precisão, recall, F1, matriz de confusão e AUC em Python com sklearn.metrics.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m11.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Tudo em sklearn.metrics</h3>
+      <p>Cada métrica é uma função que recebe o <strong>real</strong> e o <strong>previsto</strong>, nessa ordem.</p>
+      <p>Regressão: <code>mean_absolute_error</code> e <code>root_mean_squared_error</code>. Classificação: <code>confusion_matrix</code>, <code>precision_score</code>, <code>recall_score</code> e <code>f1_score</code>.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código Python"><code>from sklearn.metrics import recall_score
+
+recall = recall_score(y_real, y_previsto)</code></pre>
+      <h3>A curva ROC e o AUC</h3>
+      <p>Muitos modelos dão uma <strong>nota</strong> (probabilidade) antes de decidir. Com limiar 0,5 sai uma matriz; com 0,3 sai outra. A curva <strong>ROC</strong> desenha todas elas: recall contra taxa de falsos positivos.</p>
+      <p>O <strong>AUC</strong> é a área sob essa curva: a chance de um doente sorteado ganhar nota maior que um saudável sorteado. 0,5 é moeda; 1 é perfeito. Ele <strong>não depende do limiar</strong>, por isso recebe as notas, não as previsões 0/1.</p>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>AUC (área sob a curva ROC)</dt><dd>Mede o quanto as notas do modelo ordenam positivos acima de negativos, sem escolher limiar.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Dois modelos preveem a maré de 8 dias. O A já está calculado. Complete o MAE e o RMSE do B e compare na prancha.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Solução em Python"><code>from sklearn.metrics import mean_absolute_error, root_mean_squared_error
+
+mare_real = [120, 135, 150, 142, 128, 160, 155, 138]
+previsao_a = [124, 131, 153, 139, 132, 156, 158, 135]
+previsao_b = [120, 136, 149, 142, 129, 160, 154, 162]
+
+mae_a = mean_absolute_error(mare_real, previsao_a)
+rmse_a = root_mean_squared_error(mare_real, previsao_a)
+mae_b = mean_absolute_error(mare_real, previsao_b)
+rmse_b = root_mean_squared_error(mare_real, previsao_b)
+print(&quot;A: MAE&quot;, round(mae_a, 2), &quot;| RMSE&quot;, round(rmse_a, 2))
+print(&quot;B: MAE&quot;, round(mae_b, 2), &quot;| RMSE&quot;, round(rmse_b, 2))
+
+plotar([&quot;MAE A&quot;, &quot;MAE B&quot;, &quot;RMSE A&quot;, &quot;RMSE B&quot;], [mae_a, mae_b, rmse_a, rmse_b], tipo=&quot;barras&quot;, tinta=&quot;indigo&quot;)</code></pre>
+      <p class="conclusao">Mesmo MAE, 3,5 cm. Mas o RMSE do B é 8,5 cm contra 3,5 do A: aquele único erro de 24 cm no último dia pesa muito no quadrado.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>As métricas recebem <strong>(real, previsto)</strong>. Recall, precisão e F1 usam as previsões 0/1; o <strong>AUC</strong> usa as notas e não depende do limiar.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na bancada</h2>
+    <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m11-3">Jogar “Métricas em Python”</a></p>
+  </section>
+  <details lang="en"><summary>In English: Metrics in Python</summary>
+      <p>Each metric is a function that takes the <strong>actual</strong> and the <strong>predicted</strong> values, in that order.</p>
+      <p>Regression: <code>mean_absolute_error</code> and <code>root_mean_squared_error</code>. Classification: <code>confusion_matrix</code>, <code>precision_score</code>, <code>recall_score</code> and <code>f1_score</code>.</p>
+      <p>Many models give a <strong>score</strong> (probability) before deciding. A 0.5 threshold gives one matrix; 0.3 gives another. The <strong>ROC</strong> curve draws them all: recall against false positive rate.</p>
+      <p><strong>AUC</strong> is the area under that curve: the chance that a random sick crab gets a higher score than a random healthy one. 0.5 is a coin flip; 1 is perfect. It <strong>does not depend on the threshold</strong>, so it takes the scores, not the 0/1 predictions.</p>
+    <p>Metrics take <strong>(actual, predicted)</strong>. Recall, precision and F1 use the 0/1 predictions; <strong>AUC</strong> uses the scores and does not depend on the threshold.</p>
+    <p><a href="../../?lang=en#/licao/m11-3">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../matriz-de-confusao-precisao-recall/">Matriz de confusão, precisão e recall</a></li><li>Depois: <a href="../validacao-cruzada-k-fold/">Validação cruzada k-fold: por que uma divisão só é sorte</a></li><li><a href="../">Todas as 54 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Raccoon.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/raccoon-ml">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

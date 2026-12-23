@@ -1,0 +1,1459 @@
+[
+ {
+  "id": "m05-1",
+  "mundo": "05",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Probabilidade de suspeita",
+   "en": "Probability of suspicion"
+  },
+  "minutos": 4,
+  "quem": "raccoon",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Uma regressão que classifica",
+     "en": "A regression that classifies"
+    },
+    "texto": [
+     {
+      "pt": "A **regressão logística** combina os atributos como uma reta e depois espreme o resultado entre 0 e 1. Sai uma **probabilidade**: “0,8 de chance de esta leitura ser suspeita”.",
+      "en": "**Logistic regression** combines the features like a line and then squeezes the result between 0 and 1. Out comes a **probability**: “0.8 chance that this reading is suspicious”."
+     },
+     {
+      "pt": "Para virar classe, entra um **limiar**: no padrão, acima de 0,5 é suspeita. No scikit-learn, `predict_proba` dá as probabilidades e `predict` já aplica o limiar.",
+      "en": "To become a class, a **threshold** comes in: by default, above 0.5 is suspicious. In scikit-learn, `predict_proba` gives the probabilities and `predict` already applies the threshold."
+     }
+    ],
+    "termo": {
+     "termo": {
+      "pt": "Regressão logística",
+      "en": "Logistic regression"
+     },
+     "def": {
+      "pt": "Apesar do nome, é um classificador: dá a probabilidade de cada classe a partir de uma combinação linear dos atributos.",
+      "en": "Despite the name, it is a classifier: it gives each class's probability from a linear combination of the features."
+     }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "Onde passa a fronteira",
+     "en": "Where the boundary runs"
+    },
+    "texto": [
+     {
+      "pt": "Se eu juntar todos os pontos onde o modelo fica em dúvida, exatamente 0,5, sai uma linha no gráfico!",
+      "en": "If I gather all the points where the model is torn, exactly 0.5, I get a line on the chart!"
+     },
+     {
+      "pt": "Essa é a **fronteira de decisão**. De um lado, o modelo diz normal; do outro, suspeita. Na logística, ela é sempre uma reta.",
+      "en": "That is the **decision boundary**. On one side, the model says normal; on the other, suspicious. In logistic regression, it is always a straight line."
+     }
+    ],
+    "quem": "nina",
+    "termo": {
+     "termo": {
+      "pt": "Fronteira de decisão",
+      "en": "Decision boundary"
+     },
+     "def": {
+      "pt": "A linha (ou curva) que separa as regiões onde o modelo prevê cada classe.",
+      "en": "The line (or curve) separating the regions where the model predicts each class."
+     }
+    }
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "O modelo deu **0,62** de chance de suspeita para uma leitura. Com o limiar padrão, o que acontece?",
+     "en": "The model gave a reading a **0.62** chance of being suspicious. With the default threshold, what happens?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Vira suspeita, mas o modelo não está muito seguro",
+       "en": "It becomes suspicious, but the model is not very sure"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Passa do limiar de 0,5, mas 0,62 está longe de certeza.",
+       "en": "Yes. It passes the 0.5 threshold, but 0.62 is far from certainty."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Vira normal, porque 0,62 ainda está perto demais de 0,5",
+       "en": "It becomes normal, because 0.62 is still too close to 0.5"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Perto ou longe, o que conta no `predict` é passar do limiar.",
+       "en": "Near or far, what counts in `predict` is crossing the threshold."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O modelo erra 38% das vezes em leituras como essa aqui",
+       "en": "The model is wrong 38% of the time on readings like this one"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Quase: se ele for bem calibrado, 38% das leituras assim seriam normais. Mas a pergunta é a classe dada.",
+       "en": "Close: if it is well calibrated, 38% of readings like this would be normal. But the question is which class it gives."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Ela fica sem classe até o modelo ter mais certeza",
+       "en": "It stays without a class until the model is more certain"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O `predict` sempre escolhe uma classe. Quem decide esperar é a pessoa, com outro limiar.",
+       "en": "`predict` always picks a class. Deciding to wait is up to the person, with another threshold."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "De que lado de 0,5 está o 0,62?",
+      "en": "Which side of 0.5 is 0.62 on?"
+     },
+     {
+      "pt": "Acima do limiar vira a classe positiva; a probabilidade diz o quão seguro o modelo está.",
+      "en": "Above the threshold it becomes the positive class; the probability says how sure the model is."
+     },
+     {
+      "pt": "Uma previsão de 55% de chuva leva a “vai chover” com limiar 0,5, mas ninguém cancela a viagem por isso.",
+      "en": "A 55% rain forecast becomes “it will rain” with a 0.5 threshold, but nobody cancels a trip over it."
+     }
+    ],
+    "explicacao": {
+     "pt": "A classe vem do limiar; a probabilidade conta a confiança. As duas informações importam.",
+     "en": "The class comes from the threshold; the probability tells the confidence. Both pieces of information matter."
+    },
+    "id": "m05-1.1"
+   },
+   {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "O modelo deu 0,8 de chance de suspeita a cada uma de 10 leituras. Se as probabilidades forem honestas, quantas dessas 10 devem ser suspeitas **de verdade**?",
+     "en": "The model gave each of 10 readings a 0.8 chance of being suspicious. If the probabilities are honest, how many of those 10 should **really** be suspicious?"
+    },
+    "valor": 8,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 10,
+      "fb": {
+       "pt": "Todas passam do limiar, então todas são *marcadas* suspeitas. Mas 0,8 quer dizer que umas 2 em 10 são normais.",
+       "en": "They all pass the threshold, so they are all *marked* suspicious. But 0.8 means about 2 in 10 are normal."
+      }
+     },
+     {
+      "valor": 0.8,
+      "fb": {
+       "pt": "Essa é a probabilidade de cada uma. A pergunta é quantas, das 10.",
+       "en": "That is each one's probability. The question is how many, out of 10."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "O que quer dizer “80% de chance” repetido dez vezes?",
+      "en": "What does “80% chance” mean, repeated ten times?"
+     },
+     {
+      "pt": "Probabilidade honesta (calibrada): entre muitos casos com 0,8, uns 80% são da classe.",
+      "en": "An honest (calibrated) probability: among many cases at 0.8, about 80% belong to the class."
+     },
+     {
+      "pt": "Se a previsão diz 30% de chuva em 20 dias, deve chover em uns 6 deles.",
+      "en": "If the forecast says 30% rain on 20 days, it should rain on about 6 of them."
+     }
+    ],
+    "explicacao": {
+     "pt": "Umas 8. As outras 2 seriam normais, mesmo com o modelo marcando todas como suspeitas.",
+     "en": "About 8. The other 2 would be normal, even though the model marks them all as suspicious."
+    },
+    "unidade": {
+     "pt": "leituras",
+     "en": "readings"
+    },
+    "id": "m05-1.2"
+   },
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "Escolha o limiar: a estação quer achar pelo menos **80% das leituras suspeitas** (recall ≥ 0,8).",
+     "en": "Choose the threshold: the station wants to catch at least **80% of the suspicious readings** (recall ≥ 0.8)."
+    },
+    "bancada": {
+     "tipo": "limiar",
+     "itens": [
+      [
+       0.92,
+       1
+      ],
+      [
+       0.87,
+       1
+      ],
+      [
+       0.74,
+       1
+      ],
+      [
+       0.66,
+       1
+      ],
+      [
+       0.57,
+       1
+      ],
+      [
+       0.42,
+       1
+      ],
+      [
+       0.33,
+       1
+      ],
+      [
+       0.18,
+       1
+      ],
+      [
+       0.71,
+       0
+      ],
+      [
+       0.48,
+       0
+      ],
+      [
+       0.38,
+       0
+      ],
+      [
+       0.29,
+       0
+      ],
+      [
+       0.24,
+       0
+      ],
+      [
+       0.21,
+       0
+      ],
+      [
+       0.14,
+       0
+      ],
+      [
+       0.12,
+       0
+      ],
+      [
+       0.09,
+       0
+      ],
+      [
+       0.07,
+       0
+      ],
+      [
+       0.04,
+       0
+      ],
+      [
+       0.03,
+       0
+      ]
+     ],
+     "inicial": 0.5,
+     "passo": 0.05,
+     "rotulos": {
+      "pos": {
+       "pt": "suspeita",
+       "en": "suspicious"
+      },
+      "neg": {
+       "pt": "normal",
+       "en": "normal"
+      }
+     },
+     "meta": {
+      "recall_min": 0.8
+     }
+    },
+    "pistas": [
+     {
+      "pt": "Com 0,5, quantas das 8 suspeitas o modelo acha?",
+      "en": "At 0.5, how many of the 8 suspicious readings does the model catch?"
+     },
+     {
+      "pt": "Baixar o limiar marca mais leituras como suspeitas: o recall sobe, e os alarmes falsos também.",
+      "en": "Lowering the threshold marks more readings as suspicious: recall goes up, and so do false alarms."
+     },
+     {
+      "pt": "Num detector de fumaça, deixar mais sensível acha todo incêndio, mas apita mais com torrada queimada.",
+      "en": "With a smoke detector, making it more sensitive catches every fire, but it beeps more at burnt toast."
+     }
+    ],
+    "explicacao": {
+     "pt": "Perto de 0,30 o modelo acha 7 das 8 suspeitas, com 3 alarmes falsos. O limiar é uma escolha da estação, não do modelo.",
+     "en": "Around 0.30 the model catches 7 of the 8 suspicious readings, with 3 false alarms. The threshold is the station's choice, not the model's."
+    },
+    "previsao": {
+     "pergunta": {
+      "pt": "Antes de mexer: para achar mais suspeitas, o limiar deve…",
+      "en": "Before moving anything: to catch more suspicious readings, the threshold should…"
+     },
+     "opcoes": [
+      {
+       "pt": "descer",
+       "en": "go down"
+      },
+      {
+       "pt": "subir",
+       "en": "go up"
+      },
+      {
+       "pt": "ficar em 0,5",
+       "en": "stay at 0.5"
+      }
+     ],
+     "certa": 0,
+     "explica": {
+      "pt": "Descer: com um limiar menor, mais leituras passam da linha e viram suspeitas.",
+      "en": "Go down: with a lower threshold, more readings cross the line and become suspicious."
+     }
+    },
+    "id": "m05-1.3"
+   }
+  ],
+  "diario": {
+   "pt": "A **logística** dá probabilidades (`predict_proba`); o **limiar** transforma em classe. A **fronteira de decisão** é onde a probabilidade vale 0,5.",
+   "en": "**Logistic regression** gives probabilities (`predict_proba`); the **threshold** turns them into a class. The **decision boundary** is where the probability equals 0.5."
+  }
+ },
+ {
+  "id": "m05-2",
+  "mundo": "05",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Vizinhos mais próximos",
+   "en": "Nearest neighbours"
+  },
+  "minutos": 5,
+  "quem": "raccoon",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Diga com quem andas",
+     "en": "Birds of a feather"
+    },
+    "texto": [
+     {
+      "pt": "O **kNN** não aprende fórmula nenhuma: guarda o treino. Para uma leitura nova, procura as `k` leituras mais parecidas e faz uma votação.",
+      "en": "**kNN** learns no formula at all: it stores the training set. For a new reading, it looks for the `k` most similar readings and holds a vote."
+     },
+     {
+      "pt": "Como “parecido” é medido por distância, a escala importa: padronize antes, como no mundo 03.",
+      "en": "Since “similar” is measured by distance, scale matters: standardise first, as in world 03."
+     }
+    ],
+    "termo": {
+     "termo": {
+      "pt": "kNN (k vizinhos mais próximos)",
+      "en": "kNN (k nearest neighbours)"
+     },
+     "def": {
+      "pt": "Classifica cada exemplo pela classe mais comum entre os k exemplos de treino mais próximos.",
+      "en": "Classifies each example by the most common class among the k closest training examples."
+     }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "O tamanho da turma",
+     "en": "The size of the crowd"
+    },
+    "texto": [
+     {
+      "pt": "Com k = 1, cada ponto de treino manda na sua vizinhança, até os rótulos errados: a fronteira fica cheia de ilhas e o modelo decora. Com k enorme, a votação vira “a classe mais comum” e a fronteira some.",
+      "en": "With k = 1, every training point rules its neighbourhood, even the mislabelled ones: the boundary fills with islands and the model memorises. With a huge k, the vote becomes “the most common class” and the boundary vanishes."
+     },
+     {
+      "pt": "O k bom fica no meio, e quem mostra onde é a validação.",
+      "en": "The good k sits in the middle, and validation shows where."
+     }
+    ],
+    "quem": "tavares"
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "Escolha o k do kNN olhando a acurácia de treino e de validação.",
+     "en": "Choose kNN's k by looking at training and validation accuracy."
+    },
+    "bancada": {
+     "tipo": "vizinhos",
+     "treino": [
+      [
+       6.23,
+       7.34,
+       "a"
+      ],
+      [
+       9.06,
+       6.46,
+       "a"
+      ],
+      [
+       9.59,
+       6.7,
+       "a"
+      ],
+      [
+       6.09,
+       5.62,
+       "a"
+      ],
+      [
+       4.19,
+       7.44,
+       "b"
+      ],
+      [
+       2.69,
+       5.24,
+       "b"
+      ],
+      [
+       4.04,
+       7.21,
+       "b"
+      ],
+      [
+       9.47,
+       7.36,
+       "a"
+      ],
+      [
+       7.09,
+       6.17,
+       "a"
+      ],
+      [
+       6.28,
+       7.43,
+       "a"
+      ],
+      [
+       6.59,
+       6.57,
+       "a"
+      ],
+      [
+       8.52,
+       7.32,
+       "a"
+      ],
+      [
+       7.99,
+       8.25,
+       "a"
+      ],
+      [
+       4.26,
+       8.63,
+       "b"
+      ],
+      [
+       8.33,
+       6.62,
+       "a"
+      ],
+      [
+       8.92,
+       5.36,
+       "a"
+      ],
+      [
+       7.93,
+       8.92,
+       "b"
+      ],
+      [
+       3.05,
+       6.1,
+       "b"
+      ],
+      [
+       3.87,
+       6.18,
+       "b"
+      ],
+      [
+       2.83,
+       7.1,
+       "b"
+      ],
+      [
+       5.25,
+       5.91,
+       "b"
+      ],
+      [
+       6.25,
+       8.58,
+       "b"
+      ],
+      [
+       8.07,
+       8.86,
+       "b"
+      ],
+      [
+       2.52,
+       7.94,
+       "b"
+      ],
+      [
+       4.69,
+       6.28,
+       "b"
+      ],
+      [
+       4.74,
+       6.45,
+       "b"
+      ],
+      [
+       4.23,
+       8.74,
+       "b"
+      ],
+      [
+       6.26,
+       5.23,
+       "b"
+      ],
+      [
+       4.16,
+       7.01,
+       "a"
+      ],
+      [
+       6.38,
+       8.05,
+       "a"
+      ]
+     ],
+     "val": [
+      [
+       4.02,
+       7.78,
+       "b"
+      ],
+      [
+       9.46,
+       8.94,
+       "a"
+      ],
+      [
+       4.94,
+       8.26,
+       "b"
+      ],
+      [
+       5.72,
+       7.38,
+       "a"
+      ],
+      [
+       8.35,
+       6.06,
+       "a"
+      ],
+      [
+       8.86,
+       7.94,
+       "a"
+      ],
+      [
+       8.89,
+       7.42,
+       "a"
+      ],
+      [
+       5.25,
+       6.85,
+       "a"
+      ],
+      [
+       5.95,
+       6.57,
+       "a"
+      ],
+      [
+       9.56,
+       6.22,
+       "a"
+      ],
+      [
+       9.86,
+       8.33,
+       "a"
+      ],
+      [
+       9.03,
+       8.82,
+       "a"
+      ],
+      [
+       4.49,
+       7.68,
+       "b"
+      ],
+      [
+       2.96,
+       5.94,
+       "b"
+      ],
+      [
+       7.77,
+       7.54,
+       "a"
+      ],
+      [
+       9.04,
+       8.11,
+       "a"
+      ],
+      [
+       5.88,
+       8.42,
+       "b"
+      ],
+      [
+       6.16,
+       8.87,
+       "a"
+      ],
+      [
+       9.5,
+       6.36,
+       "a"
+      ],
+      [
+       9.07,
+       8.57,
+       "a"
+      ]
+     ],
+     "classes": {
+      "a": {
+       "pt": "normal",
+       "en": "normal"
+      },
+      "b": {
+       "pt": "suspeita",
+       "en": "suspicious"
+      }
+     },
+     "eixos": {
+      "x": {
+       "pt": "oxigênio (mg/L)",
+       "en": "oxygen (mg/L)"
+      },
+      "y": {
+       "pt": "pH",
+       "en": "pH"
+      }
+     },
+     "ks": [
+      1,
+      3,
+      5,
+      7,
+      9,
+      15
+     ],
+     "aceita": [
+      5,
+      7
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Qual k dá a melhor acurácia na **validação**?",
+      "en": "Which k gives the best **validation** accuracy?"
+     },
+     {
+      "pt": "O treino com k = 1 sempre dá 100%: não use o treino para escolher.",
+      "en": "Training with k = 1 always gives 100%: do not use training to choose."
+     },
+     {
+      "pt": "Se a validação dá 70%, 82%, 85%, 80% para k = 1, 5, 9, 15, o melhor é 9.",
+      "en": "If validation gives 70%, 82%, 85%, 80% for k = 1, 5, 9, 15, the best is 9."
+     }
+    ],
+    "explicacao": {
+     "pt": "k = 5 ou 7: 90% na validação. Com k = 1, 100% no treino e só 75% na validação: decorou. Com k = 15, a fronteira já começa a apagar detalhes.",
+     "en": "k = 5 or 7: 90% on validation. With k = 1, 100% on training and only 75% on validation: it memorised. With k = 15, the boundary is starting to blur details."
+    },
+    "previsao": {
+     "pergunta": {
+      "pt": "Antes de mexer: com k = 1, quanto vai dar a acurácia de **treino**?",
+      "en": "Before moving anything: with k = 1, what will the **training** accuracy be?"
+     },
+     "opcoes": [
+      {
+       "pt": "100%",
+       "en": "100%"
+      },
+      {
+       "pt": "Uns 80%",
+       "en": "About 80%"
+      },
+      {
+       "pt": "Igual à da validação",
+       "en": "The same as validation"
+      }
+     ],
+     "certa": 0,
+     "explica": {
+      "pt": "100%: cada ponto de treino é o vizinho mais perto de si mesmo.",
+      "en": "100%: every training point is its own nearest neighbour."
+     }
+    },
+    "id": "m05-2.1"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Por que o kNN com k = 1 sempre acerta 100% no **treino**?",
+     "en": "Why does kNN with k = 1 always score 100% on **training**?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Porque k = 1 é o valor que melhor generaliza sempre",
+       "en": "Because k = 1 is always the value that generalises best"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "É o que mais decora. Generalizar se mede na validação.",
+       "en": "It is the one that memorises most. Generalisation is measured on validation."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Porque os dados de treino foram padronizados antes",
+       "en": "Because the training data was standardised beforehand"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Padronizar muda as distâncias, mas não explica os 100%.",
+       "en": "Standardising changes the distances, but does not explain the 100%."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Porque com k = 1 o modelo descarta os rótulos errados",
+       "en": "Because with k = 1 the model throws out wrong labels"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Ao contrário: com k = 1, um rótulo errado manda sozinho na vizinhança dele.",
+       "en": "The opposite: with k = 1, a wrong label rules its neighbourhood alone."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Cada ponto de treino é o próprio vizinho mais perto",
+       "en": "Each training point is its own nearest neighbour"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. A distância dele para ele mesmo é zero, então ele vota na própria classe.",
+       "en": "Yes. Its distance to itself is zero, so it votes for its own class."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Qual é o ponto de treino mais perto de um ponto de treino?",
+      "en": "Which training point is closest to a training point?"
+     },
+     {
+      "pt": "Distância de um ponto para ele mesmo: zero.",
+      "en": "A point's distance to itself: zero."
+     },
+     {
+      "pt": "Perguntar a resposta de uma prova a quem escreveu a prova sempre dá a resposta certa, e não mostra nada sobre você.",
+      "en": "Asking the person who wrote an exam for its answers always gets them right, and shows nothing about you."
+     }
+    ],
+    "explicacao": {
+     "pt": "Acurácia de treino do kNN com k = 1 não diz nada. Escolha k na validação.",
+     "en": "kNN's training accuracy with k = 1 says nothing. Choose k on validation."
+    },
+    "id": "m05-2.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Qual frase compara bem as fronteiras da logística e do kNN?",
+     "en": "Which sentence fairly compares the boundaries of logistic regression and kNN?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "A logística faz curvas livres; o kNN só consegue traçar linhas retas",
+       "en": "Logistic makes free curves; kNN can only draw straight lines"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Está trocado: reta é da logística, curva é do kNN.",
+       "en": "It is swapped: straight is logistic, curved is kNN."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A logística traça uma reta; o kNN segue os pontos e faz curvas",
+       "en": "Logistic draws a straight line; kNN follows the points and curves"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Por isso o kNN cerca formas que uma reta não alcança, e também pode decorar ruído.",
+       "en": "Yes. That is why kNN can surround shapes a straight line cannot reach, and can also memorise noise."
+      }
+     },
+     {
+      "texto": {
+       "pt": "As duas desenham sempre a mesma fronteira, só que em velocidades diferentes",
+       "en": "Both always draw the same boundary, just at different speeds"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Desenham fronteiras bem diferentes, como a prancha vai mostrar.",
+       "en": "They draw very different boundaries, as the board will show."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O kNN não tem fronteira de decisão, só uma lista de probabilidades",
+       "en": "kNN has no decision boundary, only a list of probabilities"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Todo classificador tem fronteira: é onde a previsão muda de classe.",
+       "en": "Every classifier has a boundary: it is where the prediction changes class."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Como a logística combina os atributos antes de espremer em 0 a 1?",
+      "en": "How does logistic regression combine the features before squeezing into 0 to 1?"
+     },
+     {
+      "pt": "Combinação linear dá fronteira reta; votação de vizinhos dá fronteira que acompanha os pontos.",
+      "en": "A linear combination gives a straight boundary; a neighbour vote gives a boundary that follows the points."
+     },
+     {
+      "pt": "Separar um campo com uma cerca reta é logística; contornar cada canteiro é kNN.",
+      "en": "Splitting a field with one straight fence is logistic; going around each flower bed is kNN."
+     }
+    ],
+    "explicacao": {
+     "pt": "Logística: fronteira reta, estável e fácil de explicar. kNN: fronteira flexível, que depende de k.",
+     "en": "Logistic: a straight, stable, easy-to-explain boundary. kNN: a flexible boundary that depends on k."
+    },
+    "id": "m05-2.3"
+   }
+  ],
+  "diario": {
+   "pt": "O **kNN** vota entre os k vizinhos mais próximos. k pequeno decora, k grande apaga a fronteira; escolha k na validação e padronize antes.",
+   "en": "**kNN** votes among the k nearest neighbours. Small k memorises, large k erases the boundary; choose k on validation and standardise first."
+  }
+ },
+ {
+  "id": "m05-3",
+  "mundo": "05",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Fronteiras em Python",
+   "en": "Boundaries in Python"
+  },
+  "minutos": 6,
+  "quem": "raccoon",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Probabilidade e prancha",
+     "en": "Probability and board"
+    },
+    "texto": [
+     {
+      "pt": "`predict_proba(X)` devolve uma coluna por classe, na ordem de `modelo.classes_`. A segunda coluna, `[:, 1]`, é a chance da segunda classe.",
+      "en": "`predict_proba(X)` returns one column per class, in the order of `model.classes_`. The second column, `[:, 1]`, is the chance of the second class."
+     },
+     {
+      "pt": "Para ver a fronteira, `fronteira(modelo, X)` pinta na prancha a região de cada classe, para X com duas colunas.",
+      "en": "To see the boundary, `boundary(model, X)` paints each class's region on the board, for an X with two columns."
+     }
+    ],
+    "trecho": {
+     "pt": "from sklearn.linear_model import LogisticRegression\n\nmodelo = LogisticRegression()\nmodelo.fit(x_treino, y_treino)\nmodelo.predict_proba(x_val)[:, 1]\nfronteira(modelo, x_treino)",
+     "en": "from sklearn.linear_model import LogisticRegression\n\nmodel = LogisticRegression()\nmodel.fit(X_train, y_train)\nmodel.predict_proba(X_val)[:, 1]\nboundary(model, X_train)"
+    }
+   },
+   {
+    "titulo": {
+     "pt": "A régua mínima, de novo",
+     "en": "The minimum bar, again"
+    },
+    "texto": [
+     {
+      "pt": "Classificador novo, mesma regra: a acurácia de validação vem ao lado da baseline, o `DummyClassifier` que repete a classe mais comum.",
+      "en": "New classifier, same rule: validation accuracy comes beside the baseline, the `DummyClassifier` that repeats the most common class."
+     }
+    ],
+    "quem": "tavares"
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Treine a logística com oxigênio e temperatura, pegue as probabilidades de suspeita na validação e pinte a fronteira.",
+     "en": "Train logistic regression on oxygen and temperature, get the suspicion probabilities on validation and paint the boundary."
+    },
+    "base": {
+     "pt": "import numpy as np\nfrom sklearn.dummy import DummyClassifier\nfrom sklearn.linear_model import LogisticRegression\n\nrng = np.random.default_rng(4)\noxigenio = rng.uniform(2, 10, 60).round(1)  # mg/L, dados inventados\ntemperatura = rng.uniform(24, 34, 60).round(1)\nrotulo = np.where(oxigenio - 0.4 * (temperatura - 24) + rng.normal(0, 0.8, 60) < 4, \"suspeita\", \"normal\")\nleituras = np.column_stack([oxigenio, temperatura])\nx_treino, y_treino = leituras[:40], rotulo[:40]\nx_val, y_val = leituras[40:], rotulo[40:]\n\nmodelo = LogisticRegression()\nmodelo.fit(x_treino, y_treino)\nprob = modelo.___(x_val)[:, 1]  # chance de suspeita\n\nacc_modelo = modelo.score(x_val, y_val)\nacc_base = DummyClassifier(strategy=\"most_frequent\").fit(x_treino, y_treino).score(x_val, y_val)\nprint(\"classes:\", modelo.classes_, \"| chance da 1ª leitura:\", prob[0].round(2))\nprint(\"acurácia:\", acc_modelo, \"| baseline:\", acc_base)\n\n___(modelo, x_treino)\nplotar(x_treino, classes=y_treino)",
+     "en": "import numpy as np\nfrom sklearn.dummy import DummyClassifier\nfrom sklearn.linear_model import LogisticRegression\n\nrng = np.random.default_rng(4)\noxygen = rng.uniform(2, 10, 60).round(1)  # mg/L, made-up data\ntemperature = rng.uniform(24, 34, 60).round(1)\nlabel = np.where(oxygen - 0.4 * (temperature - 24) + rng.normal(0, 0.8, 60) < 4, \"suspicious\", \"normal\")\nreadings = np.column_stack([oxygen, temperature])\nX_train, y_train = readings[:40], label[:40]\nX_val, y_val = readings[40:], label[40:]\n\nmodel = LogisticRegression()\nmodel.fit(X_train, y_train)\nprob = model.___(X_val)[:, 1]  # chance of suspicious\n\nacc_model = model.score(X_val, y_val)\nacc_baseline = DummyClassifier(strategy=\"most_frequent\").fit(X_train, y_train).score(X_val, y_val)\nprint(\"classes:\", model.classes_, \"| chance for the 1st reading:\", prob[0].round(2))\nprint(\"accuracy:\", acc_model, \"| baseline:\", acc_baseline)\n\n___(model, X_train)\nplot(X_train, classes=y_train)"
+    },
+    "solucao": {
+     "pt": "import numpy as np\nfrom sklearn.dummy import DummyClassifier\nfrom sklearn.linear_model import LogisticRegression\n\nrng = np.random.default_rng(4)\noxigenio = rng.uniform(2, 10, 60).round(1)  # mg/L, dados inventados\ntemperatura = rng.uniform(24, 34, 60).round(1)\nrotulo = np.where(oxigenio - 0.4 * (temperatura - 24) + rng.normal(0, 0.8, 60) < 4, \"suspeita\", \"normal\")\nleituras = np.column_stack([oxigenio, temperatura])\nx_treino, y_treino = leituras[:40], rotulo[:40]\nx_val, y_val = leituras[40:], rotulo[40:]\n\nmodelo = LogisticRegression()\nmodelo.fit(x_treino, y_treino)\nprob = modelo.predict_proba(x_val)[:, 1]  # chance de suspeita\n\nacc_modelo = modelo.score(x_val, y_val)\nacc_base = DummyClassifier(strategy=\"most_frequent\").fit(x_treino, y_treino).score(x_val, y_val)\nprint(\"classes:\", modelo.classes_, \"| chance da 1ª leitura:\", prob[0].round(2))\nprint(\"acurácia:\", acc_modelo, \"| baseline:\", acc_base)\n\nfronteira(modelo, x_treino)\nplotar(x_treino, classes=y_treino)",
+     "en": "import numpy as np\nfrom sklearn.dummy import DummyClassifier\nfrom sklearn.linear_model import LogisticRegression\n\nrng = np.random.default_rng(4)\noxygen = rng.uniform(2, 10, 60).round(1)  # mg/L, made-up data\ntemperature = rng.uniform(24, 34, 60).round(1)\nlabel = np.where(oxygen - 0.4 * (temperature - 24) + rng.normal(0, 0.8, 60) < 4, \"suspicious\", \"normal\")\nreadings = np.column_stack([oxygen, temperature])\nX_train, y_train = readings[:40], label[:40]\nX_val, y_val = readings[40:], label[40:]\n\nmodel = LogisticRegression()\nmodel.fit(X_train, y_train)\nprob = model.predict_proba(X_val)[:, 1]  # chance of suspicious\n\nacc_model = model.score(X_val, y_val)\nacc_baseline = DummyClassifier(strategy=\"most_frequent\").fit(X_train, y_train).score(X_val, y_val)\nprint(\"classes:\", model.classes_, \"| chance for the 1st reading:\", prob[0].round(2))\nprint(\"accuracy:\", acc_model, \"| baseline:\", acc_baseline)\n\nboundary(model, X_train)\nplot(X_train, classes=y_train)"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "_usa(_codigo, \"predict_proba\")",
+       "fb": "As probabilidades vêm de `modelo.predict_proba(x_val)`; o `predict` só dá a classe."
+      },
+      {
+       "teste": "len(prob) == 20 and 0 <= prob.min() and prob.max() <= 1",
+       "fb": "`prob` deveria ter 20 probabilidades entre 0 e 1, uma por leitura de validação."
+      },
+      {
+       "teste": "len(_camadas) == 2 and _camadas[0][\"tipo\"] == \"regiao\"",
+       "fb": "Falta pintar a fronteira: `fronteira(modelo, x_treino)`."
+      },
+      {
+       "teste": "acc_modelo > acc_base",
+       "fb": "A logística deveria ganhar da baseline na validação."
+      }
+     ],
+     "en": [
+      {
+       "teste": "_usa(_codigo, \"predict_proba\")",
+       "fb": "The probabilities come from `model.predict_proba(X_val)`; `predict` only gives the class."
+      },
+      {
+       "teste": "len(prob) == 20 and 0 <= prob.min() and prob.max() <= 1",
+       "fb": "`prob` should hold 20 probabilities between 0 and 1, one per validation reading."
+      },
+      {
+       "teste": "len(_camadas) == 2 and _camadas[0][\"tipo\"] == \"regiao\"",
+       "fb": "The boundary still needs painting: `boundary(model, X_train)`."
+      },
+      {
+       "teste": "acc_model > acc_baseline",
+       "fb": "Logistic regression should beat the baseline on validation."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Qual método dá probabilidades, e qual função pinta regiões na prancha?",
+      "en": "Which method gives probabilities, and which function paints regions on the board?"
+     },
+     {
+      "pt": "`predict_proba` para as chances; `fronteira(modelo, X)` para a prancha.",
+      "en": "`predict_proba` for the chances; `boundary(model, X)` for the board."
+     },
+     {
+      "pt": "Para um kNN: `knn.predict_proba(x_val)[:, 1]` e depois `fronteira(knn, x_treino)`.",
+      "en": "For a kNN: `knn.predict_proba(X_val)[:, 1]` and then `boundary(knn, X_train)`."
+     }
+    ],
+    "certo": {
+     "pt": "85% contra 65% da baseline. Na prancha, a fronteira é uma reta inclinada: com mais calor, a estação desconfia mais cedo do oxigênio baixo.",
+     "en": "85% against 65% for the baseline. On the board, the boundary is a tilted straight line: with more heat, the station gets suspicious of low oxygen sooner."
+    },
+    "pecas": {
+     "pt": [
+      "predict_proba",
+      "predict",
+      "fronteira",
+      "plotar"
+     ],
+     "en": [
+      "predict_proba",
+      "predict",
+      "boundary",
+      "plot"
+     ]
+    },
+    "pacotes": [
+     "sklearn"
+    ],
+    "painel": {
+     "eixos": {
+      "x": {
+       "pt": "oxigênio (mg/L)",
+       "en": "oxygen (mg/L)"
+      },
+      "y": {
+       "pt": "temperatura da água (°C)",
+       "en": "water temperature (°C)"
+      }
+     }
+    },
+    "id": "m05-3.1"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Na prancha, a fronteira da logística é uma reta inclinada. O que ela representa?",
+     "en": "On the board, the logistic boundary is a tilted straight line. What does it represent?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Os pontos onde o modelo dá 50% de chance de suspeita",
+       "en": "The points where the model gives a 50% chance of suspicious"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. De um lado a chance passa de 0,5; do outro, fica abaixo.",
+       "en": "Yes. On one side the chance is above 0.5; on the other, below."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A média de oxigênio de todas as leituras do treino",
+       "en": "The mean oxygen of all the training readings"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A média seria uma linha reta em pé, sem inclinação. A fronteira mistura as duas colunas.",
+       "en": "The mean would be an upright line, with no tilt. The boundary mixes both columns."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O caminho que liga as leituras suspeitas umas às outras",
+       "en": "The path that connects the suspicious readings to each other"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A fronteira não liga pontos: ela separa regiões.",
+       "en": "The boundary does not connect points: it separates regions."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O limite de temperatura a partir do qual o sensor falha",
+       "en": "The temperature limit beyond which the sensor fails"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Não tem nada a ver com o sensor: é onde a decisão do modelo muda.",
+       "en": "It has nothing to do with the sensor: it is where the model's decision changes."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "O que muda quando uma leitura cruza a linha?",
+      "en": "What changes when a reading crosses the line?"
+     },
+     {
+      "pt": "A fronteira é onde a probabilidade vale exatamente o limiar, 0,5.",
+      "en": "The boundary is where the probability equals the threshold exactly, 0.5."
+     },
+     {
+      "pt": "Num mapa de previsão do tempo, a linha dos 50% separa onde é mais provável chover de onde não é.",
+      "en": "On a weather map, the 50% line separates where rain is more likely from where it is not."
+     }
+    ],
+    "explicacao": {
+     "pt": "Fronteira é onde o modelo muda de ideia. Na logística, onde a probabilidade cruza 0,5.",
+     "en": "The boundary is where the model changes its mind. In logistic regression, where the probability crosses 0.5."
+    },
+    "id": "m05-3.2"
+   },
+   {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "Na validação, a logística classificou 20 leituras e errou 3. Qual é a acurácia, em %?",
+     "en": "On validation, logistic regression classified 20 readings and got 3 wrong. What is the accuracy, in %?"
+    },
+    "valor": 85,
+    "tol": 0.01,
+    "erros": [
+     {
+      "valor": 15,
+      "fb": {
+       "pt": "Essa é a taxa de erro. A acurácia é a parte que acertou.",
+       "en": "That is the error rate. Accuracy is the share it got right."
+      }
+     },
+     {
+      "valor": 0.85,
+      "fb": {
+       "pt": "Certo como fração. Escreva em porcentagem: 85.",
+       "en": "Right as a fraction. Write it as a percentage: 85."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Quantas ela acertou?",
+      "en": "How many did it get right?"
+     },
+     {
+      "pt": "Acurácia = acertos / total.",
+      "en": "Accuracy = hits / total."
+     },
+     {
+      "pt": "Com 2 erros em 10, a acurácia é 8 / 10 = 80%.",
+      "en": "With 2 errors out of 10, accuracy is 8 / 10 = 80%."
+     }
+    ],
+    "explicacao": {
+     "pt": "17 acertos em 20: 85%. A baseline dava 65%, então o modelo ganhou 20 pontos.",
+     "en": "17 hits out of 20: 85%. The baseline gave 65%, so the model gained 20 points."
+    },
+    "unidade": {
+     "pt": "%",
+     "en": "%"
+    },
+    "id": "m05-3.3"
+   }
+  ],
+  "diario": {
+   "pt": "`predict_proba(X)[:, 1]` dá a chance da segunda classe de `classes_`. `fronteira(modelo, X)` pinta as regiões. Acurácia sempre ao lado da baseline.",
+   "en": "`predict_proba(X)[:, 1]` gives the chance of the second class in `classes_`. `boundary(model, X)` paints the regions. Accuracy always beside the baseline."
+  }
+ },
+ {
+  "id": "m05-missao",
+  "mundo": "05",
+  "tipo": "desafio",
+  "titulo": {
+   "pt": "Normal ou suspeita?",
+   "en": "Normal or suspicious?"
+  },
+  "minutos": 9,
+  "quem": "raccoon",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "A ilha das leituras normais",
+     "en": "The island of normal readings"
+    },
+    "texto": [
+     {
+      "pt": "A água boa do manguezal tem oxigênio e temperatura num meio-termo. Leitura suspeita é a que foge para **qualquer** lado: oxigênio baixo demais, alto demais, água quente ou fria demais.",
+      "en": "Healthy mangrove water has oxygen and temperature somewhere in the middle. A suspicious reading is one that strays in **any** direction: oxygen too low, too high, water too hot or too cold."
+     },
+     {
+      "pt": "Quero a logística e o kNN com vários k, todos padronizados, comparados na validação. Fique com o melhor, desenhe a fronteira dele e abra o teste uma vez, com a baseline ao lado. As leituras são inventadas.",
+      "en": "I want logistic regression and kNN with several k values, all standardised, compared on validation. Keep the best, draw its boundary and open the test set once, with the baseline beside it. The readings are made up."
+     }
+    ],
+    "quem": "tavares"
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Compare os candidatos na **validação**, escolha o melhor, pinte a fronteira dele e meça o teste uma vez.",
+     "en": "Compare the candidates on **validation**, pick the best, paint its boundary and score the test set once."
+    },
+    "base": {
+     "pt": "import numpy as np\nfrom sklearn.dummy import DummyClassifier\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\n\nrng = np.random.default_rng(13)\noxigenio = rng.uniform(2, 11, 150).round(1)  # mg/L, dados inventados\ntemperatura = rng.uniform(22, 34, 150).round(1)\ndistancia = ((oxigenio - 6.5) / 2.5) ** 2 + ((temperatura - 28) / 3.5) ** 2  # longe do meio-termo\nrotulo = np.where(distancia + rng.normal(0, 0.3, 150) > 1, \"suspeita\", \"normal\")\nleituras = np.column_stack([oxigenio, temperatura])\nx_treino, y_treino = leituras[:90], rotulo[:90]\nx_val, y_val = leituras[90:120], rotulo[90:120]\nx_teste, y_teste = leituras[120:], rotulo[120:]\n\ncandidatos = {\"logistica\": make_pipeline(StandardScaler(), LogisticRegression())}\nfor k in [1, 3, 5, 9, 15]:\n    candidatos[f\"knn_{k}\"] = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=k))\n\nnotas = {}\nfor nome, modelo in candidatos.items():\n    modelo.fit(x_treino, y_treino)\n    notas[nome] = modelo.score(___, ___)\nescolhido = max(notas, key=notas.get)\nprint(\"validação:\", {n: round(v, 2) for n, v in notas.items()}, \"| escolhido:\", escolhido)\n\nfinal = candidatos[escolhido]\nnota_teste = final.score(x_teste, y_teste)  # o teste, uma vez só\nnota_base = DummyClassifier(strategy=\"most_frequent\").fit(x_treino, y_treino).score(x_teste, y_teste)\nprint(\"teste:\", round(nota_teste, 2), \"| baseline:\", round(nota_base, 2))\n\nfronteira(___, x_treino)\nplotar(x_treino, classes=y_treino)",
+     "en": "import numpy as np\nfrom sklearn.dummy import DummyClassifier\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\n\nrng = np.random.default_rng(13)\noxygen = rng.uniform(2, 11, 150).round(1)  # mg/L, made-up data\ntemperature = rng.uniform(22, 34, 150).round(1)\ndistance = ((oxygen - 6.5) / 2.5) ** 2 + ((temperature - 28) / 3.5) ** 2  # far from the middle\nlabel = np.where(distance + rng.normal(0, 0.3, 150) > 1, \"suspicious\", \"normal\")\nreadings = np.column_stack([oxygen, temperature])\nX_train, y_train = readings[:90], label[:90]\nX_val, y_val = readings[90:120], label[90:120]\nX_test, y_test = readings[120:], label[120:]\n\ncandidates = {\"logistic\": make_pipeline(StandardScaler(), LogisticRegression())}\nfor k in [1, 3, 5, 9, 15]:\n    candidates[f\"knn_{k}\"] = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=k))\n\nscores = {}\nfor name, model in candidates.items():\n    model.fit(X_train, y_train)\n    scores[name] = model.score(___, ___)\nchosen = max(scores, key=scores.get)\nprint(\"validation:\", {n: round(v, 2) for n, v in scores.items()}, \"| chosen:\", chosen)\n\nfinal = candidates[chosen]\ntest_score = final.score(X_test, y_test)  # the test set, once only\nbaseline_score = DummyClassifier(strategy=\"most_frequent\").fit(X_train, y_train).score(X_test, y_test)\nprint(\"test:\", round(test_score, 2), \"| baseline:\", round(baseline_score, 2))\n\nboundary(___, X_train)\nplot(X_train, classes=y_train)"
+    },
+    "solucao": {
+     "pt": "import numpy as np\nfrom sklearn.dummy import DummyClassifier\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\n\nrng = np.random.default_rng(13)\noxigenio = rng.uniform(2, 11, 150).round(1)  # mg/L, dados inventados\ntemperatura = rng.uniform(22, 34, 150).round(1)\ndistancia = ((oxigenio - 6.5) / 2.5) ** 2 + ((temperatura - 28) / 3.5) ** 2  # longe do meio-termo\nrotulo = np.where(distancia + rng.normal(0, 0.3, 150) > 1, \"suspeita\", \"normal\")\nleituras = np.column_stack([oxigenio, temperatura])\nx_treino, y_treino = leituras[:90], rotulo[:90]\nx_val, y_val = leituras[90:120], rotulo[90:120]\nx_teste, y_teste = leituras[120:], rotulo[120:]\n\ncandidatos = {\"logistica\": make_pipeline(StandardScaler(), LogisticRegression())}\nfor k in [1, 3, 5, 9, 15]:\n    candidatos[f\"knn_{k}\"] = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=k))\n\nnotas = {}\nfor nome, modelo in candidatos.items():\n    modelo.fit(x_treino, y_treino)\n    notas[nome] = modelo.score(x_val, y_val)\nescolhido = max(notas, key=notas.get)\nprint(\"validação:\", {n: round(v, 2) for n, v in notas.items()}, \"| escolhido:\", escolhido)\n\nfinal = candidatos[escolhido]\nnota_teste = final.score(x_teste, y_teste)  # o teste, uma vez só\nnota_base = DummyClassifier(strategy=\"most_frequent\").fit(x_treino, y_treino).score(x_teste, y_teste)\nprint(\"teste:\", round(nota_teste, 2), \"| baseline:\", round(nota_base, 2))\n\nfronteira(final, x_treino)\nplotar(x_treino, classes=y_treino)",
+     "en": "import numpy as np\nfrom sklearn.dummy import DummyClassifier\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\n\nrng = np.random.default_rng(13)\noxygen = rng.uniform(2, 11, 150).round(1)  # mg/L, made-up data\ntemperature = rng.uniform(22, 34, 150).round(1)\ndistance = ((oxygen - 6.5) / 2.5) ** 2 + ((temperature - 28) / 3.5) ** 2  # far from the middle\nlabel = np.where(distance + rng.normal(0, 0.3, 150) > 1, \"suspicious\", \"normal\")\nreadings = np.column_stack([oxygen, temperature])\nX_train, y_train = readings[:90], label[:90]\nX_val, y_val = readings[90:120], label[90:120]\nX_test, y_test = readings[120:], label[120:]\n\ncandidates = {\"logistic\": make_pipeline(StandardScaler(), LogisticRegression())}\nfor k in [1, 3, 5, 9, 15]:\n    candidates[f\"knn_{k}\"] = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=k))\n\nscores = {}\nfor name, model in candidates.items():\n    model.fit(X_train, y_train)\n    scores[name] = model.score(X_val, y_val)\nchosen = max(scores, key=scores.get)\nprint(\"validation:\", {n: round(v, 2) for n, v in scores.items()}, \"| chosen:\", chosen)\n\nfinal = candidates[chosen]\ntest_score = final.score(X_test, y_test)  # the test set, once only\nbaseline_score = DummyClassifier(strategy=\"most_frequent\").fit(X_train, y_train).score(X_test, y_test)\nprint(\"test:\", round(test_score, 2), \"| baseline:\", round(baseline_score, 2))\n\nboundary(final, X_train)\nplot(X_train, classes=y_train)"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "escolhido != \"knn_1\"",
+       "fb": "Com notas de treino, o k = 1 sempre vence (100%). Meça na validação: `modelo.score(x_val, y_val)`."
+      },
+      {
+       "teste": "escolhido == \"knn_5\" and _perto(notas[\"logistica\"], 0.667, 0.02)",
+       "fb": "As notas não batem com a validação. Use `x_val` e `y_val`, nessa ordem."
+      },
+      {
+       "teste": "len(_camadas) == 2 and _camadas[0][\"tipo\"] == \"regiao\"",
+       "fb": "Falta pintar a fronteira do escolhido: `fronteira(final, x_treino)`."
+      },
+      {
+       "teste": "re.search(r\"fronteira\\((final|candidatos\\[escolhido\\])\", _codigo)",
+       "fb": "A fronteira na prancha precisa ser a do modelo escolhido: `fronteira(final, x_treino)`."
+      },
+      {
+       "teste": "_perto(nota_teste, 0.9, 0.02) and nota_teste > nota_base",
+       "fb": "O modelo final, medido uma vez no teste, deveria ganhar da baseline."
+      }
+     ],
+     "en": [
+      {
+       "teste": "chosen != \"knn_1\"",
+       "fb": "With training scores, k = 1 always wins (100%). Measure on validation: `model.score(X_val, y_val)`."
+      },
+      {
+       "teste": "chosen == \"knn_5\" and _perto(scores[\"logistic\"], 0.667, 0.02)",
+       "fb": "The scores do not match validation. Use `X_val` and `y_val`, in that order."
+      },
+      {
+       "teste": "len(_camadas) == 2 and _camadas[0][\"tipo\"] == \"regiao\"",
+       "fb": "The chosen model's boundary still needs painting: `boundary(final, X_train)`."
+      },
+      {
+       "teste": "re.search(r\"boundary\\((final|candidates\\[chosen\\])\", _codigo)",
+       "fb": "The boundary on the board must be the chosen model's: `boundary(final, X_train)`."
+      },
+      {
+       "teste": "_perto(test_score, 0.9, 0.02) and test_score > baseline_score",
+       "fb": "The final model, scored once on the test set, should beat the baseline."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Em qual pilha os candidatos são comparados, e qual modelo vai para a prancha?",
+      "en": "On which pile are the candidates compared, and which model goes on the board?"
+     },
+     {
+      "pt": "`score(x_val, y_val)` dentro do laço; `fronteira(final, x_treino)` no fim.",
+      "en": "`score(X_val, y_val)` inside the loop; `boundary(final, X_train)` at the end."
+     },
+     {
+      "pt": "Para escolher entre árvores: `notas[p] = arvore.score(x_val, y_val)` e depois `max(notas, key=notas.get)`.",
+      "en": "To choose between trees: `scores[d] = tree.score(X_val, y_val)` and then `max(scores, key=scores.get)`."
+     }
+    ],
+    "certo": {
+     "pt": "O kNN com k = 5 venceu na validação (93%); a logística ficou em 67%, empatada com quem chuta sempre a classe mais comum. No teste, aberto uma vez: 90% contra 70% da baseline. Na prancha, a região normal é uma ilha no meio do mapa.",
+     "en": "kNN with k = 5 won on validation (93%); logistic regression scored 67%, tied with always guessing the most common class. On the test set, opened once: 90% against 70% for the baseline. On the board, the normal region is an island in the middle of the map."
+    },
+    "pecas": {
+     "pt": [
+      "x_val",
+      "y_val",
+      "final",
+      "x_treino",
+      "x_teste"
+     ],
+     "en": [
+      "X_val",
+      "y_val",
+      "final",
+      "X_train",
+      "X_test"
+     ]
+    },
+    "pacotes": [
+     "sklearn"
+    ],
+    "painel": {
+     "eixos": {
+      "x": {
+       "pt": "oxigênio (mg/L)",
+       "en": "oxygen (mg/L)"
+      },
+      "y": {
+       "pt": "temperatura da água (°C)",
+       "en": "water temperature (°C)"
+      }
+     }
+    },
+    "id": "m05-missao.1"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Por que a logística perdeu feio nesta missão?",
+     "en": "Why did logistic regression lose so badly in this mission?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Porque faltou padronizar as colunas antes de treinar a logística",
+       "en": "Because the columns were not standardised before training it"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Ela foi padronizada no pipeline. Escala não transforma reta em curva.",
+       "en": "It was standardised in the pipeline. Scale does not turn a line into a curve."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Porque a logística precisa de bem mais leituras para aprender",
+       "en": "Because logistic regression needs far more readings to learn"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Com mil vezes mais leituras, a fronteira continuaria reta.",
+       "en": "With a thousand times more readings, the boundary would still be straight."
+      }
+     },
+     {
+      "texto": {
+       "pt": "As normais formam uma ilha, e uma reta só não cerca uma ilha",
+       "en": "Normal readings form an island, and one line cannot fence an island"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. A logística corta o mapa em dois lados; aqui as suspeitas ficam em volta, de todos os lados.",
+       "en": "Yes. Logistic regression cuts the map into two sides; here the suspicious readings surround it on every side."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Porque a logística só funciona quando as classes têm o mesmo tamanho",
+       "en": "Because logistic regression only works when the classes are the same size"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Ela lida com classes de tamanhos diferentes. O problema é o formato da fronteira.",
+       "en": "It handles classes of different sizes. The problem is the shape of the boundary."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Que formato tem a região das leituras normais na prancha?",
+      "en": "What shape is the region of normal readings on the board?"
+     },
+     {
+      "pt": "A fronteira da logística é sempre uma reta; o kNN acompanha qualquer formato.",
+      "en": "The logistic boundary is always a straight line; kNN follows any shape."
+     },
+     {
+      "pt": "Para separar o miolo de uma pizza da borda, uma faca reta não basta: é preciso um corte redondo.",
+      "en": "To separate a pizza's middle from its crust, one straight knife cut is not enough: you need a round cut."
+     }
+    ],
+    "explicacao": {
+     "pt": "Nem todo erro é sobreajuste: aqui a logística **subajusta**, porque a forma dos dados pede uma fronteira curva.",
+     "en": "Not every error is overfitting: here logistic regression **underfits**, because the shape of the data calls for a curved boundary."
+    },
+    "id": "m05-missao.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Fim do Ato 1. Qual explicação descreve melhor o raciocínio desta missão?",
+     "en": "End of Act 1. Which explanation best describes the reasoning in this mission?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Escolhi o kNN com k = 1, que acertou 100% do treino, porque acertar tudo no treino prova que o modelo aprendeu",
+       "en": "I picked kNN with k = 1, which scored 100% on training, because getting all training right proves the model learned"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "100% no treino com k = 1 é garantido e não prova nada. Generalizar se mede na validação.",
+       "en": "100% on training with k = 1 is guaranteed and proves nothing. Generalisation is measured on validation."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Comparei os seis candidatos direto no teste e fiquei com o melhor, porque o teste é o número mais honesto que existe",
+       "en": "I compared all six candidates straight on the test set and kept the best, because the test is the most honest number there is"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Escolhido no teste, o teste vira validação e o número final fica otimista.",
+       "en": "Chosen on the test set, the test becomes validation and the final number turns optimistic."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Comparei na validação, o kNN com k = 5 cercou a ilha e o teste foi aberto uma vez, com a baseline ao lado",
+       "en": "I compared on validation, kNN with k = 5 fenced the island, and the test was opened once, beside the baseline"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Escolha na validação, fronteira que combina com os dados e teste usado uma vez: é o ciclo do Ato 1 inteiro.",
+       "en": "Yes. Choosing on validation, a boundary that fits the data and a test used once: that is the whole Act 1 cycle."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Fiquei com a logística sem olhar a validação, porque o modelo mais simples sempre generaliza melhor que os outros",
+       "en": "I kept logistic regression without checking validation, because the simplest model always generalises better than the rest"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Simples é ótimo quando cabe nos dados. Aqui uma reta não cerca a ilha, e só a validação mostra isso.",
+       "en": "Simple is great when it fits the data. Here a line cannot fence the island, and only validation shows it."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Qual explicação usa cada pilha de dados para o papel certo?",
+      "en": "Which explanation uses each pile of data for the right job?"
+     },
+     {
+      "pt": "Treino ensina, validação escolhe, teste prova uma vez, baseline ao lado. E a fronteira tem que caber na forma dos dados.",
+      "en": "Training teaches, validation chooses, the test proves once, baseline beside it. And the boundary has to fit the shape of the data."
+     },
+     {
+      "pt": "Na regressão de energia: o alpha foi escolhido na validação, e o MAE do teste foi relatado uma vez, ao lado da baseline.",
+      "en": "In the energy regression: alpha was chosen on validation, and the test MAE was reported once, beside the baseline."
+     }
+    ],
+    "explicacao": {
+     "pt": "Esse é o raciocínio que atravessa o Ato 1: pergunta clara, dados bem divididos, colunas preparadas sem vazar, escolha na validação e teste usado uma vez.",
+     "en": "That is the reasoning that runs through Act 1: a clear question, well-split data, columns prepared without leaking, choice on validation and a test used once."
+    },
+    "id": "m05-missao.3"
+   }
+  ],
+  "diario": {
+   "pt": "Compare modelos na validação e olhe a fronteira: ela precisa caber na forma dos dados. O teste, com a baseline ao lado, fecha o relatório.",
+   "en": "Compare models on validation and look at the boundary: it has to fit the shape of the data. The test set, with the baseline beside it, closes the report."
+  },
+  "entrega": {
+   "pt": "A estação agora separa leituras normais de suspeitas com um kNN escolhido na validação, e o relatório mostra a fronteira, o teste e a baseline. Fim do Ato 1: a estação sabe descobrir. No Ato 2, vêm modelos mais fortes, como árvores e florestas.",
+   "en": "The station now separates normal from suspicious readings with a kNN chosen on validation, and the report shows the boundary, the test and the baseline. End of Act 1: the station knows how to discover. In Act 2 come stronger models, such as trees and forests."
+  }
+ }
+]

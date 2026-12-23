@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Naive Bayes: o pressuposto ingênuo e quando ele quebra · Raccoon.ml</title>
+<meta name="description" content="O Naive Bayes supõe que os atributos são independentes dada a classe. Veja por que funciona e quando falha.">
+<meta name="theme-color" content="#1b2150">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/raccoon-ml/aulas/naive-bayes-independencia/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/raccoon-ml/aulas/naive-bayes-independencia/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Naive Bayes: o pressuposto ingênuo e quando ele quebra · Raccoon.ml">
+<meta property="og:description" content="O Naive Bayes supõe que os atributos são independentes dada a classe. Veja por que funciona e quando falha.">
+<meta property="og:url" content="https://yucavalcante.com/raccoon-ml/aulas/naive-bayes-independencia/">
+<meta property="og:image" content="https://yucavalcante.com/raccoon-ml/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mão-pelada de papel recortado na bancada de um laboratório de manguezal à noite, com uma prancha de pontos alfinetados e o nome Raccoon.ml.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Naive Bayes: o pressuposto ingênuo e quando ele quebra","description":"O Naive Bayes supõe que os atributos são independentes dada a classe. Veja por que funciona e quando falha.","url":"https://yucavalcante.com/raccoon-ml/aulas/naive-bayes-independencia/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Independência condicional"],"image":"https://yucavalcante.com/raccoon-ml/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de machine learning grátis com Python · Raccoon.ml","url":"https://yucavalcante.com/raccoon-ml/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Raccoon.ml","item":"https://yucavalcante.com/raccoon-ml/"},{"@type":"ListItem","position":3,"name":"Naive Bayes","item":"https://yucavalcante.com/raccoon-ml/aulas/naive-bayes-independencia/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Raccoon<b>.ml</b></span></a>
+  <a class="btn" href="../../#/licao/m08-2">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Raccoon.ml</a> › <a href="../">Aulas</a> › Mundo 08</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 08 · Contar para decidir</p>
+      <h1>Naive Bayes: o pressuposto ingênuo e quando ele quebra</h1>
+      <p class="lead">O Naive Bayes supõe que os atributos são independentes dada a classe. Veja por que funciona e quando falha.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m08.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>A suposição ingênua</h3>
+      <p>Para juntar várias palavras, o Naive Bayes <strong>multiplica</strong> as chances de cada uma, como se fossem independentes dentro da classe. Por isso “ingênuo”.</p>
+      <p>Pontuação de floração = prior × P(espuma | floração) × P(verde | floração) × … A classe de maior pontuação vence.</p>
+      <h3>Quando quebra, e quando não importa</h3>
+      <p>“Maré” e “vermelha” quase sempre chegam juntas. O modelo conta a mesma pista duas vezes e fica <strong>confiante demais</strong>: probabilidades perto de 0 ou de 1.</p>
+      <p>Mesmo assim, a classe de maior pontuação costuma continuar certa. Use o Naive Bayes para classificar e desconfie das probabilidades. E palavra nunca vista numa classe daria chance zero: a <strong>suavização</strong> (<code>alpha</code>) soma 1 em toda contagem.</p>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Independência condicional</dt><dd>Dentro de cada classe, saber um atributo não muda a chance do outro. É o que o Naive Bayes supõe, quase sempre de forma exagerada.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Prior de floração 0,2; P(espuma | floração) = 0,6; P(verde | floração) = 0,5. Qual é a pontuação ingênua de floração para “espuma, verde” (sem normalizar)?</p>
+      <p><strong>Resposta:</strong> 0,06</p>
+      <p class="conclusao">0,2 × 0,6 × 0,5 = 0,06. Faz a mesma conta para “normal” e compara: a maior vence.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>O Naive Bayes <strong>multiplica</strong> as chances supondo independência dentro da classe. Atributos que andam juntos deixam as probabilidades exageradas. Contagem zero zera tudo: use <strong>suavização</strong> (<code>alpha</code>).</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na bancada</h2>
+    <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m08-2">Jogar “Ingênuo de propósito”</a></p>
+  </section>
+  <details lang="en"><summary>In English: Naive on purpose</summary>
+      <p>To combine several words, Naive Bayes <strong>multiplies</strong> the chance of each one, as if they were independent within the class. Hence “naive”.</p>
+      <p>Bloom score = prior × P(foam | bloom) × P(green | bloom) × … The class with the highest score wins.</p>
+      <p>“Tide” and “red” almost always come together. The model counts the same clue twice and becomes <strong>overconfident</strong>: probabilities close to 0 or 1.</p>
+      <p>Even so, the highest-scoring class is often still right. Use Naive Bayes to classify and distrust its probabilities. And a word never seen in a class would give zero chance: <strong>smoothing</strong> (<code>alpha</code>) adds 1 to every count.</p>
+    <p>Naive Bayes <strong>multiplies</strong> the chances, assuming independence within the class. Features that move together exaggerate the probabilities. A zero count wipes everything out: use <strong>smoothing</strong> (<code>alpha</code>).</p>
+    <p><a href="../../?lang=en#/licao/m08-2">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../teorema-de-bayes-com-contagens/">Teorema de Bayes com contagens: prior e verossimilhança</a></li><li>Depois: <a href="../multinomialnb-python/">MultinomialNB e GaussianNB em Python</a></li><li><a href="../">Todas as 54 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Raccoon.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/raccoon-ml">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

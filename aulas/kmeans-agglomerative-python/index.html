@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>KMeans e clustering hierárquico em Python · Raccoon.ml</title>
+<meta name="description" content="Agrupe dados sem rótulo com KMeans e AgglomerativeClustering no scikit-learn e compare com silhouette_score.">
+<meta name="theme-color" content="#1b2150">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/raccoon-ml/aulas/kmeans-agglomerative-python/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/raccoon-ml/aulas/kmeans-agglomerative-python/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="KMeans e clustering hierárquico em Python · Raccoon.ml">
+<meta property="og:description" content="Agrupe dados sem rótulo com KMeans e AgglomerativeClustering no scikit-learn e compare com silhouette_score.">
+<meta property="og:url" content="https://yucavalcante.com/raccoon-ml/aulas/kmeans-agglomerative-python/">
+<meta property="og:image" content="https://yucavalcante.com/raccoon-ml/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mão-pelada de papel recortado na bancada de um laboratório de manguezal à noite, com uma prancha de pontos alfinetados e o nome Raccoon.ml.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"KMeans e clustering hierárquico em Python","description":"Agrupe dados sem rótulo com KMeans e AgglomerativeClustering no scikit-learn e compare com silhouette_score.","url":"https://yucavalcante.com/raccoon-ml/aulas/kmeans-agglomerative-python/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Clustering hierárquico"],"image":"https://yucavalcante.com/raccoon-ml/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de machine learning grátis com Python · Raccoon.ml","url":"https://yucavalcante.com/raccoon-ml/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Raccoon.ml","item":"https://yucavalcante.com/raccoon-ml/"},{"@type":"ListItem","position":3,"name":"KMeans e clustering hierárquico em Python","item":"https://yucavalcante.com/raccoon-ml/aulas/kmeans-agglomerative-python/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Raccoon<b>.ml</b></span></a>
+  <a class="btn" href="../../#/licao/m09-3">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Raccoon.ml</a> › <a href="../">Aulas</a> › Mundo 09</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 09 · Grupos sem rótulo</p>
+      <h1>KMeans e clustering hierárquico em Python</h1>
+      <p class="lead">Agrupe dados sem rótulo com KMeans e AgglomerativeClustering no scikit-learn e compare com silhouette_score.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m09.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>KMeans e silhouette_score</h3>
+      <p><code>KMeans(n_clusters=k, n_init=10, random_state=0)</code> roda o k-means dez vezes com começos diferentes e fica com o de menor inércia. Depois do <code>fit</code>, os grupos ficam em <code>labels_</code> e a inércia em <code>inertia_</code>.</p>
+      <p><code>silhouette_score(X, rotulos)</code> dá a silhueta média. Note: não tem <code>y</code> no <code>fit</code>. Não há alvo.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código Python"><code>from sklearn.cluster import KMeans
+from sklearn.metrics import silhouette_score
+
+modelo = KMeans(n_clusters=3, n_init=10, random_state=0).fit(X)
+silhouette_score(X, modelo.labels_)</code></pre>
+      <h3>Hierárquico: de baixo para cima</h3>
+      <p>O <strong>clustering aglomerativo</strong> começa com cada ponto sozinho e vai juntando os dois grupos mais próximos, até sobrarem k. Não precisa de centros iniciais e o resultado não depende de sorteio.</p>
+      <p>O critério de junção (<code>linkage</code>) muda os grupos: <code>&quot;ward&quot;</code> (o padrão) junta o par que menos aumenta a inércia e faz grupos parecidos com os do k-means.</p>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Clustering hierárquico</dt><dd>Agrupamento que junta (ou divide) grupos passo a passo, formando uma árvore de junções: o dendrograma.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Teste k de 2 a 6 nas tocas: guarde a inércia e a silhueta de cada k e escolha o k de maior silhueta.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Solução em Python"><code>import numpy as np
+from sklearn.cluster import KMeans
+from sklearn.metrics import silhouette_score
+
+# posições (em metros) de tocas de caranguejo no lodo, inventadas
+rng = np.random.default_rng(19)
+colonias = [[2, 2], [8, 3], [5, 8], [9, 9]]
+X = np.vstack([np.array(c) + rng.normal(0, 0.8, (25, 2)) for c in colonias])
+
+ks = [2, 3, 4, 5, 6]
+inercias, silhuetas = [], []
+for k in ks:
+    modelo = KMeans(n_clusters=k, n_init=10, random_state=0).fit(X)
+    inercias.append(modelo.inertia_)
+    silhuetas.append(silhouette_score(X, modelo.labels_))
+
+melhor_k = ks[int(np.argmax(silhuetas))]
+print(&quot;silhuetas:&quot;, np.round(silhuetas, 3).tolist())
+print(&quot;melhor k:&quot;, melhor_k)
+plotar(ks, inercias, tipo=&quot;linha&quot;, nome=&quot;inércia&quot;)</code></pre>
+      <p class="conclusao">A silhueta é máxima em k = 4: quatro colônias. Na prancha, a inércia cai muito até 4 e quase nada depois: o cotovelo concorda.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p><code>KMeans(n_clusters=k, n_init=10, random_state=0)</code>, <code>inertia_</code>, <code>labels_</code> e <code>silhouette_score(X, labels_)</code>. <code>AgglomerativeClustering(...).fit_predict(X)</code> junta grupos de baixo para cima.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na bancada</h2>
+    <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m09-3">Jogar “Clusters em Python”</a></p>
+  </section>
+  <details lang="en"><summary>In English: Clusters in Python</summary>
+      <p><code>KMeans(n_clusters=k, n_init=10, random_state=0)</code> runs k-means ten times with different starts and keeps the one with the lowest inertia. After <code>fit</code>, the groups are in <code>labels_</code> and the inertia in <code>inertia_</code>.</p>
+      <p><code>silhouette_score(X, labels)</code> gives the mean silhouette. Note: there is no <code>y</code> in <code>fit</code>. There is no target.</p>
+      <p><strong>Agglomerative clustering</strong> starts with each point alone and keeps merging the two closest groups, until k remain. It needs no starting centres and the result does not depend on chance.</p>
+      <p>The merging rule (<code>linkage</code>) changes the groups: <code>&quot;ward&quot;</code> (the default) merges the pair that least increases inertia and makes groups similar to k-means.</p>
+    <p><code>KMeans(n_clusters=k, n_init=10, random_state=0)</code>, <code>inertia_</code>, <code>labels_</code> and <code>silhouette_score(X, labels_)</code>. <code>AgglomerativeClustering(...).fit_predict(X)</code> merges groups bottom up.</p>
+    <p><a href="../../?lang=en#/licao/m09-3">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../quantos-clusters-silhueta/">Quantos clusters? Inércia, cotovelo e silhueta</a></li><li>Depois: <a href="../pca-componente-principal/">PCA: o que é um componente principal</a></li><li><a href="../">Todas as 54 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Raccoon.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/raccoon-ml">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

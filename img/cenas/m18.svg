@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" width="560" height="420"><defs>
+<filter id="rw18" x="-10%" y="-10%" width="120%" height="130%" color-interpolation-filters="sRGB">
+ <feTurbulence type="fractalNoise" baseFrequency="0.0286" numOctaves="2" seed="7" result="t1"/>
+ <feDisplacementMap in="SourceGraphic" in2="t1" scale="1.5" xChannelSelector="R" yChannelSelector="G" result="rasg"/>
+ <feTurbulence type="fractalNoise" baseFrequency="1.000" numOctaves="3" seed="11" result="t3"/>
+ <feColorMatrix in="t3" type="matrix" values="0 0 0 0 .3  0 0 0 0 .28  0 0 0 0 .3  -.8 0 0 0 .52" result="graos"/>
+ <feComposite in="graos" in2="rasg" operator="in" result="graos2"/>
+ <feMerge result="peca"><feMergeNode in="rasg"/><feMergeNode in="graos2"/></feMerge>
+ <feMorphology in="rasg" operator="erode" radius="0.6" result="er"/>
+ <feComposite in="rasg" in2="er" operator="out" result="corte"/>
+ <feColorMatrix in="corte" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .35 0" result="corte2"/>
+ <feOffset in="corte2" dx="-0.4" dy="-0.4" result="brilho"/>
+ <feGaussianBlur in="rasg" stdDeviation="2.2" result="sb"/>
+ <feOffset in="sb" dx="2.1" dy="3.5" result="so"/>
+ <feFlood flood-color="#05061a" flood-opacity=".62"/>
+ <feComposite in2="so" operator="in" result="sombra"/>
+ <feMerge><feMergeNode in="sombra"/><feMergeNode in="peca"/><feMergeNode in="brilho"/></feMerge>
+</filter>
+<filter id="mw18" x="-5%" y="-5%" width="110%" height="115%" color-interpolation-filters="sRGB">
+ <feTurbulence type="fractalNoise" baseFrequency="0.0714" numOctaves="3" seed="2" result="t1"/>
+ <feDisplacementMap in="SourceGraphic" in2="t1" scale="2.1" xChannelSelector="R" yChannelSelector="G" result="rasg"/>
+ <feTurbulence type="fractalNoise" baseFrequency="1.286" numOctaves="2" seed="5" result="t3"/>
+ <feColorMatrix in="t3" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -.7 -.7 0 0 1" result="graos"/>
+ <feComposite in="graos" in2="rasg" operator="in" result="g2"/>
+ <feBlend in="g2" in2="rasg" mode="multiply"/>
+</filter>
+<filter id="vw18" x="-5%" y="-5%" width="110%" height="115%" color-interpolation-filters="sRGB">
+ <feTurbulence type="fractalNoise" baseFrequency="0.0429" numOctaves="2" seed="9" result="t1"/>
+ <feDisplacementMap in="SourceGraphic" in2="t1" scale="3.5" xChannelSelector="R" yChannelSelector="G" result="rasg"/>
+ <feTurbulence type="fractalNoise" baseFrequency="0.0286 0.286" numOctaves="2" seed="4" result="t2"/>
+ <feColorMatrix in="t2" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 .6 0 0 -.1" result="fib"/>
+ <feComposite in="fib" in2="rasg" operator="in" result="fib2"/>
+ <feMerge><feMergeNode in="rasg"/><feMergeNode in="fib2"/></feMerge>
+</filter>
+<filter id="tw18" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+ <feTurbulence type="fractalNoise" baseFrequency="0.0171" numOctaves="4" seed="21" result="t"/>
+ <feColorMatrix in="t" type="matrix" values="0 0 0 0 .07  0 0 0 0 .09  0 0 0 0 .22  1.1 0 0 0 -.45" result="manchas"/>
+ <feComposite in="manchas" in2="SourceGraphic" operator="in" result="m2"/>
+ <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="m2"/></feMerge>
+</filter>
+<filter id="uw18" x="-10%" y="-10%" width="120%" height="130%" color-interpolation-filters="sRGB">
+ <feTurbulence type="fractalNoise" baseFrequency="0.0286" numOctaves="2" seed="7" result="t1"/>
+ <feDisplacementMap in="SourceGraphic" in2="t1" scale="1.5" xChannelSelector="R" yChannelSelector="G" result="rasg"/>
+ <feTurbulence type="fractalNoise" baseFrequency="1.000" numOctaves="3" seed="11" result="t3"/>
+ <feColorMatrix in="t3" type="matrix" values="0 0 0 0 .3  0 0 0 0 .28  0 0 0 0 .3  -.5 0 0 0 .3" result="graos"/>
+ <feComposite in="graos" in2="rasg" operator="in" result="graos2"/>
+ <feMerge result="peca"><feMergeNode in="rasg"/><feMergeNode in="graos2"/></feMerge>
+ <feMorphology in="rasg" operator="erode" radius="0.6" result="er"/>
+ <feComposite in="rasg" in2="er" operator="out" result="corte"/>
+ <feColorMatrix in="corte" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .35 0" result="corte2"/>
+ <feOffset in="corte2" dx="-0.4" dy="-0.4" result="brilho"/>
+ <feGaussianBlur in="rasg" stdDeviation="2.2" result="sb"/>
+ <feOffset in="sb" dx="2.1" dy="3.5" result="so"/>
+ <feFlood flood-color="#05061a" flood-opacity=".62"/>
+ <feComposite in2="so" operator="in" result="sombra"/>
+ <feMerge><feMergeNode in="sombra"/><feMergeNode in="peca"/><feMergeNode in="brilho"/></feMerge>
+</filter><pattern id="hw18" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0 V5" stroke="#1a1626" stroke-width="1.1" opacity=".55"/></pattern><pattern id="xw18" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><path d="M0 0 V5 M0 0 H5" stroke="#1a1626" stroke-width=".9" opacity=".5"/></pattern></defs><radialGradient id="halow18" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#eaa43a" stop-opacity=".34"/><stop offset="1" stop-color="#eaa43a" stop-opacity="0"/></radialGradient><rect width="560" height="420" fill="#2e3a80" filter="url(#tw18)"/><circle cx="300" cy="120" r="300" fill="url(#halow18)"/><g filter="url(#rw18)" ><path d="M-10 330 L570 324 L570 352 L-10 358Z" fill="#c9a06a"/><path d="M-10 358 L570 352 L570 430 L-10 430Z" fill="#5a3c28"/></g><path d="M-10 358 L570 352" stroke="#e6c48e" stroke-width="1.6" opacity=".7"/><path d="M300 0 V60" stroke="#17172a" stroke-width="2.4"/><path d="M300 86 L180 330 L420 330Z" fill="#eaa43a" opacity=".12"/><g filter="url(#rw18)" ><path d="M282 60 L318 60 L325 78 L275 78Z" fill="#3b2c2a"/><path d="M287 78 C287 92 313 92 313 78Z" fill="#eaa43a"/></g><g filter="url(#rw18)" ><path d="M150 70 L420 64 L424 300 L154 306Z" fill="#c49563"/></g><g filter="url(#mw18)" ><path d="M170 84 L404 80 L406 286 L172 290Z" fill="#efe6d1"/></g><text x="288" y="112" text-anchor="middle" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" font-size="12" font-weight="700" fill="#17172a" transform="rotate(0 288 112)">PIPELINE DA ESTAÇÃO</text><text x="186" y="146" text-anchor="start" font-family="Source Serif 4, DejaVu Serif, Georgia, serif" font-size="11" font-weight="400" fill="#17172a" transform="rotate(0 186 146)">pergunta · dados · licença</text><text x="186" y="172" text-anchor="start" font-family="Source Serif 4, DejaVu Serif, Georgia, serif" font-size="11" font-weight="400" fill="#17172a" transform="rotate(0 186 172)">baseline 0,333</text><text x="186" y="198" text-anchor="start" font-family="Source Serif 4, DejaVu Serif, Georgia, serif" font-size="11" font-weight="400" fill="#17172a" transform="rotate(0 186 198)">CV: logística 0,978</text><text x="186" y="224" text-anchor="start" font-family="Source Serif 4, DejaVu Serif, Georgia, serif" font-size="11" font-weight="400" fill="#17172a" transform="rotate(0 186 224)">teste (uma vez) 0,981</text><text x="186" y="250" text-anchor="start" font-family="Source Serif 4, DejaVu Serif, Georgia, serif" font-size="11" font-weight="400" fill="#17172a" transform="rotate(0 186 250)">limites: 3</text><g transform="translate(370 256) rotate(-12)" opacity=".78" fill="none" stroke="#c8473a"><circle r="34" stroke-width="3"/><circle r="28" stroke-width="1.2"/><path id="cb370256" d="M-22 0 A22 22 0 1 1 22 0" stroke="none"/><text font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700" fill="#c8473a" stroke="none" letter-spacing="1.5"><textPath href="#cb370256" startOffset="50%" text-anchor="middle">ENTREGUE · MOSAIC</textPath></text><path d="M-12 4 H12 M-8 12 H8" stroke-width="3"/></g><g filter="url(#mw18)" ><path d="M462 160 L486 160 L488 200 C506 210 508 226 508 240 L508 318 L440 318 L440 240 C440 226 442 210 460 200Z" fill="#4a2030"/></g><g transform="translate(446 250) rotate(0)"><rect width="58" height="30" fill="#efe6d1" filter="url(#mw18)"/><rect x="3" y="3" width="52" height="24" fill="none" stroke="#17172a" stroke-width=".8" opacity=".55"/><text x="29.0" y="18.2" text-anchor="middle" font-family="IBM Plex Mono, Courier, monospace" font-size="9" fill="#17172a" letter-spacing=".04em">WINE</text></g><text x="474" y="300" text-anchor="middle" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" font-size="8" font-weight="400" fill="#efe6d1" transform="rotate(0 474 300)">UCI</text><g transform="translate(30 300) rotate(-3)"><rect width="110" height="24" fill="#efe6d1" filter="url(#mw18)"/><rect x="3" y="3" width="104" height="18" fill="none" stroke="#17172a" stroke-width=".8" opacity=".55"/><text x="55.0" y="15.2" text-anchor="middle" font-family="IBM Plex Mono, Courier, monospace" font-size="9" fill="#17172a" letter-spacing=".04em">random_state=0</text></g></svg>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>ColumnTransformer no scikit-learn: preparar colunas em Python · Raccoon.ml</title>
+<meta name="description" content="Combine StandardScaler, OneHotEncoder e SimpleImputer num ColumnTransformer, ajustado só no conjunto de treino.">
+<meta name="theme-color" content="#1b2150">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/raccoon-ml/aulas/columntransformer-scikit-learn/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/raccoon-ml/aulas/columntransformer-scikit-learn/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="ColumnTransformer no scikit-learn: preparar colunas em Python · Raccoon.ml">
+<meta property="og:description" content="Combine StandardScaler, OneHotEncoder e SimpleImputer num ColumnTransformer, ajustado só no conjunto de treino.">
+<meta property="og:url" content="https://yucavalcante.com/raccoon-ml/aulas/columntransformer-scikit-learn/">
+<meta property="og:image" content="https://yucavalcante.com/raccoon-ml/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mão-pelada de papel recortado na bancada de um laboratório de manguezal à noite, com uma prancha de pontos alfinetados e o nome Raccoon.ml.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"ColumnTransformer no scikit-learn: preparar colunas em Python","description":"Combine StandardScaler, OneHotEncoder e SimpleImputer num ColumnTransformer, ajustado só no conjunto de treino.","url":"https://yucavalcante.com/raccoon-ml/aulas/columntransformer-scikit-learn/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Transformar em Python"],"image":"https://yucavalcante.com/raccoon-ml/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de machine learning grátis com Python · Raccoon.ml","url":"https://yucavalcante.com/raccoon-ml/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Raccoon.ml","item":"https://yucavalcante.com/raccoon-ml/"},{"@type":"ListItem","position":3,"name":"ColumnTransformer no scikit-learn","item":"https://yucavalcante.com/raccoon-ml/aulas/columntransformer-scikit-learn/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Raccoon<b>.ml</b></span></a>
+  <a class="btn" href="../../#/licao/m03-3">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Raccoon.ml</a> › <a href="../">Aulas</a> › Mundo 03</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 03 · Colunas que o modelo entende</p>
+      <h1>ColumnTransformer no scikit-learn: preparar colunas em Python</h1>
+      <p class="lead">Combine StandardScaler, OneHotEncoder e SimpleImputer num ColumnTransformer, ajustado só no conjunto de treino.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m03.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Fit no treino, transform nos dois</h3>
+      <p>Todo transformador do scikit-learn segue o ritual dos modelos: <code>fit</code> aprende (a média, o desvio, as categorias) e <code>transform</code> aplica.</p>
+      <p>A régua é aprendida <strong>só no treino</strong> e aplicada igual no teste. O teste nunca ensina nada.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código Python"><code>from sklearn.preprocessing import StandardScaler
+
+escala = StandardScaler()
+escala.fit(x_treino)
+x_teste_esc = escala.transform(x_teste)</code></pre>
+      <h3>A categoria que ninguém viu</h3>
+      <p>Num dia de chuva, apareceu uma leitura da <strong>foz</strong>, zona que não existia no treino. Por padrão, o <code>OneHotEncoder</code> dá erro.</p>
+      <p>Com <code>handle_unknown=&quot;ignore&quot;</code>, a categoria nova vira zeros em todas as colunas: o modelo segue funcionando, sem fingir que sabe.</p>
+  </section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Padronize salinidade e turbidez: aprenda a régua <strong>só no treino</strong> e aplique a mesma régua no teste.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Solução em Python"><code>import numpy as np
+from sklearn.preprocessing import StandardScaler
+
+# colunas: salinidade, turbidez
+x_treino = np.array([[22.0, 120], [30.5, 340], [27.1, 80], [33.0, 410], [25.4, 150], [29.8, 260]])
+x_teste = np.array([[35.2, 500], [21.0, 90]])
+
+escala = StandardScaler()
+escala.fit(x_treino)  # aprende média e desvio
+x_treino_esc = escala.transform(x_treino)
+x_teste_esc = escala.transform(x_teste)  # aplica a mesma régua
+
+print(&quot;médias aprendidas:&quot;, escala.mean_.round(1))
+print(&quot;teste padronizado:&quot;, x_teste_esc.round(2))
+plotar(x_treino_esc, nome=&quot;treino&quot;)
+plotar(x_teste_esc, tinta=&quot;vermelho&quot;, nome=&quot;teste&quot;)</code></pre>
+      <p class="conclusao">O treino ficou em volta do zero; o teste caiu fora porque tem uma leitura mais salgada e turva que todas do treino. É assim mesmo: o teste é medido com a régua do treino.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p><code>fit</code> no <strong>treino</strong>, <code>transform</code> no treino e no teste. <code>OneHotEncoder(handle_unknown=&quot;ignore&quot;)</code> aguenta categorias novas.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na bancada</h2>
+    <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m03-3">Jogar “Transformar em Python”</a></p>
+  </section>
+  <details lang="en"><summary>In English: Transforming in Python</summary>
+      <p>Every scikit-learn transformer follows the models&#x27; ritual: <code>fit</code> learns (the mean, the deviation, the categories) and <code>transform</code> applies.</p>
+      <p>The ruler is learned <strong>on the training set only</strong> and applied the same way to the test set. The test teaches nothing.</p>
+      <p>On a rainy day, a reading came in from the <strong>estuary</strong>, a zone that did not exist in training. By default, <code>OneHotEncoder</code> raises an error.</p>
+      <p>With <code>handle_unknown=&quot;ignore&quot;</code>, the new category becomes zeros in every column: the model keeps working, without pretending to know.</p>
+    <p><code>fit</code> on <strong>train</strong>, <code>transform</code> on train and test. <code>OneHotEncoder(handle_unknown=&quot;ignore&quot;)</code> copes with new categories.</p>
+    <p><a href="../../?lang=en#/licao/m03-3">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../one-hot-encoding-e-imputacao/">One-hot encoding e imputação de valores faltando</a></li><li>Depois: <a href="../regressao-linear-mae/">Regressão linear e MAE: a reta que erra menos</a></li><li><a href="../">Todas as 54 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Raccoon.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/raccoon-ml">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

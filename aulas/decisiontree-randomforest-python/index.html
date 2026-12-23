@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>DecisionTreeClassifier e RandomForest em Python · Raccoon.ml</title>
+<meta name="description" content="Treine árvores e florestas no scikit-learn e leia a importância dos atributos com permutação, sem cair em armadilhas.">
+<meta name="theme-color" content="#1b2150">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/raccoon-ml/aulas/decisiontree-randomforest-python/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/raccoon-ml/aulas/decisiontree-randomforest-python/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="DecisionTreeClassifier e RandomForest em Python · Raccoon.ml">
+<meta property="og:description" content="Treine árvores e florestas no scikit-learn e leia a importância dos atributos com permutação, sem cair em armadilhas.">
+<meta property="og:url" content="https://yucavalcante.com/raccoon-ml/aulas/decisiontree-randomforest-python/">
+<meta property="og:image" content="https://yucavalcante.com/raccoon-ml/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mão-pelada de papel recortado na bancada de um laboratório de manguezal à noite, com uma prancha de pontos alfinetados e o nome Raccoon.ml.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"DecisionTreeClassifier e RandomForest em Python","description":"Treine árvores e florestas no scikit-learn e leia a importância dos atributos com permutação, sem cair em armadilhas.","url":"https://yucavalcante.com/raccoon-ml/aulas/decisiontree-randomforest-python/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Importância por permutação"],"image":"https://yucavalcante.com/raccoon-ml/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de machine learning grátis com Python · Raccoon.ml","url":"https://yucavalcante.com/raccoon-ml/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Raccoon.ml","item":"https://yucavalcante.com/raccoon-ml/"},{"@type":"ListItem","position":3,"name":"DecisionTreeClassifier e RandomForest em Python","item":"https://yucavalcante.com/raccoon-ml/aulas/decisiontree-randomforest-python/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Raccoon<b>.ml</b></span></a>
+  <a class="btn" href="../../#/licao/m06-3">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Raccoon.ml</a> › <a href="../">Aulas</a> › Mundo 06</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 06 · A árvore das perguntas</p>
+      <h1>DecisionTreeClassifier e RandomForest em Python</h1>
+      <p class="lead">Treine árvores e florestas no scikit-learn e leia a importância dos atributos com permutação, sem cair em armadilhas.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m06.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>O ritual de sempre</h3>
+      <p>No scikit-learn, a árvore é <code>DecisionTreeClassifier</code> e a floresta é <code>RandomForestClassifier</code>. Mesmo ritual: cria, <code>fit</code>, <code>score</code>.</p>
+      <p>A árvore não precisa de atributos na mesma escala: ela só compara cada atributo com um valor. Fixe <code>random_state</code> para o resultado não mudar a cada execução.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código Python"><code>from sklearn.tree import DecisionTreeClassifier
+
+arvore = DecisionTreeClassifier(max_depth=3, random_state=0)
+arvore.fit(x_treino, y_treino)
+arvore.score(x_val, y_val)</code></pre>
+      <h3>Importância, com cuidado</h3>
+      <p>A floresta dá <code>feature_importances_</code>: quanto cada atributo reduziu a impureza. É útil, mas engana: favorece colunas com muitos valores diferentes, como um número de ficha, e divide o mérito entre colunas parecidas.</p>
+      <p>Para conferir, use a <strong>importância por permutação</strong> na validação: embaralhe uma coluna e veja quanto a acurácia cai. E importância nunca prova causa.</p>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Importância por permutação</dt><dd>Quanto o desempenho cai quando os valores de uma coluna são embaralhados. Medida em dados que o modelo não viu.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Treine árvores de várias profundidades nos dados de floração e compare treino e validação. Complete a profundidade e o <code>score</code> de validação.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Solução em Python"><code>import numpy as np
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.model_selection import train_test_split
+
+# dados inventados: floração de algas quando a água é quente e pouco salgada, com 15% de ruído
+rng = np.random.default_rng(6)
+salinidade = rng.uniform(5, 35, 200)
+temperatura = rng.uniform(20, 32, 200)
+floracao = ((temperatura &gt; 26) &amp; (salinidade &lt; 22)).astype(int)
+ruido = rng.random(200) &lt; 0.15
+floracao[ruido] = 1 - floracao[ruido]
+X = np.column_stack([salinidade, temperatura])
+x_treino, x_val, y_treino, y_val = train_test_split(X, floracao, test_size=0.3, random_state=0)
+
+profundidades = [1, 2, 3, 4, 6, 8, 12, 20]
+acc_treino, acc_val = [], []
+for profundidade in profundidades:
+    arvore = DecisionTreeClassifier(max_depth=profundidade, random_state=0)
+    arvore.fit(x_treino, y_treino)
+    acc_treino.append(arvore.score(x_treino, y_treino))
+    acc_val.append(arvore.score(x_val, y_val))
+
+melhor = profundidades[int(np.argmax(acc_val))]
+print(&quot;melhor profundidade:&quot;, melhor, &quot;| validação:&quot;, max(acc_val))
+plotar(profundidades, acc_treino, tipo=&quot;linha&quot;, tinta=&quot;ambar&quot;, nome=&quot;treino&quot;)
+plotar(profundidades, acc_val, tipo=&quot;linha&quot;, nome=&quot;validação&quot;)</code></pre>
+      <p class="conclusao">A linha âmbar (treino) sobe até 100%. A de validação sobe até a profundidade 2 e depois desce: daí para frente, cada pergunta nova decora ruído.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p><code>DecisionTreeClassifier(max_depth=...)</code> e <code>RandomForestClassifier(n_estimators=...)</code>. <code>feature_importances_</code> engana com colunas de muitos valores: confira com <code>permutation_importance</code> na validação.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na bancada</h2>
+    <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m06-3">Jogar “Árvores em Python”</a></p>
+  </section>
+  <details lang="en"><summary>In English: Trees in Python</summary>
+      <p>In scikit-learn, the tree is <code>DecisionTreeClassifier</code> and the forest is <code>RandomForestClassifier</code>. Same ritual: create, <code>fit</code>, <code>score</code>.</p>
+      <p>Trees do not need features on the same scale: they only compare each feature with a value. Set <code>random_state</code> so the result does not change on every run.</p>
+      <p>A forest gives <code>feature_importances_</code>: how much each feature reduced impurity. It is useful, but misleading: it favours columns with many distinct values, like a record number, and splits the credit between similar columns.</p>
+      <p>To check, use <strong>permutation importance</strong> on validation data: shuffle one column and see how much accuracy drops. And importance never proves cause.</p>
+    <p><code>DecisionTreeClassifier(max_depth=...)</code> and <code>RandomForestClassifier(n_estimators=...)</code>. <code>feature_importances_</code> misleads with many-valued columns: check with <code>permutation_importance</code> on validation.</p>
+    <p><a href="../../?lang=en#/licao/m06-3">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../max-depth-e-random-forest/">max_depth e random forest: árvores fundas demais</a></li><li>Depois: <a href="../svm-margem/">SVM: a reta com a margem mais larga</a></li><li><a href="../">Todas as 54 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Raccoon.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/raccoon-ml">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,1292 @@
+[
+ {
+  "id": "m15-1",
+  "mundo": "15",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Por que este alerta?",
+   "en": "Why this alert?"
+  },
+  "minutos": 4,
+  "quem": "raccoon",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "A pergunta da comunidade",
+     "en": "The community's question"
+    },
+    "texto": [
+     {
+      "pt": "O modelo da estação avisa as comunidades de pescadores quando as ostras de um banco podem estar **contaminadas**. Ontem ele alertou a Ponta da Barra, e a primeira pergunta foi: “por quê?”.",
+      "en": "The station's model warns fishing communities when the oysters in a bed may be **contaminated**. Yesterday it alerted Ponta da Barra, and the first question was: “why?”."
+     },
+     {
+      "pt": "Num modelo linear, como a regressão logística, a resposta está nos **coeficientes**. Cada atributo empurra a pontuação: **contribuição = coeficiente × valor**. Positiva empurra para o alerta; negativa, para longe dele.",
+      "en": "In a linear model, such as logistic regression, the answer is in the **coefficients**. Each feature pushes the score: **contribution = coefficient × value**. Positive pushes towards the alert; negative pushes away from it."
+     }
+    ],
+    "quem": "tavares",
+    "termo": {
+     "termo": {
+      "pt": "Coeficiente",
+      "en": "Coefficient"
+     },
+     "def": {
+      "pt": "O peso que um modelo linear dá a um atributo. Com os atributos padronizados, dá para comparar os pesos entre si.",
+      "en": "The weight a linear model gives a feature. With standardised features, the weights can be compared with each other."
+     }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "A conta de um alerta",
+     "en": "The arithmetic of one alert"
+    },
+    "texto": [
+     {
+      "pt": "Com os atributos padronizados (o `z` diz quantos desvios-padrão a amostra está acima ou abaixo da média), os coeficientes ficam na mesma régua. Somando as contribuições e o intercepto, sai a pontuação que vira probabilidade.",
+      "en": "With standardised features (`z` says how many standard deviations the sample sits above or below the mean), the coefficients share one ruler. Adding the contributions and the intercept gives the score that becomes a probability."
+     },
+     {
+      "pt": "Uma explicação assim diz **o que pesou no modelo**. Ela não diz o que causou a contaminação no mundo real.",
+      "en": "An explanation like this says **what weighed in the model**. It does not say what caused the contamination in the real world."
+     }
+    ],
+    "tabela": {
+     "colunas": [
+      {
+       "pt": "atributo",
+       "en": "feature"
+      },
+      {
+       "pt": "coeficiente",
+       "en": "coefficient"
+      },
+      {
+       "pt": "z da amostra",
+       "en": "sample z"
+      }
+     ],
+     "linhas": [
+      [
+       {
+        "pt": "coliformes",
+        "en": "coliforms"
+       },
+       1.6,
+       -0.5
+      ],
+      [
+       {
+        "pt": "chuva (48 h)",
+        "en": "rain (48 h)"
+       },
+       1.4,
+       2.0
+      ],
+      [
+       {
+        "pt": "salinidade",
+        "en": "salinity"
+       },
+       -0.3,
+       1.0
+      ]
+     ],
+     "legenda": {
+      "pt": "O alerta de ontem na Ponta da Barra (intercepto: -0.4)",
+      "en": "Yesterday's alert at Ponta da Barra (intercept: -0.4)"
+     }
+    }
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "Pela tabela, qual é a **contribuição da chuva** para o alerta de ontem?",
+     "en": "From the table, what is the **rain contribution** to yesterday's alert?"
+    },
+    "valor": 2.8,
+    "tol": 0.05,
+    "erros": [
+     {
+      "valor": 1.4,
+      "fb": {
+       "pt": "Esse é só o coeficiente. Multiplique pelo z da amostra.",
+       "en": "That is only the coefficient. Multiply by the sample's z."
+      }
+     },
+     {
+      "valor": 3.4,
+      "fb": {
+       "pt": "Você somou coeficiente e z. A contribuição é o produto.",
+       "en": "You added the coefficient and z. The contribution is the product."
+      }
+     },
+     {
+      "valor": 1.3,
+      "fb": {
+       "pt": "Essa é a pontuação total (todas as contribuições mais o intercepto). A pergunta é só a da chuva.",
+       "en": "That is the total score (all contributions plus the intercept). The question is only about rain."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "A contribuição junta duas colunas da tabela. Quais?",
+      "en": "The contribution combines two columns of the table. Which ones?"
+     },
+     {
+      "pt": "Contribuição = coeficiente × z.",
+      "en": "Contribution = coefficient × z."
+     },
+     {
+      "pt": "Para coliformes: 1.6 × (-0.5) = -0.8.",
+      "en": "For coliforms: 1.6 × (-0.5) = -0.8."
+     }
+    ],
+    "explicacao": {
+     "pt": "1.4 × 2.0 = 2.8. É a maior contribuição da amostra: choveu dois desvios-padrão acima do normal.",
+     "en": "1.4 × 2.0 = 2.8. It is the sample's largest contribution: rain was two standard deviations above normal."
+    },
+    "id": "m15-1.1"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Nina treinou o modelo **sem padronizar**: o coeficiente da salinidade (em g/L) deu 0.9 e o da chuva (em mm) deu 0.05. Ela concluiu que a salinidade importa 18 vezes mais. Onde está o erro?",
+     "en": "Nina trained the model **without standardising**: the salinity coefficient (in g/L) came out 0.9 and the rain one (in mm) 0.05. She concluded salinity matters 18 times more. Where is the mistake?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Coeficientes de regressão logística nunca podem ser lidos como importância de nenhum tipo",
+       "en": "Logistic regression coefficients can never be read as importance of any kind"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Podem, com cuidado: na mesma escala, o tamanho do coeficiente diz quanto o atributo pesa.",
+       "en": "They can, with care: on the same scale, a coefficient's size says how much the feature weighs."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Ela deveria comparar o sinal dos coeficientes, que é o que mede o tamanho do efeito",
+       "en": "She should compare the signs of the coefficients, which is what measures effect size"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O sinal diz a direção (a favor ou contra o alerta), não o tamanho.",
+       "en": "The sign gives the direction (for or against the alert), not the size."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O certo é comparar os valores brutos dos atributos, sem olhar para o modelo",
+       "en": "The right way is to compare the raw feature values, without looking at the model"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Valores brutos não dizem quanto o modelo usa cada atributo.",
+       "en": "Raw values do not say how much the model uses each feature."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O coeficiente depende da unidade; só dá para comparar depois de padronizar",
+       "en": "Coefficients depend on units; compare them only after standardising"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Chuva varia dezenas de mm; um coeficiente pequeno vezes um número grande pode pesar muito.",
+       "en": "Yes. Rain varies by tens of mm; a small coefficient times a large number can weigh a lot."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Se a chuva fosse medida em metros, o coeficiente mudaria?",
+      "en": "If rain were measured in metres, would the coefficient change?"
+     },
+     {
+      "pt": "Coeficiente × valor é o que pesa; o coeficiente sozinho carrega a unidade do atributo.",
+      "en": "Coefficient × value is what weighs; the coefficient alone carries the feature's unit."
+     },
+     {
+      "pt": "Preço de casa: 0.002 por m² parece pouco, mas uma casa tem 100 m² a mais que outra.",
+      "en": "House price: 0.002 per m² looks tiny, but one house has 100 m² more than another."
+     }
+    ],
+    "explicacao": {
+     "pt": "Para comparar coeficientes, padronize os atributos antes: aí todos falam a mesma língua.",
+     "en": "To compare coefficients, standardise the features first: then they all speak the same language."
+    },
+    "id": "m15-1.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "O pescador quer uma frase, não uma tabela. Qual explica o alerta de ontem com honestidade?",
+     "en": "The fisher wants a sentence, not a table. Which one explains yesterday's alert honestly?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "O modelo calculou uma probabilidade alta, então as ostras com certeza estão contaminadas",
+       "en": "The model computed a high probability, so the oysters are certainly contaminated"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Probabilidade alta não é certeza, e a frase não explica nada do porquê.",
+       "en": "High probability is not certainty, and the sentence explains nothing about why."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Choveu muito em 48 h, e isso pesou mais que os coliformes baixos",
+       "en": "Heavy rain in 48 h weighed more than the low coliforms"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: diz o que mais pesou, na língua de quem recebe o alerta, sem prometer causa.",
+       "en": "Yes: it says what weighed most, in the language of whoever gets the alert, without claiming cause."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Os coliformes estavam altos e foram eles que dispararam o alerta desta vez",
+       "en": "Coliforms were high and they were what triggered the alert this time"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Os coliformes estavam abaixo da média e empurraram contra o alerta (-0.8).",
+       "en": "Coliforms were below average and pushed against the alert (-0.8)."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A chuva provou que existe esgoto chegando ao banco de ostras da Ponta",
+       "en": "The rain proved that sewage is reaching the Ponta oyster bed"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O modelo achou uma associação. Provar a origem pede outra investigação.",
+       "en": "The model found an association. Proving the source takes another investigation."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Qual contribuição foi a maior, e qual empurrou contra?",
+      "en": "Which contribution was the largest, and which pushed against?"
+     },
+     {
+      "pt": "Explicação honesta: o que pesou, em palavras simples, sem virar prova de causa.",
+      "en": "An honest explanation: what weighed, in plain words, without becoming proof of cause."
+     },
+     {
+      "pt": "“O cartão foi bloqueado porque a compra foi de madrugada e em outro país” explica sem acusar ninguém.",
+      "en": "“The card was blocked because the purchase was at night and abroad” explains without accusing anyone."
+     }
+    ],
+    "explicacao": {
+     "pt": "Explique com as maiores contribuições, em palavras de quem recebe a decisão, e não transforme associação em causa.",
+     "en": "Explain with the largest contributions, in the words of whoever receives the decision, and do not turn association into cause."
+    },
+    "id": "m15-1.3"
+   }
+  ],
+  "diario": {
+   "pt": "Num modelo linear com atributos padronizados, **contribuição = coeficiente × z**. Ela explica o que pesou no modelo, não o que causou o fato.",
+   "en": "In a linear model with standardised features, **contribution = coefficient × z**. It explains what weighed in the model, not what caused the event."
+  }
+ },
+ {
+  "id": "m15-2",
+  "mundo": "15",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "O que pesa no modelo inteiro",
+   "en": "What weighs across the whole model"
+  },
+  "minutos": 5,
+  "quem": "raccoon",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Duas réguas de importância",
+     "en": "Two importance rulers"
+    },
+    "texto": [
+     {
+      "pt": "Uma floresta traz pronta a `feature_importances_`: quanto cada atributo reduziu a impureza (o Gini) nos cortes, **medido no treino**. É rápida, mas favorece atributos com muitos valores diferentes, até ruído puro, como o número da ficha.",
+      "en": "A forest ships with `feature_importances_`: how much each feature reduced impurity (Gini) in its splits, **measured on training data**. It is fast, but it favours features with many distinct values, even pure noise, like the record number."
+     },
+     {
+      "pt": "A **importância por permutação** embaralha uma coluna na **validação** e mede quanto o desempenho cai. Se embaralhar não muda nada, o modelo não precisa daquele atributo para prever dado novo.",
+      "en": "**Permutation importance** shuffles one column on the **validation** set and measures how much the score drops. If shuffling changes nothing, the model does not need that feature to predict new data."
+     }
+    ],
+    "termo": {
+     "termo": {
+      "pt": "Importância por permutação",
+      "en": "Permutation importance"
+     },
+     "def": {
+      "pt": "A queda no desempenho quando uma coluna é embaralhada em dados que o modelo não viu.",
+      "en": "The drop in score when one column is shuffled in data the model has not seen."
+     }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "A curva de um atributo",
+     "en": "One feature's curve"
+    },
+    "texto": [
+     {
+      "pt": "E se eu quiser ver **como** a chuva mexe na previsão? Faço a chuva variar de 0 a 80 mm em todas as amostras, deixo o resto como está e tiro a média das previsões. Isso é a **dependência parcial**.",
+      "en": "And what if I want to see **how** rain moves the prediction? I make rain go from 0 to 80 mm in every sample, keep the rest as it is and average the predictions. That is **partial dependence**."
+     },
+     {
+      "pt": "A curva mostra o comportamento do modelo. Ela continua sendo associação: o modelo só sabe o que os dados mostraram juntos.",
+      "en": "The curve shows the model's behaviour. It is still association: the model only knows what the data showed together."
+     }
+    ],
+    "quem": "nina",
+    "termo": {
+     "termo": {
+      "pt": "Dependência parcial",
+      "en": "Partial dependence"
+     },
+     "def": {
+      "pt": "A previsão média do modelo quando um atributo varia e os outros ficam como estão.",
+      "en": "The model's average prediction as one feature varies and the others stay as they are."
+     }
+    }
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "Ponha em ordem os passos da importância por permutação de um atributo.",
+     "en": "Put the steps of one feature's permutation importance in order."
+    },
+    "bancada": {
+     "tipo": "ordenar",
+     "cartoes": [
+      {
+       "texto": {
+        "pt": "Treinar o modelo só com o treino",
+        "en": "Train the model on the training set only"
+       },
+       "fb": {
+        "pt": "Primeiro o modelo, aprendido sem ver a validação.",
+        "en": "First the model, learned without seeing validation."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Medir o desempenho na validação, com tudo intacto",
+        "en": "Measure the score on validation, with everything intact"
+       },
+       "fb": {
+        "pt": "Essa é a referência para comparar.",
+        "en": "This is the reference to compare against."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Embaralhar só a coluna do atributo na validação",
+        "en": "Shuffle only that feature's column on validation"
+       },
+       "fb": {
+        "pt": "Embaralhar quebra a ligação do atributo com o alvo e mantém o resto.",
+        "en": "Shuffling breaks the feature's link to the target and keeps the rest."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Medir de novo e calcular a queda",
+        "en": "Measure again and compute the drop"
+       },
+       "fb": {
+        "pt": "A queda é a importância daquele atributo.",
+        "en": "The drop is that feature's importance."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Repetir o sorteio várias vezes e tirar a média",
+        "en": "Repeat the shuffle several times and average"
+       },
+       "fb": {
+        "pt": "Um sorteio só pode dar sorte ou azar; a média é estável.",
+        "en": "A single shuffle can be lucky or unlucky; the average is stable."
+       }
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Antes de medir uma queda, o que você precisa ter medido?",
+      "en": "Before measuring a drop, what do you need to have measured?"
+     },
+     {
+      "pt": "Modelo treinado, referência na validação, embaralha, mede de novo, repete.",
+      "en": "Trained model, reference on validation, shuffle, measure again, repeat."
+     },
+     {
+      "pt": "Para saber quanto um jogador faz falta: placar com ele, placar sem ele, vários jogos.",
+      "en": "To know how much a player is missed: score with them, score without them, several games."
+     }
+    ],
+    "explicacao": {
+     "pt": "A importância por permutação é uma comparação: desempenho com o atributo intacto contra desempenho com ele embaralhado, em dados novos.",
+     "en": "Permutation importance is a comparison: score with the feature intact versus score with it shuffled, on new data."
+    },
+    "previsao": {
+     "pergunta": {
+      "pt": "O número da ficha é só um contador. Embaralhar essa coluna na validação deve derrubar o desempenho…",
+      "en": "The record number is just a counter. Shuffling that column on validation should drop the score…"
+     },
+     "opcoes": [
+      {
+       "pt": "quase nada",
+       "en": "almost nothing"
+      },
+      {
+       "pt": "bastante, porque a floresta usou a ficha em vários cortes",
+       "en": "a lot, because the forest used it in many splits"
+      },
+      {
+       "pt": "para zero",
+       "en": "to zero"
+      }
+     ],
+     "certa": 0,
+     "explica": {
+      "pt": "Ficha não carrega informação sobre contaminação; embaralhar não deveria fazer falta em dados novos.",
+      "en": "The record number carries no information about contamination; shuffling it should not be missed on new data."
+     }
+    },
+    "id": "m15-2.1"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Compare as duas réguas: a floresta já calculou a importância por impureza. Calcule a por permutação **na validação**.",
+     "en": "Compare the two rulers: the forest already computed impurity importance. Compute permutation importance **on validation**."
+    },
+    "base": {
+     "pt": "import numpy as np\nimport pandas as pd\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.inspection import permutation_importance\nfrom sklearn.model_selection import train_test_split\n\nrng = np.random.default_rng(15)\nn = 240\ndados = pd.DataFrame({\n    \"coliformes\": rng.normal(50, 20, n).round(1),\n    \"chuva\": rng.gamma(2, 10, n).round(1),\n    \"salinidade\": rng.normal(30, 4, n).round(1),\n    \"ficha\": rng.permutation(n),  # número da ficha: não deveria importar\n})\nrisco = 0.07 * (dados[\"coliformes\"] - 50) + 0.08 * (dados[\"chuva\"] - 20)\ndados[\"contaminada\"] = (risco + rng.normal(0, 0.8, n) > 0.5).astype(int)\n\nx = dados.drop(columns=\"contaminada\")\ny = dados[\"contaminada\"]\nx_treino, x_val, y_treino, y_val = train_test_split(x, y, test_size=0.3, random_state=0, stratify=y)\nmodelo = RandomForestClassifier(n_estimators=50, random_state=0).fit(x_treino, y_treino)\n\nimpureza = modelo.feature_importances_\nperm = permutation_importance(modelo, ___, ___, n_repeats=10, random_state=0)\nfor nome, a, b in zip(x.columns, impureza, perm.importances_mean):\n    print(f\"{nome:11s} impureza={a:.3f}  permutação={b:.3f}\")\nplotar(list(x.columns), perm.importances_mean, tipo=\"barras\", nome=\"permutação\")",
+     "en": "import numpy as np\nimport pandas as pd\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.inspection import permutation_importance\nfrom sklearn.model_selection import train_test_split\n\nrng = np.random.default_rng(15)\nn = 240\ndata = pd.DataFrame({\n    \"coliforms\": rng.normal(50, 20, n).round(1),\n    \"rain\": rng.gamma(2, 10, n).round(1),\n    \"salinity\": rng.normal(30, 4, n).round(1),\n    \"record_id\": rng.permutation(n),  # record number: should not matter\n})\nrisk = 0.07 * (data[\"coliforms\"] - 50) + 0.08 * (data[\"rain\"] - 20)\ndata[\"contaminated\"] = (risk + rng.normal(0, 0.8, n) > 0.5).astype(int)\n\nx = data.drop(columns=\"contaminated\")\ny = data[\"contaminated\"]\nX_train, X_val, y_train, y_val = train_test_split(x, y, test_size=0.3, random_state=0, stratify=y)\nmodel = RandomForestClassifier(n_estimators=50, random_state=0).fit(X_train, y_train)\n\nimpurity = model.feature_importances_\nperm = permutation_importance(model, ___, ___, n_repeats=10, random_state=0)\nfor name, a, b in zip(x.columns, impurity, perm.importances_mean):\n    print(f\"{name:11s} impurity={a:.3f}  permutation={b:.3f}\")\nplot(list(x.columns), perm.importances_mean, kind=\"bars\", name=\"permutation\")"
+    },
+    "solucao": {
+     "pt": "import numpy as np\nimport pandas as pd\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.inspection import permutation_importance\nfrom sklearn.model_selection import train_test_split\n\nrng = np.random.default_rng(15)\nn = 240\ndados = pd.DataFrame({\n    \"coliformes\": rng.normal(50, 20, n).round(1),\n    \"chuva\": rng.gamma(2, 10, n).round(1),\n    \"salinidade\": rng.normal(30, 4, n).round(1),\n    \"ficha\": rng.permutation(n),  # número da ficha: não deveria importar\n})\nrisco = 0.07 * (dados[\"coliformes\"] - 50) + 0.08 * (dados[\"chuva\"] - 20)\ndados[\"contaminada\"] = (risco + rng.normal(0, 0.8, n) > 0.5).astype(int)\n\nx = dados.drop(columns=\"contaminada\")\ny = dados[\"contaminada\"]\nx_treino, x_val, y_treino, y_val = train_test_split(x, y, test_size=0.3, random_state=0, stratify=y)\nmodelo = RandomForestClassifier(n_estimators=50, random_state=0).fit(x_treino, y_treino)\n\nimpureza = modelo.feature_importances_\nperm = permutation_importance(modelo, x_val, y_val, n_repeats=10, random_state=0)\nfor nome, a, b in zip(x.columns, impureza, perm.importances_mean):\n    print(f\"{nome:11s} impureza={a:.3f}  permutação={b:.3f}\")\nplotar(list(x.columns), perm.importances_mean, tipo=\"barras\", nome=\"permutação\")",
+     "en": "import numpy as np\nimport pandas as pd\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.inspection import permutation_importance\nfrom sklearn.model_selection import train_test_split\n\nrng = np.random.default_rng(15)\nn = 240\ndata = pd.DataFrame({\n    \"coliforms\": rng.normal(50, 20, n).round(1),\n    \"rain\": rng.gamma(2, 10, n).round(1),\n    \"salinity\": rng.normal(30, 4, n).round(1),\n    \"record_id\": rng.permutation(n),  # record number: should not matter\n})\nrisk = 0.07 * (data[\"coliforms\"] - 50) + 0.08 * (data[\"rain\"] - 20)\ndata[\"contaminated\"] = (risk + rng.normal(0, 0.8, n) > 0.5).astype(int)\n\nx = data.drop(columns=\"contaminated\")\ny = data[\"contaminated\"]\nX_train, X_val, y_train, y_val = train_test_split(x, y, test_size=0.3, random_state=0, stratify=y)\nmodel = RandomForestClassifier(n_estimators=50, random_state=0).fit(X_train, y_train)\n\nimpurity = model.feature_importances_\nperm = permutation_importance(model, X_val, y_val, n_repeats=10, random_state=0)\nfor name, a, b in zip(x.columns, impurity, perm.importances_mean):\n    print(f\"{name:11s} impurity={a:.3f}  permutation={b:.3f}\")\nplot(list(x.columns), perm.importances_mean, kind=\"bars\", name=\"permutation\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "_usa(_codigo, \"permutation_importance\")",
+       "fb": "Use `permutation_importance(modelo, X, y, ...)` e guarde o resultado em `perm`."
+      },
+      {
+       "teste": "not _perto(perm.importances_mean[1], 0.152, 0.05)",
+       "fb": "Esses números saíram do treino, onde a floresta já decorou tudo. Passe `x_val, y_val`."
+      },
+      {
+       "teste": "_perto(perm.importances_mean[0], 0.226, 0.05)",
+       "fb": "A permutação precisa ser medida na validação: `permutation_importance(modelo, x_val, y_val, ...)`."
+      },
+      {
+       "teste": "abs(perm.importances_mean[3]) < 0.02",
+       "fb": "A importância da ficha na validação deveria ficar perto de zero."
+      },
+      {
+       "teste": "len(_camadas) == 1",
+       "fb": "Deixe o gráfico de barras na prancha."
+      }
+     ],
+     "en": [
+      {
+       "teste": "_usa(_codigo, \"permutation_importance\")",
+       "fb": "Use `permutation_importance(model, X, y, ...)` and store the result in `perm`."
+      },
+      {
+       "teste": "not _perto(perm.importances_mean[1], 0.152, 0.05)",
+       "fb": "These numbers came from the training set, which the forest already memorised. Pass `X_val, y_val`."
+      },
+      {
+       "teste": "_perto(perm.importances_mean[0], 0.226, 0.05)",
+       "fb": "Permutation must be measured on validation: `permutation_importance(model, X_val, y_val, ...)`."
+      },
+      {
+       "teste": "abs(perm.importances_mean[3]) < 0.02",
+       "fb": "The record number's importance on validation should be close to zero."
+      },
+      {
+       "teste": "len(_camadas) == 1",
+       "fb": "Keep the bar chart on the board."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Qual parte dos dados o modelo nunca viu?",
+      "en": "Which part of the data has the model never seen?"
+     },
+     {
+      "pt": "`permutation_importance(modelo, X, y, n_repeats=10, random_state=0)`: o X e o y são os da validação.",
+      "en": "`permutation_importance(model, X, y, n_repeats=10, random_state=0)`: X and y are the validation ones."
+     },
+     {
+      "pt": "Num caso parecido: `permutation_importance(arvore, x_teste_final, y_teste_final, ...)` mediria no teste.",
+      "en": "In a similar case: `permutation_importance(tree, X_holdout, y_holdout, ...)` would measure on a holdout."
+     }
+    ],
+    "certo": {
+     "pt": "Pela impureza, a ficha pesa quase tanto quanto a salinidade (0.12). Pela permutação, ela vale zero: a floresta usou a ficha para decorar o treino, e isso não serve para dado novo.",
+     "en": "By impurity, the record number weighs almost as much as salinity (0.12). By permutation it is worth zero: the forest used it to memorise the training set, which is useless for new data."
+    },
+    "pecas": {
+     "pt": [
+      "x_val, y_val",
+      "x_treino, y_treino",
+      "x, y",
+      "n_repeats=10"
+     ],
+     "en": [
+      "X_val, y_val",
+      "X_train, y_train",
+      "x, y",
+      "n_repeats=10"
+     ]
+    },
+    "pacotes": [
+     "sklearn"
+    ],
+    "painel": {
+     "eixos": {
+      "x": {
+       "pt": "atributo",
+       "en": "feature"
+      },
+      "y": {
+       "pt": "queda na acurácia",
+       "en": "accuracy drop"
+      }
+     }
+    },
+    "id": "m15-2.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "A curva de dependência parcial da salinidade desce: água mais salgada, menos alerta. Nina propõe jogar sal no banco de ostras. O que você responde?",
+     "en": "The salinity partial dependence curve goes down: saltier water, fewer alerts. Nina suggests throwing salt into the oyster bed. What do you answer?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "A curva mostra o que o modelo associa, não o que causa",
+       "en": "The curve shows what the model associates, not what causes"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Água salgada costuma vir com maré cheia, que dilui o esgoto. O sal não limpa nada sozinho.",
+       "en": "Yes. Salty water usually comes with high tide, which dilutes sewage. Salt cleans nothing on its own."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Boa ideia, desde que a curva tenha sido calculada na validação e não no treino",
+       "en": "Good idea, as long as the curve was computed on validation and not training"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Validação mede o modelo melhor, mas não transforma associação em causa.",
+       "en": "Validation measures the model better, but it does not turn association into cause."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Boa ideia, porque a dependência parcial isola o efeito de um atributo de todos os outros",
+       "en": "Good idea, because partial dependence isolates one feature's effect from all others"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Ela mexe num atributo dentro do modelo. Isso não é um experimento no manguezal.",
+       "en": "It moves one feature inside the model. That is not an experiment in the mangrove."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Só se o coeficiente da salinidade também for negativo na regressão logística",
+       "en": "Only if the salinity coefficient is also negative in the logistic regression"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Dois modelos concordando continuam mostrando associação, não causa.",
+       "en": "Two models agreeing still show association, not cause."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "O modelo aprendeu com dados observados ou com um experimento em que alguém mexeu no sal?",
+      "en": "Did the model learn from observed data or from an experiment where someone changed the salt?"
+     },
+     {
+      "pt": "Modelo preditivo aprende o que vem junto. Para saber o que causa, é preciso intervir ou desenhar um estudo.",
+      "en": "A predictive model learns what comes together. To know what causes, you need to intervene or design a study."
+     },
+     {
+      "pt": "Quem leva guarda-chuva costuma pegar chuva. Esconder os guarda-chuvas não faz parar de chover.",
+      "en": "People carrying umbrellas tend to get rained on. Hiding the umbrellas will not stop the rain."
+     }
+    ],
+    "explicacao": {
+     "pt": "Importância, coeficiente e dependência parcial descrevem o modelo. Nenhum deles prova causa no mundo.",
+     "en": "Importance, coefficients and partial dependence describe the model. None of them proves cause in the world."
+    },
+    "id": "m15-2.3"
+   }
+  ],
+  "diario": {
+   "pt": "Importância por impureza vem do treino e infla ruído com muitos valores; **permutação na validação** mede o que serve para dado novo. Dependência parcial mostra o comportamento do modelo, não causa.",
+   "en": "Impurity importance comes from training and inflates noisy many-valued features; **permutation on validation** measures what helps on new data. Partial dependence shows model behaviour, not cause."
+  }
+ },
+ {
+  "id": "m15-3",
+  "mundo": "15",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Erra mais para quem?",
+   "en": "Who does it fail more?"
+  },
+  "minutos": 6,
+  "quem": "raccoon",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "A mesma acurácia, erros diferentes",
+     "en": "Same accuracy, different errors"
+    },
+    "texto": [
+     {
+      "pt": "A associação da Ponta da Barra reclamou: “o alerta nunca toca quando devia”. Quero o erro **separado por comunidade**, e o erro que machuca: ostra contaminada que o modelo deixou passar.",
+      "en": "The Ponta da Barra association complained: “the alert never goes off when it should”. I want the error **split by community**, and the error that hurts: contaminated oysters the model let through."
+     },
+     {
+      "pt": "Um modelo pode ter a mesma acurácia geral para dois grupos e, mesmo assim, perder muito mais casos de um deles. Causas comuns: poucos exemplos do grupo, sensores diferentes, rótulos de pior qualidade.",
+      "en": "A model can have the same overall accuracy for two groups and still miss far more cases in one of them. Common causes: few examples from the group, different sensors, poorer labels."
+     }
+    ],
+    "quem": "tavares",
+    "termo": {
+     "termo": {
+      "pt": "Taxa de falsos negativos",
+      "en": "False negative rate"
+     },
+     "def": {
+      "pt": "Dos casos positivos de verdade, a fração que o modelo deixou passar. É 1 menos o recall.",
+      "en": "Of the truly positive cases, the share the model missed. It is 1 minus recall."
+     }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "Medir por grupo e escrever os limites",
+     "en": "Measure per group and write down the limits"
+    },
+    "texto": [
+     {
+      "pt": "Com o pandas é uma linha: `groupby` no grupo e média do erro. Para os falsos negativos, filtre antes só as amostras contaminadas.",
+      "en": "With pandas it is one line: `groupby` on the group and average the error. For false negatives, first keep only the contaminated samples."
+     },
+     {
+      "pt": "Depois, escreva os **limites**: de onde vieram os dados, onde o modelo erra mais, que ele mostra associação e não causa, e para que ele **não** deve ser usado.",
+      "en": "Then write down the **limits**: where the data came from, where the model fails more, that it shows association and not cause, and what it must **not** be used for."
+     }
+    ],
+    "trecho": {
+     "pt": "resultados[\"errou\"] = resultados[\"real\"] != resultados[\"previsto\"]\nresultados.groupby(\"comunidade\")[\"errou\"].mean()",
+     "en": "results[\"wrong\"] = results[\"real\"] != results[\"predicted\"]\nresults.groupby(\"community\")[\"wrong\"].mean()"
+    }
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "Na Ponta da Barra, das **4** amostras contaminadas, o modelo deixou passar **2**. Na Vila do Rio, de **8**, deixou passar **1**. Qual é a taxa de falsos negativos da Ponta, em %?",
+     "en": "At Ponta da Barra, of the **4** contaminated samples, the model missed **2**. At Vila do Rio, of **8**, it missed **1**. What is the false negative rate at Ponta, in %?"
+    },
+    "valor": 50,
+    "tol": 0.5,
+    "erros": [
+     {
+      "valor": 12.5,
+      "fb": {
+       "pt": "Essa é a taxa da Vila do Rio. A pergunta é sobre a Ponta da Barra.",
+       "en": "That is Vila do Rio's rate. The question is about Ponta da Barra."
+      }
+     },
+     {
+      "valor": 25,
+      "fb": {
+       "pt": "Você dividiu pelas contaminadas da Vila. Use as 4 da própria Ponta.",
+       "en": "You divided by Vila's contaminated samples. Use Ponta's own 4."
+      }
+     },
+     {
+      "valor": 0.5,
+      "fb": {
+       "pt": "Certo como fração. Escreva em porcentagem: 50.",
+       "en": "Right as a fraction. Write it as a percentage: 50."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Falso negativo: estava contaminada e o modelo disse que não.",
+      "en": "False negative: it was contaminated and the model said no."
+     },
+     {
+      "pt": "Divida as perdidas pelo total de contaminadas **do mesmo grupo**.",
+      "en": "Divide the missed ones by the contaminated total **of the same group**."
+     },
+     {
+      "pt": "Se de 10 doentes o exame não achou 3, a taxa de falsos negativos é 30%.",
+      "en": "If a test missed 3 of 10 sick patients, the false negative rate is 30%."
+     }
+    ],
+    "explicacao": {
+     "pt": "2 de 4: 50%. Na Vila, 1 de 8: 12,5%. Quatro vezes mais ostras contaminadas passam despercebidas na Ponta.",
+     "en": "2 of 4: 50%. At Vila, 1 of 8: 12.5%. Four times as many contaminated oysters slip through at Ponta."
+    },
+    "unidade": {
+     "pt": "%",
+     "en": "%"
+    },
+    "id": "m15-3.1"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "O teste tem 24 amostras, 12 de cada comunidade. Calcule a taxa de erro geral e a taxa de contaminadas perdidas **por comunidade**.",
+     "en": "The test has 24 samples, 12 from each community. Compute the overall error rate and the rate of missed contaminated samples **per community**."
+    },
+    "base": {
+     "pt": "import pandas as pd\n\nresultados = pd.DataFrame({\n    \"comunidade\": [\"Vila do Rio\"] * 12 + [\"Ponta da Barra\"] * 12,\n    \"real\":     [1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0,   1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0],\n    \"previsto\": [1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 0, 0,   1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n})\nresultados[\"errou\"] = resultados[\"real\"] != resultados[\"previsto\"]\ntaxa_erro = resultados.groupby(\"comunidade\")[\"errou\"].mean()\n\ncontaminadas = resultados[resultados[\"real\"] == ___]\ntaxa_perdidas = contaminadas.groupby(___)[\"errou\"].mean()\nprint(\"erro geral:\", taxa_erro.round(3).to_dict())\nprint(\"contaminadas perdidas:\", taxa_perdidas.round(3).to_dict())\nplotar(list(taxa_perdidas.index), taxa_perdidas.values, tipo=\"barras\", tinta=\"vermelho\", nome=\"perdidas\")",
+     "en": "import pandas as pd\n\nresults = pd.DataFrame({\n    \"community\": [\"Vila do Rio\"] * 12 + [\"Ponta da Barra\"] * 12,\n    \"real\":     [1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0,   1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0],\n    \"predicted\": [1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 0, 0,   1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n})\nresults[\"wrong\"] = results[\"real\"] != results[\"predicted\"]\nerror_rate = results.groupby(\"community\")[\"wrong\"].mean()\n\ncontaminated_rows = results[results[\"real\"] == ___]\nmiss_rate = contaminated_rows.groupby(___)[\"wrong\"].mean()\nprint(\"overall error:\", error_rate.round(3).to_dict())\nprint(\"missed contaminated:\", miss_rate.round(3).to_dict())\nplot(list(miss_rate.index), miss_rate.values, kind=\"bars\", ink=\"red\", name=\"missed\")"
+    },
+    "solucao": {
+     "pt": "import pandas as pd\n\nresultados = pd.DataFrame({\n    \"comunidade\": [\"Vila do Rio\"] * 12 + [\"Ponta da Barra\"] * 12,\n    \"real\":     [1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0,   1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0],\n    \"previsto\": [1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 0, 0,   1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n})\nresultados[\"errou\"] = resultados[\"real\"] != resultados[\"previsto\"]\ntaxa_erro = resultados.groupby(\"comunidade\")[\"errou\"].mean()\n\ncontaminadas = resultados[resultados[\"real\"] == 1]\ntaxa_perdidas = contaminadas.groupby(\"comunidade\")[\"errou\"].mean()\nprint(\"erro geral:\", taxa_erro.round(3).to_dict())\nprint(\"contaminadas perdidas:\", taxa_perdidas.round(3).to_dict())\nplotar(list(taxa_perdidas.index), taxa_perdidas.values, tipo=\"barras\", tinta=\"vermelho\", nome=\"perdidas\")",
+     "en": "import pandas as pd\n\nresults = pd.DataFrame({\n    \"community\": [\"Vila do Rio\"] * 12 + [\"Ponta da Barra\"] * 12,\n    \"real\":     [1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0,   1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0],\n    \"predicted\": [1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 0, 0,   1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n})\nresults[\"wrong\"] = results[\"real\"] != results[\"predicted\"]\nerror_rate = results.groupby(\"community\")[\"wrong\"].mean()\n\ncontaminated_rows = results[results[\"real\"] == 1]\nmiss_rate = contaminated_rows.groupby(\"community\")[\"wrong\"].mean()\nprint(\"overall error:\", error_rate.round(3).to_dict())\nprint(\"missed contaminated:\", miss_rate.round(3).to_dict())\nplot(list(miss_rate.index), miss_rate.values, kind=\"bars\", ink=\"red\", name=\"missed\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "len(contaminadas) == 12",
+       "fb": "Filtre só as contaminadas de verdade: `resultados[\"real\"] == 1`."
+      },
+      {
+       "teste": "list(taxa_perdidas.index) == [\"Ponta da Barra\", \"Vila do Rio\"]",
+       "fb": "Agrupe as contaminadas por comunidade: `groupby(\"comunidade\")`."
+      },
+      {
+       "teste": "_perto(taxa_perdidas[\"Ponta da Barra\"], 0.5) and _perto(taxa_perdidas[\"Vila do Rio\"], 0.125)",
+       "fb": "As taxas deveriam ser 0.5 na Ponta e 0.125 na Vila."
+      },
+      {
+       "teste": "len(_camadas) == 1",
+       "fb": "Deixe as barras na prancha."
+      }
+     ],
+     "en": [
+      {
+       "teste": "len(contaminated_rows) == 12",
+       "fb": "Keep only the truly contaminated: `results[\"real\"] == 1`."
+      },
+      {
+       "teste": "list(miss_rate.index) == [\"Ponta da Barra\", \"Vila do Rio\"]",
+       "fb": "Group the contaminated samples by community: `groupby(\"community\")`."
+      },
+      {
+       "teste": "_perto(miss_rate[\"Ponta da Barra\"], 0.5) and _perto(miss_rate[\"Vila do Rio\"], 0.125)",
+       "fb": "The rates should be 0.5 at Ponta and 0.125 at Vila."
+      },
+      {
+       "teste": "len(_camadas) == 1",
+       "fb": "Keep the bars on the board."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Entre as contaminadas, “errou” quer dizer o quê?",
+      "en": "Among the contaminated samples, what does “wrong” mean?"
+     },
+     {
+      "pt": "Contaminada é `real == 1`. Entre elas, errar é deixar passar: a média de `errou` é a taxa de falsos negativos.",
+      "en": "Contaminated is `real == 1`. Among them, being wrong means missing it: the mean of `wrong` is the false negative rate."
+     },
+     {
+      "pt": "Para a taxa de erro geral, o código já fez `resultados.groupby(\"comunidade\")[\"errou\"].mean()`. É o mesmo molde.",
+      "en": "For the overall error rate, the code already did `results.groupby(\"community\")[\"wrong\"].mean()`. Same pattern."
+     }
+    ],
+    "certo": {
+     "pt": "Erro geral igual: 0.167 nas duas. Mas a Ponta perde metade das contaminadas, e a Vila só uma em oito. A acurácia sozinha escondia isso.",
+     "en": "Same overall error: 0.167 for both. But Ponta misses half of the contaminated samples, and Vila only one in eight. Accuracy alone was hiding it."
+    },
+    "pecas": {
+     "pt": [
+      "1",
+      "0",
+      "\"comunidade\"",
+      "\"previsto\""
+     ],
+     "en": [
+      "1",
+      "0",
+      "\"community\"",
+      "\"predicted\""
+     ]
+    },
+    "pacotes": [
+     "pandas"
+    ],
+    "painel": {
+     "eixos": {
+      "x": {
+       "pt": "comunidade",
+       "en": "community"
+      },
+      "y": {
+       "pt": "contaminadas perdidas",
+       "en": "missed contaminated"
+      }
+     }
+    },
+    "id": "m15-3.2"
+   },
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "O relatório de limites vai para as duas comunidades. Separe o que o relatório **pode afirmar** do que ele **não pode**.",
+     "en": "The limits report goes to both communities. Sort what the report **can claim** from what it **cannot**."
+    },
+    "bancada": {
+     "tipo": "classificar",
+     "categorias": [
+      {
+       "id": "pode",
+       "texto": {
+        "pt": "Pode afirmar",
+        "en": "Can claim"
+       }
+      },
+      {
+       "id": "nao",
+       "texto": {
+        "pt": "Não pode afirmar",
+        "en": "Cannot claim"
+       }
+      }
+     ],
+     "itens": [
+      {
+       "texto": {
+        "pt": "No teste, o modelo deixou passar metade das contaminadas da Ponta da Barra",
+        "en": "On the test, the model missed half of Ponta da Barra's contaminated samples"
+       },
+       "certa": "pode",
+       "fb": {
+        "pt": "É uma medida feita, com número e lugar. Pode e deve entrar.",
+        "en": "It is a measurement, with a number and a place. It can and must go in."
+       }
+      },
+      {
+       "texto": {
+        "pt": "No alerta de ontem, a chuva foi o atributo que mais pesou",
+        "en": "In yesterday's alert, rain was the feature that weighed most"
+       },
+       "certa": "pode",
+       "fb": {
+        "pt": "É o que as contribuições mostram sobre o modelo.",
+        "en": "That is what the contributions show about the model."
+       }
+      },
+      {
+       "texto": {
+        "pt": "A chuva causa a contaminação das ostras",
+        "en": "Rain causes the oyster contamination"
+       },
+       "certa": "nao",
+       "fb": {
+        "pt": "O modelo achou associação. Causa pede outro tipo de estudo.",
+        "en": "The model found an association. Cause needs another kind of study."
+       }
+      },
+      {
+       "texto": {
+        "pt": "O modelo funciona igual em qualquer manguezal do Brasil",
+        "en": "The model works the same in any mangrove in Brazil"
+       },
+       "certa": "nao",
+       "fb": {
+        "pt": "Ele só foi testado em duas comunidades daqui, e já erra diferente entre elas.",
+        "en": "It was only tested in two communities here, and it already fails differently between them."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Quando o modelo fica quieto na Ponta, as ostras estão seguras",
+        "en": "When the model stays quiet at Ponta, the oysters are safe"
+       },
+       "certa": "nao",
+       "fb": {
+        "pt": "Com 50% de falsos negativos lá, o silêncio não garante nada.",
+        "en": "With 50% false negatives there, silence guarantees nothing."
+       }
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "A frase é uma medida que você fez, ou uma promessa sobre algo que você não mediu?",
+      "en": "Is the sentence a measurement you made, or a promise about something you did not measure?"
+     },
+     {
+      "pt": "Pode: números medidos, com o lugar e o grupo. Não pode: causa, lugares não testados, garantia.",
+      "en": "Can: measured numbers, with place and group. Cannot: cause, untested places, guarantees."
+     },
+     {
+      "pt": "“O remédio baixou a febre em 80% dos adultos testados” pode; “funciona em crianças” não, se nenhuma criança foi testada.",
+      "en": "“The drug lowered fever in 80% of tested adults” can; “it works in children” cannot, if no child was tested."
+     }
+    ],
+    "explicacao": {
+     "pt": "Um relatório de limites só afirma o que foi medido, diz onde o modelo erra mais e deixa claro o que ele não sabe.",
+     "en": "A limits report only claims what was measured, says where the model fails more and makes clear what it does not know."
+    },
+    "id": "m15-3.3"
+   }
+  ],
+  "diario": {
+   "pt": "Meça o erro **por grupo**, inclusive o erro que machuca (falsos negativos). Acurácia geral igual pode esconder um grupo esquecido. Escreva os limites: só o que foi medido.",
+   "en": "Measure the error **per group**, including the error that hurts (false negatives). Equal overall accuracy can hide a neglected group. Write the limits: only what was measured."
+  }
+ },
+ {
+  "id": "m15-missao",
+  "mundo": "15",
+  "tipo": "desafio",
+  "titulo": {
+   "pt": "O alerta da Ponta da Barra",
+   "en": "The Ponta da Barra alert"
+  },
+  "minutos": 9,
+  "quem": "raccoon",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Duas perguntas, dois números",
+     "en": "Two questions, two numbers"
+    },
+    "texto": [
+     {
+      "pt": "A associação da Ponta da Barra mandou duas perguntas. Por que o alerta tocou na amostra 212? E por que, em outras semanas, as ostras estavam ruins e o modelo ficou quieto?",
+      "en": "The Ponta da Barra association sent two questions. Why did the alert go off for sample 212? And why, in other weeks, were the oysters bad while the model stayed quiet?"
+     },
+     {
+      "pt": "Quero as duas respostas com números: as contribuições do alerta e a taxa de contaminadas perdidas em cada comunidade, no teste.",
+      "en": "I want both answers with numbers: the alert's contributions and the rate of missed contaminated samples in each community, on the test set."
+     }
+    ],
+    "quem": "tavares"
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "O modelo é uma regressão logística com os atributos padronizados. Calcule a contribuição de cada atributo para o alerta da amostra 212 e ache o motivo principal.",
+     "en": "The model is a logistic regression on standardised features. Compute each feature's contribution to the alert for sample 212 and find the main reason."
+    },
+    "base": {
+     "pt": "import numpy as np\nimport pandas as pd\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\n\n# dados inventados: amostras de água sobre os bancos de ostra\nrng = np.random.default_rng(3)\nn_vila, n_ponta = 160, 80\ncomunidade = np.array([\"Vila do Rio\"] * n_vila + [\"Ponta da Barra\"] * n_ponta)\nn = n_vila + n_ponta\ncoliformes = rng.normal(50, 20, n)\nchuva = rng.gamma(2, 10, n)\nsalinidade = rng.normal(30, 4, n)\nrisco = 0.07 * (coliformes - 50) + 0.08 * (chuva - 20)\ncontaminada = (risco + rng.normal(0, 0.8, n) > 0.5).astype(int)\nlido = coliformes - np.where(comunidade == \"Ponta da Barra\", 30, 0)\ndados = pd.DataFrame({\"coliformes\": np.clip(lido, 0, None).round(1), \"chuva\": chuva.round(1), \"salinidade\": salinidade.round(1),\n                      \"comunidade\": comunidade, \"contaminada\": contaminada})\n\nx = dados[[\"coliformes\", \"chuva\", \"salinidade\"]]\ny = dados[\"contaminada\"]\nx_treino, x_teste, y_treino, y_teste, g_treino, g_teste = train_test_split(\n    x, y, dados[\"comunidade\"], test_size=0.5, random_state=1, stratify=dados[\"comunidade\"])\nmodelo = make_pipeline(StandardScaler(), LogisticRegression()).fit(x_treino, y_treino)\n\nescala, logistica = modelo[0], modelo[1]\nalerta = x.loc[[212]]  # a amostra que disparou o alerta na Ponta da Barra\nprint(\"probabilidade de contaminação:\", modelo.predict_proba(alerta)[0, 1].round(2))\n\nz = escala.transform(alerta)[0]\ncontribuicao = logistica.coef_[0] * ___\nfor nome, c in zip(x.columns, contribuicao):\n    print(f\"{nome:11s} {c:+.2f}\")\nmotivo = x.columns[contribuicao.___()]\nprint(\"motivo principal:\", motivo)\nplotar(list(x.columns), contribuicao, tipo=\"barras\", nome=\"contribuição\")",
+     "en": "import numpy as np\nimport pandas as pd\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\n\n# made-up data: water samples over the oyster beds\nrng = np.random.default_rng(3)\nn_vila, n_ponta = 160, 80\ncommunity = np.array([\"Vila do Rio\"] * n_vila + [\"Ponta da Barra\"] * n_ponta)\nn = n_vila + n_ponta\ncoliforms = rng.normal(50, 20, n)\nrain = rng.gamma(2, 10, n)\nsalinity = rng.normal(30, 4, n)\nrisk = 0.07 * (coliforms - 50) + 0.08 * (rain - 20)\ncontaminated = (risk + rng.normal(0, 0.8, n) > 0.5).astype(int)\nreading = coliforms - np.where(community == \"Ponta da Barra\", 30, 0)\ndata = pd.DataFrame({\"coliforms\": np.clip(reading, 0, None).round(1), \"rain\": rain.round(1), \"salinity\": salinity.round(1),\n                      \"community\": community, \"contaminated\": contaminated})\n\nx = data[[\"coliforms\", \"rain\", \"salinity\"]]\ny = data[\"contaminated\"]\nX_train, X_test, y_train, y_test, g_train, g_test = train_test_split(\n    x, y, data[\"community\"], test_size=0.5, random_state=1, stratify=data[\"community\"])\nmodel = make_pipeline(StandardScaler(), LogisticRegression()).fit(X_train, y_train)\n\nscaler, logistic = model[0], model[1]\nalert = x.loc[[212]]  # the sample that raised the alert at Ponta da Barra\nprint(\"contamination probability:\", model.predict_proba(alert)[0, 1].round(2))\n\nz = scaler.transform(alert)[0]\ncontribution = logistic.coef_[0] * ___\nfor name, c in zip(x.columns, contribution):\n    print(f\"{name:11s} {c:+.2f}\")\nreason = x.columns[contribution.___()]\nprint(\"main reason:\", reason)\nplot(list(x.columns), contribution, kind=\"bars\", name=\"contribution\")"
+    },
+    "solucao": {
+     "pt": "import numpy as np\nimport pandas as pd\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\n\n# dados inventados: amostras de água sobre os bancos de ostra\nrng = np.random.default_rng(3)\nn_vila, n_ponta = 160, 80\ncomunidade = np.array([\"Vila do Rio\"] * n_vila + [\"Ponta da Barra\"] * n_ponta)\nn = n_vila + n_ponta\ncoliformes = rng.normal(50, 20, n)\nchuva = rng.gamma(2, 10, n)\nsalinidade = rng.normal(30, 4, n)\nrisco = 0.07 * (coliformes - 50) + 0.08 * (chuva - 20)\ncontaminada = (risco + rng.normal(0, 0.8, n) > 0.5).astype(int)\nlido = coliformes - np.where(comunidade == \"Ponta da Barra\", 30, 0)\ndados = pd.DataFrame({\"coliformes\": np.clip(lido, 0, None).round(1), \"chuva\": chuva.round(1), \"salinidade\": salinidade.round(1),\n                      \"comunidade\": comunidade, \"contaminada\": contaminada})\n\nx = dados[[\"coliformes\", \"chuva\", \"salinidade\"]]\ny = dados[\"contaminada\"]\nx_treino, x_teste, y_treino, y_teste, g_treino, g_teste = train_test_split(\n    x, y, dados[\"comunidade\"], test_size=0.5, random_state=1, stratify=dados[\"comunidade\"])\nmodelo = make_pipeline(StandardScaler(), LogisticRegression()).fit(x_treino, y_treino)\n\nescala, logistica = modelo[0], modelo[1]\nalerta = x.loc[[212]]  # a amostra que disparou o alerta na Ponta da Barra\nprint(\"probabilidade de contaminação:\", modelo.predict_proba(alerta)[0, 1].round(2))\n\nz = escala.transform(alerta)[0]\ncontribuicao = logistica.coef_[0] * z\nfor nome, c in zip(x.columns, contribuicao):\n    print(f\"{nome:11s} {c:+.2f}\")\nmotivo = x.columns[contribuicao.argmax()]\nprint(\"motivo principal:\", motivo)\nplotar(list(x.columns), contribuicao, tipo=\"barras\", nome=\"contribuição\")",
+     "en": "import numpy as np\nimport pandas as pd\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\n\n# made-up data: water samples over the oyster beds\nrng = np.random.default_rng(3)\nn_vila, n_ponta = 160, 80\ncommunity = np.array([\"Vila do Rio\"] * n_vila + [\"Ponta da Barra\"] * n_ponta)\nn = n_vila + n_ponta\ncoliforms = rng.normal(50, 20, n)\nrain = rng.gamma(2, 10, n)\nsalinity = rng.normal(30, 4, n)\nrisk = 0.07 * (coliforms - 50) + 0.08 * (rain - 20)\ncontaminated = (risk + rng.normal(0, 0.8, n) > 0.5).astype(int)\nreading = coliforms - np.where(community == \"Ponta da Barra\", 30, 0)\ndata = pd.DataFrame({\"coliforms\": np.clip(reading, 0, None).round(1), \"rain\": rain.round(1), \"salinity\": salinity.round(1),\n                      \"community\": community, \"contaminated\": contaminated})\n\nx = data[[\"coliforms\", \"rain\", \"salinity\"]]\ny = data[\"contaminated\"]\nX_train, X_test, y_train, y_test, g_train, g_test = train_test_split(\n    x, y, data[\"community\"], test_size=0.5, random_state=1, stratify=data[\"community\"])\nmodel = make_pipeline(StandardScaler(), LogisticRegression()).fit(X_train, y_train)\n\nscaler, logistic = model[0], model[1]\nalert = x.loc[[212]]  # the sample that raised the alert at Ponta da Barra\nprint(\"contamination probability:\", model.predict_proba(alert)[0, 1].round(2))\n\nz = scaler.transform(alert)[0]\ncontribution = logistic.coef_[0] * z\nfor name, c in zip(x.columns, contribution):\n    print(f\"{name:11s} {c:+.2f}\")\nreason = x.columns[contribution.argmax()]\nprint(\"main reason:\", reason)\nplot(list(x.columns), contribution, kind=\"bars\", name=\"contribution\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "_perto(contribuicao[1], 2.21, 0.03)",
+       "fb": "A contribuição é o coeficiente vezes o valor **padronizado** da amostra: `logistica.coef_[0] * z`."
+      },
+      {
+       "teste": "motivo == \"chuva\"",
+       "fb": "O motivo principal é o atributo com a **maior** contribuição: `contribuicao.argmax()`."
+      },
+      {
+       "teste": "_perto(contribuicao[0], -0.84, 0.03)",
+       "fb": "Não mude o modelo nem os dados."
+      },
+      {
+       "teste": "len(_camadas) == 1",
+       "fb": "Deixe as barras de contribuição na prancha."
+      }
+     ],
+     "en": [
+      {
+       "teste": "_perto(contribution[1], 2.21, 0.03)",
+       "fb": "The contribution is the coefficient times the sample's **standardised** value: `logistic.coef_[0] * z`."
+      },
+      {
+       "teste": "reason == \"rain\"",
+       "fb": "The main reason is the feature with the **largest** contribution: `contribution.argmax()`."
+      },
+      {
+       "teste": "_perto(contribution[0], -0.84, 0.03)",
+       "fb": "Do not change the model or the data."
+      },
+      {
+       "teste": "len(_camadas) == 1",
+       "fb": "Keep the contribution bars on the board."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "O coeficiente multiplica o valor cru ou o valor depois do `StandardScaler`?",
+      "en": "Does the coefficient multiply the raw value or the value after `StandardScaler`?"
+     },
+     {
+      "pt": "`z` já é a amostra padronizada. Para achar a posição do maior número de um array: `.argmax()`.",
+      "en": "`z` is already the standardised sample. To find the position of an array's largest number: `.argmax()`."
+     },
+     {
+      "pt": "Para o menor (o que mais empurrou contra), seria `contribuicao.argmin()`.",
+      "en": "For the smallest (what pushed hardest against), it would be `contribution.argmin()`."
+     }
+    ],
+    "certo": {
+     "pt": "Chuva +2.21, coliformes -0.84, salinidade -0.45. O alerta veio da chuva forte, **apesar** de o sensor da Ponta ler poucos coliformes. Guarde esse detalhe do sensor.",
+     "en": "Rain +2.21, coliforms -0.84, salinity -0.45. The alert came from heavy rain, **despite** the Ponta sensor reading few coliforms. Keep that sensor detail in mind."
+    },
+    "pecas": {
+     "pt": [
+      "z",
+      "alerta",
+      "argmax",
+      "argmin"
+     ],
+     "en": [
+      "z",
+      "alert",
+      "argmax",
+      "argmin"
+     ]
+    },
+    "pacotes": [
+     "sklearn"
+    ],
+    "painel": {
+     "eixos": {
+      "x": {
+       "pt": "atributo",
+       "en": "feature"
+      },
+      "y": {
+       "pt": "contribuição",
+       "en": "contribution"
+      }
+     }
+    },
+    "id": "m15-missao.1"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Agora a segunda pergunta: no teste, compare a taxa de erro geral e a taxa de contaminadas perdidas de cada comunidade.",
+     "en": "Now the second question: on the test set, compare the overall error rate and the rate of missed contaminated samples in each community."
+    },
+    "base": {
+     "pt": "import numpy as np\nimport pandas as pd\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\n\n# dados inventados: amostras de água sobre os bancos de ostra\nrng = np.random.default_rng(3)\nn_vila, n_ponta = 160, 80\ncomunidade = np.array([\"Vila do Rio\"] * n_vila + [\"Ponta da Barra\"] * n_ponta)\nn = n_vila + n_ponta\ncoliformes = rng.normal(50, 20, n)\nchuva = rng.gamma(2, 10, n)\nsalinidade = rng.normal(30, 4, n)\nrisco = 0.07 * (coliformes - 50) + 0.08 * (chuva - 20)\ncontaminada = (risco + rng.normal(0, 0.8, n) > 0.5).astype(int)\nlido = coliformes - np.where(comunidade == \"Ponta da Barra\", 30, 0)\ndados = pd.DataFrame({\"coliformes\": np.clip(lido, 0, None).round(1), \"chuva\": chuva.round(1), \"salinidade\": salinidade.round(1),\n                      \"comunidade\": comunidade, \"contaminada\": contaminada})\n\nx = dados[[\"coliformes\", \"chuva\", \"salinidade\"]]\ny = dados[\"contaminada\"]\nx_treino, x_teste, y_treino, y_teste, g_treino, g_teste = train_test_split(\n    x, y, dados[\"comunidade\"], test_size=0.5, random_state=1, stratify=dados[\"comunidade\"])\nmodelo = make_pipeline(StandardScaler(), LogisticRegression()).fit(x_treino, y_treino)\n\nresultados = pd.DataFrame({\"comunidade\": g_teste.values, \"real\": y_teste.values, \"previsto\": modelo.predict(x_teste)})\nresultados[\"errou\"] = resultados[\"real\"] != resultados[\"previsto\"]\ntaxa_erro = resultados.groupby(\"comunidade\")[\"errou\"].mean()\n\ncontaminadas = resultados[___]\ntaxa_perdidas = contaminadas.groupby(\"comunidade\")[\"errou\"].mean()\nprint(\"erro geral:\", taxa_erro.round(3).to_dict())\nprint(\"contaminadas perdidas:\", taxa_perdidas.round(3).to_dict())\nplotar(list(taxa_erro.index), taxa_erro.values, tipo=\"barras\", tinta=\"cinza\", nome=\"erro geral\")\nplotar(list(taxa_perdidas.index), taxa_perdidas.values, tipo=\"barras\", tinta=\"vermelho\", nome=\"perdidas\")",
+     "en": "import numpy as np\nimport pandas as pd\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\n\n# made-up data: water samples over the oyster beds\nrng = np.random.default_rng(3)\nn_vila, n_ponta = 160, 80\ncommunity = np.array([\"Vila do Rio\"] * n_vila + [\"Ponta da Barra\"] * n_ponta)\nn = n_vila + n_ponta\ncoliforms = rng.normal(50, 20, n)\nrain = rng.gamma(2, 10, n)\nsalinity = rng.normal(30, 4, n)\nrisk = 0.07 * (coliforms - 50) + 0.08 * (rain - 20)\ncontaminated = (risk + rng.normal(0, 0.8, n) > 0.5).astype(int)\nreading = coliforms - np.where(community == \"Ponta da Barra\", 30, 0)\ndata = pd.DataFrame({\"coliforms\": np.clip(reading, 0, None).round(1), \"rain\": rain.round(1), \"salinity\": salinity.round(1),\n                      \"community\": community, \"contaminated\": contaminated})\n\nx = data[[\"coliforms\", \"rain\", \"salinity\"]]\ny = data[\"contaminated\"]\nX_train, X_test, y_train, y_test, g_train, g_test = train_test_split(\n    x, y, data[\"community\"], test_size=0.5, random_state=1, stratify=data[\"community\"])\nmodel = make_pipeline(StandardScaler(), LogisticRegression()).fit(X_train, y_train)\n\nresults = pd.DataFrame({\"community\": g_test.values, \"real\": y_test.values, \"predicted\": model.predict(X_test)})\nresults[\"wrong\"] = results[\"real\"] != results[\"predicted\"]\nerror_rate = results.groupby(\"community\")[\"wrong\"].mean()\n\ncontaminated_rows = results[___]\nmiss_rate = contaminated_rows.groupby(\"community\")[\"wrong\"].mean()\nprint(\"overall error:\", error_rate.round(3).to_dict())\nprint(\"missed contaminated:\", miss_rate.round(3).to_dict())\nplot(list(error_rate.index), error_rate.values, kind=\"bars\", ink=\"grey\", name=\"overall error\")\nplot(list(miss_rate.index), miss_rate.values, kind=\"bars\", ink=\"red\", name=\"missed\")"
+    },
+    "solucao": {
+     "pt": "import numpy as np\nimport pandas as pd\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\n\n# dados inventados: amostras de água sobre os bancos de ostra\nrng = np.random.default_rng(3)\nn_vila, n_ponta = 160, 80\ncomunidade = np.array([\"Vila do Rio\"] * n_vila + [\"Ponta da Barra\"] * n_ponta)\nn = n_vila + n_ponta\ncoliformes = rng.normal(50, 20, n)\nchuva = rng.gamma(2, 10, n)\nsalinidade = rng.normal(30, 4, n)\nrisco = 0.07 * (coliformes - 50) + 0.08 * (chuva - 20)\ncontaminada = (risco + rng.normal(0, 0.8, n) > 0.5).astype(int)\nlido = coliformes - np.where(comunidade == \"Ponta da Barra\", 30, 0)\ndados = pd.DataFrame({\"coliformes\": np.clip(lido, 0, None).round(1), \"chuva\": chuva.round(1), \"salinidade\": salinidade.round(1),\n                      \"comunidade\": comunidade, \"contaminada\": contaminada})\n\nx = dados[[\"coliformes\", \"chuva\", \"salinidade\"]]\ny = dados[\"contaminada\"]\nx_treino, x_teste, y_treino, y_teste, g_treino, g_teste = train_test_split(\n    x, y, dados[\"comunidade\"], test_size=0.5, random_state=1, stratify=dados[\"comunidade\"])\nmodelo = make_pipeline(StandardScaler(), LogisticRegression()).fit(x_treino, y_treino)\n\nresultados = pd.DataFrame({\"comunidade\": g_teste.values, \"real\": y_teste.values, \"previsto\": modelo.predict(x_teste)})\nresultados[\"errou\"] = resultados[\"real\"] != resultados[\"previsto\"]\ntaxa_erro = resultados.groupby(\"comunidade\")[\"errou\"].mean()\n\ncontaminadas = resultados[resultados[\"real\"] == 1]\ntaxa_perdidas = contaminadas.groupby(\"comunidade\")[\"errou\"].mean()\nprint(\"erro geral:\", taxa_erro.round(3).to_dict())\nprint(\"contaminadas perdidas:\", taxa_perdidas.round(3).to_dict())\nplotar(list(taxa_erro.index), taxa_erro.values, tipo=\"barras\", tinta=\"cinza\", nome=\"erro geral\")\nplotar(list(taxa_perdidas.index), taxa_perdidas.values, tipo=\"barras\", tinta=\"vermelho\", nome=\"perdidas\")",
+     "en": "import numpy as np\nimport pandas as pd\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\n\n# made-up data: water samples over the oyster beds\nrng = np.random.default_rng(3)\nn_vila, n_ponta = 160, 80\ncommunity = np.array([\"Vila do Rio\"] * n_vila + [\"Ponta da Barra\"] * n_ponta)\nn = n_vila + n_ponta\ncoliforms = rng.normal(50, 20, n)\nrain = rng.gamma(2, 10, n)\nsalinity = rng.normal(30, 4, n)\nrisk = 0.07 * (coliforms - 50) + 0.08 * (rain - 20)\ncontaminated = (risk + rng.normal(0, 0.8, n) > 0.5).astype(int)\nreading = coliforms - np.where(community == \"Ponta da Barra\", 30, 0)\ndata = pd.DataFrame({\"coliforms\": np.clip(reading, 0, None).round(1), \"rain\": rain.round(1), \"salinity\": salinity.round(1),\n                      \"community\": community, \"contaminated\": contaminated})\n\nx = data[[\"coliforms\", \"rain\", \"salinity\"]]\ny = data[\"contaminated\"]\nX_train, X_test, y_train, y_test, g_train, g_test = train_test_split(\n    x, y, data[\"community\"], test_size=0.5, random_state=1, stratify=data[\"community\"])\nmodel = make_pipeline(StandardScaler(), LogisticRegression()).fit(X_train, y_train)\n\nresults = pd.DataFrame({\"community\": g_test.values, \"real\": y_test.values, \"predicted\": model.predict(X_test)})\nresults[\"wrong\"] = results[\"real\"] != results[\"predicted\"]\nerror_rate = results.groupby(\"community\")[\"wrong\"].mean()\n\ncontaminated_rows = results[results[\"real\"] == 1]\nmiss_rate = contaminated_rows.groupby(\"community\")[\"wrong\"].mean()\nprint(\"overall error:\", error_rate.round(3).to_dict())\nprint(\"missed contaminated:\", miss_rate.round(3).to_dict())\nplot(list(error_rate.index), error_rate.values, kind=\"bars\", ink=\"grey\", name=\"overall error\")\nplot(list(miss_rate.index), miss_rate.values, kind=\"bars\", ink=\"red\", name=\"missed\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "len(contaminadas) == 51",
+       "fb": "Filtre só as amostras contaminadas de verdade: `resultados[\"real\"] == 1`."
+      },
+      {
+       "teste": "_perto(taxa_perdidas[\"Ponta da Barra\"], 0.4375) and _perto(taxa_perdidas[\"Vila do Rio\"], 0.0571, 0.02)",
+       "fb": "As taxas de perdidas deveriam dar 0.438 na Ponta e 0.057 na Vila."
+      },
+      {
+       "teste": "len(_camadas) == 2",
+       "fb": "Deixe as duas camadas de barras na prancha."
+      }
+     ],
+     "en": [
+      {
+       "teste": "len(contaminated_rows) == 51",
+       "fb": "Keep only the truly contaminated samples: `results[\"real\"] == 1`."
+      },
+      {
+       "teste": "_perto(miss_rate[\"Ponta da Barra\"], 0.4375) and _perto(miss_rate[\"Vila do Rio\"], 0.0571, 0.02)",
+       "fb": "The miss rates should come out 0.438 at Ponta and 0.057 at Vila."
+      },
+      {
+       "teste": "len(_camadas) == 2",
+       "fb": "Keep both bar layers on the board."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Quais amostras podem ser “deixadas passar”?",
+      "en": "Which samples can be “missed”?"
+     },
+     {
+      "pt": "Só as que estavam contaminadas: o filtro é uma condição sobre a coluna `real`.",
+      "en": "Only the ones that were contaminated: the filter is a condition on the `real` column."
+     },
+     {
+      "pt": "Na lição, o filtro foi `resultados[resultados[\"real\"] == 1]`.",
+      "en": "In the lesson, the filter was `results[results[\"real\"] == 1]`."
+     }
+    ],
+    "certo": {
+     "pt": "Erro geral parecido (0.175 na Ponta, 0.138 na Vila), mas a Ponta perde 44% das contaminadas e a Vila, 6%. O sensor da Ponta fica longe da saída do esgoto e lê menos coliformes: o modelo aprendeu com a Vila e fica cego lá.",
+     "en": "Similar overall error (0.175 at Ponta, 0.138 at Vila), but Ponta misses 44% of contaminated samples and Vila 6%. Ponta's sensor sits far from the sewage outlet and reads fewer coliforms: the model learned from Vila and is blind there."
+    },
+    "pecas": {
+     "pt": [
+      "resultados[\"real\"] == 1",
+      "resultados[\"previsto\"] == 1",
+      "resultados[\"errou\"]"
+     ],
+     "en": [
+      "results[\"real\"] == 1",
+      "results[\"predicted\"] == 1",
+      "results[\"wrong\"]"
+     ]
+    },
+    "pacotes": [
+     "sklearn"
+    ],
+    "painel": {
+     "eixos": {
+      "x": {
+       "pt": "comunidade",
+       "en": "community"
+      },
+      "y": {
+       "pt": "taxa",
+       "en": "rate"
+      }
+     }
+    },
+    "id": "m15-missao.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "O que a estação deve responder à associação da Ponta da Barra?",
+     "en": "What should the station reply to the Ponta da Barra association?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "O modelo é justo, porque a taxa de erro geral das duas comunidades é parecida no teste",
+       "en": "The model is fair, because both communities have a similar overall error rate on the test"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Erro geral parecido escondia 44% contra 6% de contaminadas perdidas.",
+       "en": "Similar overall error was hiding 44% versus 6% of missed contaminated samples."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O alerta veio da chuva; e o silêncio na Ponta não é confiável: perde 44% das contaminadas",
+       "en": "The alert came from rain; silence at Ponta is unreliable: it misses 44%"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Responde às duas perguntas com números e diz o limite que importa para quem come a ostra.",
+       "en": "It answers both questions with numbers and states the limit that matters to whoever eats the oyster."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Basta tirar a coluna comunidade do modelo para que ele passe a tratar todos da mesma forma",
+       "en": "Just drop the community column from the model so it starts treating everyone the same"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O modelo nem usa essa coluna. O problema vem do sensor que lê menos coliformes na Ponta.",
+       "en": "The model does not even use that column. The problem comes from the sensor reading fewer coliforms at Ponta."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A chuva causa a contaminação, então a Ponta deve suspender a coleta sempre que chover",
+       "en": "Rain causes contamination, so Ponta should stop harvesting whenever it rains"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O modelo mostra associação, não causa, e a resposta ignora o problema do silêncio.",
+       "en": "The model shows association, not cause, and the reply ignores the silence problem."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Foram duas perguntas. A resposta cobre as duas?",
+      "en": "There were two questions. Does the reply cover both?"
+     },
+     {
+      "pt": "Bom relatório: explicação do alerta, erro por grupo que importa, e o limite dito com clareza.",
+      "en": "A good report: the alert explanation, the per-group error that matters, and the limit stated clearly."
+     },
+     {
+      "pt": "Um detector de fumaça que falha mais num andar do prédio precisa de aviso nesse andar, não de uma média do prédio.",
+      "en": "A smoke detector that fails more on one floor needs a warning on that floor, not a building average."
+     }
+    ],
+    "explicacao": {
+     "pt": "Explicar é dizer o que pesou; checar equidade é medir o erro que machuca em cada grupo; e o limite vai escrito, com número.",
+     "en": "Explaining is saying what weighed; checking fairness is measuring the harmful error in each group; and the limit is written down, with a number."
+    },
+    "id": "m15-missao.3"
+   }
+  ],
+  "diario": {
+   "pt": "Cada alerta sai com as contribuições que mais pesaram. O relatório traz o erro por grupo, inclusive os falsos negativos, e os limites ditos com clareza.",
+   "en": "Every alert ships with the contributions that weighed most. The report shows error per group, false negatives included, and states the limits clearly."
+  },
+  "entrega": {
+   "pt": "Cada alerta agora sai com os três atributos que mais pesaram, e o relatório mostra as contaminadas perdidas por comunidade. A Ponta da Barra vai ganhar sensores novos, perto da saída do esgoto.",
+   "en": "Every alert now ships with the three features that weighed most, and the report shows missed contaminated samples per community. Ponta da Barra is getting new sensors, close to the sewage outlet."
+  }
+ }
+]

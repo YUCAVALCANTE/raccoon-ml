@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>O que é machine learning: alvo, exemplos e atributos · Raccoon.ml</title>
+<meta name="description" content="Machine learning é aprender uma resposta a partir de exemplos que já têm resposta. Veja como formular a pergunta: alvo, exemplos e atributos.">
+<meta name="theme-color" content="#1b2150">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/raccoon-ml/aulas/o-que-e-machine-learning/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/raccoon-ml/aulas/o-que-e-machine-learning/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="O que é machine learning: alvo, exemplos e atributos · Raccoon.ml">
+<meta property="og:description" content="Machine learning é aprender uma resposta a partir de exemplos que já têm resposta. Veja como formular a pergunta: alvo, exemplos e atributos.">
+<meta property="og:url" content="https://yucavalcante.com/raccoon-ml/aulas/o-que-e-machine-learning/">
+<meta property="og:image" content="https://yucavalcante.com/raccoon-ml/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mão-pelada de papel recortado na bancada de um laboratório de manguezal à noite, com uma prancha de pontos alfinetados e o nome Raccoon.ml.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"O que é machine learning: alvo, exemplos e atributos","description":"Machine learning é aprender uma resposta a partir de exemplos que já têm resposta. Veja como formular a pergunta: alvo, exemplos e atributos.","url":"https://yucavalcante.com/raccoon-ml/aulas/o-que-e-machine-learning/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Alvo (ou rótulo)"],"image":"https://yucavalcante.com/raccoon-ml/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de machine learning grátis com Python · Raccoon.ml","url":"https://yucavalcante.com/raccoon-ml/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Raccoon.ml","item":"https://yucavalcante.com/raccoon-ml/"},{"@type":"ListItem","position":3,"name":"O que é machine learning","item":"https://yucavalcante.com/raccoon-ml/aulas/o-que-e-machine-learning/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Raccoon<b>.ml</b></span></a>
+  <a class="btn" href="../../#/licao/m01-1">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Raccoon.ml</a> › <a href="../">Aulas</a> › Mundo 01</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 01 · A pergunta certa</p>
+      <h1>O que é machine learning: alvo, exemplos e atributos</h1>
+      <p class="lead">Machine learning é aprender uma resposta a partir de exemplos que já têm resposta. Veja como formular a pergunta: alvo, exemplos e atributos.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m01.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Bem-vindo à estação Mosaic</h3>
+      <p>Aqui a gente cataloga o que a maré traz: folhas, conchas, caranguejos. São milhares de fichas, e ninguém dá conta de olhar uma por uma.</p>
+      <p><strong>Machine learning</strong> é ensinar o computador a responder uma pergunta olhando exemplos que já têm resposta. Mas primeiro a pergunta precisa ser bem feita.</p>
+      <h3>Exemplo, atributo, alvo</h3>
+      <p>Cada <strong>exemplo</strong> é uma linha: uma concha. Os <strong>atributos</strong> são o que medimos nela: largura, peso, cor. O <strong>alvo</strong> é o que queremos saber: está doente ou não?</p>
+      <p>Se o alvo é uma categoria, a tarefa é de <strong>classificação</strong>. Se é um número, é de <strong>regressão</strong>.</p>
+      <div class="rolagem" tabindex="0" role="region" aria-label="Tabela"><table><thead><tr><th scope="col">largura (mm)</th><th scope="col">peso (g)</th><th scope="col">cor</th><th scope="col">doente?</th></tr></thead><tbody><tr><td>42</td><td>9,1</td><td>creme</td><td>não</td></tr><tr><td>38</td><td>7,4</td><td>parda</td><td>sim</td></tr><tr><td>45</td><td>10,2</td><td>creme</td><td>não</td></tr></tbody></table></div>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Alvo (ou rótulo)</dt><dd>A resposta que o modelo deve prever, para cada exemplo. Em inglês, target ou label.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Dr. Tavares pediu: <strong>“quero saber se a água está boa”</strong>. O que falta para virar uma tarefa de ML?</p>
+      <p><strong>Resposta:</strong> Definir o alvo e ter exemplos rotulados</p>
+      <p class="conclusao">Sem saber o que é “boa” (e sem exemplos com essa resposta) não há o que aprender.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p><strong>Exemplo</strong> é a linha, <strong>atributo</strong> é a medida, <strong>alvo</strong> é a resposta. Categoria: classificação. Número: regressão.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na bancada</h2>
+    <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m01-1">Jogar “Prever o quê?”</a></p>
+  </section>
+  <details lang="en"><summary>In English: Predict what?</summary>
+      <p>Here we catalogue what the tide brings in: leaves, shells, crabs. There are thousands of records, and nobody can look at them one by one.</p>
+      <p><strong>Machine learning</strong> is teaching a computer to answer a question by looking at examples that already have the answer. But first the question has to be well posed.</p>
+      <p>Each <strong>example</strong> is a row: one shell. The <strong>features</strong> are what we measure on it: width, weight, colour. The <strong>target</strong> is what we want to know: is it sick or not?</p>
+      <p>If the target is a category, the task is <strong>classification</strong>. If it is a number, it is <strong>regression</strong>.</p>
+    <p><strong>Example</strong> is the row, <strong>feature</strong> is the measurement, <strong>target</strong> is the answer. Category: classification. Number: regression.</p>
+    <p><a href="../../?lang=en#/licao/m01-1">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Depois: <a href="../baseline-machine-learning/">Baseline em machine learning: o palpite que todo modelo precisa bater</a></li><li><a href="../">Todas as 54 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Raccoon.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/raccoon-ml">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

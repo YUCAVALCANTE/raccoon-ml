@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>train_test_split em Python: como dividir os dados · Raccoon.ml</title>
+<meta name="description" content="Separe treino, validação e teste com train_test_split, estratificação e random_state, sem deixar o teste vazar.">
+<meta name="theme-color" content="#1b2150">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/raccoon-ml/aulas/train-test-split-python/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/raccoon-ml/aulas/train-test-split-python/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="train_test_split em Python: como dividir os dados · Raccoon.ml">
+<meta property="og:description" content="Separe treino, validação e teste com train_test_split, estratificação e random_state, sem deixar o teste vazar.">
+<meta property="og:url" content="https://yucavalcante.com/raccoon-ml/aulas/train-test-split-python/">
+<meta property="og:image" content="https://yucavalcante.com/raccoon-ml/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mão-pelada de papel recortado na bancada de um laboratório de manguezal à noite, com uma prancha de pontos alfinetados e o nome Raccoon.ml.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"train_test_split em Python: como dividir os dados","description":"Separe treino, validação e teste com train_test_split, estratificação e random_state, sem deixar o teste vazar.","url":"https://yucavalcante.com/raccoon-ml/aulas/train-test-split-python/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Dividir em Python"],"image":"https://yucavalcante.com/raccoon-ml/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de machine learning grátis com Python · Raccoon.ml","url":"https://yucavalcante.com/raccoon-ml/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Raccoon.ml","item":"https://yucavalcante.com/raccoon-ml/"},{"@type":"ListItem","position":3,"name":"train_test_split em Python","item":"https://yucavalcante.com/raccoon-ml/aulas/train-test-split-python/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Raccoon<b>.ml</b></span></a>
+  <a class="btn" href="../../#/licao/m02-3">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Raccoon.ml</a> › <a href="../">Aulas</a> › Mundo 02</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 02 · Dados que contam a verdade</p>
+      <h1>train_test_split em Python: como dividir os dados</h1>
+      <p class="lead">Separe treino, validação e teste com train_test_split, estratificação e random_state, sem deixar o teste vazar.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m02.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Duas tesouradas</h3>
+      <p>O <code>train_test_split</code> corta os dados em dois. Para ter três pilhas, a gente corta duas vezes: primeiro separa o teste, depois divide o resto em treino e validação.</p>
+      <p>O <code>random_state</code> fixa o sorteio: rodando de novo, a divisão é a mesma.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código Python"><code>from sklearn.model_selection import train_test_split
+
+x_resto, x_teste, y_resto, y_teste = train_test_split(X, y, test_size=0.2, random_state=0)</code></pre>
+      <h3>Classe rara, sorteio perigoso</h3>
+      <p>Quando só 10% das conchas estão doentes, um sorteio azarado pode jogar quase todas as doentes no teste, ou nenhuma.</p>
+      <p>Com <code>stratify=y</code>, a divisão mantém a mesma proporção de cada classe nas duas pilhas. É a <strong>divisão estratificada</strong>.</p>
+  </section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Divida as 100 leituras em 60 de treino, 20 de validação e 20 de teste: complete as duas tesouradas.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Solução em Python"><code>import numpy as np
+from sklearn.model_selection import train_test_split
+
+rng = np.random.default_rng(7)
+leituras = rng.normal(28, 2, size=(100, 2))  # temperatura e salinidade (inventadas)
+alerta = (leituras[:, 0] &gt; 29).astype(int)
+
+# 1ª tesourada: separa o teste
+x_resto, x_teste, y_resto, y_teste = train_test_split(leituras, alerta, test_size=0.2, random_state=0)
+# 2ª tesourada: divide o resto em treino e validação
+x_treino, x_val, y_treino, y_val = train_test_split(x_resto, y_resto, test_size=0.25, random_state=0)
+
+print(&quot;treino:&quot;, len(x_treino), &quot;| validação:&quot;, len(x_val), &quot;| teste:&quot;, len(x_teste))
+plotar(x_treino, nome=&quot;treino&quot;)
+plotar(x_val, tinta=&quot;ambar&quot;, nome=&quot;validação&quot;)
+plotar(x_teste, tinta=&quot;vermelho&quot;, nome=&quot;teste&quot;)</code></pre>
+      <p class="conclusao">60, 20 e 20. As três pilhas se misturam na prancha porque o sorteio foi justo: nenhuma região ficou só para uma delas.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p><code>train_test_split</code> duas vezes dá treino, validação e teste. <code>random_state</code> fixa o sorteio e <code>stratify=y</code> mantém a proporção das classes.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na bancada</h2>
+    <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m02-3">Jogar “Dividir em Python”</a></p>
+  </section>
+  <details lang="en"><summary>In English: Splitting in Python</summary>
+      <p><code>train_test_split</code> cuts the data in two. To get three piles, we cut twice: first split off the test set, then split the rest into train and validation.</p>
+      <p><code>random_state</code> fixes the draw: run it again and the split is the same.</p>
+      <p>When only 10% of the shells are sick, an unlucky draw can throw almost all the sick ones into the test set, or none.</p>
+      <p>With <code>stratify=y</code>, the split keeps the same share of each class in both piles. That is a <strong>stratified split</strong>.</p>
+    <p><code>train_test_split</code> twice gives train, validation and test. <code>random_state</code> fixes the draw and <code>stratify=y</code> keeps the class proportions.</p>
+    <p><a href="../../?lang=en#/licao/m02-3">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../treino-validacao-e-teste/">Treino, validação e teste: para que serve cada conjunto</a></li><li>Depois: <a href="../padronizacao-standardscaler/">Padronização de dados: por que escalas diferentes atrapalham</a></li><li><a href="../">Todas as 54 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Raccoon.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/raccoon-ml">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

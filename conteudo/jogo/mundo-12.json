@@ -1,0 +1,1203 @@
+[
+ {
+  "id": "m12-1",
+  "mundo": "12",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Uma divisão só é sorte",
+   "en": "One split is luck"
+  },
+  "minutos": 4,
+  "quem": "raccoon",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "A nota que mudou sozinha",
+     "en": "The score that changed by itself"
+    },
+    "texto": [
+     {
+      "pt": "Separei 20% das folhas para validar e minha árvore deu 0,92! Aí troquei a semente do sorteio e deu 0,81. O modelo é o mesmo!",
+      "en": "I held out 20% of the leaves for validation and my tree scored 0.92! Then I changed the random seed and it scored 0.81. Same model!"
+     },
+     {
+      "pt": "Com poucos dados, a nota depende muito de **quais** exemplos caíram na validação. Uma divisão só é uma amostra de um.",
+      "en": "With little data, the score depends a lot on **which** examples landed in validation. One split is a sample of one."
+     }
+    ],
+    "quem": "nina"
+   },
+   {
+    "titulo": {
+     "pt": "Validação cruzada",
+     "en": "Cross-validation"
+    },
+    "texto": [
+     {
+      "pt": "Na **validação cruzada** com k dobras, os dados de treino viram k partes. Cada parte serve de validação uma vez, com o modelo treinado nas outras k − 1. Saem k notas.",
+      "en": "In **k-fold cross-validation**, the training data is cut into k parts. Each part serves as validation once, with the model trained on the other k − 1. You get k scores."
+     },
+     {
+      "pt": "Olho a **média** (quanto o modelo acerta) e o **desvio** (quanto a nota balança). O teste fica guardado fora disso tudo.",
+      "en": "I look at the **mean** (how well the model does) and the **spread** (how much the score wobbles). The test set stays locked away from all of this."
+     }
+    ],
+    "termo": {
+     "termo": {
+      "pt": "Dobra",
+      "en": "Fold"
+     },
+     "def": {
+      "pt": "Cada uma das k partes da validação cruzada. Em inglês, fold.",
+      "en": "Each of the k parts in cross-validation."
+     }
+    }
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "Ponha em ordem os passos de uma comparação honesta com validação cruzada.",
+     "en": "Put the steps of an honest comparison with cross-validation in order."
+    },
+    "bancada": {
+     "tipo": "ordenar",
+     "cartoes": [
+      {
+       "texto": {
+        "pt": "Separar o conjunto de teste e guardá-lo",
+        "en": "Split off the test set and lock it away"
+       },
+       "fb": {
+        "pt": "Primeiro de tudo: o teste não participa de nenhuma escolha.",
+        "en": "First of all: the test set takes part in no decision."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Dividir o treino em 5 dobras",
+        "en": "Cut the training data into 5 folds"
+       },
+       "fb": {
+        "pt": "As dobras saem só do treino.",
+        "en": "The folds come only from the training data."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Para cada dobra, treinar nas outras 4 e avaliar nela",
+        "en": "For each fold, train on the other 4 and score on it"
+       },
+       "fb": {
+        "pt": "Cada exemplo de treino vira validação exatamente uma vez.",
+        "en": "Each training example becomes validation exactly once."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Comparar os modelos pela média e pelo desvio das notas",
+        "en": "Compare the models by the mean and spread of the scores"
+       },
+       "fb": {
+        "pt": "Média diz quanto acerta; desvio diz quanto confiar na diferença.",
+        "en": "The mean says how well it does; the spread says how much to trust the difference."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Treinar o escolhido no treino todo e avaliar no teste, uma vez",
+        "en": "Train the chosen one on all the training data and score it on the test set, once"
+       },
+       "fb": {
+        "pt": "O teste confirma a escolha. Não serve para escolher de novo.",
+        "en": "The test confirms the choice. It is not for choosing again."
+       }
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "O que precisa estar separado antes de qualquer conta?",
+      "en": "What must be set aside before any calculation?"
+     },
+     {
+      "pt": "Teste guardado, dobras no treino, comparação pelas notas das dobras, teste no fim.",
+      "en": "Test locked away, folds on the training data, compare by fold scores, test at the end."
+     },
+     {
+      "pt": "Numa prova: estudar com listas de exercícios (dobras), e só no dia fazer a prova de verdade (teste).",
+      "en": "For an exam: practise with exercise sheets (folds), and only on the day take the real exam (test)."
+     }
+    ],
+    "explicacao": {
+     "pt": "Teste à parte, dobras no treino, escolha pela média das dobras, teste uma vez no fim.",
+     "en": "Test aside, folds on the training data, choose by the fold mean, test once at the end."
+    },
+    "previsao": {
+     "pergunta": {
+      "pt": "Em que momento o conjunto de teste entra na história?",
+      "en": "When does the test set come into the story?"
+     },
+     "opcoes": [
+      {
+       "pt": "Logo no começo, para escolher o modelo",
+       "en": "Right at the start, to choose the model"
+      },
+      {
+       "pt": "Só no fim, uma vez, depois da escolha",
+       "en": "Only at the end, once, after the choice"
+      },
+      {
+       "pt": "Em cada dobra, junto com a validação",
+       "en": "In every fold, alongside validation"
+      }
+     ],
+     "certa": 1,
+     "explica": {
+      "pt": "O teste é a prova final: entra uma vez, depois que tudo foi escolhido.",
+      "en": "The test set is the final exam: it comes in once, after everything has been chosen."
+     }
+    },
+    "id": "m12-1.1"
+   },
+   {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "A floresta tirou 0,80, 0,84, 0,78, 0,86 e 0,82 nas 5 dobras. Qual é a **nota média** da validação cruzada?",
+     "en": "The forest scored 0.80, 0.84, 0.78, 0.86 and 0.82 on the 5 folds. What is the cross-validation **mean score**?"
+    },
+    "valor": 0.82,
+    "tol": 0.001,
+    "erros": [
+     {
+      "valor": 0.86,
+      "fb": {
+       "pt": "Essa é a melhor dobra. Escolher a melhor dobra é se enganar: use a média.",
+       "en": "That is the best fold. Picking the best fold is fooling yourself: use the mean."
+      }
+     },
+     {
+      "valor": 4.1,
+      "fb": {
+       "pt": "Essa é a soma. Divida pelas 5 dobras.",
+       "en": "That is the sum. Divide by the 5 folds."
+      }
+     },
+     {
+      "valor": 82,
+      "fb": {
+       "pt": "Certo em porcentagem. Aqui escreva como fração: 0,82.",
+       "en": "Right as a percentage. Here write it as a fraction: 0.82."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Uma nota resume as cinco. Qual conta?",
+      "en": "One score sums up all five. Which calculation?"
+     },
+     {
+      "pt": "Some as cinco notas e divida por 5.",
+      "en": "Add the five scores and divide by 5."
+     },
+     {
+      "pt": "Notas 0,70, 0,75 e 0,80 têm média 0,75.",
+      "en": "Scores 0.70, 0.75 and 0.80 have a mean of 0.75."
+     }
+    ],
+    "explicacao": {
+     "pt": "4,10 / 5 = 0,82. E as notas vão de 0,78 a 0,86: esse balanço também entra no relatório.",
+     "en": "4.10 / 5 = 0.82. And the scores range from 0.78 to 0.86: that wobble goes in the report too."
+    },
+    "id": "m12-1.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Na validação cruzada, a floresta deu 0,86 ± 0,08 e a árvore deu 0,85 ± 0,01. O que dá para concluir?",
+     "en": "In cross-validation, the forest scored 0.86 ± 0.08 and the tree 0.85 ± 0.01. What can you conclude?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "A floresta é melhor, porque a média dela é maior que a da árvore",
+       "en": "The forest is better, because its mean is higher than the tree's"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Maior por 0,01, com notas balançando 0,08. Isso não separa os dois.",
+       "en": "Higher by 0.01, with scores wobbling by 0.08. That does not separate the two."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A árvore é melhor, porque desvio pequeno garante uma nota maior no teste",
+       "en": "The tree is better, because a small spread guarantees a higher test score"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Desvio pequeno indica estabilidade, não uma nota maior. Não há garantia assim.",
+       "en": "A small spread signals stability, not a higher score. There is no such guarantee."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Empatam: a diferença de 0,01 é bem menor que o balanço das notas",
+       "en": "A tie: the 0.01 gap is much smaller than the scores' wobble"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Com desvio de 0,08, uma diferença de 0,01 pode ser só a sorte das dobras.",
+       "en": "Yes. With a spread of 0.08, a 0.01 gap may just be the luck of the folds."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Nenhuma serve: desvio de 0,08 prova que a floresta está com overfitting",
+       "en": "Neither works: a spread of 0.08 proves the forest is overfitting"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Desvio mostra instabilidade entre dobras, não overfitting por si só. E nem todo problema é overfitting.",
+       "en": "Spread shows instability across folds, not overfitting on its own. And not every problem is overfitting."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "A diferença entre as médias é maior ou menor que o balanço?",
+      "en": "Is the gap between the means bigger or smaller than the wobble?"
+     },
+     {
+      "pt": "Se a diferença cabe dentro do desvio, não dá para dizer quem ganha.",
+      "en": "If the gap fits inside the spread, you cannot say who wins."
+     },
+     {
+      "pt": "Dois corredores com 10,2 s e 10,3 s, que variam 0,5 s de prova para prova, estão empatados.",
+      "en": "Two runners at 10.2 s and 10.3 s, who vary by 0.5 s from race to race, are tied."
+     }
+    ],
+    "explicacao": {
+     "pt": "Compare a diferença com o desvio. Quando empatam, prefira o modelo mais simples ou mais estável.",
+     "en": "Compare the gap with the spread. When they tie, prefer the simpler or more stable model."
+    },
+    "id": "m12-1.3"
+   }
+  ],
+  "diario": {
+   "pt": "**Validação cruzada**: k dobras, cada uma valida uma vez. Relate **média e desvio**; diferença menor que o desvio é empate.",
+   "en": "**Cross-validation**: k folds, each one validates once. Report the **mean and the spread**; a gap smaller than the spread is a tie."
+  }
+ },
+ {
+  "id": "m12-2",
+  "mundo": "12",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Dobras que respeitam os dados",
+   "en": "Folds that respect the data"
+  },
+  "minutos": 5,
+  "quem": "raccoon",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Estratificada e por grupo",
+     "en": "Stratified and grouped"
+    },
+    "texto": [
+     {
+      "pt": "Se só 5% das conchas são doentes, uma dobra sorteada pode ficar sem nenhuma. A divisão **estratificada** (`StratifiedKFold`) mantém a mesma proporção de cada classe em toda dobra.",
+      "en": "If only 5% of the shells are sick, a randomly drawn fold may end up with none. A **stratified** split (`StratifiedKFold`) keeps the same share of each class in every fold."
+     },
+     {
+      "pt": "Quando várias linhas vêm da **mesma fonte** (o mesmo caranguejo medido 4 vezes, a mesma árvore com 10 folhas), elas precisam ficar na mesma dobra. É o `GroupKFold`. Senão, o modelo reconhece o indivíduo em vez de aprender o padrão.",
+      "en": "When several rows come from the **same source** (the same crab measured 4 times, the same tree with 10 leaves), they must stay in the same fold. That is `GroupKFold`. Otherwise, the model recognises the individual instead of learning the pattern."
+     }
+    ],
+    "termo": {
+     "termo": {
+      "pt": "Grupo",
+      "en": "Group"
+     },
+     "def": {
+      "pt": "A fonte comum de várias linhas: o indivíduo, o local, o dia. Validar por grupo imita prever para fontes novas.",
+      "en": "The shared source of several rows: the individual, the site, the day. Grouped validation mimics predicting for new sources."
+     }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "Vazamento pelo pré-processamento",
+     "en": "Leakage through preprocessing"
+    },
+    "texto": [
+     {
+      "pt": "Padronizar (tirar a média, dividir pelo desvio) usando **todos** os dados, antes das dobras, deixa a validação ver números que vieram dela mesma. É vazamento, discreto, mas é.",
+      "en": "Standardising (subtract the mean, divide by the spread) using **all** the data, before the folds, lets validation see numbers that came from itself. It is leakage, subtle, but real."
+     },
+     {
+      "pt": "Regra: tudo o que **aprende com os dados** (escala, preenchimento de faltantes, seleção de colunas) é ajustado dentro de cada dobra, só no treino dela. No próximo mundo, o pipeline faz isso por você.",
+      "en": "Rule: anything that **learns from the data** (scaling, filling missing values, choosing columns) is fitted inside each fold, on its training part only. In the next world, the pipeline does it for you."
+     }
+    ],
+    "quem": "tavares"
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "Para cada pedido da estação, qual divisão em dobras é a certa?",
+     "en": "For each station request, which way of splitting into folds is right?"
+    },
+    "bancada": {
+     "tipo": "classificar",
+     "categorias": [
+      {
+       "id": "kf",
+       "texto": {
+        "pt": "KFold simples",
+        "en": "Plain KFold"
+       }
+      },
+      {
+       "id": "st",
+       "texto": {
+        "pt": "Estratificada",
+        "en": "Stratified"
+       }
+      },
+      {
+       "id": "gr",
+       "texto": {
+        "pt": "Por grupo",
+        "en": "Grouped"
+       }
+      }
+     ],
+     "itens": [
+      {
+       "texto": {
+        "pt": "Prever o **peso** de 150 caranguejos diferentes, cada um medido uma vez",
+        "en": "Predict the **weight** of 150 different crabs, each measured once"
+       },
+       "certa": "kf",
+       "fb": {
+        "pt": "Regressão com exemplos independentes: KFold simples basta.",
+        "en": "Regression with independent examples: plain KFold is enough."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Classificar 200 conchas em doente ou saudável, com só 8 doentes",
+        "en": "Classify 200 shells as sick or healthy, with only 8 sick ones"
+       },
+       "certa": "st",
+       "fb": {
+        "pt": "Classe rara: a estratificada garante doentes em toda dobra.",
+        "en": "A rare class: stratifying guarantees sick shells in every fold."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Fotos de folhas: 10 fotos por árvore, 30 árvores, e a pergunta é sobre árvores novas",
+        "en": "Leaf photos: 10 photos per tree, 30 trees, and the question is about new trees"
+       },
+       "certa": "gr",
+       "fb": {
+        "pt": "As fotos da mesma árvore ficam juntas, senão a validação reconhece a árvore.",
+        "en": "Photos of the same tree stay together, or validation recognises the tree."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Medidas da água: 12 por ponto de coleta, e o modelo vai para pontos onde nunca medimos",
+        "en": "Water readings: 12 per sampling point, and the model will go to points we never measured"
+       },
+       "certa": "gr",
+       "fb": {
+        "pt": "Pontos novos: o grupo é o ponto de coleta.",
+        "en": "New points: the group is the sampling point."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Separar três espécies de alga, uma delas com só 6% das amostras",
+        "en": "Tell apart three algae species, one with only 6% of the samples"
+       },
+       "certa": "st",
+       "fb": {
+        "pt": "Uma classe pequena: estratifique para ela aparecer em toda dobra.",
+        "en": "A small class: stratify so it shows up in every fold."
+       }
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "As linhas são independentes? Alguma classe é rara?",
+      "en": "Are the rows independent? Is any class rare?"
+     },
+     {
+      "pt": "Mesma fonte em várias linhas: por grupo. Classe rara: estratificada. Nenhum dos dois: KFold.",
+      "en": "Same source in several rows: grouped. Rare class: stratified. Neither: KFold."
+     },
+     {
+      "pt": "Exames de 50 pacientes, 3 por pessoa, para prever pacientes novos: GroupKFold, com o grupo sendo a pessoa.",
+      "en": "Tests from 50 patients, 3 per person, to predict new patients: GroupKFold, with the person as the group."
+     }
+    ],
+    "explicacao": {
+     "pt": "A divisão das dobras imita como o modelo vai ser usado: classes na mesma proporção, fontes novas inteiras na validação.",
+     "en": "The fold split mimics how the model will be used: classes in the same proportion, whole new sources in validation."
+    },
+    "id": "m12-2.1"
+   },
+   {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "São 100 conchas, 10 delas doentes. Com `StratifiedKFold` de 5 dobras, quantas doentes caem em **cada dobra de validação**?",
+     "en": "There are 100 shells, 10 of them sick. With a 5-fold `StratifiedKFold`, how many sick shells land in **each validation fold**?"
+    },
+    "valor": 2,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 20,
+      "fb": {
+       "pt": "Esse é o tamanho da dobra inteira. A pergunta é só sobre as doentes.",
+       "en": "That is the size of the whole fold. The question is only about the sick ones."
+      }
+     },
+     {
+      "valor": 10,
+      "fb": {
+       "pt": "Essas são todas as doentes. Elas se dividem entre as 5 dobras.",
+       "en": "That is all the sick ones. They are shared among the 5 folds."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Cada dobra fica com quanto do total?",
+      "en": "What share of the total does each fold get?"
+     },
+     {
+      "pt": "Estratificar mantém a proporção: cada dobra recebe 1/5 das doentes.",
+      "en": "Stratifying keeps the share: each fold gets 1/5 of the sick ones."
+     },
+     {
+      "pt": "Com 30 positivos e 3 dobras, cada dobra tem 10 positivos.",
+      "en": "With 30 positives and 3 folds, each fold has 10 positives."
+     }
+    ],
+    "explicacao": {
+     "pt": "10 / 5 = 2 doentes por dobra, e 18 saudáveis. Toda dobra tem os mesmos 10% de doentes do conjunto.",
+     "en": "10 / 5 = 2 sick shells per fold, plus 18 healthy ones. Every fold has the same 10% sick as the whole set."
+    },
+    "unidade": {
+     "pt": "conchas",
+     "en": "shells"
+    },
+    "id": "m12-2.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "A Nina padronizou as 300 medidas de água com `StandardScaler` e **depois** rodou a validação cruzada. O que há de errado?",
+     "en": "Nina standardised the 300 water readings with `StandardScaler` and **then** ran cross-validation. What is wrong?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Nada: padronizar não usa o alvo, então não tem como vazar informação alguma",
+       "en": "Nothing: scaling does not use the target, so it cannot leak any information"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Vazamento não é só do alvo. A média e o desvio da validação entraram no treino.",
+       "en": "Leakage is not only about the target. The validation mean and spread got into training."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Ela devia ter padronizado o conjunto de teste junto, para ficar tudo na mesma escala",
+       "en": "She should have scaled the test set along with it, so everything is on the same scale"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Isso piora: o teste também vazaria. A escala aprende só com o treino.",
+       "en": "That makes it worse: the test set would leak too. The scaler learns from training only."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O erro é usar validação cruzada; com padronização, só uma divisão simples funciona",
+       "en": "The mistake is using cross-validation; with scaling, only a single split works"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Validação cruzada funciona com escala, desde que a escala seja ajustada dentro das dobras.",
+       "en": "Cross-validation works with scaling, as long as the scaler is fitted inside the folds."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A escala aprendeu média e desvio com as dobras de validação também: vazou",
+       "en": "The scaler learned mean and spread from the validation folds too: a leak"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. A validação ajudou a ajustar a escala. O certo é ajustar a escala dentro de cada dobra.",
+       "en": "Yes. Validation helped fit the scaler. The right way is to fit the scaler inside each fold."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "De onde vieram a média e o desvio usados pela escala?",
+      "en": "Where did the mean and spread used by the scaler come from?"
+     },
+     {
+      "pt": "Tudo que aprende com os dados deve ver só o treino de cada dobra.",
+      "en": "Anything that learns from the data should only see each fold's training part."
+     },
+     {
+      "pt": "Preencher notas faltantes com a média da turma inteira, incluindo a prova que você vai corrigir, é o mesmo vazamento.",
+      "en": "Filling missing grades with the whole class's mean, including the exam you are about to grade, is the same leak."
+     }
+    ],
+    "explicacao": {
+     "pt": "Escala, preenchimento e seleção de colunas são ajustados dentro de cada dobra, só no treino dela.",
+     "en": "Scaling, filling in and column selection are fitted inside each fold, on its training part only."
+    },
+    "id": "m12-2.3"
+   }
+  ],
+  "diario": {
+   "pt": "Classe rara: **estratificada**. Várias linhas da mesma fonte: **GroupKFold**. E tudo que aprende com os dados é ajustado **dentro** das dobras.",
+   "en": "Rare class: **stratified**. Several rows from the same source: **GroupKFold**. And anything that learns from the data is fitted **inside** the folds."
+  }
+ },
+ {
+  "id": "m12-3",
+  "mundo": "12",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Validação cruzada em Python",
+   "en": "Cross-validation in Python"
+  },
+  "minutos": 6,
+  "quem": "raccoon",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Uma linha, cinco notas",
+     "en": "One line, five scores"
+    },
+    "texto": [
+     {
+      "pt": "`cross_val_score(modelo, X, y, cv=5)` faz as 5 rodadas e devolve as 5 notas. Para classificação, `cv=5` já é estratificado.",
+      "en": "`cross_val_score(model, X, y, cv=5)` runs the 5 rounds and returns the 5 scores. For classification, `cv=5` is already stratified."
+     },
+     {
+      "pt": "Com as notas na mão: `notas.mean()` e `notas.std()`.",
+      "en": "With the scores in hand: `scores.mean()` and `scores.std()`."
+     }
+    ],
+    "trecho": {
+     "pt": "from sklearn.model_selection import cross_val_score\n\nnotas = cross_val_score(modelo, X, y, cv=5)\nprint(notas.mean(), notas.std())",
+     "en": "from sklearn.model_selection import cross_val_score\n\nscores = cross_val_score(model, X, y, cv=5)\nprint(scores.mean(), scores.std())"
+    }
+   },
+   {
+    "titulo": {
+     "pt": "Escolhendo a divisão",
+     "en": "Choosing the split"
+    },
+    "texto": [
+     {
+      "pt": "O `cv` também aceita um divisor: `KFold(5, shuffle=True, random_state=0)`, `StratifiedKFold(...)` ou `GroupKFold(n_splits=5)`.",
+      "en": "`cv` also accepts a splitter: `KFold(5, shuffle=True, random_state=0)`, `StratifiedKFold(...)` or `GroupKFold(n_splits=5)`."
+     },
+     {
+      "pt": "Com `GroupKFold`, diga a quem cada linha pertence: `groups=caranguejo`.",
+      "en": "With `GroupKFold`, say whom each row belongs to: `groups=crab`."
+     }
+    ],
+    "quem": "nina"
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Rode a validação cruzada de 5 dobras na árvore que separa mangue-vermelho de mangue-branco pelas folhas, e calcule média e desvio.",
+     "en": "Run 5-fold cross-validation on the tree that tells red mangrove from white mangrove by the leaves, and compute the mean and spread."
+    },
+    "base": {
+     "pt": "import numpy as np\nfrom sklearn.model_selection import cross_val_score\nfrom sklearn.tree import DecisionTreeClassifier\n\nrng = np.random.default_rng(12)\n# 120 folhas; especie 1 = mangue-branco, 0 = mangue-vermelho\nespecie = rng.integers(0, 2, 120)\ncomprimento = rng.normal(9 + 2.0 * especie, 1.6)\nlargura = rng.normal(4 + 0.8 * especie, 0.9)\nX = np.column_stack([comprimento, largura])\n\nmodelo = DecisionTreeClassifier(max_depth=3, random_state=0)\nnotas = ___(modelo, X, especie, cv=___)\ndesvio = notas.___()\nprint(\"notas:\", notas.round(2))\nprint(\"média:\", round(notas.mean(), 3), \"| desvio:\", round(desvio, 3))\n\nplotar([\"1\", \"2\", \"3\", \"4\", \"5\"], notas, tipo=\"barras\", nome=\"dobras\")",
+     "en": "import numpy as np\nfrom sklearn.model_selection import cross_val_score\nfrom sklearn.tree import DecisionTreeClassifier\n\nrng = np.random.default_rng(12)\n# 120 leaves; species 1 = white mangrove, 0 = red mangrove\nspecies = rng.integers(0, 2, 120)\nlength = rng.normal(9 + 2.0 * species, 1.6)\nwidth = rng.normal(4 + 0.8 * species, 0.9)\nX = np.column_stack([length, width])\n\nmodel = DecisionTreeClassifier(max_depth=3, random_state=0)\nscores = ___(model, X, species, cv=___)\nspread = scores.___()\nprint(\"scores:\", scores.round(2))\nprint(\"mean:\", round(scores.mean(), 3), \"| spread:\", round(spread, 3))\n\nplot([\"1\", \"2\", \"3\", \"4\", \"5\"], scores, kind=\"bars\", name=\"folds\")"
+    },
+    "solucao": {
+     "pt": "import numpy as np\nfrom sklearn.model_selection import cross_val_score\nfrom sklearn.tree import DecisionTreeClassifier\n\nrng = np.random.default_rng(12)\n# 120 folhas; especie 1 = mangue-branco, 0 = mangue-vermelho\nespecie = rng.integers(0, 2, 120)\ncomprimento = rng.normal(9 + 2.0 * especie, 1.6)\nlargura = rng.normal(4 + 0.8 * especie, 0.9)\nX = np.column_stack([comprimento, largura])\n\nmodelo = DecisionTreeClassifier(max_depth=3, random_state=0)\nnotas = cross_val_score(modelo, X, especie, cv=5)\ndesvio = notas.std()\nprint(\"notas:\", notas.round(2))\nprint(\"média:\", round(notas.mean(), 3), \"| desvio:\", round(desvio, 3))\n\nplotar([\"1\", \"2\", \"3\", \"4\", \"5\"], notas, tipo=\"barras\", nome=\"dobras\")",
+     "en": "import numpy as np\nfrom sklearn.model_selection import cross_val_score\nfrom sklearn.tree import DecisionTreeClassifier\n\nrng = np.random.default_rng(12)\n# 120 leaves; species 1 = white mangrove, 0 = red mangrove\nspecies = rng.integers(0, 2, 120)\nlength = rng.normal(9 + 2.0 * species, 1.6)\nwidth = rng.normal(4 + 0.8 * species, 0.9)\nX = np.column_stack([length, width])\n\nmodel = DecisionTreeClassifier(max_depth=3, random_state=0)\nscores = cross_val_score(model, X, species, cv=5)\nspread = scores.std()\nprint(\"scores:\", scores.round(2))\nprint(\"mean:\", round(scores.mean(), 3), \"| spread:\", round(spread, 3))\n\nplot([\"1\", \"2\", \"3\", \"4\", \"5\"], scores, kind=\"bars\", name=\"folds\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "len(notas) == 5",
+       "fb": "Devem sair 5 notas: use `cross_val_score(modelo, X, especie, cv=5)`."
+      },
+      {
+       "teste": "_perto(notas.mean(), 0.8)",
+       "fb": "A média deveria dar 0.8. Confira se o modelo e os dados são os do código."
+      },
+      {
+       "teste": "_perto(desvio, 0.0928)",
+       "fb": "O desvio é `notas.std()`, perto de 0.093."
+      },
+      {
+       "teste": "len(_camadas) == 1",
+       "fb": "Mantenha o `plotar` do fim."
+      }
+     ],
+     "en": [
+      {
+       "teste": "len(scores) == 5",
+       "fb": "There should be 5 scores: use `cross_val_score(model, X, species, cv=5)`."
+      },
+      {
+       "teste": "_perto(scores.mean(), 0.8)",
+       "fb": "The mean should be 0.8. Check that the model and data are the ones in the code."
+      },
+      {
+       "teste": "_perto(spread, 0.0928)",
+       "fb": "The spread is `scores.std()`, close to 0.093."
+      },
+      {
+       "teste": "len(_camadas) == 1",
+       "fb": "Keep the `plot` at the end."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Qual função faz as rodadas de treino e validação sozinha?",
+      "en": "Which function runs the training and validation rounds by itself?"
+     },
+     {
+      "pt": "`cross_val_score(modelo, X, y, cv=k)`. O desvio de um array numpy é `.std()`.",
+      "en": "`cross_val_score(model, X, y, cv=k)`. The spread of a numpy array is `.std()`."
+     },
+     {
+      "pt": "Para 10 dobras num modelo de regressão: `cross_val_score(reg, X, peso, cv=10)`.",
+      "en": "For 10 folds with a regression model: `cross_val_score(reg, X, weight, cv=10)`."
+     }
+    ],
+    "certo": {
+     "pt": "Média 0,80, mas as dobras vão de 0,67 a 0,96. Uma divisão só podia ter contado qualquer uma dessas histórias.",
+     "en": "Mean 0.80, but the folds range from 0.67 to 0.96. A single split could have told any one of those stories."
+    },
+    "pecas": {
+     "pt": [
+      "cross_val_score",
+      "5",
+      "std",
+      "mean",
+      "train_test_split"
+     ],
+     "en": [
+      "cross_val_score",
+      "5",
+      "std",
+      "mean",
+      "train_test_split"
+     ]
+    },
+    "pacotes": [
+     "sklearn"
+    ],
+    "painel": {
+     "eixos": {
+      "x": {
+       "pt": "dobra",
+       "en": "fold"
+      },
+      "y": {
+       "pt": "acurácia",
+       "en": "accuracy"
+      }
+     }
+    },
+    "id": "m12-3.1"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Cada caranguejo foi medido 4 vezes. Compare o KFold comum com o `GroupKFold`, que mantém as 4 medidas de cada caranguejo juntas.",
+     "en": "Each crab was measured 4 times. Compare plain KFold with `GroupKFold`, which keeps each crab's 4 readings together."
+    },
+    "base": {
+     "pt": "import numpy as np\nfrom sklearn.model_selection import cross_val_score, KFold, GroupKFold\nfrom sklearn.neighbors import KNeighborsClassifier\n\nrng = np.random.default_rng(12)\n# 30 caranguejos, 4 medidas de cada; muda = 1 se trocou de carapaça no mês\ncaranguejo = np.repeat(np.arange(30), 4)\nperfil = rng.normal(0, 1, (30, 3))\nX = perfil[caranguejo] + rng.normal(0, 0.1, (120, 3))\nmuda = (perfil[:, 0] + rng.normal(0, 1.2, 30) > 0).astype(int)[caranguejo]\n\nmodelo = KNeighborsClassifier(n_neighbors=3)\nnotas_kfold = cross_val_score(modelo, X, muda, cv=KFold(5, shuffle=True, random_state=0))\nnotas_grupo = cross_val_score(modelo, X, muda, cv=___, groups=___)\nprint(\"KFold:\", round(notas_kfold.mean(), 3), \"| GroupKFold:\", round(notas_grupo.mean(), 3))\n\nplotar([\"KFold\", \"GroupKFold\"], [notas_kfold.mean(), notas_grupo.mean()], tipo=\"barras\", tinta=\"ambar\")",
+     "en": "import numpy as np\nfrom sklearn.model_selection import cross_val_score, KFold, GroupKFold\nfrom sklearn.neighbors import KNeighborsClassifier\n\nrng = np.random.default_rng(12)\n# 30 crabs, 4 readings each; molt = 1 if it shed its shell that month\ncrab = np.repeat(np.arange(30), 4)\nprofile = rng.normal(0, 1, (30, 3))\nX = profile[crab] + rng.normal(0, 0.1, (120, 3))\nmolt = (profile[:, 0] + rng.normal(0, 1.2, 30) > 0).astype(int)[crab]\n\nmodel = KNeighborsClassifier(n_neighbors=3)\nscores_kfold = cross_val_score(model, X, molt, cv=KFold(5, shuffle=True, random_state=0))\nscores_group = cross_val_score(model, X, molt, cv=___, groups=___)\nprint(\"KFold:\", round(scores_kfold.mean(), 3), \"| GroupKFold:\", round(scores_group.mean(), 3))\n\nplot([\"KFold\", \"GroupKFold\"], [scores_kfold.mean(), scores_group.mean()], kind=\"bars\", ink=\"amber\")"
+    },
+    "solucao": {
+     "pt": "import numpy as np\nfrom sklearn.model_selection import cross_val_score, KFold, GroupKFold\nfrom sklearn.neighbors import KNeighborsClassifier\n\nrng = np.random.default_rng(12)\n# 30 caranguejos, 4 medidas de cada; muda = 1 se trocou de carapaça no mês\ncaranguejo = np.repeat(np.arange(30), 4)\nperfil = rng.normal(0, 1, (30, 3))\nX = perfil[caranguejo] + rng.normal(0, 0.1, (120, 3))\nmuda = (perfil[:, 0] + rng.normal(0, 1.2, 30) > 0).astype(int)[caranguejo]\n\nmodelo = KNeighborsClassifier(n_neighbors=3)\nnotas_kfold = cross_val_score(modelo, X, muda, cv=KFold(5, shuffle=True, random_state=0))\nnotas_grupo = cross_val_score(modelo, X, muda, cv=GroupKFold(n_splits=5), groups=caranguejo)\nprint(\"KFold:\", round(notas_kfold.mean(), 3), \"| GroupKFold:\", round(notas_grupo.mean(), 3))\n\nplotar([\"KFold\", \"GroupKFold\"], [notas_kfold.mean(), notas_grupo.mean()], tipo=\"barras\", tinta=\"ambar\")",
+     "en": "import numpy as np\nfrom sklearn.model_selection import cross_val_score, KFold, GroupKFold\nfrom sklearn.neighbors import KNeighborsClassifier\n\nrng = np.random.default_rng(12)\n# 30 crabs, 4 readings each; molt = 1 if it shed its shell that month\ncrab = np.repeat(np.arange(30), 4)\nprofile = rng.normal(0, 1, (30, 3))\nX = profile[crab] + rng.normal(0, 0.1, (120, 3))\nmolt = (profile[:, 0] + rng.normal(0, 1.2, 30) > 0).astype(int)[crab]\n\nmodel = KNeighborsClassifier(n_neighbors=3)\nscores_kfold = cross_val_score(model, X, molt, cv=KFold(5, shuffle=True, random_state=0))\nscores_group = cross_val_score(model, X, molt, cv=GroupKFold(n_splits=5), groups=crab)\nprint(\"KFold:\", round(scores_kfold.mean(), 3), \"| GroupKFold:\", round(scores_group.mean(), 3))\n\nplot([\"KFold\", \"GroupKFold\"], [scores_kfold.mean(), scores_group.mean()], kind=\"bars\", ink=\"amber\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "_usa(_codigo, \"GroupKFold\") and \"GroupKFold(\" in _codigo.split(\"notas_grupo\")[1]",
+       "fb": "Use `cv=GroupKFold(n_splits=5)` na segunda validação."
+      },
+      {
+       "teste": "_perto(notas_grupo.mean(), 0.6917)",
+       "fb": "Os grupos são os caranguejos: `groups=caranguejo`."
+      },
+      {
+       "teste": "_perto(notas_kfold.mean(), 0.9417)",
+       "fb": "Não mude a linha do KFold: ela é a comparação."
+      },
+      {
+       "teste": "len(_camadas) == 1",
+       "fb": "Mantenha o `plotar` do fim."
+      }
+     ],
+     "en": [
+      {
+       "teste": "_usa(_codigo, \"GroupKFold\") and \"GroupKFold(\" in _codigo.split(\"scores_group\")[1]",
+       "fb": "Use `cv=GroupKFold(n_splits=5)` in the second validation."
+      },
+      {
+       "teste": "_perto(scores_group.mean(), 0.6917)",
+       "fb": "The groups are the crabs: `groups=crab`."
+      },
+      {
+       "teste": "_perto(scores_kfold.mean(), 0.9417)",
+       "fb": "Do not change the KFold line: it is the comparison."
+      },
+      {
+       "teste": "len(_camadas) == 1",
+       "fb": "Keep the `plot` at the end."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Qual divisor mantém as linhas do mesmo caranguejo na mesma dobra?",
+      "en": "Which splitter keeps rows from the same crab in the same fold?"
+     },
+     {
+      "pt": "`GroupKFold(n_splits=5)` precisa de `groups=`, a lista que diz de quem é cada linha.",
+      "en": "`GroupKFold(n_splits=5)` needs `groups=`, the list saying whom each row belongs to."
+     },
+     {
+      "pt": "Com fotos por árvore: `cross_val_score(m, X, y, cv=GroupKFold(n_splits=4), groups=arvore_id)`.",
+      "en": "With photos per tree: `cross_val_score(m, X, y, cv=GroupKFold(n_splits=4), groups=tree_id)`."
+     }
+    ],
+    "certo": {
+     "pt": "KFold diz 0,94; GroupKFold diz 0,69. No KFold, outra medida do mesmo caranguejo estava no treino, e o kNN só reconheceu o vizinho gêmeo.",
+     "en": "KFold says 0.94; GroupKFold says 0.69. With KFold, another reading of the same crab was in training, and kNN just recognised its twin."
+    },
+    "pecas": {
+     "pt": [
+      "GroupKFold(n_splits=5)",
+      "caranguejo",
+      "muda",
+      "KFold(5)"
+     ],
+     "en": [
+      "GroupKFold(n_splits=5)",
+      "crab",
+      "molt",
+      "KFold(5)"
+     ]
+    },
+    "pacotes": [
+     "sklearn"
+    ],
+    "painel": {
+     "eixos": {
+      "x": {
+       "pt": "divisão",
+       "en": "split"
+      },
+      "y": {
+       "pt": "acurácia média",
+       "en": "mean accuracy"
+      }
+     }
+    },
+    "id": "m12-3.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "O modelo de muda vai ser usado em caranguejos que a estação **nunca mediu**. Qual número vai para o relatório?",
+     "en": "The molt model will be used on crabs the station has **never measured**. Which number goes in the report?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "0,69, do GroupKFold, porque cada dobra imita caranguejos novos",
+       "en": "0.69, from GroupKFold, because each fold mimics new crabs"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. A validação precisa imitar o uso: indivíduos que o modelo nunca viu.",
+       "en": "Yes. Validation must mimic real use: individuals the model has never seen."
+      }
+     },
+     {
+      "texto": {
+       "pt": "0,94, do KFold, porque usa as mesmas 120 medidas e dobras sorteadas sem viés algum",
+       "en": "0.94, from KFold, because it uses the same 120 readings and randomly drawn, unbiased folds"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O sorteio separa medidas, não caranguejos. O mesmo indivíduo aparece no treino e na validação.",
+       "en": "The draw separates readings, not crabs. The same individual shows up in training and in validation."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A média dos dois, 0,82, para equilibrar o otimismo de um com o pessimismo do outro",
+       "en": "The average of both, 0.82, to balance one's optimism against the other's pessimism"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O GroupKFold não é pessimista: ele mede a situação real. Misturar com o número vazado só piora.",
+       "en": "GroupKFold is not pessimistic: it measures the real situation. Mixing in the leaked number only makes it worse."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Nenhum dos dois: só o teste final pode dizer qualquer coisa sobre caranguejos novos",
+       "en": "Neither: only the final test can say anything about new crabs"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A validação existe para isso. O teste confirma no fim, e também precisa separar por caranguejo.",
+       "en": "That is what validation is for. The test confirms at the end, and it also has to split by crab."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Quando o modelo for usado, ele já terá visto aquele caranguejo?",
+      "en": "When the model is used, will it have seen that crab before?"
+     },
+     {
+      "pt": "A validação deve separar os dados do mesmo jeito que o uso real separa.",
+      "en": "Validation should split the data the same way real use does."
+     },
+     {
+      "pt": "Um modelo de voz que vai ouvir pessoas novas é validado com pessoas que não estavam no treino.",
+      "en": "A voice model that will hear new people is validated with people who were not in training."
+     }
+    ],
+    "explicacao": {
+     "pt": "Se o modelo vai para fontes novas, valide por grupo. KFold com a mesma fonte dos dois lados é otimista.",
+     "en": "If the model goes to new sources, validate by group. KFold with the same source on both sides is optimistic."
+    },
+    "id": "m12-3.3"
+   }
+  ],
+  "diario": {
+   "pt": "`cross_val_score(modelo, X, y, cv=...)` devolve as notas das dobras. Fontes repetidas: `cv=GroupKFold(...)` com `groups=`.",
+   "en": "`cross_val_score(model, X, y, cv=...)` returns the fold scores. Repeated sources: `cv=GroupKFold(...)` with `groups=`."
+  }
+ },
+ {
+  "id": "m12-missao",
+  "mundo": "12",
+  "tipo": "desafio",
+  "titulo": {
+   "pt": "Comparar sem espiar",
+   "en": "Compare without peeking"
+  },
+  "minutos": 8,
+  "quem": "raccoon",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Quatro candidatos, um teste lacrado",
+     "en": "Four candidates, one sealed test"
+    },
+    "texto": [
+     {
+      "pt": "Precisamos de um modelo que diga se um banco de ostras está **contaminado**, pela salinidade, turbidez, temperatura e oxigênio da água. São 240 amostras, inventadas, mas com a cara das nossas.",
+      "en": "We need a model that says whether an oyster bed is **contaminated**, from the water's salinity, turbidity, temperature and oxygen. There are 240 samples, made up, but they look like ours."
+     },
+     {
+      "pt": "Quatro candidatos: a baseline, a regressão logística, uma árvore e uma floresta. O teste já está separado e **ninguém encosta nele** hoje. A escolha sai da validação cruzada no treino.",
+      "en": "Four candidates: the baseline, logistic regression, a tree and a forest. The test set is already split off and **nobody touches it** today. The choice comes from cross-validation on the training data."
+     }
+    ],
+    "quem": "tavares"
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Complete a validação cruzada usando **só o treino** e escolha o modelo de maior média.",
+     "en": "Complete the cross-validation using **only the training data** and choose the model with the highest mean."
+    },
+    "base": {
+     "pt": "import numpy as np\nfrom sklearn.model_selection import train_test_split, cross_val_score, StratifiedKFold\nfrom sklearn.dummy import DummyClassifier\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.tree import DecisionTreeClassifier\nfrom sklearn.ensemble import RandomForestClassifier\n\nrng = np.random.default_rng(120)\nsalinidade = rng.normal(25, 5, 240)\nturbidez = rng.gamma(2, 10, 240)\ntemperatura = rng.normal(27, 2.5, 240)\noxigenio = rng.normal(6, 1.2, 240)\nrisco = 0.08 * turbidez - 0.9 * (oxigenio - 6) + 0.25 * np.abs(salinidade - 25) + 0.3 * (temperatura - 27) + rng.normal(0, 1, 240)\ncontaminado = (risco > 2.4).astype(int)\nX = np.column_stack([salinidade, turbidez, temperatura, oxigenio])\n\n# o teste fica lacrado até o fim do projeto\nx_treino, x_teste, y_treino, y_teste = train_test_split(X, contaminado, test_size=0.25, stratify=contaminado, random_state=0)\n\ndobras = StratifiedKFold(n_splits=5, shuffle=True, random_state=0)\nmodelos = {\"baseline\": DummyClassifier(),\n           \"logística\": LogisticRegression(max_iter=1000),\n           \"árvore\": DecisionTreeClassifier(max_depth=3, random_state=0),\n           \"floresta\": RandomForestClassifier(n_estimators=30, random_state=0)}\nmedias = {}\nfor nome, modelo in modelos.items():\n    notas = cross_val_score(modelo, ___, ___, cv=dobras)\n    medias[nome] = notas.mean()\n    print(nome, round(notas.mean(), 3), \"±\", round(notas.std(), 3))\n\nescolhido = ___\nprint(\"escolhido:\", escolhido)\nplotar(list(medias), list(medias.values()), tipo=\"barras\")",
+     "en": "import numpy as np\nfrom sklearn.model_selection import train_test_split, cross_val_score, StratifiedKFold\nfrom sklearn.dummy import DummyClassifier\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.tree import DecisionTreeClassifier\nfrom sklearn.ensemble import RandomForestClassifier\n\nrng = np.random.default_rng(120)\nsalinity = rng.normal(25, 5, 240)\nturbidity = rng.gamma(2, 10, 240)\ntemperature = rng.normal(27, 2.5, 240)\noxygen = rng.normal(6, 1.2, 240)\nrisk = 0.08 * turbidity - 0.9 * (oxygen - 6) + 0.25 * np.abs(salinity - 25) + 0.3 * (temperature - 27) + rng.normal(0, 1, 240)\ncontaminated = (risk > 2.4).astype(int)\nX = np.column_stack([salinity, turbidity, temperature, oxygen])\n\n# the test set stays sealed until the end of the project\nX_train, X_test, y_train, y_test = train_test_split(X, contaminated, test_size=0.25, stratify=contaminated, random_state=0)\n\nfolds = StratifiedKFold(n_splits=5, shuffle=True, random_state=0)\nmodels = {\"baseline\": DummyClassifier(),\n           \"logistic\": LogisticRegression(max_iter=1000),\n           \"tree\": DecisionTreeClassifier(max_depth=3, random_state=0),\n           \"forest\": RandomForestClassifier(n_estimators=30, random_state=0)}\nmeans = {}\nfor name, model in models.items():\n    scores = cross_val_score(model, ___, ___, cv=folds)\n    means[name] = scores.mean()\n    print(name, round(scores.mean(), 3), \"±\", round(scores.std(), 3))\n\nchosen = ___\nprint(\"chosen:\", chosen)\nplot(list(means), list(means.values()), kind=\"bars\")"
+    },
+    "solucao": {
+     "pt": "import numpy as np\nfrom sklearn.model_selection import train_test_split, cross_val_score, StratifiedKFold\nfrom sklearn.dummy import DummyClassifier\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.tree import DecisionTreeClassifier\nfrom sklearn.ensemble import RandomForestClassifier\n\nrng = np.random.default_rng(120)\nsalinidade = rng.normal(25, 5, 240)\nturbidez = rng.gamma(2, 10, 240)\ntemperatura = rng.normal(27, 2.5, 240)\noxigenio = rng.normal(6, 1.2, 240)\nrisco = 0.08 * turbidez - 0.9 * (oxigenio - 6) + 0.25 * np.abs(salinidade - 25) + 0.3 * (temperatura - 27) + rng.normal(0, 1, 240)\ncontaminado = (risco > 2.4).astype(int)\nX = np.column_stack([salinidade, turbidez, temperatura, oxigenio])\n\n# o teste fica lacrado até o fim do projeto\nx_treino, x_teste, y_treino, y_teste = train_test_split(X, contaminado, test_size=0.25, stratify=contaminado, random_state=0)\n\ndobras = StratifiedKFold(n_splits=5, shuffle=True, random_state=0)\nmodelos = {\"baseline\": DummyClassifier(),\n           \"logística\": LogisticRegression(max_iter=1000),\n           \"árvore\": DecisionTreeClassifier(max_depth=3, random_state=0),\n           \"floresta\": RandomForestClassifier(n_estimators=30, random_state=0)}\nmedias = {}\nfor nome, modelo in modelos.items():\n    notas = cross_val_score(modelo, x_treino, y_treino, cv=dobras)\n    medias[nome] = notas.mean()\n    print(nome, round(notas.mean(), 3), \"±\", round(notas.std(), 3))\n\nescolhido = max(medias, key=medias.get)\nprint(\"escolhido:\", escolhido)\nplotar(list(medias), list(medias.values()), tipo=\"barras\")",
+     "en": "import numpy as np\nfrom sklearn.model_selection import train_test_split, cross_val_score, StratifiedKFold\nfrom sklearn.dummy import DummyClassifier\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.tree import DecisionTreeClassifier\nfrom sklearn.ensemble import RandomForestClassifier\n\nrng = np.random.default_rng(120)\nsalinity = rng.normal(25, 5, 240)\nturbidity = rng.gamma(2, 10, 240)\ntemperature = rng.normal(27, 2.5, 240)\noxygen = rng.normal(6, 1.2, 240)\nrisk = 0.08 * turbidity - 0.9 * (oxygen - 6) + 0.25 * np.abs(salinity - 25) + 0.3 * (temperature - 27) + rng.normal(0, 1, 240)\ncontaminated = (risk > 2.4).astype(int)\nX = np.column_stack([salinity, turbidity, temperature, oxygen])\n\n# the test set stays sealed until the end of the project\nX_train, X_test, y_train, y_test = train_test_split(X, contaminated, test_size=0.25, stratify=contaminated, random_state=0)\n\nfolds = StratifiedKFold(n_splits=5, shuffle=True, random_state=0)\nmodels = {\"baseline\": DummyClassifier(),\n           \"logistic\": LogisticRegression(max_iter=1000),\n           \"tree\": DecisionTreeClassifier(max_depth=3, random_state=0),\n           \"forest\": RandomForestClassifier(n_estimators=30, random_state=0)}\nmeans = {}\nfor name, model in models.items():\n    scores = cross_val_score(model, X_train, y_train, cv=folds)\n    means[name] = scores.mean()\n    print(name, round(scores.mean(), 3), \"±\", round(scores.std(), 3))\n\nchosen = max(means, key=means.get)\nprint(\"chosen:\", chosen)\nplot(list(means), list(means.values()), kind=\"bars\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "_codigo.count(\"x_teste\") == 1 and _codigo.count(\"y_teste\") == 1",
+       "fb": "O teste está lacrado: não use `x_teste` nem `y_teste` em lugar nenhum."
+      },
+      {
+       "teste": "_perto(medias[\"floresta\"], 0.7556)",
+       "fb": "A validação cruzada roda só no treino: `cross_val_score(modelo, x_treino, y_treino, cv=dobras)`."
+      },
+      {
+       "teste": "escolhido == \"logística\"",
+       "fb": "O escolhido é o nome com a **maior** média: `max(medias, key=medias.get)`."
+      },
+      {
+       "teste": "len(_camadas) == 1",
+       "fb": "Mantenha o `plotar` do fim."
+      }
+     ],
+     "en": [
+      {
+       "teste": "_codigo.count(\"X_test\") == 1 and _codigo.count(\"y_test\") == 1",
+       "fb": "The test set is sealed: do not use `X_test` or `y_test` anywhere."
+      },
+      {
+       "teste": "_perto(means[\"forest\"], 0.7556)",
+       "fb": "Cross-validation runs on the training data only: `cross_val_score(model, X_train, y_train, cv=folds)`."
+      },
+      {
+       "teste": "chosen == \"logistic\"",
+       "fb": "The chosen one is the name with the **highest** mean: `max(means, key=means.get)`."
+      },
+      {
+       "teste": "len(_camadas) == 1",
+       "fb": "Keep the `plot` at the end."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Quais variáveis guardam os dados de treino?",
+      "en": "Which variables hold the training data?"
+     },
+     {
+      "pt": "As dobras saem de `x_treino` e `y_treino`. Para pegar a chave de maior valor num dicionário: `max(d, key=d.get)`.",
+      "en": "The folds come from `X_train` and `y_train`. To get the key with the highest value in a dict: `max(d, key=d.get)`."
+     },
+     {
+      "pt": "Com `idades = {\"Ana\": 30, \"Rui\": 41}`, `max(idades, key=idades.get)` dá `\"Rui\"`.",
+      "en": "With `ages = {\"Ana\": 30, \"Rui\": 41}`, `max(ages, key=ages.get)` gives `\"Rui\"`."
+     }
+    ],
+    "certo": {
+     "pt": "A logística ficou com 0,77 e a floresta com 0,76, as duas bem acima da baseline de 0,57. O teste continua lacrado, pronto para a prova final.",
+     "en": "Logistic regression got 0.77 and the forest 0.76, both well above the 0.57 baseline. The test set is still sealed, ready for the final exam."
+    },
+    "pecas": {
+     "pt": [
+      "x_treino",
+      "y_treino",
+      "x_teste",
+      "max(medias, key=medias.get)",
+      "min(medias, key=medias.get)"
+     ],
+     "en": [
+      "X_train",
+      "y_train",
+      "X_test",
+      "max(means, key=means.get)",
+      "min(means, key=means.get)"
+     ]
+    },
+    "pacotes": [
+     "sklearn"
+    ],
+    "painel": {
+     "eixos": {
+      "x": {
+       "pt": "modelo",
+       "en": "model"
+      },
+      "y": {
+       "pt": "acurácia média nas dobras",
+       "en": "mean fold accuracy"
+      }
+     }
+    },
+    "id": "m12-missao.1"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "A logística deu 0,77 ± 0,08 e a floresta 0,76 ± 0,07. O que o relatório deve dizer?",
+     "en": "Logistic regression scored 0.77 ± 0.08 and the forest 0.76 ± 0.07. What should the report say?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "A logística é claramente superior, porque ganhou da floresta por 0,01 na média das dobras",
+       "en": "Logistic regression is clearly superior, because it beat the forest by 0.01 on the fold mean"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Por 0,01, com desvio de 0,08, nada é claro. Diga que empatam.",
+       "en": "By 0.01, with a spread of 0.08, nothing is clear. Say they tie."
+      }
+     },
+     {
+      "texto": {
+       "pt": "É preciso olhar o teste dos dois modelos para desempatar com uma nota mais confiável",
+       "en": "You need to look at both models on the test set to break the tie with a more reliable score"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Usar o teste para escolher transforma o teste em validação, e ele deixa de ser honesto.",
+       "en": "Using the test set to choose turns it into validation, and it stops being honest."
+      }
+     },
+     {
+      "texto": {
+       "pt": "As duas empatam e batem a baseline; fico com a logística, que é mais simples",
+       "en": "Both tie and beat the baseline; I keep the logistic, which is simpler"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. A diferença cabe no desvio, e no empate o modelo mais simples é a escolha sensata.",
+       "en": "Yes. The gap fits inside the spread, and in a tie the simpler model is the sensible pick."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A floresta deve ser a escolhida, porque florestas sempre generalizam melhor que modelos lineares",
+       "en": "The forest should be chosen, because forests always generalise better than linear models"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Não existe “sempre”. Quem decide são as notas, e elas empatam.",
+       "en": "There is no “always”. The scores decide, and they tie."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "A diferença é maior que o desvio?",
+      "en": "Is the gap bigger than the spread?"
+     },
+     {
+      "pt": "Empate na validação: prefira o mais simples. O teste não desempata.",
+      "en": "A tie in validation: prefer the simpler one. The test set does not break ties."
+     },
+     {
+      "pt": "Dois carros com o mesmo consumo: você fica com o mais barato de manter.",
+      "en": "Two cars with the same fuel use: you keep the cheaper one to maintain."
+     }
+    ],
+    "explicacao": {
+     "pt": "Compare com o desvio, mostre a baseline e, no empate, fique com o mais simples. O teste só entra no fim.",
+     "en": "Compare with the spread, show the baseline and, in a tie, keep the simpler one. The test set only comes in at the end."
+    },
+    "id": "m12-missao.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "A Nina sugere: “vamos rodar os quatro no teste, só para ter certeza de qual é o melhor”. O que responder?",
+     "en": "Nina suggests: “let's run all four on the test set, just to be sure which is best”. What do you answer?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Pode, desde que depois ela treine de novo o melhor modelo usando o conjunto de teste junto",
+       "en": "Fine, as long as she then retrains the best model with the test set included"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Isso gasta o teste duas vezes: para escolher e para treinar. Não sobra nada honesto.",
+       "en": "That spends the test set twice: to choose and to train. Nothing honest is left."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Não: escolher pelo teste o torna otimista; ele só confirma o escolhido",
+       "en": "No: choosing by the test set makes it optimistic; it only confirms the pick"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Se o teste escolhe, a nota dele passa a ser a melhor de quatro sortes, não uma estimativa honesta.",
+       "en": "Yes. If the test set chooses, its score becomes the best of four lucky draws, not an honest estimate."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Pode, porque olhar o teste não muda o modelo; só treinar no teste seria vazamento de verdade",
+       "en": "Fine, because looking at the test set does not change the model; only training on it is real leakage"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Escolher olhando o teste também vaza: a decisão passa a depender dele.",
+       "en": "Choosing by looking at the test set leaks too: the decision now depends on it."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Pode, se ela usar validação cruzada no teste também, com as mesmas cinco dobras estratificadas",
+       "en": "Fine, if she uses cross-validation on the test set too, with the same five stratified folds"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Dobras no teste continuam sendo escolher pelo teste. Ele fica de fora até o fim.",
+       "en": "Folds on the test set are still choosing by the test set. It stays out until the end."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Para que serve o teste, se ele também escolhe?",
+      "en": "What is the test set for, if it also chooses?"
+     },
+     {
+      "pt": "O teste é usado uma vez, depois da escolha.",
+      "en": "The test set is used once, after the choice."
+     },
+     {
+      "pt": "Se você faz quatro provas e só mostra a melhor nota, a nota mostrada exagera o quanto você sabe.",
+      "en": "If you sit four exams and only show the best grade, that grade overstates how much you know."
+     }
+    ],
+    "explicacao": {
+     "pt": "Escolha na validação. O teste é usado uma vez, para o modelo já escolhido.",
+     "en": "Choose on validation. The test set is used once, for the model already chosen."
+    },
+    "id": "m12-missao.3"
+   }
+  ],
+  "diario": {
+   "pt": "Compare modelos pela **validação cruzada no treino**, com média, desvio e baseline. O teste fica lacrado até a escolha estar feita.",
+   "en": "Compare models by **cross-validation on the training data**, with mean, spread and baseline. The test set stays sealed until the choice is made."
+  },
+  "entrega": {
+   "pt": "A estação tem um candidato para os bancos de ostras, escolhido sem tocar no teste: a logística, empatada com a floresta e bem acima da baseline.",
+   "en": "The station has a candidate for the oyster beds, chosen without touching the test set: logistic regression, tied with the forest and well above the baseline."
+  }
+ }
+]

@@ -1,0 +1,1115 @@
+[
+ {
+  "id": "m04-1",
+  "mundo": "04",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "A reta e o erro",
+   "en": "The line and the error"
+  },
+  "minutos": 4,
+  "quem": "raccoon",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Uma reta que prevê",
+     "en": "A line that predicts"
+    },
+    "texto": [
+     {
+      "pt": "Quanto mais quente o dia, mais a estação gasta. A **regressão linear** procura a reta y = a·x + b que passa mais perto dos pontos: `a` é a inclinação (quantos kWh a mais por grau) e `b` é o intercepto.",
+      "en": "The hotter the day, the more the station uses. **Linear regression** looks for the line y = a·x + b that passes closest to the points: `a` is the slope (how many more kWh per degree) and `b` is the intercept."
+     },
+     {
+      "pt": "“Mais perto” precisa de uma régua. A mais simples é o **MAE**: a média dos erros, sem o sinal.",
+      "en": "“Closest” needs a ruler. The simplest is **MAE**: the average of the errors, ignoring their sign."
+     }
+    ],
+    "termo": {
+     "termo": {
+      "pt": "MAE (erro absoluto médio)",
+      "en": "MAE (mean absolute error)"
+     },
+     "def": {
+      "pt": "A média de |real − previsto|. Fica na mesma unidade do alvo: aqui, kWh.",
+      "en": "The average of |actual − predicted|. It is in the same unit as the target: here, kWh."
+     }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "O erro ao quadrado",
+     "en": "The squared error"
+    },
+    "texto": [
+     {
+      "pt": "E se eu elevar cada erro ao quadrado antes da média? Aí um erro de 10 vale 100, e um de 1 vale 1!",
+      "en": "What if I square each error before averaging? Then an error of 10 is worth 100, and an error of 1 is worth 1!"
+     },
+     {
+      "pt": "Esse é o **MSE**. Ele castiga os erros grandes muito mais que os pequenos, e é o que a regressão linear minimiza por dentro.",
+      "en": "That is **MSE**. It punishes big errors far more than small ones, and it is what linear regression minimises under the hood."
+     }
+    ],
+    "quem": "nina"
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "Ajuste a reta à mão: mexa na inclinação e no intercepto até o MAE ficar abaixo de 6 kWh.",
+     "en": "Fit the line by hand: move the slope and the intercept until the MAE drops below 6 kWh."
+    },
+    "bancada": {
+     "tipo": "reta",
+     "pontos": [
+      [
+       19,
+       51
+      ],
+      [
+       21,
+       59
+      ],
+      [
+       22,
+       71
+      ],
+      [
+       24,
+       67
+      ],
+      [
+       25,
+       79
+      ],
+      [
+       27,
+       79
+      ],
+      [
+       28,
+       96
+      ],
+      [
+       30,
+       101
+      ],
+      [
+       31,
+       109
+      ],
+      [
+       33,
+       110
+      ]
+     ],
+     "eixos": {
+      "x": {
+       "pt": "temperatura do dia (°C)",
+       "en": "day temperature (°C)"
+      },
+      "y": {
+       "pt": "consumo (kWh)",
+       "en": "energy use (kWh)"
+      }
+     },
+     "a": {
+      "min": 0,
+      "max": 8,
+      "passo": 0.5,
+      "inicial": 1
+     },
+     "b": {
+      "min": -60,
+      "max": 60,
+      "passo": 5,
+      "inicial": 40
+     },
+     "meta": {
+      "mae_max": 6
+     }
+    },
+    "pistas": [
+     {
+      "pt": "Os pontos sobem quanto, mais ou menos, de um grau para o outro?",
+      "en": "Roughly how much do the points rise from one degree to the next?"
+     },
+     {
+      "pt": "Acerte primeiro a inclinação (o quanto a reta sobe), depois desça ou suba a reta inteira com o intercepto.",
+      "en": "Get the slope right first (how steeply the line rises), then move the whole line up or down with the intercept."
+     },
+     {
+      "pt": "Se de 20 °C para 30 °C o consumo vai de 60 para 100, a inclinação é (100 − 60) / 10 = 4.",
+      "en": "If from 20 °C to 30 °C usage goes from 60 to 100, the slope is (100 − 60) / 10 = 4."
+     }
+    ],
+    "explicacao": {
+     "pt": "Perto de 4 kWh por grau, com intercepto negativo. A regressão linear faz essa busca sozinha, e mais rápido.",
+     "en": "Around 4 kWh per degree, with a negative intercept. Linear regression does this search by itself, and faster."
+    },
+    "previsao": {
+     "pergunta": {
+      "pt": "Antes de mexer: a reta que segue esses pontos tem inclinação…",
+      "en": "Before moving anything: the line that follows these points has a slope that is…"
+     },
+     "opcoes": [
+      {
+       "pt": "positiva: sobe com a temperatura",
+       "en": "positive: it rises with temperature"
+      },
+      {
+       "pt": "negativa: desce com a temperatura",
+       "en": "negative: it falls with temperature"
+      },
+      {
+       "pt": "zero: fica deitada",
+       "en": "zero: it stays flat"
+      }
+     ],
+     "certa": 0,
+     "explica": {
+      "pt": "Positiva: mais calor, mais ar-condicionado, mais kWh.",
+      "en": "Positive: more heat, more air conditioning, more kWh."
+     }
+    },
+    "id": "m04-1.1"
+   },
+   {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "Numa semana, os erros da previsão (real − previsto) foram 2, −4, 3 e −1 kWh. Qual é o **MAE**?",
+     "en": "Over a week, the prediction errors (actual − predicted) were 2, −4, 3 and −1 kWh. What is the **MAE**?"
+    },
+    "valor": 2.5,
+    "tol": 0.01,
+    "erros": [
+     {
+      "valor": 0,
+      "fb": {
+       "pt": "Com o sinal, os erros se cancelam. O MAE usa o valor absoluto de cada um.",
+       "en": "With signs, the errors cancel out. MAE uses each one's absolute value."
+      }
+     },
+     {
+      "valor": 7.5,
+      "fb": {
+       "pt": "Esse é o MSE: você elevou ao quadrado. O MAE só tira o sinal.",
+       "en": "That is the MSE: you squared them. MAE only drops the sign."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "O sinal do erro importa para o MAE?",
+      "en": "Does the error's sign matter for MAE?"
+     },
+     {
+      "pt": "Tire o sinal de cada erro e faça a média.",
+      "en": "Drop each error's sign and take the average."
+     },
+     {
+      "pt": "Para erros 1, −3 e 2: (1 + 3 + 2) / 3 = 2.",
+      "en": "For errors 1, −3 and 2: (1 + 3 + 2) / 3 = 2."
+     }
+    ],
+    "explicacao": {
+     "pt": "(2 + 4 + 3 + 1) / 4 = 2,5 kWh: em média, a previsão erra 2,5 kWh para um lado ou para o outro.",
+     "en": "(2 + 4 + 3 + 1) / 4 = 2.5 kWh: on average, the prediction misses by 2.5 kWh one way or the other."
+    },
+    "unidade": {
+     "pt": "kWh",
+     "en": "kWh"
+    },
+    "id": "m04-1.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Os erros de cinco dias foram 1, 1, 1, 1 e **20** kWh. Qual métrica sente mais esse dia de 20?",
+     "en": "The errors on five days were 1, 1, 1, 1 and **20** kWh. Which metric feels that day of 20 the most?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "O MAE, porque soma todos os erros sem nenhum desconto",
+       "en": "MAE, because it adds up every error with no discount"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O MAE soma sim, mas sem ampliar: o 20 conta como 20, não como 400.",
+       "en": "MAE does add them up, but without magnifying: 20 counts as 20, not as 400."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O MSE, porque eleva cada erro ao quadrado",
+       "en": "MSE, because it squares each error"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. 20² = 400 engole os outros quatro erros de 1.",
+       "en": "Yes. 20² = 400 swamps the other four errors of 1."
+      }
+     },
+     {
+      "texto": {
+       "pt": "As duas sobem igual, porque partem dos mesmos cinco erros",
+       "en": "Both rise equally, because they start from the same five errors"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Mesmos erros, contas diferentes: o quadrado amplia os grandes.",
+       "en": "Same errors, different sums: squaring magnifies the big ones."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Nenhuma das duas, porque um erro sozinho some na média",
+       "en": "Neither, because a single error disappears in the average"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Ele pesa nas duas. No MSE, pesa muito mais.",
+       "en": "It weighs on both. On MSE, it weighs far more."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Quanto vale 20 ao quadrado, perto de 1 ao quadrado?",
+      "en": "What is 20 squared, next to 1 squared?"
+     },
+     {
+      "pt": "O MSE eleva ao quadrado antes da média; o MAE não.",
+      "en": "MSE squares before averaging; MAE does not."
+     },
+     {
+      "pt": "Erros 2, 2 e 8: MAE = 4, MSE = (4 + 4 + 64) / 3 = 24. O 8 domina o MSE.",
+      "en": "Errors 2, 2 and 8: MAE = 4, MSE = (4 + 4 + 64) / 3 = 24. The 8 dominates the MSE."
+     }
+    ],
+    "explicacao": {
+     "pt": "MAE: erro típico, na unidade do alvo. MSE: castiga erros grandes. Escolha pelo que custa mais caro para a estação.",
+     "en": "MAE: typical error, in the target's unit. MSE: punishes big errors. Choose by what costs the station more."
+    },
+    "id": "m04-1.3"
+   }
+  ],
+  "diario": {
+   "pt": "A regressão linear acha a reta y = a·x + b. **MAE** é o erro médio sem sinal; **MSE** eleva ao quadrado e castiga os erros grandes.",
+   "en": "Linear regression finds the line y = a·x + b. **MAE** is the average unsigned error; **MSE** squares it and punishes big errors."
+  }
+ },
+ {
+  "id": "m04-2",
+  "mundo": "04",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Ajuste demais",
+   "en": "Fitting too much"
+  },
+  "minutos": 5,
+  "quem": "raccoon",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "A curva que decora",
+     "en": "The curve that memorises"
+    },
+    "texto": [
+     {
+      "pt": "Um polinômio de grau 12 passa por quase todos os pontos do treino. O erro de treino vai a quase zero. Mas entre os pontos a curva dá voltas malucas, e na validação erra feio.",
+      "en": "A degree-12 polynomial passes through almost every training point. The training error drops to almost zero. But between the points the curve makes wild loops, and on validation it misses badly."
+     },
+     {
+      "pt": "Isso é **sobreajuste**: aprender o ruído junto com a regra. O contrário, uma reta rígida demais para uma curva, é **subajuste**. E nem todo erro alto é um dos dois: às vezes o problema é o dado.",
+      "en": "That is **overfitting**: learning the noise along with the rule. The opposite, a line too rigid for a curve, is **underfitting**. And not every high error is one of them: sometimes the problem is the data."
+     }
+    ],
+    "termo": {
+     "termo": {
+      "pt": "Sobreajuste (overfitting)",
+      "en": "Overfitting"
+     },
+     "def": {
+      "pt": "Quando o modelo vai muito bem no treino e mal em dados novos: decorou em vez de aprender.",
+      "en": "When the model does very well on training and badly on new data: it memorised instead of learning."
+     }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "Um freio nos coeficientes",
+     "en": "A brake on the coefficients"
+    },
+    "texto": [
+     {
+      "pt": "A curva maluca precisa de coeficientes enormes. A **regularização** soma uma punição pelo tamanho deles: o modelo só usa um coeficiente grande se ele valer muito a pena.",
+      "en": "The wild curve needs huge coefficients. **Regularisation** adds a penalty for their size: the model only uses a large coefficient if it is really worth it."
+     },
+     {
+      "pt": "**Ridge** encolhe todos os coeficientes. **Lasso** pode zerar alguns, jogando fora atributos inúteis. O `alpha` é a força do freio, e se escolhe na validação.",
+      "en": "**Ridge** shrinks every coefficient. **Lasso** can set some to zero, throwing away useless features. `alpha` is the strength of the brake, and it is chosen on validation."
+     }
+    ],
+    "quem": "tavares",
+    "termo": {
+     "termo": {
+      "pt": "Regularização",
+      "en": "Regularisation"
+     },
+     "def": {
+      "pt": "Punição pelo tamanho dos coeficientes, somada ao erro. Deixa o modelo mais simples e mais estável.",
+      "en": "A penalty for coefficient size, added to the error. It makes the model simpler and more stable."
+     }
+    }
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "A baseline (prever a média) tem MAE de 13 kWh na validação. Diagnostique cada modelo pelo MAE de treino e de validação.",
+     "en": "The baseline (predicting the mean) has a validation MAE of 13 kWh. Diagnose each model by its training and validation MAE."
+    },
+    "bancada": {
+     "tipo": "classificar",
+     "categorias": [
+      {
+       "id": "sub",
+       "texto": {
+        "pt": "Subajuste",
+        "en": "Underfitting"
+       }
+      },
+      {
+       "id": "sobre",
+       "texto": {
+        "pt": "Sobreajuste",
+        "en": "Overfitting"
+       }
+      },
+      {
+       "id": "bom",
+       "texto": {
+        "pt": "Bem ajustado",
+        "en": "Good fit"
+       }
+      }
+     ],
+     "itens": [
+      {
+       "texto": {
+        "pt": "Treino 12 kWh, validação 12,5 kWh",
+        "en": "Train 12 kWh, validation 12.5 kWh"
+       },
+       "certa": "sub",
+       "fb": {
+        "pt": "Erra muito nos dois e mal ganha da baseline: rígido demais.",
+        "en": "It misses a lot on both and barely beats the baseline: too rigid."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Treino 0,4 kWh, validação 9 kWh",
+        "en": "Train 0.4 kWh, validation 9 kWh"
+       },
+       "certa": "sobre",
+       "fb": {
+        "pt": "Quase perfeito no treino, muito pior na validação: decorou.",
+        "en": "Almost perfect on training, much worse on validation: it memorised."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Treino 3,1 kWh, validação 3,4 kWh",
+        "en": "Train 3.1 kWh, validation 3.4 kWh"
+       },
+       "certa": "bom",
+       "fb": {
+        "pt": "Erros baixos e parecidos, bem abaixo da baseline.",
+        "en": "Low, similar errors, well below the baseline."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Treino 6 kWh, validação 25 kWh",
+        "en": "Train 6 kWh, validation 25 kWh"
+       },
+       "certa": "sobre",
+       "fb": {
+        "pt": "Na validação fica pior até que a baseline. Sobreajuste forte.",
+        "en": "On validation it is worse than even the baseline. Strong overfitting."
+       }
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Compare o treino com a validação, e os dois com a baseline.",
+      "en": "Compare training with validation, and both with the baseline."
+     },
+     {
+      "pt": "Treino muito melhor que validação: sobreajuste. Os dois ruins e perto da baseline: subajuste.",
+      "en": "Training much better than validation: overfitting. Both bad and close to the baseline: underfitting."
+     },
+     {
+      "pt": "Aluno que tira 10 nos exercícios decorados e 3 na prova sobreajustou; o que tira 4 nos dois ainda não aprendeu.",
+      "en": "A student who scores 10 on memorised exercises and 3 on the exam overfitted; one who scores 4 on both has not learned yet."
+     }
+    ],
+    "explicacao": {
+     "pt": "O diagnóstico vem da **diferença** entre treino e validação e da comparação com a baseline.",
+     "en": "The diagnosis comes from the **gap** between training and validation and from the comparison with the baseline."
+    },
+    "id": "m04-2.1"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "No Ridge, o que acontece quando o `alpha` fica **muito** grande?",
+     "en": "In Ridge, what happens when `alpha` gets **very** large?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "O modelo passa a decorar cada um dos pontos do treino",
+       "en": "The model starts memorising every single training point"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "É o contrário: decorar acontece com alpha perto de zero.",
+       "en": "It is the opposite: memorising happens with alpha near zero."
+      }
+     },
+     {
+      "texto": {
+       "pt": "As colunas passam a ser padronizadas automaticamente",
+       "en": "The columns start being standardised automatically"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O Ridge não padroniza nada. Isso é trabalho do StandardScaler, antes dele.",
+       "en": "Ridge standardises nothing. That is the StandardScaler's job, before it."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Os coeficientes encolhem e a curva fica lisa, até rígida demais",
+       "en": "Coefficients shrink and the curve flattens, until too rigid"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Freio forte demais vira subajuste: a curva quase deita.",
+       "en": "Yes. Too strong a brake becomes underfitting: the curve nearly goes flat."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O erro de treino e o de validação sempre caem juntos",
+       "en": "Training error and validation error always drop together"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Com alpha grande o erro de treino sobe. A validação melhora só até certo ponto.",
+       "en": "With a large alpha the training error rises. Validation improves only up to a point."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "O alpha é a força do freio. O que acontece se o freio trava?",
+      "en": "Alpha is the strength of the brake. What happens if the brake locks?"
+     },
+     {
+      "pt": "Alpha pequeno: quase sem freio, risco de sobreajuste. Alpha grande: coeficientes perto de zero, risco de subajuste.",
+      "en": "Small alpha: almost no brake, risk of overfitting. Large alpha: coefficients near zero, risk of underfitting."
+     },
+     {
+      "pt": "Com alpha = 1000, uma curva de grau 12 vira quase uma linha deitada na média.",
+      "en": "With alpha = 1000, a degree-12 curve becomes almost a flat line at the mean."
+     }
+    ],
+    "explicacao": {
+     "pt": "O `alpha` tem um ponto bom no meio, e quem acha esse ponto é a validação.",
+     "en": "`alpha` has a sweet spot in the middle, and validation is what finds it."
+    },
+    "id": "m04-2.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "A estação tem 20 colunas de sensores e desconfia que metade não serve para nada. Qual regularização ajuda mais a descobrir quais?",
+     "en": "The station has 20 sensor columns and suspects half of them are useless. Which regularisation helps most to find out which ones?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Ridge, porque é a única que aceita muitas colunas",
+       "en": "Ridge, because it is the only one that accepts many columns"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "As duas aceitam muitas colunas. O Ridge encolhe, mas raramente zera.",
+       "en": "Both accept many columns. Ridge shrinks, but rarely zeroes."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Lasso, porque dispensa a validação para escolher o alpha",
+       "en": "Lasso, because it needs no validation to choose alpha"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Lasso também precisa de alpha escolhido na validação.",
+       "en": "Lasso also needs alpha chosen on validation."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Lasso, porque pode zerar coeficientes inúteis",
+       "en": "Lasso, because it can zero out useless coefficients"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Coeficiente zerado é coluna descartada pelo próprio modelo.",
+       "en": "Yes. A zeroed coefficient is a column the model itself discarded."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Nenhuma: regularização só funciona com polinômios",
+       "en": "Neither: regularisation only works with polynomials"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Funciona com qualquer regressão linear, com ou sem polinômio.",
+       "en": "It works with any linear regression, with or without polynomials."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Qual das duas pode deixar um coeficiente exatamente em zero?",
+      "en": "Which of the two can leave a coefficient at exactly zero?"
+     },
+     {
+      "pt": "Ridge encolhe tudo um pouco; Lasso zera o que não ajuda.",
+      "en": "Ridge shrinks everything a little; Lasso zeroes what does not help."
+     },
+     {
+      "pt": "Com 50 perguntas num questionário, o Lasso pode dizer: “só 8 importam para prever a nota”.",
+      "en": "With 50 questions in a survey, Lasso may say: “only 8 matter for predicting the score”."
+     }
+    ],
+    "explicacao": {
+     "pt": "**Ridge** encolhe; **Lasso** encolhe e zera. Para escolher colunas, o Lasso ajuda.",
+     "en": "**Ridge** shrinks; **Lasso** shrinks and zeroes. For picking columns, Lasso helps."
+    },
+    "id": "m04-2.3"
+   }
+  ],
+  "diario": {
+   "pt": "**Sobreajuste**: ótimo no treino, ruim na validação. **Regularização** (Ridge encolhe, Lasso zera) põe freio nos coeficientes; o `alpha` se escolhe na validação.",
+   "en": "**Overfitting**: great on training, bad on validation. **Regularisation** (Ridge shrinks, Lasso zeroes) brakes the coefficients; `alpha` is chosen on validation."
+  }
+ },
+ {
+  "id": "m04-3",
+  "mundo": "04",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Regressão em Python",
+   "en": "Regression in Python"
+  },
+  "minutos": 6,
+  "quem": "raccoon",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "O mesmo ritual",
+     "en": "The same ritual"
+    },
+    "texto": [
+     {
+      "pt": "A `LinearRegression` segue o ritual de sempre: cria, `fit`, `predict`. Depois do `fit`, a inclinação fica em `coef_` e o intercepto em `intercept_`.",
+      "en": "`LinearRegression` follows the usual ritual: create, `fit`, `predict`. After `fit`, the slope is in `coef_` and the intercept in `intercept_`."
+     },
+     {
+      "pt": "Para medir, `mean_absolute_error(y_real, y_previsto)`, sempre na validação.",
+      "en": "To measure, `mean_absolute_error(y_true, y_pred)`, always on validation."
+     }
+    ],
+    "trecho": {
+     "pt": "from sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import mean_absolute_error\n\nmodelo = LinearRegression()\nmodelo.fit(x_treino, y_treino)\nmean_absolute_error(y_val, modelo.predict(x_val))",
+     "en": "from sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import mean_absolute_error\n\nmodel = LinearRegression()\nmodel.fit(X_train, y_train)\nmean_absolute_error(y_val, model.predict(X_val))"
+    }
+   },
+   {
+    "titulo": {
+     "pt": "Sem baseline, sem conversa",
+     "en": "No baseline, no deal"
+    },
+    "texto": [
+     {
+      "pt": "Todo MAE que chegar na minha mesa vem com o MAE do `DummyRegressor` ao lado. “Erra 5 kWh” só é bom se prever a média errasse bem mais.",
+      "en": "Every MAE that lands on my desk comes with the `DummyRegressor` MAE beside it. “Misses by 5 kWh” is only good if predicting the mean missed by much more."
+     }
+    ],
+    "quem": "tavares"
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Treine a regressão linear da temperatura para o consumo, meça o MAE na **validação** e compare com a baseline.",
+     "en": "Train the linear regression from temperature to energy use, measure the MAE on **validation** and compare it with the baseline."
+    },
+    "base": {
+     "pt": "import numpy as np\nfrom sklearn.dummy import DummyRegressor\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import mean_absolute_error\n\nrng = np.random.default_rng(4)\ntemperatura = rng.uniform(18, 34, size=(40, 1))  # °C, dados inventados\nconsumo = 4 * temperatura[:, 0] - 20 + rng.normal(0, 5, 40)  # kWh\nx_treino, x_val = temperatura[:30], temperatura[30:]\ny_treino, y_val = consumo[:30], consumo[30:]\n\nmodelo = LinearRegression()\nmodelo.___(x_treino, y_treino)\nmae_modelo = mean_absolute_error(y_val, modelo.predict(___))\n\nbase = DummyRegressor(strategy=\"mean\").fit(x_treino, y_treino)\nmae_base = mean_absolute_error(y_val, base.predict(x_val))\n\nprint(\"MAE do modelo:\", round(mae_modelo, 2), \"| MAE da baseline:\", round(mae_base, 2))\nprint(\"inclinação:\", round(modelo.coef_[0], 2), \"| intercepto:\", round(modelo.intercept_, 1))\nplotar(x_treino, y_treino, nome=\"treino\")\nplotar(x_treino, modelo.predict(x_treino), tipo=\"linha\", tinta=\"ambar\", nome=\"reta\")",
+     "en": "import numpy as np\nfrom sklearn.dummy import DummyRegressor\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import mean_absolute_error\n\nrng = np.random.default_rng(4)\ntemperature = rng.uniform(18, 34, size=(40, 1))  # °C, made-up data\nusage = 4 * temperature[:, 0] - 20 + rng.normal(0, 5, 40)  # kWh\nX_train, X_val = temperature[:30], temperature[30:]\ny_train, y_val = usage[:30], usage[30:]\n\nmodel = LinearRegression()\nmodel.___(X_train, y_train)\nmae_model = mean_absolute_error(y_val, model.predict(___))\n\nbaseline = DummyRegressor(strategy=\"mean\").fit(X_train, y_train)\nmae_baseline = mean_absolute_error(y_val, baseline.predict(X_val))\n\nprint(\"MAE of the model:\", round(mae_model, 2), \"| MAE of the baseline:\", round(mae_baseline, 2))\nprint(\"slope:\", round(model.coef_[0], 2), \"| intercept:\", round(model.intercept_, 1))\nplot(X_train, y_train, name=\"train\")\nplot(X_train, model.predict(X_train), kind=\"line\", ink=\"amber\", name=\"line\")"
+    },
+    "solucao": {
+     "pt": "import numpy as np\nfrom sklearn.dummy import DummyRegressor\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import mean_absolute_error\n\nrng = np.random.default_rng(4)\ntemperatura = rng.uniform(18, 34, size=(40, 1))  # °C, dados inventados\nconsumo = 4 * temperatura[:, 0] - 20 + rng.normal(0, 5, 40)  # kWh\nx_treino, x_val = temperatura[:30], temperatura[30:]\ny_treino, y_val = consumo[:30], consumo[30:]\n\nmodelo = LinearRegression()\nmodelo.fit(x_treino, y_treino)\nmae_modelo = mean_absolute_error(y_val, modelo.predict(x_val))\n\nbase = DummyRegressor(strategy=\"mean\").fit(x_treino, y_treino)\nmae_base = mean_absolute_error(y_val, base.predict(x_val))\n\nprint(\"MAE do modelo:\", round(mae_modelo, 2), \"| MAE da baseline:\", round(mae_base, 2))\nprint(\"inclinação:\", round(modelo.coef_[0], 2), \"| intercepto:\", round(modelo.intercept_, 1))\nplotar(x_treino, y_treino, nome=\"treino\")\nplotar(x_treino, modelo.predict(x_treino), tipo=\"linha\", tinta=\"ambar\", nome=\"reta\")",
+     "en": "import numpy as np\nfrom sklearn.dummy import DummyRegressor\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import mean_absolute_error\n\nrng = np.random.default_rng(4)\ntemperature = rng.uniform(18, 34, size=(40, 1))  # °C, made-up data\nusage = 4 * temperature[:, 0] - 20 + rng.normal(0, 5, 40)  # kWh\nX_train, X_val = temperature[:30], temperature[30:]\ny_train, y_val = usage[:30], usage[30:]\n\nmodel = LinearRegression()\nmodel.fit(X_train, y_train)\nmae_model = mean_absolute_error(y_val, model.predict(X_val))\n\nbaseline = DummyRegressor(strategy=\"mean\").fit(X_train, y_train)\nmae_baseline = mean_absolute_error(y_val, baseline.predict(X_val))\n\nprint(\"MAE of the model:\", round(mae_model, 2), \"| MAE of the baseline:\", round(mae_baseline, 2))\nprint(\"slope:\", round(model.coef_[0], 2), \"| intercept:\", round(model.intercept_, 1))\nplot(X_train, y_train, name=\"train\")\nplot(X_train, model.predict(X_train), kind=\"line\", ink=\"amber\", name=\"line\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "_usa(_codigo, \"fit\")",
+       "fb": "O modelo precisa aprender antes de prever: `modelo.fit(x_treino, y_treino)`."
+      },
+      {
+       "teste": "_perto(mae_modelo, 4.645)",
+       "fb": "O MAE deve ser medido na validação: preveja com `x_val` e compare com `y_val`."
+      },
+      {
+       "teste": "mae_modelo < mae_base",
+       "fb": "O modelo deveria ganhar da baseline."
+      },
+      {
+       "teste": "len(_camadas) == 2",
+       "fb": "Deixe as duas camadas na prancha: os pontos e a reta."
+      }
+     ],
+     "en": [
+      {
+       "teste": "_usa(_codigo, \"fit\")",
+       "fb": "The model has to learn before predicting: `model.fit(X_train, y_train)`."
+      },
+      {
+       "teste": "_perto(mae_model, 4.645)",
+       "fb": "The MAE must be measured on validation: predict with `X_val` and compare with `y_val`."
+      },
+      {
+       "teste": "mae_model < mae_baseline",
+       "fb": "The model should beat the baseline."
+      },
+      {
+       "teste": "len(_camadas) == 2",
+       "fb": "Keep both layers on the board: the points and the line."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Qual método ensina o modelo, e com que dados ele deve ser avaliado?",
+      "en": "Which method teaches the model, and on what data should it be scored?"
+     },
+     {
+      "pt": "`fit` com o treino; `predict` com a validação, para comparar com `y_val`.",
+      "en": "`fit` with training; `predict` with validation, to compare with `y_val`."
+     },
+     {
+      "pt": "Para medir num conjunto de teste: `mean_absolute_error(y_teste, modelo.predict(x_teste))`.",
+      "en": "To measure on a test set: `mean_absolute_error(y_test, model.predict(X_test))`."
+     }
+    ],
+    "certo": {
+     "pt": "MAE de 4,6 kWh contra 16,3 da baseline. A reta achou uns 4,2 kWh por grau, perto do que você achou à mão.",
+     "en": "MAE of 4.6 kWh against 16.3 for the baseline. The line found about 4.2 kWh per degree, close to what you found by hand."
+    },
+    "pecas": {
+     "pt": [
+      "fit",
+      "predict",
+      "x_val",
+      "x_treino"
+     ],
+     "en": [
+      "fit",
+      "predict",
+      "X_val",
+      "X_train"
+     ]
+    },
+    "pacotes": [
+     "sklearn"
+    ],
+    "painel": {
+     "eixos": {
+      "x": {
+       "pt": "temperatura do dia (°C)",
+       "en": "day temperature (°C)"
+      },
+      "y": {
+       "pt": "consumo (kWh)",
+       "en": "energy use (kWh)"
+      }
+     }
+    },
+    "id": "m04-3.1"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "A reta saiu com `coef_` = 4,2. O que isso quer dizer para a estação?",
+     "en": "The line came out with `coef_` = 4.2. What does that mean for the station?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "A previsão erra, em média, uns 4,2 kWh por dia na validação",
+       "en": "The prediction misses by about 4.2 kWh a day on validation"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Esse seria o MAE. O `coef_` é a inclinação da reta.",
+       "en": "That would be the MAE. `coef_` is the slope of the line."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A 4,2 °C a estação não gastaria energia nenhuma",
+       "en": "At 4.2 °C the station would use no energy at all"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Isso confunde inclinação com o ponto onde a reta cruza o zero.",
+       "en": "That mixes up the slope with the point where the line crosses zero."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A temperatura explica 4,2% de todo o consumo da estação",
+       "en": "Temperature explains 4.2% of all the station's energy use"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O coeficiente não é porcentagem. Está em kWh por grau.",
+       "en": "The coefficient is not a percentage. It is in kWh per degree."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Cada grau a mais soma uns 4,2 kWh no consumo previsto",
+       "en": "Each extra degree adds about 4.2 kWh to predicted use"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. A inclinação diz quanto o alvo muda quando o atributo sobe uma unidade.",
+       "en": "Yes. The slope says how much the target changes when the feature goes up by one unit."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Qual é a unidade de `coef_` aqui?",
+      "en": "What is the unit of `coef_` here?"
+     },
+     {
+      "pt": "Na reta y = a·x + b, `a` é quanto y muda quando x sobe 1.",
+      "en": "In the line y = a·x + b, `a` is how much y changes when x goes up by 1."
+     },
+     {
+      "pt": "Se o preço de uma casa tem coeficiente 3000 por m², cada m² a mais soma 3000 ao preço previsto.",
+      "en": "If a house price has a coefficient of 3000 per m², each extra m² adds 3000 to the predicted price."
+     }
+    ],
+    "explicacao": {
+     "pt": "O coeficiente é uma taxa: quanto o alvo muda por unidade do atributo. É o que torna a regressão linear fácil de explicar.",
+     "en": "The coefficient is a rate: how much the target changes per unit of the feature. It is what makes linear regression easy to explain."
+    },
+    "id": "m04-3.2"
+   },
+   {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "Uma reta de consumo tem inclinação 4 e intercepto −20. Quanto ela prevê, em kWh, para um dia de **30 °C**?",
+     "en": "An energy line has slope 4 and intercept −20. How much does it predict, in kWh, for a **30 °C** day?"
+    },
+    "valor": 100,
+    "tol": 0.5,
+    "erros": [
+     {
+      "valor": 120,
+      "fb": {
+       "pt": "Faltou somar o intercepto, que é −20.",
+       "en": "You forgot to add the intercept, which is −20."
+      }
+     },
+     {
+      "valor": 140,
+      "fb": {
+       "pt": "O intercepto é negativo: 120 − 20, não 120 + 20.",
+       "en": "The intercept is negative: 120 − 20, not 120 + 20."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Substitua x por 30 em y = a·x + b.",
+      "en": "Put 30 in for x in y = a·x + b."
+     },
+     {
+      "pt": "y = 4 × 30 + (−20).",
+      "en": "y = 4 × 30 + (−20)."
+     },
+     {
+      "pt": "Com inclinação 2 e intercepto 10, para x = 5: 2 × 5 + 10 = 20.",
+      "en": "With slope 2 and intercept 10, for x = 5: 2 × 5 + 10 = 20."
+     }
+    ],
+    "explicacao": {
+     "pt": "4 × 30 − 20 = 100 kWh.",
+     "en": "4 × 30 − 20 = 100 kWh."
+    },
+    "unidade": {
+     "pt": "kWh",
+     "en": "kWh"
+    },
+    "id": "m04-3.3"
+   }
+  ],
+  "diario": {
+   "pt": "`LinearRegression().fit(X, y)`: inclinação em `coef_`, intercepto em `intercept_`. Meça com `mean_absolute_error` na validação, sempre ao lado da baseline.",
+   "en": "`LinearRegression().fit(X, y)`: slope in `coef_`, intercept in `intercept_`. Measure with `mean_absolute_error` on validation, always beside the baseline."
+  }
+ },
+ {
+  "id": "m04-missao",
+  "mundo": "04",
+  "tipo": "desafio",
+  "titulo": {
+   "pt": "A curva de grau 12",
+   "en": "The degree-12 curve"
+  },
+  "minutos": 9,
+  "quem": "raccoon",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Erro quase zero",
+     "en": "Almost zero error"
+    },
+    "texto": [
+     {
+      "pt": "A Nina ajustou um polinômio de grau 12 ao consumo e mostrou um MAE de treino de 3 kWh. Na validação, passa de 60. Parece um modelo que decorou as 15 leituras de treino.",
+      "en": "Nina fitted a degree-12 polynomial to energy use and showed a training MAE of 3 kWh. On validation, it goes past 60. It looks like a model that memorised its 15 training readings."
+     },
+     {
+      "pt": "Mantenha o grau 12, mas ponha um freio: Ridge, com o `alpha` escolhido na **validação**. O teste é aberto uma vez, no fim, e o número dele vai para o relatório ao lado da baseline. Dados inventados.",
+      "en": "Keep degree 12, but add a brake: Ridge, with `alpha` chosen on **validation**. The test set is opened once, at the end, and its number goes into the report beside the baseline. Made-up data."
+     }
+    ],
+    "quem": "tavares"
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Teste seis forças de freio, escolha o `alpha` pela validação e só então meça o teste, uma vez.",
+     "en": "Try six brake strengths, choose `alpha` on validation and only then score the test set, once."
+    },
+    "base": {
+     "pt": "import numpy as np\nfrom sklearn.linear_model import LinearRegression, Ridge\nfrom sklearn.metrics import mean_absolute_error\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import PolynomialFeatures, StandardScaler\n\nrng = np.random.default_rng(11)\ntemperatura = rng.uniform(16, 36, size=(45, 1)).round(1)\nconsumo = (0.2 * (temperatura[:, 0] - 24) ** 2 + 2 * temperatura[:, 0] + 40 + rng.normal(0, 8, 45)).round(1)\nx_treino, y_treino = temperatura[:15], consumo[:15]\nx_val, y_val = temperatura[15:30], consumo[15:30]\nx_teste, y_teste = temperatura[30:], consumo[30:]\n\n# o modelo da Nina: grau 12, sem freio\nnina = make_pipeline(PolynomialFeatures(12), StandardScaler(), LinearRegression()).fit(x_treino, y_treino)\nprint(\"Nina | treino:\", round(mean_absolute_error(y_treino, nina.predict(x_treino)), 1), \"| val:\", round(mean_absolute_error(y_val, nina.predict(x_val)), 1))\n\nerros = {}\nfor alfa in [0.001, 0.01, 0.1, 1, 10, 100]:\n    modelo = make_pipeline(PolynomialFeatures(12), StandardScaler(), Ridge(alpha=alfa)).fit(x_treino, y_treino)\n    erros[alfa] = mean_absolute_error(___, modelo.predict(___))\nmelhor = min(erros, key=erros.get)\nprint(\"MAE de validação por alpha:\", {a: round(e, 1) for a, e in erros.items()}, \"| melhor:\", melhor)\n\nfinal = make_pipeline(PolynomialFeatures(12), StandardScaler(), Ridge(alpha=___)).fit(x_treino, y_treino)\nmae_teste = mean_absolute_error(y_teste, final.predict(x_teste))  # o teste, uma vez só\nmae_base = mean_absolute_error(y_teste, [y_treino.mean()] * len(y_teste))\nprint(\"teste | Ridge:\", round(mae_teste, 1), \"| baseline:\", round(mae_base, 1))\n\ngrade = np.linspace(x_treino.min(), x_treino.max(), 80).reshape(-1, 1)\nplotar(x_treino, y_treino, nome=\"treino\")\nplotar(grade, nina.predict(grade), tipo=\"linha\", tinta=\"vermelho\", nome=\"Nina, sem freio\")\nplotar(grade, final.predict(grade), tipo=\"linha\", tinta=\"ambar\", nome=\"Ridge\")",
+     "en": "import numpy as np\nfrom sklearn.linear_model import LinearRegression, Ridge\nfrom sklearn.metrics import mean_absolute_error\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import PolynomialFeatures, StandardScaler\n\nrng = np.random.default_rng(11)\ntemperature = rng.uniform(16, 36, size=(45, 1)).round(1)\nusage = (0.2 * (temperature[:, 0] - 24) ** 2 + 2 * temperature[:, 0] + 40 + rng.normal(0, 8, 45)).round(1)\nX_train, y_train = temperature[:15], usage[:15]\nX_val, y_val = temperature[15:30], usage[15:30]\nX_test, y_test = temperature[30:], usage[30:]\n\n# Nina's model: degree 12, no brake\nnina = make_pipeline(PolynomialFeatures(12), StandardScaler(), LinearRegression()).fit(X_train, y_train)\nprint(\"Nina | train:\", round(mean_absolute_error(y_train, nina.predict(X_train)), 1), \"| val:\", round(mean_absolute_error(y_val, nina.predict(X_val)), 1))\n\nerrors = {}\nfor alpha in [0.001, 0.01, 0.1, 1, 10, 100]:\n    model = make_pipeline(PolynomialFeatures(12), StandardScaler(), Ridge(alpha=alpha)).fit(X_train, y_train)\n    errors[alpha] = mean_absolute_error(___, model.predict(___))\nbest = min(errors, key=errors.get)\nprint(\"validation MAE by alpha:\", {a: round(e, 1) for a, e in errors.items()}, \"| best:\", best)\n\nfinal = make_pipeline(PolynomialFeatures(12), StandardScaler(), Ridge(alpha=___)).fit(X_train, y_train)\nmae_test = mean_absolute_error(y_test, final.predict(X_test))  # the test set, once only\nmae_baseline = mean_absolute_error(y_test, [y_train.mean()] * len(y_test))\nprint(\"test | Ridge:\", round(mae_test, 1), \"| baseline:\", round(mae_baseline, 1))\n\ngrid = np.linspace(X_train.min(), X_train.max(), 80).reshape(-1, 1)\nplot(X_train, y_train, name=\"train\")\nplot(grid, nina.predict(grid), kind=\"line\", ink=\"red\", name=\"Nina, no brake\")\nplot(grid, final.predict(grid), kind=\"line\", ink=\"amber\", name=\"Ridge\")"
+    },
+    "solucao": {
+     "pt": "import numpy as np\nfrom sklearn.linear_model import LinearRegression, Ridge\nfrom sklearn.metrics import mean_absolute_error\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import PolynomialFeatures, StandardScaler\n\nrng = np.random.default_rng(11)\ntemperatura = rng.uniform(16, 36, size=(45, 1)).round(1)\nconsumo = (0.2 * (temperatura[:, 0] - 24) ** 2 + 2 * temperatura[:, 0] + 40 + rng.normal(0, 8, 45)).round(1)\nx_treino, y_treino = temperatura[:15], consumo[:15]\nx_val, y_val = temperatura[15:30], consumo[15:30]\nx_teste, y_teste = temperatura[30:], consumo[30:]\n\n# o modelo da Nina: grau 12, sem freio\nnina = make_pipeline(PolynomialFeatures(12), StandardScaler(), LinearRegression()).fit(x_treino, y_treino)\nprint(\"Nina | treino:\", round(mean_absolute_error(y_treino, nina.predict(x_treino)), 1), \"| val:\", round(mean_absolute_error(y_val, nina.predict(x_val)), 1))\n\nerros = {}\nfor alfa in [0.001, 0.01, 0.1, 1, 10, 100]:\n    modelo = make_pipeline(PolynomialFeatures(12), StandardScaler(), Ridge(alpha=alfa)).fit(x_treino, y_treino)\n    erros[alfa] = mean_absolute_error(y_val, modelo.predict(x_val))\nmelhor = min(erros, key=erros.get)\nprint(\"MAE de validação por alpha:\", {a: round(e, 1) for a, e in erros.items()}, \"| melhor:\", melhor)\n\nfinal = make_pipeline(PolynomialFeatures(12), StandardScaler(), Ridge(alpha=melhor)).fit(x_treino, y_treino)\nmae_teste = mean_absolute_error(y_teste, final.predict(x_teste))  # o teste, uma vez só\nmae_base = mean_absolute_error(y_teste, [y_treino.mean()] * len(y_teste))\nprint(\"teste | Ridge:\", round(mae_teste, 1), \"| baseline:\", round(mae_base, 1))\n\ngrade = np.linspace(x_treino.min(), x_treino.max(), 80).reshape(-1, 1)\nplotar(x_treino, y_treino, nome=\"treino\")\nplotar(grade, nina.predict(grade), tipo=\"linha\", tinta=\"vermelho\", nome=\"Nina, sem freio\")\nplotar(grade, final.predict(grade), tipo=\"linha\", tinta=\"ambar\", nome=\"Ridge\")",
+     "en": "import numpy as np\nfrom sklearn.linear_model import LinearRegression, Ridge\nfrom sklearn.metrics import mean_absolute_error\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import PolynomialFeatures, StandardScaler\n\nrng = np.random.default_rng(11)\ntemperature = rng.uniform(16, 36, size=(45, 1)).round(1)\nusage = (0.2 * (temperature[:, 0] - 24) ** 2 + 2 * temperature[:, 0] + 40 + rng.normal(0, 8, 45)).round(1)\nX_train, y_train = temperature[:15], usage[:15]\nX_val, y_val = temperature[15:30], usage[15:30]\nX_test, y_test = temperature[30:], usage[30:]\n\n# Nina's model: degree 12, no brake\nnina = make_pipeline(PolynomialFeatures(12), StandardScaler(), LinearRegression()).fit(X_train, y_train)\nprint(\"Nina | train:\", round(mean_absolute_error(y_train, nina.predict(X_train)), 1), \"| val:\", round(mean_absolute_error(y_val, nina.predict(X_val)), 1))\n\nerrors = {}\nfor alpha in [0.001, 0.01, 0.1, 1, 10, 100]:\n    model = make_pipeline(PolynomialFeatures(12), StandardScaler(), Ridge(alpha=alpha)).fit(X_train, y_train)\n    errors[alpha] = mean_absolute_error(y_val, model.predict(X_val))\nbest = min(errors, key=errors.get)\nprint(\"validation MAE by alpha:\", {a: round(e, 1) for a, e in errors.items()}, \"| best:\", best)\n\nfinal = make_pipeline(PolynomialFeatures(12), StandardScaler(), Ridge(alpha=best)).fit(X_train, y_train)\nmae_test = mean_absolute_error(y_test, final.predict(X_test))  # the test set, once only\nmae_baseline = mean_absolute_error(y_test, [y_train.mean()] * len(y_test))\nprint(\"test | Ridge:\", round(mae_test, 1), \"| baseline:\", round(mae_baseline, 1))\n\ngrid = np.linspace(X_train.min(), X_train.max(), 80).reshape(-1, 1)\nplot(X_train, y_train, name=\"train\")\nplot(grid, nina.predict(grid), kind=\"line\", ink=\"red\", name=\"Nina, no brake\")\nplot(grid, final.predict(grid), kind=\"line\", ink=\"amber\", name=\"Ridge\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "melhor == 10",
+       "fb": "O alpha deve ser escolhido pelo erro na **validação**: `mean_absolute_error(y_val, modelo.predict(x_val))`. Medindo no treino, ganha sempre o menor freio."
+      },
+      {
+       "teste": "_perto(erros[10], 5.11, 0.02)",
+       "fb": "Os erros de validação não batem. Compare `y_val` com as previsões para `x_val`."
+      },
+      {
+       "teste": "final[-1].alpha == melhor",
+       "fb": "O modelo final usa o alpha escolhido: `Ridge(alpha=melhor)`."
+      },
+      {
+       "teste": "mae_teste < mae_base",
+       "fb": "O Ridge final deveria ganhar da baseline no teste."
+      },
+      {
+       "teste": "len(_camadas) == 3",
+       "fb": "Deixe as três camadas na prancha: pontos, curva da Nina e curva do Ridge."
+      }
+     ],
+     "en": [
+      {
+       "teste": "best == 10",
+       "fb": "Alpha must be chosen by the error on **validation**: `mean_absolute_error(y_val, model.predict(X_val))`. Measured on training, the weakest brake always wins."
+      },
+      {
+       "teste": "_perto(errors[10], 5.11, 0.02)",
+       "fb": "The validation errors do not match. Compare `y_val` with the predictions for `X_val`."
+      },
+      {
+       "teste": "final[-1].alpha == best",
+       "fb": "The final model uses the chosen alpha: `Ridge(alpha=best)`."
+      },
+      {
+       "teste": "mae_test < mae_baseline",
+       "fb": "The final Ridge should beat the baseline on the test set."
+      },
+      {
+       "teste": "len(_camadas) == 3",
+       "fb": "Keep the three layers on the board: points, Nina's curve and the Ridge curve."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Em qual pilha a escolha do alpha pode olhar?",
+      "en": "Which pile can the choice of alpha look at?"
+     },
+     {
+      "pt": "Dentro do laço, meça com `y_val` e `x_val`. No final, use o `melhor` que o laço achou.",
+      "en": "Inside the loop, measure with `y_val` and `X_val`. At the end, use the `best` the loop found."
+     },
+     {
+      "pt": "Para escolher a profundidade de uma árvore: `erros[p] = mean_absolute_error(y_val, arvore.predict(x_val))`, depois `min(erros, key=erros.get)`.",
+      "en": "To choose a tree's depth: `errors[d] = mean_absolute_error(y_val, tree.predict(X_val))`, then `min(errors, key=errors.get)`."
+     }
+    ],
+    "certo": {
+     "pt": "O freio 10 venceu na validação (5,1 kWh contra mais de 60 da curva da Nina). No teste, aberto uma vez, deu 7,8 kWh contra 19,1 da baseline. Na prancha, a curva vermelha dá voltas; a âmbar segue a tendência.",
+     "en": "Brake 10 won on validation (5.1 kWh against over 60 for Nina's curve). On the test set, opened once, it scored 7.8 kWh against 19.1 for the baseline. On the board, the red curve loops around; the amber one follows the trend."
+    },
+    "pecas": {
+     "pt": [
+      "y_val",
+      "x_val",
+      "melhor",
+      "y_treino",
+      "x_treino"
+     ],
+     "en": [
+      "y_val",
+      "X_val",
+      "best",
+      "y_train",
+      "X_train"
+     ]
+    },
+    "pacotes": [
+     "sklearn"
+    ],
+    "painel": {
+     "eixos": {
+      "x": {
+       "pt": "temperatura do dia (°C)",
+       "en": "day temperature (°C)"
+      },
+      "y": {
+       "pt": "consumo (kWh)",
+       "en": "energy use (kWh)"
+      }
+     }
+    },
+    "id": "m04-missao.1"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Que número vai para o relatório de energia do Dr. Tavares?",
+     "en": "Which number goes into Dr. Tavares's energy report?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "O MAE de treino da Nina, que mostra o modelo quase perfeito",
+       "en": "Nina's training MAE, which shows an almost perfect model"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Erro de treino baixo com validação alta é sinal de decoreba, não de qualidade.",
+       "en": "Low training error with high validation error signals memorising, not quality."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O MAE de teste do Ridge escolhido, ao lado da baseline",
+       "en": "The chosen Ridge's test MAE, beside the baseline"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Um número que não participou de nenhuma escolha, com a régua mínima ao lado.",
+       "en": "Yes. A number that took part in no choice, with the minimum bar beside it."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O menor MAE de validação entre os seis valores de alpha testados",
+       "en": "The lowest validation MAE among the six alpha values tried"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Ele ajudou a escolher, então é um pouco otimista. O número final vem do teste.",
+       "en": "It helped choose, so it is a bit optimistic. The final number comes from the test set."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O MAE de teste dos seis alphas, para mostrar qual saiu melhor",
+       "en": "The test MAE of all six alphas, to show which came out best"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Aí o teste vira validação: escolher olhando o teste infla o resultado.",
+       "en": "Then the test set becomes validation: choosing by looking at it inflates the result."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Qual desses números não ajudou em nenhuma escolha?",
+      "en": "Which of these numbers helped with no choice at all?"
+     },
+     {
+      "pt": "Escolhe-se na validação; relata-se o teste, uma vez, com a baseline.",
+      "en": "Choose on validation; report the test, once, with the baseline."
+     },
+     {
+      "pt": "Num campeonato, os treinos escolhem o time titular; o placar que conta é o do jogo.",
+      "en": "In a championship, practice picks the starting team; the score that counts is the match's."
+     }
+    ],
+    "explicacao": {
+     "pt": "Relatório honesto: o modelo escolhido na validação, medido uma vez no teste, com a baseline ao lado.",
+     "en": "An honest report: the model chosen on validation, scored once on the test set, with the baseline beside it."
+    },
+    "id": "m04-missao.2"
+   }
+  ],
+  "diario": {
+   "pt": "Polinômio grande sem freio decora. **Ridge** com `alpha` escolhido na validação doma a curva; o teste, usado uma vez, dá o número do relatório.",
+   "en": "A big polynomial with no brake memorises. **Ridge** with `alpha` chosen on validation tames the curve; the test set, used once, gives the report's number."
+  },
+  "entrega": {
+   "pt": "A estação agora prevê o consumo de energia com erro de uns 8 kWh por dia, menos da metade da baseline, e sabe por que a curva da Nina enganava. O próximo pedido não é um número: é dizer se uma leitura é normal ou suspeita.",
+   "en": "The station now predicts energy use with an error of about 8 kWh a day, less than half the baseline's, and knows why Nina's curve was misleading. The next request is not a number: it is saying whether a reading is normal or suspicious."
+  }
+ }
+]

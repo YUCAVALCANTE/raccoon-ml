@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Teorema de Bayes com contagens: prior e verossimilhança · Raccoon.ml</title>
+<meta name="description" content="Quantas vezes essa palavra aparece em cada classe? Aplique a regra de Bayes com contagens e entenda o prior.">
+<meta name="theme-color" content="#1b2150">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/raccoon-ml/aulas/teorema-de-bayes-com-contagens/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/raccoon-ml/aulas/teorema-de-bayes-com-contagens/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Teorema de Bayes com contagens: prior e verossimilhança · Raccoon.ml">
+<meta property="og:description" content="Quantas vezes essa palavra aparece em cada classe? Aplique a regra de Bayes com contagens e entenda o prior.">
+<meta property="og:url" content="https://yucavalcante.com/raccoon-ml/aulas/teorema-de-bayes-com-contagens/">
+<meta property="og:image" content="https://yucavalcante.com/raccoon-ml/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mão-pelada de papel recortado na bancada de um laboratório de manguezal à noite, com uma prancha de pontos alfinetados e o nome Raccoon.ml.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Teorema de Bayes com contagens: prior e verossimilhança","description":"Quantas vezes essa palavra aparece em cada classe? Aplique a regra de Bayes com contagens e entenda o prior.","url":"https://yucavalcante.com/raccoon-ml/aulas/teorema-de-bayes-com-contagens/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Prior (probabilidade a priori)"],"image":"https://yucavalcante.com/raccoon-ml/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de machine learning grátis com Python · Raccoon.ml","url":"https://yucavalcante.com/raccoon-ml/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Raccoon.ml","item":"https://yucavalcante.com/raccoon-ml/"},{"@type":"ListItem","position":3,"name":"Teorema de Bayes com contagens","item":"https://yucavalcante.com/raccoon-ml/aulas/teorema-de-bayes-com-contagens/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Raccoon<b>.ml</b></span></a>
+  <a class="btn" href="../../#/licao/m08-1">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Raccoon.ml</a> › <a href="../">Aulas</a> › Mundo 08</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 08 · Contar para decidir</p>
+      <h1>Teorema de Bayes com contagens: prior e verossimilhança</h1>
+      <p class="lead">Quantas vezes essa palavra aparece em cada classe? Aplique a regra de Bayes com contagens e entenda o prior.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m08.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>A regra de Bayes com contagens</h3>
+      <p>A equipe de campo escreve relatórios curtos: “água verde, espuma”. Alguns viram alerta de <strong>floração de algas</strong>. Pergunta: se um relatório fala em espuma, qual a chance de ser floração?</p>
+      <p>Sem fórmula: conte. Entre os relatórios <strong>com espuma</strong>, quantos eram floração? P(floração | espuma) = floração com espuma ÷ total com espuma.</p>
+      <div class="rolagem" tabindex="0" role="region" aria-label="Tabela"><table><thead><tr><th scope="col">relatórios</th><th scope="col">com espuma</th><th scope="col">sem espuma</th><th scope="col">total</th></tr></thead><tbody><tr><td>floração</td><td>30</td><td>10</td><td>40</td></tr><tr><td>normal</td><td>20</td><td>140</td><td>160</td></tr><tr><td>total</td><td>50</td><td>150</td><td>200</td></tr></tbody></table></div>
+      <h3>O prior pesa</h3>
+      <p>75% das florações têm espuma! Então todo relatório com espuma tem 75% de chance de ser floração, certo?</p>
+      <p>Não. Floração é rara: só 40 de 200. Essa chance de base, antes de ler o relatório, é o <strong>prior</strong>. Como os normais são muitos, até os poucos normais com espuma pesam na conta.</p>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Prior (probabilidade a priori)</dt><dd>A chance de cada classe antes de olhar os atributos do exemplo. Aqui, 40/200 = 20% de floração.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Pela tabela: entre os relatórios <strong>com espuma</strong>, qual a porcentagem de floração?</p>
+      <p><strong>Resposta:</strong> 60 %</p>
+      <p class="conclusao">30 de 50: 60%. Menos que os 75% da Nina, porque os normais com espuma (20) também entram no denominador.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>P(classe | palavra) = contagem da palavra na classe ÷ contagem total da palavra. Não confunda com P(palavra | classe). O <strong>prior</strong> (chance de base) sempre entra.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na bancada</h2>
+    <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m08-1">Jogar “Contar para decidir”</a></p>
+  </section>
+  <details lang="en"><summary>In English: Count to decide</summary>
+      <p>The field team writes short reports: “green water, foam”. Some become <strong>algae bloom</strong> alerts. Question: if a report mentions foam, what is the chance it is a bloom?</p>
+      <p>No formula needed: count. Among the reports <strong>with foam</strong>, how many were blooms? P(bloom | foam) = blooms with foam ÷ all reports with foam.</p>
+      <p>75% of blooms have foam! So every report with foam has a 75% chance of being a bloom, right?</p>
+      <p>No. Blooms are rare: only 40 out of 200. That base chance, before reading the report, is the <strong>prior</strong>. Since normal reports are many, even the few normal ones with foam weigh in.</p>
+    <p>P(class | word) = count of the word in the class ÷ total count of the word. Do not confuse it with P(word | class). The <strong>prior</strong> (base chance) always comes in.</p>
+    <p><a href="../../?lang=en#/licao/m08-1">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../svc-kernel-rbf-python/">SVC com kernel RBF em Python: C e gamma</a></li><li>Depois: <a href="../naive-bayes-independencia/">Naive Bayes: o pressuposto ingênuo e quando ele quebra</a></li><li><a href="../">Todas as 54 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Raccoon.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/raccoon-ml">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

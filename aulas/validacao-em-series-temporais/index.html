@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Séries temporais: validação no tempo com TimeSeriesSplit · Raccoon.ml</title>
+<meta name="description" content="Embaralhar dados no tempo espia o futuro. Valide sempre treinando no passado e testando no que vem depois.">
+<meta name="theme-color" content="#1b2150">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/raccoon-ml/aulas/validacao-em-series-temporais/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/raccoon-ml/aulas/validacao-em-series-temporais/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Séries temporais: validação no tempo com TimeSeriesSplit · Raccoon.ml">
+<meta property="og:description" content="Embaralhar dados no tempo espia o futuro. Valide sempre treinando no passado e testando no que vem depois.">
+<meta property="og:url" content="https://yucavalcante.com/raccoon-ml/aulas/validacao-em-series-temporais/">
+<meta property="og:image" content="https://yucavalcante.com/raccoon-ml/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mão-pelada de papel recortado na bancada de um laboratório de manguezal à noite, com uma prancha de pontos alfinetados e o nome Raccoon.ml.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Séries temporais: validação no tempo com TimeSeriesSplit","description":"Embaralhar dados no tempo espia o futuro. Valide sempre treinando no passado e testando no que vem depois.","url":"https://yucavalcante.com/raccoon-ml/aulas/validacao-em-series-temporais/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Série temporal","TimeSeriesSplit"],"image":"https://yucavalcante.com/raccoon-ml/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de machine learning grátis com Python · Raccoon.ml","url":"https://yucavalcante.com/raccoon-ml/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Raccoon.ml","item":"https://yucavalcante.com/raccoon-ml/"},{"@type":"ListItem","position":3,"name":"Séries temporais","item":"https://yucavalcante.com/raccoon-ml/aulas/validacao-em-series-temporais/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Raccoon<b>.ml</b></span></a>
+  <a class="btn" href="../../#/licao/m16-1">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Raccoon.ml</a> › <a href="../">Aulas</a> › Mundo 16</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 16 · O futuro não entra no treino</p>
+      <h1>Séries temporais: validação no tempo com TimeSeriesSplit</h1>
+      <p class="lead">Embaralhar dados no tempo espia o futuro. Valide sempre treinando no passado e testando no que vem depois.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m16.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Os 1.2 kWh da Nina</h3>
+      <p>Fiz a previsão do consumo de energia da estação! Separei treino e teste com <code>train_test_split</code>, e o erro médio deu só <strong>1.2 kWh</strong> por dia.</p>
+      <p>O <code>train_test_split</code> embaralha os dias. Para prever uma sexta do teste, o modelo treinou com a quinta e o sábado em volta dela. Na vida real, no domingo, ninguém conhece o sábado seguinte.</p>
+      <h3>Validação que anda para a frente</h3>
+      <p>Valide como o modelo vai ser usado: <strong>treine no passado, teste no que vem depois</strong>. Nunca embaralhe o tempo.</p>
+      <p>O <code>TimeSeriesSplit</code> faz isso em várias dobras: o treino cresce, e a validação é sempre o bloco seguinte.</p>
+      <div class="rolagem" tabindex="0" role="region" aria-label="Tabela"><table><thead><tr><th scope="col">dobra</th><th scope="col">treino (dias)</th><th scope="col">validação (dias)</th></tr></thead><tbody><tr><td>1</td><td>1–20</td><td>21–36</td></tr><tr><td>2</td><td>1–36</td><td>37–52</td></tr><tr><td>3</td><td>1–52</td><td>53–68</td></tr><tr><td>4</td><td>1–68</td><td>69–84</td></tr></tbody></table></div>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Série temporal</dt><dd>Dados em que a ordem importa: cada linha é um momento, e o passado ajuda a prever o que vem depois.</dd></div><div><dt>TimeSeriesSplit</dt><dd>Validação cruzada para séries: em cada dobra, todo dia de treino vem antes de todo dia de validação.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Com <code>TimeSeriesSplit</code>, o erro da Nina subiu de 1.2 para 2.9 kWh. Qual número vai para o relatório?</p>
+      <p><strong>Resposta:</strong> 2.9 kWh, porque é medido como a previsão vai ser usada</p>
+      <p class="conclusao">Isso. O 1.2 era otimista: o modelo via os dias em volta do que previa.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>Em série temporal, <strong>nunca embaralhe</strong>: treine no passado e valide no que vem depois. O <code>TimeSeriesSplit</code> faz isso em dobras que andam para a frente.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na bancada</h2>
+    <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m16-1">Jogar “O tempo tem direção”</a></p>
+  </section>
+  <details lang="en"><summary>In English: Time has a direction</summary>
+      <p>I built the station&#x27;s energy usage forecast! I split train and test with <code>train_test_split</code>, and the mean error was only <strong>1.2 kWh</strong> a day.</p>
+      <p><code>train_test_split</code> shuffles the days. To predict a Friday in the test set, the model trained on the Thursday and Saturday around it. In real life, on Sunday, nobody knows next Saturday.</p>
+      <p>Validate the way the model will be used: <strong>train on the past, test on what comes after</strong>. Never shuffle time.</p>
+      <p><code>TimeSeriesSplit</code> does this over several folds: training grows, and validation is always the next block.</p>
+    <p>In time series, <strong>never shuffle</strong>: train on the past and validate on what comes after. <code>TimeSeriesSplit</code> does it in folds that move forward.</p>
+    <p><a href="../../?lang=en#/licao/m16-1">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../equidade-erro-por-grupo/">Equidade em machine learning: o modelo erra mais para quem?</a></li><li>Depois: <a href="../baseline-sazonal-ingenua/">Baseline sazonal ingênua: repetir a semana passada</a></li><li><a href="../">Todas as 54 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Raccoon.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/raccoon-ml">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

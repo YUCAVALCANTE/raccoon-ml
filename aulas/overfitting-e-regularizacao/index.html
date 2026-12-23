@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Overfitting e regularização: quando o modelo decora · Raccoon.ml</title>
+<meta name="description" content="Uma curva que acerta todo o treino pode errar o resto. Veja o sobreajuste e como a regularização (Ridge) segura o modelo.">
+<meta name="theme-color" content="#1b2150">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/raccoon-ml/aulas/overfitting-e-regularizacao/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/raccoon-ml/aulas/overfitting-e-regularizacao/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Overfitting e regularização: quando o modelo decora · Raccoon.ml">
+<meta property="og:description" content="Uma curva que acerta todo o treino pode errar o resto. Veja o sobreajuste e como a regularização (Ridge) segura o modelo.">
+<meta property="og:url" content="https://yucavalcante.com/raccoon-ml/aulas/overfitting-e-regularizacao/">
+<meta property="og:image" content="https://yucavalcante.com/raccoon-ml/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mão-pelada de papel recortado na bancada de um laboratório de manguezal à noite, com uma prancha de pontos alfinetados e o nome Raccoon.ml.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Overfitting e regularização: quando o modelo decora","description":"Uma curva que acerta todo o treino pode errar o resto. Veja o sobreajuste e como a regularização (Ridge) segura o modelo.","url":"https://yucavalcante.com/raccoon-ml/aulas/overfitting-e-regularizacao/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Sobreajuste (overfitting)","Regularização"],"image":"https://yucavalcante.com/raccoon-ml/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de machine learning grátis com Python · Raccoon.ml","url":"https://yucavalcante.com/raccoon-ml/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Raccoon.ml","item":"https://yucavalcante.com/raccoon-ml/"},{"@type":"ListItem","position":3,"name":"Overfitting e regularização","item":"https://yucavalcante.com/raccoon-ml/aulas/overfitting-e-regularizacao/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Raccoon<b>.ml</b></span></a>
+  <a class="btn" href="../../#/licao/m04-2">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Raccoon.ml</a> › <a href="../">Aulas</a> › Mundo 04</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 04 · A conta de energia</p>
+      <h1>Overfitting e regularização: quando o modelo decora</h1>
+      <p class="lead">Uma curva que acerta todo o treino pode errar o resto. Veja o sobreajuste e como a regularização (Ridge) segura o modelo.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m04.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>A curva que decora</h3>
+      <p>Um polinômio de grau 12 passa por quase todos os pontos do treino. O erro de treino vai a quase zero. Mas entre os pontos a curva dá voltas malucas, e na validação erra feio.</p>
+      <p>Isso é <strong>sobreajuste</strong>: aprender o ruído junto com a regra. O contrário, uma reta rígida demais para uma curva, é <strong>subajuste</strong>. E nem todo erro alto é um dos dois: às vezes o problema é o dado.</p>
+      <h3>Um freio nos coeficientes</h3>
+      <p>A curva maluca precisa de coeficientes enormes. A <strong>regularização</strong> soma uma punição pelo tamanho deles: o modelo só usa um coeficiente grande se ele valer muito a pena.</p>
+      <p><strong>Ridge</strong> encolhe todos os coeficientes. <strong>Lasso</strong> pode zerar alguns, jogando fora atributos inúteis. O <code>alpha</code> é a força do freio, e se escolhe na validação.</p>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Sobreajuste (overfitting)</dt><dd>Quando o modelo vai muito bem no treino e mal em dados novos: decorou em vez de aprender.</dd></div><div><dt>Regularização</dt><dd>Punição pelo tamanho dos coeficientes, somada ao erro. Deixa o modelo mais simples e mais estável.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>No Ridge, o que acontece quando o <code>alpha</code> fica <strong>muito</strong> grande?</p>
+      <p><strong>Resposta:</strong> Os coeficientes encolhem e a curva fica lisa, até rígida demais</p>
+      <p class="conclusao">Isso. Freio forte demais vira subajuste: a curva quase deita.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p><strong>Sobreajuste</strong>: ótimo no treino, ruim na validação. <strong>Regularização</strong> (Ridge encolhe, Lasso zera) põe freio nos coeficientes; o <code>alpha</code> se escolhe na validação.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na bancada</h2>
+    <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m04-2">Jogar “Ajuste demais”</a></p>
+  </section>
+  <details lang="en"><summary>In English: Fitting too much</summary>
+      <p>A degree-12 polynomial passes through almost every training point. The training error drops to almost zero. But between the points the curve makes wild loops, and on validation it misses badly.</p>
+      <p>That is <strong>overfitting</strong>: learning the noise along with the rule. The opposite, a line too rigid for a curve, is <strong>underfitting</strong>. And not every high error is one of them: sometimes the problem is the data.</p>
+      <p>The wild curve needs huge coefficients. <strong>Regularisation</strong> adds a penalty for their size: the model only uses a large coefficient if it is really worth it.</p>
+      <p><strong>Ridge</strong> shrinks every coefficient. <strong>Lasso</strong> can set some to zero, throwing away useless features. <code>alpha</code> is the strength of the brake, and it is chosen on validation.</p>
+    <p><strong>Overfitting</strong>: great on training, bad on validation. <strong>Regularisation</strong> (Ridge shrinks, Lasso zeroes) brakes the coefficients; <code>alpha</code> is chosen on validation.</p>
+    <p><a href="../../?lang=en#/licao/m04-2">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../regressao-linear-mae/">Regressão linear e MAE: a reta que erra menos</a></li><li>Depois: <a href="../linearregression-ridge-python/">LinearRegression e Ridge em Python com scikit-learn</a></li><li><a href="../">Todas as 54 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Raccoon.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/raccoon-ml">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Quantos clusters? Inércia, cotovelo e silhueta · Raccoon.ml</title>
+<meta name="description" content="Escolha o número de grupos com o método do cotovelo e a silhueta, e pergunte se os grupos fazem sentido.">
+<meta name="theme-color" content="#1b2150">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/raccoon-ml/aulas/quantos-clusters-silhueta/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/raccoon-ml/aulas/quantos-clusters-silhueta/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Quantos clusters? Inércia, cotovelo e silhueta · Raccoon.ml">
+<meta property="og:description" content="Escolha o número de grupos com o método do cotovelo e a silhueta, e pergunte se os grupos fazem sentido.">
+<meta property="og:url" content="https://yucavalcante.com/raccoon-ml/aulas/quantos-clusters-silhueta/">
+<meta property="og:image" content="https://yucavalcante.com/raccoon-ml/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mão-pelada de papel recortado na bancada de um laboratório de manguezal à noite, com uma prancha de pontos alfinetados e o nome Raccoon.ml.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Quantos clusters? Inércia, cotovelo e silhueta","description":"Escolha o número de grupos com o método do cotovelo e a silhueta, e pergunte se os grupos fazem sentido.","url":"https://yucavalcante.com/raccoon-ml/aulas/quantos-clusters-silhueta/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Inércia","Silhueta"],"image":"https://yucavalcante.com/raccoon-ml/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de machine learning grátis com Python · Raccoon.ml","url":"https://yucavalcante.com/raccoon-ml/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Raccoon.ml","item":"https://yucavalcante.com/raccoon-ml/"},{"@type":"ListItem","position":3,"name":"Quantos clusters? Inércia, cotovelo e silhueta","item":"https://yucavalcante.com/raccoon-ml/aulas/quantos-clusters-silhueta/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Raccoon<b>.ml</b></span></a>
+  <a class="btn" href="../../#/licao/m09-2">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Raccoon.ml</a> › <a href="../">Aulas</a> › Mundo 09</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 09 · Grupos sem rótulo</p>
+      <h1>Quantos clusters? Inércia, cotovelo e silhueta</h1>
+      <p class="lead">Escolha o número de grupos com o método do cotovelo e a silhueta, e pergunte se os grupos fazem sentido.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m09.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Inércia e cotovelo</h3>
+      <p>A <strong>inércia</strong> soma as distâncias ao quadrado de cada ponto até o seu centro. Quanto menor, mais compactos os grupos.</p>
+      <p>Mas ela <strong>sempre</strong> cai quando k sobe: com um grupo por ponto, é zero. Procure o <strong>cotovelo</strong>: o k depois do qual a queda fica pequena.</p>
+      <h3>Silhueta e escala</h3>
+      <p>A <strong>silhueta</strong> compara, para cada ponto, a distância média ao próprio grupo com a distância ao grupo vizinho. Vai de −1 a 1: perto de 1, bem encaixado; perto de 0, na divisa; negativo, provavelmente no grupo errado. Ela não cai sozinha com k, então serve para escolher.</p>
+      <p>E, como no SVM, tudo é distância: padronize antes. Senão o atributo de números grandes decide os grupos sozinho.</p>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Inércia</dt><dd>Soma das distâncias ao quadrado entre cada ponto e o centro do seu grupo. No scikit-learn, <code>inertia_</code>.</dd></div><div><dt>Silhueta</dt><dd>Medida de −1 a 1 de quão bem cada ponto está no seu grupo comparado ao grupo vizinho. A média de todos avalia o agrupamento.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Inércia por k: 1 → 900, 2 → 420, 3 → 150, 4 → 130, 5 → 118, 6 → 110. Onde está o <strong>cotovelo</strong>?</p>
+      <p><strong>Resposta:</strong> 3</p>
+      <p class="conclusao">De 2 para 3 a inércia cai 270; de 3 para 4, só 20. O cotovelo é k = 3.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>Inércia sempre cai com k: procure o <strong>cotovelo</strong>. A <strong>silhueta</strong> (−1 a 1) ajuda a escolher k. E padronize antes: clustering é distância.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na bancada</h2>
+    <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m09-2">Jogar “Quantos grupos?”</a></p>
+  </section>
+  <details lang="en"><summary>In English: How many groups?</summary>
+      <p><strong>Inertia</strong> adds up the squared distance from each point to its centre. The smaller, the more compact the groups.</p>
+      <p>But it <strong>always</strong> drops as k grows: with one group per point, it is zero. Look for the <strong>elbow</strong>: the k after which the drop becomes small.</p>
+      <p><strong>Silhouette</strong> compares, for each point, the mean distance to its own group with the distance to the neighbouring group. It runs from −1 to 1: near 1, well placed; near 0, on the border; negative, probably in the wrong group. It does not drop on its own as k grows, so it can be used to choose.</p>
+      <p>And, as with SVMs, everything is distance: standardise first. Otherwise the feature with big numbers decides the groups on its own.</p>
+    <p>Inertia always drops with k: look for the <strong>elbow</strong>. <strong>Silhouette</strong> (−1 to 1) helps choose k. And standardise first: clustering is distance.</p>
+    <p><a href="../../?lang=en#/licao/m09-2">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../k-means-como-funciona/">K-means: como funciona o agrupamento passo a passo</a></li><li>Depois: <a href="../kmeans-agglomerative-python/">KMeans e clustering hierárquico em Python</a></li><li><a href="../">Todas as 54 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Raccoon.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/raccoon-ml">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

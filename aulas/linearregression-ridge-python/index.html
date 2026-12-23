@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>LinearRegression e Ridge em Python com scikit-learn · Raccoon.ml</title>
+<meta name="description" content="Treine uma regressão linear e uma Ridge, compare o erro no treino e na validação e leia os coeficientes.">
+<meta name="theme-color" content="#1b2150">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/raccoon-ml/aulas/linearregression-ridge-python/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/raccoon-ml/aulas/linearregression-ridge-python/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="LinearRegression e Ridge em Python com scikit-learn · Raccoon.ml">
+<meta property="og:description" content="Treine uma regressão linear e uma Ridge, compare o erro no treino e na validação e leia os coeficientes.">
+<meta property="og:url" content="https://yucavalcante.com/raccoon-ml/aulas/linearregression-ridge-python/">
+<meta property="og:image" content="https://yucavalcante.com/raccoon-ml/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mão-pelada de papel recortado na bancada de um laboratório de manguezal à noite, com uma prancha de pontos alfinetados e o nome Raccoon.ml.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"LinearRegression e Ridge em Python com scikit-learn","description":"Treine uma regressão linear e uma Ridge, compare o erro no treino e na validação e leia os coeficientes.","url":"https://yucavalcante.com/raccoon-ml/aulas/linearregression-ridge-python/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Regressão em Python"],"image":"https://yucavalcante.com/raccoon-ml/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de machine learning grátis com Python · Raccoon.ml","url":"https://yucavalcante.com/raccoon-ml/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Raccoon.ml","item":"https://yucavalcante.com/raccoon-ml/"},{"@type":"ListItem","position":3,"name":"LinearRegression e Ridge em Python com scikit-learn","item":"https://yucavalcante.com/raccoon-ml/aulas/linearregression-ridge-python/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Raccoon<b>.ml</b></span></a>
+  <a class="btn" href="../../#/licao/m04-3">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Raccoon.ml</a> › <a href="../">Aulas</a> › Mundo 04</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 04 · A conta de energia</p>
+      <h1>LinearRegression e Ridge em Python com scikit-learn</h1>
+      <p class="lead">Treine uma regressão linear e uma Ridge, compare o erro no treino e na validação e leia os coeficientes.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m04.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>O mesmo ritual</h3>
+      <p>A <code>LinearRegression</code> segue o ritual de sempre: cria, <code>fit</code>, <code>predict</code>. Depois do <code>fit</code>, a inclinação fica em <code>coef_</code> e o intercepto em <code>intercept_</code>.</p>
+      <p>Para medir, <code>mean_absolute_error(y_real, y_previsto)</code>, sempre na validação.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código Python"><code>from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_absolute_error
+
+modelo = LinearRegression()
+modelo.fit(x_treino, y_treino)
+mean_absolute_error(y_val, modelo.predict(x_val))</code></pre>
+      <h3>Sem baseline, sem conversa</h3>
+      <p>Todo MAE que chegar na minha mesa vem com o MAE do <code>DummyRegressor</code> ao lado. “Erra 5 kWh” só é bom se prever a média errasse bem mais.</p>
+  </section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Treine a regressão linear da temperatura para o consumo, meça o MAE na <strong>validação</strong> e compare com a baseline.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Solução em Python"><code>import numpy as np
+from sklearn.dummy import DummyRegressor
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_absolute_error
+
+rng = np.random.default_rng(4)
+temperatura = rng.uniform(18, 34, size=(40, 1))  # °C, dados inventados
+consumo = 4 * temperatura[:, 0] - 20 + rng.normal(0, 5, 40)  # kWh
+x_treino, x_val = temperatura[:30], temperatura[30:]
+y_treino, y_val = consumo[:30], consumo[30:]
+
+modelo = LinearRegression()
+modelo.fit(x_treino, y_treino)
+mae_modelo = mean_absolute_error(y_val, modelo.predict(x_val))
+
+base = DummyRegressor(strategy=&quot;mean&quot;).fit(x_treino, y_treino)
+mae_base = mean_absolute_error(y_val, base.predict(x_val))
+
+print(&quot;MAE do modelo:&quot;, round(mae_modelo, 2), &quot;| MAE da baseline:&quot;, round(mae_base, 2))
+print(&quot;inclinação:&quot;, round(modelo.coef_[0], 2), &quot;| intercepto:&quot;, round(modelo.intercept_, 1))
+plotar(x_treino, y_treino, nome=&quot;treino&quot;)
+plotar(x_treino, modelo.predict(x_treino), tipo=&quot;linha&quot;, tinta=&quot;ambar&quot;, nome=&quot;reta&quot;)</code></pre>
+      <p class="conclusao">MAE de 4,6 kWh contra 16,3 da baseline. A reta achou uns 4,2 kWh por grau, perto do que você achou à mão.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p><code>LinearRegression().fit(X, y)</code>: inclinação em <code>coef_</code>, intercepto em <code>intercept_</code>. Meça com <code>mean_absolute_error</code> na validação, sempre ao lado da baseline.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na bancada</h2>
+    <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m04-3">Jogar “Regressão em Python”</a></p>
+  </section>
+  <details lang="en"><summary>In English: Regression in Python</summary>
+      <p><code>LinearRegression</code> follows the usual ritual: create, <code>fit</code>, <code>predict</code>. After <code>fit</code>, the slope is in <code>coef_</code> and the intercept in <code>intercept_</code>.</p>
+      <p>To measure, <code>mean_absolute_error(y_true, y_pred)</code>, always on validation.</p>
+      <p>Every MAE that lands on my desk comes with the <code>DummyRegressor</code> MAE beside it. “Misses by 5 kWh” is only good if predicting the mean missed by much more.</p>
+    <p><code>LinearRegression().fit(X, y)</code>: slope in <code>coef_</code>, intercept in <code>intercept_</code>. Measure with <code>mean_absolute_error</code> on validation, always beside the baseline.</p>
+    <p><a href="../../?lang=en#/licao/m04-3">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../overfitting-e-regularizacao/">Overfitting e regularização: quando o modelo decora</a></li><li>Depois: <a href="../regressao-logistica-fronteira-de-decisao/">Regressão logística e fronteira de decisão</a></li><li><a href="../">Todas as 54 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Raccoon.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/raccoon-ml">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

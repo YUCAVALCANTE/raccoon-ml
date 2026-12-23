@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>LogisticRegression e KNeighborsClassifier em Python · Raccoon.ml</title>
+<meta name="description" content="Treine regressão logística e kNN no scikit-learn, use predict_proba e compare as fronteiras de decisão.">
+<meta name="theme-color" content="#1b2150">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/raccoon-ml/aulas/logisticregression-kneighbors-python/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/raccoon-ml/aulas/logisticregression-kneighbors-python/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="LogisticRegression e KNeighborsClassifier em Python · Raccoon.ml">
+<meta property="og:description" content="Treine regressão logística e kNN no scikit-learn, use predict_proba e compare as fronteiras de decisão.">
+<meta property="og:url" content="https://yucavalcante.com/raccoon-ml/aulas/logisticregression-kneighbors-python/">
+<meta property="og:image" content="https://yucavalcante.com/raccoon-ml/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mão-pelada de papel recortado na bancada de um laboratório de manguezal à noite, com uma prancha de pontos alfinetados e o nome Raccoon.ml.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"LogisticRegression e KNeighborsClassifier em Python","description":"Treine regressão logística e kNN no scikit-learn, use predict_proba e compare as fronteiras de decisão.","url":"https://yucavalcante.com/raccoon-ml/aulas/logisticregression-kneighbors-python/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Fronteiras em Python"],"image":"https://yucavalcante.com/raccoon-ml/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de machine learning grátis com Python · Raccoon.ml","url":"https://yucavalcante.com/raccoon-ml/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Raccoon.ml","item":"https://yucavalcante.com/raccoon-ml/"},{"@type":"ListItem","position":3,"name":"LogisticRegression e KNeighborsClassifier em Python","item":"https://yucavalcante.com/raccoon-ml/aulas/logisticregression-kneighbors-python/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Raccoon<b>.ml</b></span></a>
+  <a class="btn" href="../../#/licao/m05-3">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Raccoon.ml</a> › <a href="../">Aulas</a> › Mundo 05</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 05 · A linha entre normal e suspeito</p>
+      <h1>LogisticRegression e KNeighborsClassifier em Python</h1>
+      <p class="lead">Treine regressão logística e kNN no scikit-learn, use predict_proba e compare as fronteiras de decisão.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m05.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Probabilidade e prancha</h3>
+      <p><code>predict_proba(X)</code> devolve uma coluna por classe, na ordem de <code>modelo.classes_</code>. A segunda coluna, <code>[:, 1]</code>, é a chance da segunda classe.</p>
+      <p>Para ver a fronteira, <code>fronteira(modelo, X)</code> pinta na prancha a região de cada classe, para X com duas colunas.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código Python"><code>from sklearn.linear_model import LogisticRegression
+
+modelo = LogisticRegression()
+modelo.fit(x_treino, y_treino)
+modelo.predict_proba(x_val)[:, 1]
+fronteira(modelo, x_treino)</code></pre>
+      <h3>A régua mínima, de novo</h3>
+      <p>Classificador novo, mesma regra: a acurácia de validação vem ao lado da baseline, o <code>DummyClassifier</code> que repete a classe mais comum.</p>
+  </section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Treine a logística com oxigênio e temperatura, pegue as probabilidades de suspeita na validação e pinte a fronteira.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Solução em Python"><code>import numpy as np
+from sklearn.dummy import DummyClassifier
+from sklearn.linear_model import LogisticRegression
+
+rng = np.random.default_rng(4)
+oxigenio = rng.uniform(2, 10, 60).round(1)  # mg/L, dados inventados
+temperatura = rng.uniform(24, 34, 60).round(1)
+rotulo = np.where(oxigenio - 0.4 * (temperatura - 24) + rng.normal(0, 0.8, 60) &lt; 4, &quot;suspeita&quot;, &quot;normal&quot;)
+leituras = np.column_stack([oxigenio, temperatura])
+x_treino, y_treino = leituras[:40], rotulo[:40]
+x_val, y_val = leituras[40:], rotulo[40:]
+
+modelo = LogisticRegression()
+modelo.fit(x_treino, y_treino)
+prob = modelo.predict_proba(x_val)[:, 1]  # chance de suspeita
+
+acc_modelo = modelo.score(x_val, y_val)
+acc_base = DummyClassifier(strategy=&quot;most_frequent&quot;).fit(x_treino, y_treino).score(x_val, y_val)
+print(&quot;classes:&quot;, modelo.classes_, &quot;| chance da 1ª leitura:&quot;, prob[0].round(2))
+print(&quot;acurácia:&quot;, acc_modelo, &quot;| baseline:&quot;, acc_base)
+
+fronteira(modelo, x_treino)
+plotar(x_treino, classes=y_treino)</code></pre>
+      <p class="conclusao">85% contra 65% da baseline. Na prancha, a fronteira é uma reta inclinada: com mais calor, a estação desconfia mais cedo do oxigênio baixo.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p><code>predict_proba(X)[:, 1]</code> dá a chance da segunda classe de <code>classes_</code>. <code>fronteira(modelo, X)</code> pinta as regiões. Acurácia sempre ao lado da baseline.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na bancada</h2>
+    <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m05-3">Jogar “Fronteiras em Python”</a></p>
+  </section>
+  <details lang="en"><summary>In English: Boundaries in Python</summary>
+      <p><code>predict_proba(X)</code> returns one column per class, in the order of <code>model.classes_</code>. The second column, <code>[:, 1]</code>, is the chance of the second class.</p>
+      <p>To see the boundary, <code>boundary(model, X)</code> paints each class&#x27;s region on the board, for an X with two columns.</p>
+      <p>New classifier, same rule: validation accuracy comes beside the baseline, the <code>DummyClassifier</code> that repeats the most common class.</p>
+    <p><code>predict_proba(X)[:, 1]</code> gives the chance of the second class in <code>classes_</code>. <code>boundary(model, X)</code> paints the regions. Accuracy always beside the baseline.</p>
+    <p><a href="../../?lang=en#/licao/m05-3">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../knn-k-vizinhos-mais-proximos/">kNN: como escolher o k dos vizinhos mais próximos</a></li><li>Depois: <a href="../arvore-de-decisao-gini/">Árvore de decisão: como funciona o corte e o índice Gini</a></li><li><a href="../">Todas as 54 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Raccoon.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/raccoon-ml">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

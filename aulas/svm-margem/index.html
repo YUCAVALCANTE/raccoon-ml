@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>SVM: a reta com a margem mais larga · Raccoon.ml</title>
+<meta name="description" content="Entre duas classes cabem muitas retas. O SVM escolhe a que deixa a rua mais larga. Veja margem e vetores de suporte.">
+<meta name="theme-color" content="#1b2150">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/raccoon-ml/aulas/svm-margem/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/raccoon-ml/aulas/svm-margem/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="SVM: a reta com a margem mais larga · Raccoon.ml">
+<meta property="og:description" content="Entre duas classes cabem muitas retas. O SVM escolhe a que deixa a rua mais larga. Veja margem e vetores de suporte.">
+<meta property="og:url" content="https://yucavalcante.com/raccoon-ml/aulas/svm-margem/">
+<meta property="og:image" content="https://yucavalcante.com/raccoon-ml/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mão-pelada de papel recortado na bancada de um laboratório de manguezal à noite, com uma prancha de pontos alfinetados e o nome Raccoon.ml.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"SVM: a reta com a margem mais larga","description":"Entre duas classes cabem muitas retas. O SVM escolhe a que deixa a rua mais larga. Veja margem e vetores de suporte.","url":"https://yucavalcante.com/raccoon-ml/aulas/svm-margem/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Margem"],"image":"https://yucavalcante.com/raccoon-ml/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de machine learning grátis com Python · Raccoon.ml","url":"https://yucavalcante.com/raccoon-ml/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Raccoon.ml","item":"https://yucavalcante.com/raccoon-ml/"},{"@type":"ListItem","position":3,"name":"SVM","item":"https://yucavalcante.com/raccoon-ml/aulas/svm-margem/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Raccoon<b>.ml</b></span></a>
+  <a class="btn" href="../../#/licao/m07-1">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Raccoon.ml</a> › <a href="../">Aulas</a> › Mundo 07</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 07 · A rua mais larga</p>
+      <h1>SVM: a reta com a margem mais larga</h1>
+      <p class="lead">Entre duas classes cabem muitas retas. O SVM escolhe a que deixa a rua mais larga. Veja margem e vetores de suporte.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m07.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Muitas retas servem</h3>
+      <p>A boia do canal mede água do rio e água do mar. Quando as duas classes se separam bem, dá para passar muitas retas entre elas. Qual escolher?</p>
+      <p>A <strong>máquina de vetores de suporte</strong> (SVM) escolhe a reta que deixa a <strong>margem</strong> mais larga: a rua vazia entre as classes. Rua larga tolera melhor um ponto novo que caia um pouco fora do lugar.</p>
+      <h3>Só os da beira importam</h3>
+      <p>Os pontos que encostam na beira da rua são os <strong>vetores de suporte</strong>. A fronteira depende só deles.</p>
+      <p>Então posso apagar os pontos lá longe e a reta nem se mexe? E se eu mexer num ponto da beira, a rua toda muda?</p>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Margem</dt><dd>A distância entre a fronteira e os pontos mais próximos de cada classe. O SVM procura a maior possível.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Numa reta só (pH), a água do rio mais perto do mar está em 7,4 e a água do mar mais perto do rio está em 7,8. Onde o SVM põe a fronteira?</p>
+      <p><strong>Resposta:</strong> 7,6 pH</p>
+      <p class="conclusao">No meio: 7,6. A rua vai de 7,4 a 7,8, com 0,2 de folga para cada lado. Os outros pontos nem entram na conta.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>O SVM escolhe a fronteira com a <strong>margem</strong> mais larga. Só os <strong>vetores de suporte</strong> (pontos na beira ou dentro da rua) definem essa fronteira.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na bancada</h2>
+    <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m07-1">Jogar “A rua entre as classes”</a></p>
+  </section>
+  <details lang="en"><summary>In English: The street between classes</summary>
+      <p>The channel buoy measures river water and sea water. When the two classes separate well, many lines fit between them. Which one to pick?</p>
+      <p>The <strong>support vector machine</strong> (SVM) picks the line that leaves the widest <strong>margin</strong>: the empty street between the classes. A wide street copes better with a new point that lands a little out of place.</p>
+      <p>The points that touch the edge of the street are the <strong>support vectors</strong>. The boundary depends only on them.</p>
+      <p>So I can delete the points far away and the line does not even move? And if I move a point at the kerb, the whole street changes?</p>
+    <p>The SVM picks the boundary with the widest <strong>margin</strong>. Only the <strong>support vectors</strong> (points at the edge of or inside the street) define it.</p>
+    <p><a href="../../?lang=en#/licao/m07-1">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../decisiontree-randomforest-python/">DecisionTreeClassifier e RandomForest em Python</a></li><li>Depois: <a href="../svm-parametro-c-e-escala/">Parâmetro C do SVM e por que escalonar antes</a></li><li><a href="../">Todas as 54 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Raccoon.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/raccoon-ml">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>SVC com kernel RBF em Python: C e gamma · Raccoon.ml</title>
+<meta name="description" content="Use SVC no scikit-learn com kernel linear e RBF, dentro de um pipeline com StandardScaler, e ajuste C e gamma.">
+<meta name="theme-color" content="#1b2150">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/raccoon-ml/aulas/svc-kernel-rbf-python/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/raccoon-ml/aulas/svc-kernel-rbf-python/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="SVC com kernel RBF em Python: C e gamma · Raccoon.ml">
+<meta property="og:description" content="Use SVC no scikit-learn com kernel linear e RBF, dentro de um pipeline com StandardScaler, e ajuste C e gamma.">
+<meta property="og:url" content="https://yucavalcante.com/raccoon-ml/aulas/svc-kernel-rbf-python/">
+<meta property="og:image" content="https://yucavalcante.com/raccoon-ml/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mão-pelada de papel recortado na bancada de um laboratório de manguezal à noite, com uma prancha de pontos alfinetados e o nome Raccoon.ml.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"SVC com kernel RBF em Python: C e gamma","description":"Use SVC no scikit-learn com kernel linear e RBF, dentro de um pipeline com StandardScaler, e ajuste C e gamma.","url":"https://yucavalcante.com/raccoon-ml/aulas/svc-kernel-rbf-python/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Kernel"],"image":"https://yucavalcante.com/raccoon-ml/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de machine learning grátis com Python · Raccoon.ml","url":"https://yucavalcante.com/raccoon-ml/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Raccoon.ml","item":"https://yucavalcante.com/raccoon-ml/"},{"@type":"ListItem","position":3,"name":"SVC com kernel RBF em Python","item":"https://yucavalcante.com/raccoon-ml/aulas/svc-kernel-rbf-python/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Raccoon<b>.ml</b></span></a>
+  <a class="btn" href="../../#/licao/m07-3">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Raccoon.ml</a> › <a href="../">Aulas</a> › Mundo 07</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 07 · A rua mais larga</p>
+      <h1>SVC com kernel RBF em Python: C e gamma</h1>
+      <p class="lead">Use SVC no scikit-learn com kernel linear e RBF, dentro de um pipeline com StandardScaler, e ajuste C e gamma.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m07.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Quando reta não basta</h3>
+      <p>Desvio de oxigênio e desvio de pH em relação ao normal: água alterada fica longe do centro em <strong>qualquer</strong> direção. Nenhuma reta separa um anel de um miolo.</p>
+      <p>O <strong>kernel RBF</strong> deixa o SVM fazer fronteiras curvas: cada ponto vira uma pequena colina de influência, e a fronteira passa onde as colinas das duas classes se equilibram.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código Python"><code>from sklearn.svm import SVC
+
+modelo = SVC(kernel=&quot;rbf&quot;, C=1, gamma=1)
+modelo.fit(x_treino, y_treino)</code></pre>
+      <h3>Gamma: o alcance de cada ponto</h3>
+      <p><strong>gamma</strong> diz até onde vai a colina de cada ponto. Gamma pequeno: colinas largas, fronteira suave, quase reta. Gamma grande: colinas estreitas, ilhas em volta de cada ponto de treino.</p>
+      <p>Gamma grande demais decora; pequeno demais não dobra. Como o C, escolha pela validação.</p>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Kernel</dt><dd>Uma medida de semelhança entre pontos que permite ao SVM fazer fronteiras curvas sem criar colunas novas à mão. O RBF é o mais usado.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Compare um SVM reto com um curvo nos dados do anel e pinte a fronteira do curvo na prancha.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Solução em Python"><code>import numpy as np
+from sklearn.svm import SVC
+from sklearn.model_selection import train_test_split
+
+# desvios do normal (já na mesma escala): alterada = longe do centro
+rng = np.random.default_rng(7)
+n = 160
+angulo = rng.uniform(0, 2 * np.pi, n)
+alterada = (rng.random(n) &lt; 0.5).astype(int)
+raio = np.where(alterada == 1, rng.normal(3, 0.5, n), rng.normal(1, 0.5, n))
+X = np.column_stack([raio * np.cos(angulo), raio * np.sin(angulo)])
+x_treino, x_val, y_treino, y_val = train_test_split(X, alterada, test_size=0.3, random_state=0)
+
+reto = SVC(kernel=&quot;linear&quot;).fit(x_treino, y_treino)
+curvo = SVC(kernel=&quot;rbf&quot;).fit(x_treino, y_treino)
+val_reto = reto.score(x_val, y_val)
+val_curvo = curvo.score(x_val, y_val)
+print(&quot;reto:&quot;, round(val_reto, 3), &quot;| curvo:&quot;, round(val_curvo, 3))
+
+fronteira(curvo, X)
+plotar(X[:, 0], X[:, 1], classes=alterada)</code></pre>
+      <p class="conclusao">O reto fica perto de 50%: nenhuma reta separa anel de miolo. O RBF desenha um círculo em volta da água normal e passa de 95%.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p><code>SVC(kernel=&quot;rbf&quot;, C=..., gamma=...)</code> faz fronteiras curvas. <strong>gamma</strong> é o alcance de cada ponto: grande demais decora, pequeno demais não dobra. Escolha C e gamma pela validação.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na bancada</h2>
+    <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m07-3">Jogar “Kernels em Python”</a></p>
+  </section>
+  <details lang="en"><summary>In English: Kernels in Python</summary>
+      <p>Oxygen deviation and pH deviation from normal: altered water sits far from the centre in <strong>any</strong> direction. No straight line separates a ring from a core.</p>
+      <p>The <strong>RBF kernel</strong> lets the SVM draw curved boundaries: each point becomes a small hill of influence, and the boundary runs where the hills of the two classes balance out.</p>
+      <p><strong>gamma</strong> says how far each point&#x27;s hill reaches. Small gamma: wide hills, a smooth, almost straight boundary. Large gamma: narrow hills, islands around each training point.</p>
+      <p>Gamma too large memorises; too small does not bend. Like C, choose it on validation.</p>
+    <p><code>SVC(kernel=&quot;rbf&quot;, C=..., gamma=...)</code> draws curved boundaries. <strong>gamma</strong> is each point&#x27;s reach: too large memorises, too small does not bend. Choose C and gamma on validation.</p>
+    <p><a href="../../?lang=en#/licao/m07-3">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../svm-parametro-c-e-escala/">Parâmetro C do SVM e por que escalonar antes</a></li><li>Depois: <a href="../teorema-de-bayes-com-contagens/">Teorema de Bayes com contagens: prior e verossimilhança</a></li><li><a href="../">Todas as 54 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Raccoon.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/raccoon-ml">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

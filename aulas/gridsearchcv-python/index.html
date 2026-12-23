@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>GridSearchCV em Python: busca de hiperparâmetros · Raccoon.ml</title>
+<meta name="description" content="Busque hiperparâmetros com GridSearchCV sobre um Pipeline, leia best_params_ e não confunda validação com teste.">
+<meta name="theme-color" content="#1b2150">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/raccoon-ml/aulas/gridsearchcv-python/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/raccoon-ml/aulas/gridsearchcv-python/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="GridSearchCV em Python: busca de hiperparâmetros · Raccoon.ml">
+<meta property="og:description" content="Busque hiperparâmetros com GridSearchCV sobre um Pipeline, leia best_params_ e não confunda validação com teste.">
+<meta property="og:url" content="https://yucavalcante.com/raccoon-ml/aulas/gridsearchcv-python/">
+<meta property="og:image" content="https://yucavalcante.com/raccoon-ml/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mão-pelada de papel recortado na bancada de um laboratório de manguezal à noite, com uma prancha de pontos alfinetados e o nome Raccoon.ml.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"GridSearchCV em Python: busca de hiperparâmetros","description":"Busque hiperparâmetros com GridSearchCV sobre um Pipeline, leia best_params_ e não confunda validação com teste.","url":"https://yucavalcante.com/raccoon-ml/aulas/gridsearchcv-python/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["GridSearchCV na prática"],"image":"https://yucavalcante.com/raccoon-ml/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de machine learning grátis com Python · Raccoon.ml","url":"https://yucavalcante.com/raccoon-ml/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Raccoon.ml","item":"https://yucavalcante.com/raccoon-ml/"},{"@type":"ListItem","position":3,"name":"GridSearchCV em Python","item":"https://yucavalcante.com/raccoon-ml/aulas/gridsearchcv-python/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Raccoon<b>.ml</b></span></a>
+  <a class="btn" href="../../#/licao/m13-3">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Raccoon.ml</a> › <a href="../">Aulas</a> › Mundo 13</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 13 · Os botões do modelo</p>
+      <h1>GridSearchCV em Python: busca de hiperparâmetros</h1>
+      <p class="lead">Busque hiperparâmetros com GridSearchCV sobre um Pipeline, leia best_params_ e não confunda validação com teste.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m13.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>A busca em código</h3>
+      <p>O <code>GridSearchCV</code> recebe o pipeline, a grade (um dicionário) e as dobras. Depois do <code>fit</code>, ele guarda <code>best_params_</code>, <code>best_score_</code> e todas as notas em <code>cv_results_</code>.</p>
+      <p>Ele mesmo retreina a melhor combinação no treino todo: <code>busca.predict(...)</code> já usa o modelo final.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código Python"><code>from sklearn.model_selection import GridSearchCV
+
+grade = {&quot;knn__n_neighbors&quot;: [1, 3, 5]}
+busca = GridSearchCV(pipe, grade, cv=5)
+busca.fit(X, y)
+busca.best_params_</code></pre>
+      <h3>O ColumnTransformer em código</h3>
+      <p>Cada item é <code>(nome, preparo, colunas)</code>. As colunas são nomes de uma tabela do pandas.</p>
+      <p><code>OneHotEncoder(handle_unknown=&quot;ignore&quot;)</code> não quebra se aparecer, na validação, uma categoria que o treino não viu.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código Python"><code>preparo = ColumnTransformer([
+    (&quot;num&quot;, StandardScaler(), [&quot;salinidade&quot;]),
+    (&quot;cat&quot;, OneHotEncoder(handle_unknown=&quot;ignore&quot;), [&quot;zona&quot;]),
+])</code></pre>
+  </section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Busque o melhor k de um kNN com escala, dentro de um pipeline. Complete o nome do hiperparâmetro na grade e o <code>fit</code> da busca.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Solução em Python"><code>import numpy as np
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.model_selection import GridSearchCV
+
+rng = np.random.default_rng(20)
+# 150 amostras de água: temperatura (°C), luz (lux) e nitrato (mg/L); alga = 1 se houve proliferação
+temperatura = rng.normal(27, 2, 150)
+luz = rng.normal(20000, 6000, 150)
+nitrato = rng.normal(1.0, 0.4, 150)
+alga = ((temperatura - 27) / 2 + (nitrato - 1) / 0.4 + rng.normal(0, 0.8, 150) &gt; 0.3).astype(int)
+X = np.column_stack([temperatura, luz, nitrato])
+
+pipe = Pipeline([(&quot;escala&quot;, StandardScaler()), (&quot;knn&quot;, KNeighborsClassifier())])
+grade = {&quot;knn__n_neighbors&quot;: [1, 3, 5, 9, 15]}
+busca = GridSearchCV(pipe, grade, cv=5)
+busca.fit(X, alga)
+print(&quot;melhor:&quot;, busca.best_params_, &quot;| nota:&quot;, round(busca.best_score_, 3))
+
+plotar([1, 3, 5, 9, 15], busca.cv_results_[&quot;mean_test_score&quot;], tipo=&quot;linha&quot;, tinta=&quot;indigo&quot;, nome=&quot;validação cruzada&quot;)</code></pre>
+      <p class="conclusao">k = 9 com 0,87 de acurácia na validação cruzada. Sem a escala, a luz (na casa dos milhares) dominaria a distância, e o melhor kNN ficaria em 0,70, igual à baseline.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p><code>GridSearchCV(pipe, grade, cv=...)</code> + <code>fit</code> + <code>best_params_</code>. <code>ColumnTransformer</code> aplica escala aos números e one-hot às categorias, dentro do pipeline.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na bancada</h2>
+    <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m13-3">Jogar “GridSearchCV na prática”</a></p>
+  </section>
+  <details lang="en"><summary>In English: GridSearchCV in practice</summary>
+      <p><code>GridSearchCV</code> takes the pipeline, the grid (a dictionary) and the folds. After <code>fit</code>, it stores <code>best_params_</code>, <code>best_score_</code> and every score in <code>cv_results_</code>.</p>
+      <p>It retrains the best combination on all the training data itself: <code>search.predict(...)</code> already uses the final model.</p>
+      <p>Each item is <code>(name, preparation, columns)</code>. The columns are names in a pandas table.</p>
+      <p><code>OneHotEncoder(handle_unknown=&quot;ignore&quot;)</code> does not break if a category the training data never saw shows up in validation.</p>
+    <p><code>GridSearchCV(pipe, grid, cv=...)</code> + <code>fit</code> + <code>best_params_</code>. <code>ColumnTransformer</code> scales the numbers and one-hot encodes the categories, inside the pipeline.</p>
+    <p><a href="../../?lang=en#/licao/m13-3">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../pipeline-scikit-learn-vazamento/">Pipeline no scikit-learn: como evitar vazamento de dados</a></li><li>Depois: <a href="../limiar-de-decisao-classificacao/">Limiar de decisão: 0,5 não é sagrado</a></li><li><a href="../">Todas as 54 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Raccoon.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/raccoon-ml">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Data drift: três jeitos de o mundo mudar sob o modelo · Raccoon.ml</title>
+<meta name="description" content="Mudança nos atributos, no alvo ou na relação entre eles: veja os tipos de mudança de distribuição.">
+<meta name="theme-color" content="#1b2150">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/raccoon-ml/aulas/mudanca-de-distribuicao-data-drift/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/raccoon-ml/aulas/mudanca-de-distribuicao-data-drift/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Data drift: três jeitos de o mundo mudar sob o modelo · Raccoon.ml">
+<meta property="og:description" content="Mudança nos atributos, no alvo ou na relação entre eles: veja os tipos de mudança de distribuição.">
+<meta property="og:url" content="https://yucavalcante.com/raccoon-ml/aulas/mudanca-de-distribuicao-data-drift/">
+<meta property="og:image" content="https://yucavalcante.com/raccoon-ml/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mão-pelada de papel recortado na bancada de um laboratório de manguezal à noite, com uma prancha de pontos alfinetados e o nome Raccoon.ml.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Data drift: três jeitos de o mundo mudar sob o modelo","description":"Mudança nos atributos, no alvo ou na relação entre eles: veja os tipos de mudança de distribuição.","url":"https://yucavalcante.com/raccoon-ml/aulas/mudanca-de-distribuicao-data-drift/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Mudança de distribuição"],"image":"https://yucavalcante.com/raccoon-ml/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de machine learning grátis com Python · Raccoon.ml","url":"https://yucavalcante.com/raccoon-ml/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Raccoon.ml","item":"https://yucavalcante.com/raccoon-ml/"},{"@type":"ListItem","position":3,"name":"Data drift","item":"https://yucavalcante.com/raccoon-ml/aulas/mudanca-de-distribuicao-data-drift/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Raccoon<b>.ml</b></span></a>
+  <a class="btn" href="../../#/licao/m17-1">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Raccoon.ml</a> › <a href="../">Aulas</a> › Mundo 17</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 17 · Os sensores novos</p>
+      <h1>Data drift: três jeitos de o mundo mudar sob o modelo</h1>
+      <p class="lead">Mudança nos atributos, no alvo ou na relação entre eles: veja os tipos de mudança de distribuição.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m17.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Generalizar é acertar o que vem depois</h3>
+      <p>O teste diz quanto o modelo acerta em dados <strong>parecidos com os do treino</strong>. Essa promessa tem prazo de validade: se os dados que chegam mudam, a nota do teste deixa de valer.</p>
+      <p>Na estação, o modelo de floração de algas acertava 95% no teste. Em março trocamos os sensores de turbidez, e os alertas dispararam.</p>
+      <h3>Atributos, rótulos ou conceito</h3>
+      <p>Dá para separar em três tipos. Cada um pede um remédio diferente, então vale saber qual está acontecendo.</p>
+      <div class="rolagem" tabindex="0" role="region" aria-label="Tabela"><table><thead><tr><th scope="col">tipo</th><th scope="col">o que muda</th><th scope="col">exemplo na estação</th></tr></thead><tbody><tr><td>covariáveis (covariate shift)</td><td>os atributos X</td><td>o sensor novo lê a turbidez mais alta</td></tr><tr><td>rótulos (label shift)</td><td>a frequência de cada classe</td><td>na estação chuvosa há mais florações</td></tr><tr><td>conceito (concept drift)</td><td>a relação entre X e y</td><td>uma alga nova floresce em água mais fria</td></tr></tbody></table></div>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Mudança de distribuição</dt><dd>Quando os dados de uso deixam de seguir a mesma distribuição dos dados de treino.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Os rótulos do período novo demoram semanas: um biólogo precisa conferir cada amostra. Qual mudança dá para perceber <strong>antes</strong> deles chegarem?</p>
+      <p><strong>Resposta:</strong> A mudança nos atributos, comparando os X de antes e de agora</p>
+      <p class="conclusao">Isso. Os atributos chegam na hora; dá para comparar as distribuições logo.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>Mudança de distribuição: nos <strong>atributos</strong> (X), nos <strong>rótulos</strong> (proporção de y) ou no <strong>conceito</strong> (a relação X → y). Os atributos dá para vigiar sem rótulo.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na bancada</h2>
+    <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m17-1">Jogar “Três jeitos de o mundo mudar”</a></p>
+  </section>
+  <details lang="en"><summary>In English: Three ways the world changes</summary>
+      <p>The test says how well the model does on data <strong>like the training data</strong>. That promise has an expiry date: if incoming data changes, the test score no longer holds.</p>
+      <p>At the station, the algal bloom model scored 95% on the test. In March we swapped the turbidity sensors, and the alerts went through the roof.</p>
+      <p>It splits into three kinds. Each one needs a different remedy, so it pays to know which is happening.</p>
+    <p>Distribution shift: in the <strong>features</strong> (X), in the <strong>labels</strong> (y proportions) or in the <strong>concept</strong> (the X → y relationship). Features can be watched without labels.</p>
+    <p><a href="../../?lang=en#/licao/m17-1">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../lags-series-temporais-python/">Lags em séries temporais com pandas e scikit-learn</a></li><li>Depois: <a href="../detectar-drift-com-classificador/">Como detectar drift: comparar o antes e o depois</a></li><li><a href="../">Todas as 54 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Raccoon.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/raccoon-ml">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>
