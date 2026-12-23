@@ -1,5 +1,5 @@
 // Site da ementa · idioma PT/EN, pausa das animações, mapa dos mundos, painel animado e revelação ao rolar.
-// Mesmo código em todos os sites de ementa da Code Fauna; a identidade de cada jogo fica em css/tema.css.
+// A identidade (colagem de laboratório, a mesma do jogo) fica em css/estilo.css.
 (function () {
   'use strict';
   var raiz = document.documentElement;
