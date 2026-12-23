@@ -61,7 +61,7 @@
       <p class="conclusao">4,10 / 5 = 0,82. E as notas vão de 0,78 a 0,86: esse balanço também entra no relatório.</p>
   </section>
   <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
-    <p><strong>Validação cruzada</strong>: k dobras, cada uma valida uma vez. Relate <strong>média e desvio</strong>; diferença menor que o desvio é empate.</p>
+    <p><strong>Validação cruzada</strong>: k dobras, cada uma valida uma vez. Relate <strong>média e desvio</strong> e compare os modelos <strong>dobra a dobra</strong>: se quem ganha muda de uma dobra para outra, trate como empate.</p>
   </section>
   <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na bancada</h2>
     <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e sem precisar de conta.</p>
@@ -72,7 +72,7 @@
       <p>With little data, the score depends a lot on <strong>which</strong> examples landed in validation. One split is a sample of one.</p>
       <p>In <strong>k-fold cross-validation</strong>, the training data is cut into k parts. Each part serves as validation once, with the model trained on the other k − 1. You get k scores.</p>
       <p>I look at the <strong>mean</strong> (how well the model does) and the <strong>spread</strong> (how much the score wobbles). The test set stays locked away from all of this.</p>
-    <p><strong>Cross-validation</strong>: k folds, each one validates once. Report the <strong>mean and the spread</strong>; a gap smaller than the spread is a tie.</p>
+    <p><strong>Cross-validation</strong>: k folds, each one validates once. Report the <strong>mean and the spread</strong> and compare models <strong>fold by fold</strong>: if the winner changes from fold to fold, treat it as a tie.</p>
     <p><a href="../../?lang=en#/licao/m12-1">Practise it in the game</a></p>
   </details>
   <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../metricas-scikit-learn-auc/">Métricas no scikit-learn: classification_report e AUC</a></li><li>Depois: <a href="../groupkfold-stratifiedkfold/">StratifiedKFold e GroupKFold: dobras que respeitam os dados</a></li><li><a href="../">Todas as 54 aulas</a></li></ul></nav>

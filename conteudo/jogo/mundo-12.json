@@ -100,8 +100,8 @@
         "en": "Compare the models by the mean and spread of the scores"
        },
        "fb": {
-        "pt": "Média diz quanto acerta; desvio diz quanto confiar na diferença.",
-        "en": "The mean says how well it does; the spread says how much to trust the difference."
+        "pt": "Média diz quanto acerta; desvio diz quanto a nota muda de dobra para dobra. Como as dobras são as mesmas, compare também dobra a dobra.",
+        "en": "The mean says how well it does; the spread says how much the score changes from fold to fold. Since the folds are the same, compare fold by fold too."
        }
       },
       {
@@ -243,13 +243,13 @@
      },
      {
       "texto": {
-       "pt": "Empatam: a diferença de 0,01 é bem menor que o balanço das notas",
-       "en": "A tie: the 0.01 gap is much smaller than the scores' wobble"
+       "pt": "Empatam: com esse balanço, quem ganha muda de uma dobra para outra",
+       "en": "A tie: with that wobble, the winner changes from fold to fold"
       },
       "ok": true,
       "fb": {
-       "pt": "Isso. Com desvio de 0,08, uma diferença de 0,01 pode ser só a sorte das dobras.",
-       "en": "Yes. With a spread of 0.08, a 0.01 gap may just be the luck of the folds."
+       "pt": "Isso. A árvore fica perto de 0,85 e a floresta balança 0,08: ela ganha em umas dobras e perde em outras.",
+       "en": "Yes. The tree stays near 0.85 and the forest wobbles by 0.08: it wins on some folds and loses on others."
       }
      },
      {
@@ -266,28 +266,28 @@
     ],
     "pistas": [
      {
-      "pt": "A diferença entre as médias é maior ou menor que o balanço?",
-      "en": "Is the gap between the means bigger or smaller than the wobble?"
+      "pt": "Imagine as 5 dobras lado a lado. A floresta ganharia em todas?",
+      "en": "Picture the 5 folds side by side. Would the forest win all of them?"
      },
      {
-      "pt": "Se a diferença cabe dentro do desvio, não dá para dizer quem ganha.",
-      "en": "If the gap fits inside the spread, you cannot say who wins."
+      "pt": "Compare dobra a dobra. Se quem ganha muda de uma dobra para outra, não dá para apontar um vencedor.",
+      "en": "Compare fold by fold. If the winner changes from fold to fold, you cannot name one."
      },
      {
-      "pt": "Dois corredores com 10,2 s e 10,3 s, que variam 0,5 s de prova para prova, estão empatados.",
-      "en": "Two runners at 10.2 s and 10.3 s, who vary by 0.5 s from race to race, are tied."
+      "pt": "Dois corredores correm as mesmas 5 provas. Se cada um vence algumas, a média 0,1 s menor não separa os dois.",
+      "en": "Two runners run the same 5 races. If each wins some, a mean 0.1 s lower does not separate them."
      }
     ],
     "explicacao": {
-     "pt": "Compare a diferença com o desvio. Quando empatam, prefira o modelo mais simples ou mais estável.",
-     "en": "Compare the gap with the spread. When they tie, prefer the simpler or more stable model."
+     "pt": "Compare dobra a dobra, com as mesmas dobras. Se quem ganha muda, trate como empate e prefira o modelo mais simples ou mais estável. E uma diferença pequena que se repete em todas as dobras é um sinal, mesmo menor que o desvio.",
+     "en": "Compare fold by fold, on the same folds. If the winner changes, treat it as a tie and prefer the simpler or more stable model. And a small gap that repeats on every fold is a signal, even if it is smaller than the spread."
     },
     "id": "m12-1.3"
    }
   ],
   "diario": {
-   "pt": "**Validação cruzada**: k dobras, cada uma valida uma vez. Relate **média e desvio**; diferença menor que o desvio é empate.",
-   "en": "**Cross-validation**: k folds, each one validates once. Report the **mean and the spread**; a gap smaller than the spread is a tie."
+   "pt": "**Validação cruzada**: k dobras, cada uma valida uma vez. Relate **média e desvio** e compare os modelos **dobra a dobra**: se quem ganha muda de uma dobra para outra, trate como empate.",
+   "en": "**Cross-validation**: k folds, each one validates once. Report the **mean and the spread** and compare models **fold by fold**: if the winner changes from fold to fold, treat it as a tie."
   }
  },
  {
@@ -1049,8 +1049,8 @@
    {
     "tipo": "escolha",
     "pergunta": {
-     "pt": "A logística deu 0,77 ± 0,08 e a floresta 0,76 ± 0,07. O que o relatório deve dizer?",
-     "en": "Logistic regression scored 0.77 ± 0.08 and the forest 0.76 ± 0.07. What should the report say?"
+     "pt": "A logística deu 0,77 ± 0,08 e a floresta 0,76 ± 0,07. Nas mesmas 5 dobras, cada uma ganha em duas e elas empatam em uma. O que o relatório deve dizer?",
+     "en": "Logistic regression scored 0.77 ± 0.08 and the forest 0.76 ± 0.07. On the same 5 folds, each wins two and they tie on one. What should the report say?"
     },
     "opcoes": [
      {
@@ -1060,8 +1060,8 @@
       },
       "ok": false,
       "fb": {
-       "pt": "Por 0,01, com desvio de 0,08, nada é claro. Diga que empatam.",
-       "en": "By 0.01, with a spread of 0.08, nothing is clear. Say they tie."
+       "pt": "Ganhou na média por 0,01, mas perdeu em duas das cinco dobras. Nada é claro: diga que empatam.",
+       "en": "It won the mean by 0.01, but lost two of the five folds. Nothing is clear: say they tie."
       }
      },
      {
@@ -1082,8 +1082,8 @@
       },
       "ok": true,
       "fb": {
-       "pt": "Isso. A diferença cabe no desvio, e no empate o modelo mais simples é a escolha sensata.",
-       "en": "Yes. The gap fits inside the spread, and in a tie the simpler model is the sensible pick."
+       "pt": "Isso. Quem ganha muda de uma dobra para outra, e no empate o modelo mais simples é a escolha sensata.",
+       "en": "Yes. The winner changes from fold to fold, and in a tie the simpler model is the sensible pick."
       }
      },
      {
@@ -1100,8 +1100,8 @@
     ],
     "pistas": [
      {
-      "pt": "A diferença é maior que o desvio?",
-      "en": "Is the gap bigger than the spread?"
+      "pt": "Quem ganha é sempre o mesmo modelo, dobra a dobra?",
+      "en": "Is the winner always the same model, fold by fold?"
      },
      {
       "pt": "Empate na validação: prefira o mais simples. O teste não desempata.",
@@ -1113,8 +1113,8 @@
      }
     ],
     "explicacao": {
-     "pt": "Compare com o desvio, mostre a baseline e, no empate, fique com o mais simples. O teste só entra no fim.",
-     "en": "Compare with the spread, show the baseline and, in a tie, keep the simpler one. The test set only comes in at the end."
+     "pt": "Compare dobra a dobra, mostre a baseline e, no empate, fique com o mais simples. O teste só entra no fim.",
+     "en": "Compare fold by fold, show the baseline and, in a tie, keep the simpler one. The test set only comes in at the end."
     },
     "id": "m12-missao.2"
    },
