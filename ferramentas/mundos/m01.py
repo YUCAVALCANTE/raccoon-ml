@@ -167,7 +167,7 @@ doente = [0] * 200
 doente[17] = 1
 doente[143] = 1
 
-# o modelo da Nina errou só uma concha (disse 1 para a 60) || Nina's model got only one shell wrong (said 1 for number 60)
+# o modelo da Nina marcou só uma concha, a 60, e ela é saudável || Nina's model marked only one shell, number 60, and it is healthy
 previsao = [0] * 200
 previsao[60] = 1
 
@@ -186,7 +186,7 @@ doente = [0] * 200
 doente[17] = 1
 doente[143] = 1
 
-# o modelo da Nina errou só uma concha (disse 1 para a 60) || Nina's model got only one shell wrong (said 1 for number 60)
+# o modelo da Nina marcou só uma concha, a 60, e ela é saudável || Nina's model marked only one shell, number 60, and it is healthy
 previsao = [0] * 200
 previsao[60] = 1
 
