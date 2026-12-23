@@ -6,14 +6,12 @@
  "slogan": "Learn patterns. Test predictions.",
  "num": 15,
  "linha": "Core Learning Games",
- "versao_css": 1,
+ "versao_css": "colagem1",
  "esquema": "dark",
  "cores": {
-  "fundo": "#16143a"
+  "fundo": "#1b2150"
  },
- "fontes": {
-  "google": "family=Sora:wght@600;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600"
- },
+ "fontes": {},
  "seo": {
   "titulo": {
    "pt": "Curso de machine learning grátis, com Python · Raccoon.ml",
@@ -40,73 +38,9 @@
    "en": "Machine learning"
   },
   "lead": {
-   "pt": "A estação Mosaic junta registros ambientais e de operação o dia inteiro. Com o guaxinim Raccoon, você descobre quais padrões ajudam a prever o que vem aí e quais apareceram só por acaso, sem nunca espiar a prova antes da hora.",
-   "en": "Mosaic station gathers environmental and operational records all day long. With Raccoon the raccoon, you find out which patterns help predict what's coming and which showed up by chance, without ever peeking at the test ahead of time."
+   "pt": "A estação Mosaic junta registros ambientais e de operação o dia inteiro. Com o mão-pelada Raccoon, você descobre quais padrões ajudam a prever o que vem aí e quais apareceram só por acaso, sem nunca espiar a prova antes da hora.",
+   "en": "Mosaic station gathers environmental and operational records all day long. With Raccoon the crab-eating raccoon, you find out which patterns help predict what's coming and which showed up by chance, without ever peeking at the test ahead of time."
   }
- },
- "widget": {
-  "tipo": "kpi",
-  "titulo": {
-   "pt": "Laboratório Mosaic · simulado",
-   "en": "Mosaic lab · simulated"
-  },
-  "kpis": [
-   {
-    "pt": "Acurácia",
-    "en": "Accuracy",
-    "valor": 97,
-    "mostra": "97%"
-   },
-   {
-    "pt": "Recall",
-    "en": "Recall",
-    "valor": 40,
-    "mostra": "40%"
-   },
-   {
-    "pt": "Recall novo",
-    "en": "New recall",
-    "valor": 82,
-    "mostra": "82%"
-   }
-  ],
-  "linhas": [
-   {
-    "t": "base",
-    "rotulo": "BASE",
-    "nivel": "info",
-    "pt": "chuta sempre “normal” · 97% de acurácia",
-    "en": "always guesses “normal” · 97% accuracy"
-   },
-   {
-    "t": "base",
-    "rotulo": "ALERTA",
-    "nivel": "alerta",
-    "pt": "não acha nenhum caso raro",
-    "en": "finds no rare case at all"
-   },
-   {
-    "t": "árvore",
-    "rotulo": "VALID.",
-    "nivel": "info",
-    "pt": "limiar 0,30 escolhido na validação",
-    "en": "threshold 0.30 chosen on validation"
-   },
-   {
-    "t": "árvore",
-    "rotulo": "OK",
-    "nivel": "ok",
-    "pt": "recall 82% · precisão 61%",
-    "en": "recall 82% · precision 61%"
-   },
-   {
-    "t": "teste",
-    "rotulo": "OK",
-    "nivel": "ok",
-    "pt": "teste reservado usado uma única vez",
-    "en": "held-out test used exactly once"
-   }
-  ]
  },
  "sobre": {
   "texto": {
@@ -118,8 +52,8 @@
    "en": "People with basic Python, descriptive statistics and a little algebra. An optional diagnostic shows what to review."
   },
   "lugar": {
-   "pt": "Trilha de Dados e IA, depois do Beaver.flow e antes do Axolotl.dl.",
-   "en": "Data & AI track, after Beaver.flow and before Axolotl.dl."
+   "pt": "Trilha de Inteligência artificial: é o primeiro jogo dela, antes do Axolotl.dl (redes neurais).",
+   "en": "Artificial intelligence track: it is the first game in it, before Axolotl.dl (neural networks)."
   }
  },
  "jornada": {
@@ -581,11 +515,11 @@
  "personagens": [
   {
    "nome": "Raccoon",
-   "arte": "p-raccoon",
+   "arte": "raccoon",
    "cor": "#f2b33d",
    "papel": {
-    "pt": "Guia · cientista de dados",
-    "en": "Guide · data scientist"
+    "pt": "Guia · mão-pelada, cientista de dados",
+    "en": "Guide · crab-eating raccoon, data scientist"
    },
    "desc": {
     "pt": "Curioso, separa tudo em montinhos e desconfia de resultado bom demais. Pergunta “isso vale para dados que o modelo nunca viu?” e deixa você descobrir.",
@@ -594,7 +528,7 @@
   },
   {
    "nome": "Nina",
-   "arte": "p-aprendiz",
+   "arte": "nina",
    "cor": "#8fb8ff",
    "papel": {
     "pt": "Aprendiz · gambá, analista nova",
@@ -607,11 +541,11 @@
   },
   {
    "nome": "Dr. Tavares",
-   "arte": "p-mentor",
+   "arte": "tavares",
    "cor": "#e98a6b",
    "papel": {
-    "pt": "Mentor de campo · morcego, chefe da estação",
-    "en": "Field mentor · bat, station chief"
+    "pt": "Mentor de campo · morcego-fruteiro, chefe da estação",
+    "en": "Field mentor · fruit bat, station chief"
    },
    "desc": {
     "pt": "Precisa decidir com o que o modelo diz. Questiona cada resultado: quanto custa esse erro? Vale no inverno também?",
@@ -676,16 +610,35 @@
   "en": "The certificate depends on the essential competencies, and XP never replaces mastery. It is not a regulated professional qualification."
  },
  "mvp": {
-  "texto": {
-   "pt": "O primeiro recorte traz cinco mundos e um laboratório de modelos em Python no navegador, com limite de tempo e memória, diagnóstico inicial, revisão espaçada e feedback em português e inglês.",
-   "en": "The first slice brings five worlds and an in-browser Python model lab, with time and memory limits, an initial diagnostic, spaced review and feedback in Portuguese and English."
+  "titulo": {
+   "pt": "O jogo hoje",
+   "en": "The game today"
   },
-  "mundos": [
-   "Problem",
-   "Data",
-   "Regression",
-   "Trees",
-   "Metrics"
+  "texto": {
+   "pt": "O jogo está completo: os 18 mundos do documento de design, com Python de verdade no navegador (pandas e scikit-learn), revisão espaçada, caderno, diagnóstico \"Já sei um pouco\" e certificado de curso livre.",
+   "en": "The game is complete: all 18 worlds from the design document, with real Python in the browser (pandas and scikit-learn), spaced review, a notebook, a \"I already know some\" diagnostic and a free-course certificate."
+  },
+  "itens": [
+   {
+    "pt": "54 lições",
+    "en": "54 lessons"
+   },
+   {
+    "pt": "17 missões + projeto final",
+    "en": "17 missions + final project"
+   },
+   {
+    "pt": "210 exercícios",
+    "en": "210 exercises"
+   },
+   {
+    "pt": "54 aulas abertas",
+    "en": "54 open lessons"
+   },
+   {
+    "pt": "certificado de 14 h",
+    "en": "14-hour certificate"
+   }
   ]
  },
  "principios_titulo": {
