@@ -58,7 +58,7 @@ export function pranchaDados(o = {}) {
     const [x0, x1] = xs.length ? [Math.min(...xs), Math.max(...xs)] : [0, 1];
     const [y0, y1] = ys.length ? [Math.min(...ys), Math.max(...ys)] : [0, 1];
     const fx = (x1 - x0) * .05 || 1, fy = (y1 - y0) * .07 || 1;
-    const ex = o.janela ? [o.janela[0], o.janela[1]] : [x0 - fx, x1 + fx], ey = o.janela ? [o.janela[2], o.janela[3]] : [barras ? 0 : y0 - fy, y1 + fy];
+    const ex = o.janela ? [o.janela[0], o.janela[1]] : [x0 - fx, x1 + fx], ey = o.janela ? [o.janela[2], o.janela[3]] : [barras ? (y0 < 0 ? y0 - fy : 0) : y0 - fy, y1 + fy];
     const px = x => M.e + ((x - ex[0]) / (ex[1] - ex[0])) * (W - M.e - M.d);
     const py = y => H - M.b - ((y - ey[0]) / (ey[1] - ey[0])) * (H - M.c - M.b);
 
@@ -92,8 +92,8 @@ export function pranchaDados(o = {}) {
       } else if (c.tipo === 'barras') {
         const k = c.x.length, larg = (W - M.e - M.d) / k;
         c.x.forEach((nome, i) => {
-          const x = M.e + i * larg + larg * .18, y = py(c.y[i] || 0);
-          camadaG.append(s('rect', { class: 'pr-barra', x, y, width: larg * .64, height: py(0) - y, fill: TINTA[c.tinta] || TINTA.indigo }),
+          const x = M.e + i * larg + larg * .18, y1 = py(c.y[i] || 0), y0 = py(0), y = Math.min(y0, y1);
+          camadaG.append(s('rect', { class: 'pr-barra', x, y, width: larg * .64, height: Math.abs(y0 - y1), fill: TINTA[c.tinta] || TINTA.indigo }),
             s('text', { class: 'pr-num', x: x + larg * .32, y: H - M.b + 17, 'text-anchor': 'middle' }, String(nome).slice(0, 12)));
         });
         if (c.nome) leg.push([c.nome, TINTA[c.tinta] || TINTA.indigo, 'barra']);
