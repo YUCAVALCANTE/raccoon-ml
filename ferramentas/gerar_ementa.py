@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera o index.html do site da ementa a partir de conteudo/site.json.
+"""Gera o index.html do site da ementa a partir de ementa/fonte/site.json.
 
 Todo texto vai para o HTML nas duas línguas (atributos data-pt e data-en), com o português
 já escrito: o conteúdo existe antes do JavaScript (busca e leitura sem JS) e js/site.js só
@@ -7,22 +7,23 @@ troca o idioma. A arte fica em conteudo/arte/*.svg: cena (topo inteiro, com o ma
 onde os mundos são desenhados), palco (chão dos personagens), demo e personagens. A composição de cada
 jogo (lado do texto, forma das divisórias, trilha e posição dos mundos no mapa) fica em conteudo/cenario.json.
 
-Uso: python3 scripts/gerar.py            (escreve index.html)
-     python3 scripts/gerar.py --conferir (falha se o index.html estiver desatualizado)
+Uso: python3 ferramentas/gerar_ementa.py            (escreve index.html)
+     python3 ferramentas/gerar_ementa.py --conferir (falha se o index.html estiver desatualizado)
 Padrão dos sites de ementa da Code Fauna (decisão 0019 no repositório code-fauna).
 """
 import html, json, sys
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-S = json.loads((RAIZ / "conteudo" / "site.json").read_text(encoding="utf-8"))
-ARTE = RAIZ / "conteudo" / "arte"
+S = json.loads((RAIZ / "ementa" / "fonte" / "site.json").read_text(encoding="utf-8"))
+ARTE = RAIZ / "ementa" / "fonte" / "arte"
 arte = lambda nome: (ARTE / f"{nome}.svg").read_text(encoding="utf-8").strip()
-C = json.loads((RAIZ / "conteudo" / "cenario.json").read_text(encoding="utf-8"))
-ICONES = json.loads((RAIZ / "conteudo" / "icones.json").read_text(encoding="utf-8"))
+C = json.loads((RAIZ / "ementa" / "fonte" / "cenario.json").read_text(encoding="utf-8"))
+ICONES = json.loads((RAIZ / "ementa" / "fonte" / "icones.json").read_text(encoding="utf-8"))
 e = lambda s: html.escape(str(s), quote=False)
 a = lambda s: html.escape(str(s), quote=True)
-URL = f"https://yucavalcante.com/{S['slug']}/"
+JOGO = f"https://yucavalcante.com/{S['slug']}/"
+URL = JOGO + "ementa/"
 
 
 def T(txt, tag="span", cls="", attrs=""):
@@ -183,7 +184,7 @@ princ_html = "".join(f'<li class="revela"><span class="pr-n" aria-hidden="true">
 course = {
     "@context": "https://schema.org", "@type": "Course", "name": S["seo"]["titulo"]["pt"],
     "description": S["seo"]["desc"]["pt"], "url": URL, "inLanguage": ["pt-BR", "en"], "isAccessibleForFree": True,
-    "educationalLevel": "Iniciante", "teaches": S["seo"]["ensina"], "image": URL + "img/capa.png",
+    "educationalLevel": "Iniciante", "teaches": S["seo"]["ensina"], "image": JOGO + "img/capa.png",
     "provider": {"@type": "Organization", "name": "Code Fauna", "url": "https://yucavalcante.com/code-fauna/"},
     "author": {"@type": "Person", "name": "Yury Cavalcante", "url": "https://yucavalcante.com/"},
     "offers": {"@type": "Offer", "price": 0, "priceCurrency": "BRL", "category": "Free"},
@@ -195,7 +196,7 @@ pagina = f'''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- Gerado por scripts/gerar.py a partir de conteudo/. Não edite à mão. -->
+<!-- Gerado por ferramentas/gerar_ementa.py a partir de ementa/fonte/. Não edite à mão. -->
 <title>{e(S["seo"]["titulo"]["pt"])}</title>
 <meta name="description" content="{a(S["seo"]["desc"]["pt"])}">
 <meta name="theme-color" content="{S["cores"]["fundo"]}">
@@ -208,14 +209,14 @@ pagina = f'''<!doctype html>
 <meta property="og:title" content="{a(S["seo"]["titulo"]["pt"])}">
 <meta property="og:description" content="{a(S["seo"]["desc"]["pt"])}">
 <meta property="og:url" content="{URL}">
-<meta property="og:image" content="{URL}img/capa.png">
+<meta property="og:image" content="{JOGO}img/capa.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{S["fontes"]["google"]}&display=swap" rel="stylesheet">
@@ -231,7 +232,7 @@ pagina = f'''<!doctype html>
 <header class="topo">
   <div class="topo-in">
     <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna" data-aria-pt="Voltar para a Code Fauna" data-aria-en="Back to Code Fauna"><span aria-hidden="true">&lt;</span><span class="voltar-tx" aria-hidden="true"> Code Fauna</span></a>
-    <a class="marca" href="#inicio"><img src="img/favicon.svg" alt="" width="32" height="32"><span>{e(base)}<b>{e(suf)}</b></span></a>
+    <a class="marca" href="#inicio"><img src="../img/favicon.svg" alt="" width="32" height="32"><span>{e(base)}<b>{e(suf)}</b></span></a>
     <nav aria-label="Seções" data-aria-pt="Seções" data-aria-en="Sections">{nav_html}</nav>
     <div class="ajustes">
       <button type="button" class="ajuste" data-ajuste="movimento" aria-pressed="false" aria-label="Pausar animações" data-aria-pt="Pausar animações" data-aria-en="Pause animations"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
@@ -250,8 +251,9 @@ pagina = f'''<!doctype html>
         <p class="slogan" lang="en">{e(S["slogan"])}</p>
         {T(S["hero"]["lead"], "p", "lead")}
         <div class="hero-acoes">
-          <a class="btn primario" href="#jornada">{T(L("Ver a ementa", "See the syllabus"))}</a>
-          <span class="status"><i aria-hidden="true"></i>{T(L("Em desenho · jogo ainda não disponível", "In design · game not available yet"))}</span>
+          <a class="btn primario" href="../">{T(L("Jogar agora", "Play now"))}</a>
+          <a class="btn" href="#jornada">{T(L("Ver a ementa", "See the syllabus"))}</a>
+          <span class="status"><i aria-hidden="true"></i>{T(L("Jogo completo · 18 mundos, grátis", "Full game · 18 worlds, free"))}</span>
         </div>
         <ul class="stats">{stats_html}</ul>
       </div>
@@ -332,7 +334,7 @@ pagina = f'''<!doctype html>
   <div class="wrap rodape-in">
     <div class="rodape-guia" aria-hidden="true">{arte(GUIA)}</div>
     <div>
-    <p><a class="marca" href="#inicio"><img src="img/favicon.svg" alt="" width="28" height="28"><span>{e(base)}<b>{e(suf)}</b></span></a></p>
+    <p><a class="marca" href="#inicio"><img src="../img/favicon.svg" alt="" width="28" height="28"><span>{e(base)}<b>{e(suf)}</b></span></a></p>
     {T(L(f"{nome} faz parte da Code Fauna, uma coleção gratuita e open source de jogos para aprender tecnologia. O jogo ainda está em desenho: esta ementa vem do documento de design e pode mudar.", f"{nome} is part of Code Fauna, a free and open source collection of games to learn technology. The game is still being designed: this syllabus comes from the design document and may change."), "p")}
     <p class="links"><a href="/code-fauna/">{T(L("Todos os jogos da Code Fauna", "All Code Fauna games"))}</a><a href="https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/{S["slug"]}.md">{T(L("Documento de design (GDD)", "Design document (GDD)"))}</a><a href="/code-fauna/privacidade/">{T(L("Privacidade", "Privacy"))}</a><a href="/code-fauna/termos/">{T(L("Termos de uso", "Terms of use"))}</a></p>
     {T(L("Código sob AGPL-3.0, conteúdo e arte sob CC BY-NC-SA 4.0.", "Code under AGPL-3.0, content and art under CC BY-NC-SA 4.0."), "p", "licenca")}
@@ -344,10 +346,10 @@ pagina = f'''<!doctype html>
 </html>
 '''
 
-arq = RAIZ / "index.html"
+arq = RAIZ / "ementa" / "index.html"
 if "--conferir" in sys.argv:
     if not arq.exists() or arq.read_text(encoding="utf-8") != pagina:
-        sys.exit("index.html desatualizado: rode python3 scripts/gerar.py")
+        sys.exit("index.html desatualizado: rode python3 ferramentas/gerar_ementa.py")
     print("index.html em dia com conteudo/.")
 else:
     arq.write_text(pagina, encoding="utf-8")
