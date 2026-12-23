@@ -16,12 +16,12 @@ from papel import defs  # noqa: E402
 IMG = AQUI.parent.parent / "img"
 
 # caixa de cada bicho (x, y, largura, altura), medida no navegador
-CAIXAS = {"raccoon": (-8, 26, 316, 216), "nina": (-8, 78, 326, 182), "tavares": (10, 4, 262, 218)}
+CAIXAS = {"raccoon": (-8, 26, 316, 216), "nina": (-12, 74, 346, 140), "nina-prateleira": (-12, 74, 346, 172), "tavares": (10, 4, 262, 218)}
 
 
 def bicho(nome):
-    k = {"raccoon": "br", "nina": "bn", "tavares": "bt"}[nome]
-    corpo = {"raccoon": lambda: raccoon(k, carta=False), "nina": lambda: gamba(k), "tavares": lambda: morcego(k, galho=True)}[nome]()
+    k = {"raccoon": "br", "nina": "bn", "nina-prateleira": "bp", "tavares": "bt"}[nome]
+    corpo = {"raccoon": lambda: raccoon(k, carta=False), "nina": lambda: gamba(k), "nina-prateleira": lambda: gamba(k, prateleira=True), "tavares": lambda: morcego(k, galho=True)}[nome]()
     x, y, w, h = CAIXAS[nome]
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x} {y} {w} {h}" width="{w}" height="{h}">{defs(k, .8)}<g class="corpo">{corpo}</g></svg>\n'
 
