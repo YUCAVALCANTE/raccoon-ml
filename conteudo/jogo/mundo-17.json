@@ -1,0 +1,1280 @@
+[
+ {
+  "id": "m17-1",
+  "mundo": "17",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Três jeitos de o mundo mudar",
+   "en": "Three ways the world changes"
+  },
+  "minutos": 4,
+  "quem": "raccoon",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Generalizar é acertar o que vem depois",
+     "en": "Generalising is getting what comes next right"
+    },
+    "texto": [
+     {
+      "pt": "O teste diz quanto o modelo acerta em dados **parecidos com os do treino**. Essa promessa tem prazo de validade: se os dados que chegam mudam, a nota do teste deixa de valer.",
+      "en": "The test says how well the model does on data **like the training data**. That promise has an expiry date: if incoming data changes, the test score no longer holds."
+     },
+     {
+      "pt": "Na estação, o modelo de floração de algas acertava 95% no teste. Em março trocamos os sensores de turbidez, e os alertas dispararam.",
+      "en": "At the station, the algal bloom model scored 95% on the test. In March we swapped the turbidity sensors, and the alerts went through the roof."
+     }
+    ],
+    "quem": "tavares",
+    "termo": {
+     "termo": {
+      "pt": "Mudança de distribuição",
+      "en": "Distribution shift"
+     },
+     "def": {
+      "pt": "Quando os dados de uso deixam de seguir a mesma distribuição dos dados de treino.",
+      "en": "When the data in use no longer follows the same distribution as the training data."
+     }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "Atributos, rótulos ou conceito",
+     "en": "Features, labels or concept"
+    },
+    "texto": [
+     {
+      "pt": "Dá para separar em três tipos. Cada um pede um remédio diferente, então vale saber qual está acontecendo.",
+      "en": "It splits into three kinds. Each one needs a different remedy, so it pays to know which is happening."
+     }
+    ],
+    "tabela": {
+     "colunas": [
+      {
+       "pt": "tipo",
+       "en": "kind"
+      },
+      {
+       "pt": "o que muda",
+       "en": "what changes"
+      },
+      {
+       "pt": "exemplo na estação",
+       "en": "station example"
+      }
+     ],
+     "linhas": [
+      [
+       {
+        "pt": "covariáveis (covariate shift)",
+        "en": "covariate shift"
+       },
+       {
+        "pt": "os atributos X",
+        "en": "the features X"
+       },
+       {
+        "pt": "o sensor novo lê a turbidez mais alta",
+        "en": "the new sensor reads turbidity higher"
+       }
+      ],
+      [
+       {
+        "pt": "rótulos (label shift)",
+        "en": "label shift"
+       },
+       {
+        "pt": "a frequência de cada classe",
+        "en": "how often each class occurs"
+       },
+       {
+        "pt": "na estação chuvosa há mais florações",
+        "en": "the rainy season has more blooms"
+       }
+      ],
+      [
+       {
+        "pt": "conceito (concept drift)",
+        "en": "concept drift"
+       },
+       {
+        "pt": "a relação entre X e y",
+        "en": "the relationship between X and y"
+       },
+       {
+        "pt": "uma alga nova floresce em água mais fria",
+        "en": "a new alga blooms in colder water"
+       }
+      ]
+     ],
+     "legenda": {
+      "pt": "Os três tipos de mudança",
+      "en": "The three kinds of shift"
+     }
+    }
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "Que tipo de mudança é cada caso?",
+     "en": "Which kind of shift is each case?"
+    },
+    "bancada": {
+     "tipo": "classificar",
+     "categorias": [
+      {
+       "id": "cov",
+       "texto": {
+        "pt": "Nos atributos",
+        "en": "In the features"
+       }
+      },
+      {
+       "id": "rot",
+       "texto": {
+        "pt": "Nos rótulos",
+        "en": "In the labels"
+       }
+      },
+      {
+       "id": "con",
+       "texto": {
+        "pt": "No conceito",
+        "en": "In the concept"
+       }
+      }
+     ],
+     "itens": [
+      {
+       "texto": {
+        "pt": "O termômetro novo marca 1,5 °C a mais na mesma água",
+        "en": "The new thermometer reads 1.5 °C higher in the same water"
+       },
+       "certa": "cov",
+       "fb": {
+        "pt": "O X mudou de escala; a relação real com a floração é a mesma.",
+        "en": "X changed scale; the real relationship with blooms is the same."
+       }
+      },
+      {
+       "texto": {
+        "pt": "O modelo foi treinado no inverno e agora recebe temperaturas de verão",
+        "en": "The model was trained in winter and now gets summer temperatures"
+       },
+       "certa": "cov",
+       "fb": {
+        "pt": "Os atributos foram para uma faixa que o treino quase não viu.",
+        "en": "The features moved into a range training barely saw."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Num ano de chuva forte, as florações passam de 10% para 30% das amostras",
+        "en": "In a very rainy year, blooms go from 10% to 30% of samples"
+       },
+       "certa": "rot",
+       "fb": {
+        "pt": "A proporção das classes mudou.",
+        "en": "The class proportions changed."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Uma espécie de alga invasora floresce com leituras que antes eram seguras",
+        "en": "An invasive alga species blooms at readings that used to be safe"
+       },
+       "certa": "con",
+       "fb": {
+        "pt": "O mesmo X agora leva a outro y: a regra mudou.",
+        "en": "The same X now leads to a different y: the rule changed."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Os biólogos mudam o critério e passam a chamar de floração uma densidade menor",
+        "en": "The biologists change the criterion and call a lower density a bloom"
+       },
+       "certa": "con",
+       "fb": {
+        "pt": "A definição do rótulo mudou para o mesmo X: é mudança de conceito.",
+        "en": "The label's definition changed for the same X: that is concept drift."
+       }
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "O que mudou: os números que chegam, quantas florações acontecem, ou o que os números significam?",
+      "en": "What changed: the numbers coming in, how many blooms happen, or what the numbers mean?"
+     },
+     {
+      "pt": "Atributos: X muda, a regra não. Rótulos: muda a proporção das classes. Conceito: o mesmo X passa a dar outro y.",
+      "en": "Features: X changes, the rule does not. Labels: class proportions change. Concept: the same X now gives a different y."
+     },
+     {
+      "pt": "Uma balança descalibrada é mudança nos atributos; uma epidemia que dobra os doentes, nos rótulos; um vírus novo com outros sintomas, no conceito.",
+      "en": "A miscalibrated scale is a feature shift; an epidemic doubling the sick is a label shift; a new virus with other symptoms is concept drift."
+     }
+    ],
+    "explicacao": {
+     "pt": "Separar o tipo de mudança aponta o remédio: recalibrar, reajustar proporções ou reaprender a regra.",
+     "en": "Naming the kind of shift points to the remedy: recalibrate, readjust proportions or relearn the rule."
+    },
+    "previsao": {
+     "pergunta": {
+      "pt": "Um sensor que passa a ler tudo mais alto muda…",
+      "en": "A sensor that starts reading everything higher changes…"
+     },
+     "opcoes": [
+      {
+       "pt": "os atributos",
+       "en": "the features"
+      },
+      {
+       "pt": "os rótulos",
+       "en": "the labels"
+      },
+      {
+       "pt": "a relação entre X e y no mundo",
+       "en": "the relationship between X and y in the world"
+      }
+     ],
+     "certa": 0,
+     "explica": {
+      "pt": "A água é a mesma; só o número que chega ao modelo mudou.",
+      "en": "The water is the same; only the number reaching the model changed."
+     }
+    },
+    "id": "m17-1.1"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Os rótulos do período novo demoram semanas: um biólogo precisa conferir cada amostra. Qual mudança dá para perceber **antes** deles chegarem?",
+     "en": "Labels for the new period take weeks: a biologist must check every sample. Which shift can you notice **before** they arrive?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "A mudança de conceito, porque ela altera a relação que o modelo aprendeu",
+       "en": "Concept drift, because it changes the relationship the model learned"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Ver se o mesmo X leva a outro y exige saber o y. Sem rótulos, ela fica escondida.",
+       "en": "Seeing whether the same X leads to another y requires knowing y. Without labels, it stays hidden."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A queda da acurácia, que dá para calcular com as previsões do próprio modelo",
+       "en": "The accuracy drop, which can be computed from the model's own predictions"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Acurácia compara previsão com o rótulo real. Sem rótulo, não há acurácia.",
+       "en": "Accuracy compares predictions with the real label. Without labels, there is no accuracy."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A mudança nos atributos, comparando os X de antes e de agora",
+       "en": "The shift in features, by comparing X from before and now"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Os atributos chegam na hora; dá para comparar as distribuições logo.",
+       "en": "Yes. Features arrive right away; you can compare distributions at once."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Nenhuma: qualquer tipo de mudança só aparece quando os rótulos chegam",
+       "en": "None: any kind of shift only shows up when the labels arrive"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Mudanças nos atributos aparecem sem rótulo nenhum, só olhando os X.",
+       "en": "Feature shifts show up without any labels, just by looking at X."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Que parte dos dados chega primeiro: X ou y?",
+      "en": "Which part of the data arrives first: X or y?"
+     },
+     {
+      "pt": "Sem y, só dá para comparar a distribuição dos X (e das previsões).",
+      "en": "Without y, you can only compare the distribution of X (and of the predictions)."
+     },
+     {
+      "pt": "Antes de saber se os clientes novos pagam em dia, já dá para ver que eles são mais jovens que os antigos.",
+      "en": "Before knowing whether new customers pay on time, you can already see they are younger than the old ones."
+     }
+    ],
+    "explicacao": {
+     "pt": "Os atributos são o primeiro alarme: compare os X assim que chegam. Mudança de conceito só aparece com rótulos.",
+     "en": "Features are the first alarm: compare X as soon as it arrives. Concept drift only shows up with labels."
+    },
+    "id": "m17-1.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Nina escreveu no relatório de junho: “o modelo tem 95% de acurácia”. O número veio do teste de janeiro. O que falta?",
+     "en": "Nina wrote in the June report: “the model has 95% accuracy”. The number came from January's test. What is missing?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Nada: o teste foi usado uma vez só, então a estimativa continua válida para sempre",
+       "en": "Nothing: the test was used only once, so the estimate stays valid forever"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Usar o teste uma vez evita otimismo, mas não protege contra o mundo mudar.",
+       "en": "Using the test once avoids optimism, but does not protect against the world changing."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Dizer que 95% vale para dados como os de janeiro e conferir junho",
+       "en": "Say 95% holds for January-like data, and check June"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. O teste estima o desempenho na distribuição em que foi tirado.",
+       "en": "Yes. The test estimates performance on the distribution it was drawn from."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Recalcular a acurácia de janeiro com validação cruzada, que é mais confiável",
+       "en": "Recompute January's accuracy with cross-validation, which is more reliable"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Validação cruzada em janeiro continua medindo janeiro.",
+       "en": "Cross-validation on January still measures January."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Trocar a acurácia pela acurácia de treino, que usa mais exemplos e é mais estável",
+       "en": "Replace it with training accuracy, which uses more examples and is more stable"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Acurácia de treino é otimista e também é de janeiro.",
+       "en": "Training accuracy is optimistic and is also from January."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Os dados de junho se parecem com os de janeiro?",
+      "en": "Does June's data look like January's?"
+     },
+     {
+      "pt": "Toda métrica vale para a distribuição em que foi medida.",
+      "en": "Every metric holds for the distribution it was measured on."
+     },
+     {
+      "pt": "Um mapa de trânsito de 2019 era ótimo em 2019; depois da ponte nova, precisa ser refeito.",
+      "en": "A 2019 traffic map was great in 2019; after the new bridge, it has to be redone."
+     }
+    ],
+    "explicacao": {
+     "pt": "O teste estima o desempenho em dados como os do treino. Quando os dados mudam, a estimativa precisa ser medida de novo.",
+     "en": "The test estimates performance on data like the training data. When the data changes, the estimate has to be measured again."
+    },
+    "id": "m17-1.3"
+   }
+  ],
+  "diario": {
+   "pt": "Mudança de distribuição: nos **atributos** (X), nos **rótulos** (proporção de y) ou no **conceito** (a relação X → y). Os atributos dá para vigiar sem rótulo.",
+   "en": "Distribution shift: in the **features** (X), in the **labels** (y proportions) or in the **concept** (the X → y relationship). Features can be watched without labels."
+  }
+ },
+ {
+  "id": "m17-2",
+  "mundo": "17",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Comparar o antes e o depois",
+   "en": "Comparing before and after"
+  },
+  "minutos": 5,
+  "quem": "raccoon",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "A régua dos desvios",
+     "en": "The standard deviation ruler"
+    },
+    "texto": [
+     {
+      "pt": "O primeiro teste é simples: para cada atributo, compare a média nova com a antiga, **em desvios-padrão do período antigo**. Assim, temperatura e turbidez ficam na mesma régua.",
+      "en": "The first test is simple: for each feature, compare the new mean with the old one, **in standard deviations of the old period**. That puts temperature and turbidity on the same ruler."
+     },
+     {
+      "pt": "Um salto de 0.1 é ruído. Um salto de 2 desvios é outra coisa: o período novo mora numa região que o treino quase não viu.",
+      "en": "A jump of 0.1 is noise. A jump of 2 standard deviations is something else: the new period lives in a region training barely saw."
+     }
+    ]
+   },
+   {
+    "titulo": {
+     "pt": "O detector de período",
+     "en": "The period detector"
+    },
+    "texto": [
+     {
+      "pt": "Tenho uma ideia! Junto as amostras antigas (0) e novas (1) e treino um classificador para adivinhar de que período cada uma veio.",
+      "en": "I have an idea! I put the old (0) and new (1) samples together and train a classifier to guess which period each one came from."
+     },
+     {
+      "pt": "Se ele não consegue (AUC perto de 0.5), os períodos se parecem. Se consegue (AUC perto de 1), algo mudou, e dá para descobrir qual atributo entrega o período.",
+      "en": "If it cannot (AUC near 0.5), the periods look alike. If it can (AUC near 1), something changed, and you can find which feature gives the period away."
+     }
+    ],
+    "quem": "nina",
+    "termo": {
+     "termo": {
+      "pt": "AUC",
+      "en": "AUC"
+     },
+     "def": {
+      "pt": "Área sob a curva ROC: a chance de o modelo dar nota maior a um positivo do que a um negativo. 0.5 é chute; 1 separa tudo.",
+      "en": "Area under the ROC curve: the chance the model scores a positive above a negative. 0.5 is guessing; 1 separates everything."
+     }
+    }
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "No período antigo, a turbidez tinha média 20 NTU e desvio-padrão 6. No novo, a média é 32. De quantos **desvios-padrão** foi o salto?",
+     "en": "In the old period, turbidity had mean 20 NTU and standard deviation 6. In the new one, the mean is 32. How many **standard deviations** was the jump?"
+    },
+    "valor": 2,
+    "tol": 0.02,
+    "erros": [
+     {
+      "valor": 12,
+      "fb": {
+       "pt": "Essa é a diferença em NTU. Divida pelo desvio-padrão para pôr na régua.",
+       "en": "That is the difference in NTU. Divide by the standard deviation to put it on the ruler."
+      }
+     },
+     {
+      "valor": 0.5,
+      "fb": {
+       "pt": "Você inverteu a divisão. É a diferença dividida pelo desvio.",
+       "en": "You flipped the division. It is the difference divided by the std."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Primeiro a diferença das médias; depois, em que régua medir.",
+      "en": "First the difference in means; then, which ruler to measure it with."
+     },
+     {
+      "pt": "Salto = (média nova − média antiga) / desvio-padrão antigo.",
+      "en": "Jump = (new mean − old mean) / old standard deviation."
+     },
+     {
+      "pt": "Altura média 160 cm, desvio 8; um grupo com média 172 está (172 − 160) / 8 = 1.5 desvios acima.",
+      "en": "Mean height 160 cm, std 8; a group averaging 172 is (172 − 160) / 8 = 1.5 std above."
+     }
+    ],
+    "explicacao": {
+     "pt": "(32 − 20) / 6 = 2 desvios-padrão. É um salto enorme: boa parte das leituras novas fica onde o treino tinha poucas.",
+     "en": "(32 − 20) / 6 = 2 standard deviations. A huge jump: many new readings sit where training had few."
+    },
+    "unidade": {
+     "pt": "desvios-padrão",
+     "en": "standard deviations"
+    },
+    "id": "m17-2.1"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "O detector de período deu AUC de **0.51** entre as amostras de 2025 e as de 2026. O que isso diz?",
+     "en": "The period detector got an AUC of **0.51** between 2025 and 2026 samples. What does that say?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Os X parecem iguais; mas o conceito pode ter mudado, e isso pede rótulos",
+       "en": "The X look alike; but the concept may have changed, which needs labels"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. O detector só olha os atributos; ele não enxerga mudança na relação com y.",
+       "en": "Yes. The detector only looks at features; it cannot see a change in the relationship with y."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O detector está quebrado, porque um classificador de verdade sempre passa de 0.7",
+       "en": "The detector is broken, because a real classifier always beats 0.7"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "AUC 0.5 é o resultado esperado quando não há o que separar.",
+       "en": "AUC 0.5 is the expected result when there is nothing to separate."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O modelo de floração continua com a mesma acurácia em 2026, garantido",
+       "en": "The bloom model keeps the same accuracy in 2026, guaranteed"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Atributos iguais não garantem: a relação com a floração pode ter mudado.",
+       "en": "Same features do not guarantee it: the relationship with blooms may have changed."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Houve uma mudança forte, já que a AUC ficou bem longe de 1",
+       "en": "There was a strong shift, since the AUC stayed far from 1"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "É o contrário: longe de 1 e perto de 0.5 quer dizer que os períodos não se distinguem.",
+       "en": "The opposite: far from 1 and near 0.5 means the periods cannot be told apart."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Qual é a AUC de quem chuta?",
+      "en": "What is the AUC of a random guess?"
+     },
+     {
+      "pt": "AUC ≈ 0.5: o detector não distingue os períodos pelos X. Ele não vê y.",
+      "en": "AUC ≈ 0.5: the detector cannot tell the periods apart by X. It does not see y."
+     },
+     {
+      "pt": "Se ninguém distingue as fotos de dois anos, as fotos são parecidas; isso não diz se as legendas mudaram.",
+      "en": "If nobody can tell two years' photos apart, the photos are alike; that says nothing about whether the captions changed."
+     }
+    ],
+    "explicacao": {
+     "pt": "AUC perto de 0.5: sem sinal de mudança nos atributos. Perto de 1: mudança forte. Conceito só se vê com rótulos.",
+     "en": "AUC near 0.5: no sign of feature shift. Near 1: strong shift. Concept drift only shows with labels."
+    },
+    "id": "m17-2.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Agora o detector deu AUC **0.87**, e a turbidez sozinha já separa os períodos. Qual é o próximo passo?",
+     "en": "Now the detector got AUC **0.87**, and turbidity alone already separates the periods. What is the next step?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Tirar a turbidez do modelo de floração na hora, já que ela é a culpada",
+       "en": "Drop turbidity from the bloom model right away, since it is to blame"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A turbidez ajuda a prever floração. Antes de jogar fora, entenda o que mudou nela.",
+       "en": "Turbidity helps predict blooms. Before throwing it away, understand what changed in it."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Aumentar o número de árvores do detector até a AUC chegar mais perto de 1",
+       "en": "Add trees to the detector until the AUC gets closer to 1"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O objetivo não é um detector melhor; é entender a mudança que ele já achou.",
+       "en": "The goal is not a better detector; it is understanding the shift it already found."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Comparar a turbidez antes e depois e checar o sensor",
+       "en": "Compare turbidity before and after and check the sensor"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. O detector aponta onde olhar; a causa se descobre olhando os dados e o equipamento.",
+       "en": "Yes. The detector points where to look; the cause is found by looking at the data and the equipment."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Comemorar, porque uma AUC alta quer dizer que o modelo de floração está ótimo",
+       "en": "Celebrate, because a high AUC means the bloom model is great"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Essa AUC é do detector de período. Alta aqui é má notícia para o modelo de floração.",
+       "en": "This AUC belongs to the period detector. High here is bad news for the bloom model."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "O detector diz o porquê da mudança, ou só onde ela está?",
+      "en": "Does the detector say why things changed, or only where?"
+     },
+     {
+      "pt": "Detector de período aponta o atributo; a causa vem de investigar dados e equipamento.",
+      "en": "The period detector points at the feature; the cause comes from investigating data and equipment."
+     },
+     {
+      "pt": "Um alarme de fumaça diz em que sala olhar, não o que está queimando.",
+      "en": "A smoke alarm tells you which room to check, not what is burning."
+     }
+    ],
+    "explicacao": {
+     "pt": "AUC alta no detector é um alarme: olhe o atributo que ele aponta e procure a causa antes de mexer no modelo.",
+     "en": "A high detector AUC is an alarm: look at the feature it points to and find the cause before touching the model."
+    },
+    "id": "m17-2.3"
+   }
+  ],
+  "diario": {
+   "pt": "Compare cada atributo em **desvios-padrão do período antigo**. Um **detector de período** com AUC perto de 0.5 não vê mudança nos X; perto de 1, aponta onde olhar.",
+   "en": "Compare each feature in **old-period standard deviations**. A **period detector** with AUC near 0.5 sees no shift in X; near 1, it points where to look."
+  }
+ },
+ {
+  "id": "m17-3",
+  "mundo": "17",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "O detector em Python",
+   "en": "The detector in Python"
+  },
+  "minutos": 6,
+  "quem": "raccoon",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Antes e depois em uma tabela",
+     "en": "Before and after in one table"
+    },
+    "texto": [
+     {
+      "pt": "Com o pandas, uma tabela com a média de antes, a de depois e o salto em desvios já mostra o que mudou.",
+      "en": "With pandas, a table with the before mean, the after mean and the jump in standard deviations already shows what changed."
+     }
+    ],
+    "trecho": {
+     "pt": "comparacao = pd.DataFrame({\"antes\": antigo.mean(), \"depois\": novo.mean()})\ncomparacao[\"salto\"] = (comparacao[\"depois\"] - comparacao[\"antes\"]) / antigo.std()",
+     "en": "comparison = pd.DataFrame({\"before\": old.mean(), \"after\": new.mean()})\ncomparison[\"jump\"] = (comparison[\"after\"] - comparison[\"before\"]) / old.std()"
+    }
+   },
+   {
+    "titulo": {
+     "pt": "O detector com cross_val_score",
+     "en": "The detector with cross_val_score"
+    },
+    "texto": [
+     {
+      "pt": "O detector é um classificador comum: o alvo é o período. `cross_val_score(..., scoring=\"roc_auc\")` dá a AUC em dados que ele não viu.",
+      "en": "The detector is an ordinary classifier: the target is the period. `cross_val_score(..., scoring=\"roc_auc\")` gives the AUC on data it has not seen."
+     },
+     {
+      "pt": "Para achar o atributo, rode o detector com uma coluna de cada vez: a que sozinha separa os períodos é a que mudou.",
+      "en": "To find the feature, run the detector on one column at a time: the one that separates the periods on its own is the one that changed."
+     }
+    ],
+    "quem": "tavares",
+    "trecho": {
+     "pt": "periodo = [0] * len(antigo) + [1] * len(novo)\ncross_val_score(detector, juntos, periodo, cv=5, scoring=\"roc_auc\")",
+     "en": "period = [0] * len(old) + [1] * len(new)\ncross_val_score(detector, combined, period, cv=5, scoring=\"roc_auc\")"
+    }
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Monte a tabela de antes e depois e calcule o salto de cada atributo em desvios-padrão do período antigo.",
+     "en": "Build the before-and-after table and compute each feature's jump in standard deviations of the old period."
+    },
+    "base": {
+     "pt": "import numpy as np\nimport pandas as pd\n\nrng = np.random.default_rng(1)\n\ndef medir(n, desvio_turbidez):\n    temperatura = rng.normal(27, 2, n)\n    turbidez = rng.normal(20, 6, n)\n    oxigenio = rng.normal(6, 1, n)\n    risco = 0.8 * (temperatura - 27) + 0.25 * (turbidez - 20) - 0.9 * (oxigenio - 6)\n    floracao = (risco + rng.normal(0, 1, n) > 1).astype(int)\n    return pd.DataFrame({\"temperatura\": temperatura.round(1), \"turbidez\": (turbidez + desvio_turbidez).round(1),\n                         \"oxigenio\": oxigenio.round(2), \"floracao\": floracao})\n\nantigo = medir(240, 0)  # antes da troca dos sensores\nnovo = medir(60, 12)    # depois da troca: 60 amostras conferidas\ncols = [\"temperatura\", \"turbidez\", \"oxigenio\"]\ncomparacao = pd.DataFrame({\"antes\": antigo[cols].mean(), \"depois\": novo[cols].mean()})\ncomparacao[\"salto\"] = (comparacao[\"depois\"] - comparacao[\"antes\"]) / antigo[cols].___()\nmudou = comparacao[\"salto\"].abs().___()\nprint(comparacao.round(2))\nprint(\"o que mais mudou:\", mudou)\nplotar(cols, comparacao[\"salto\"], tipo=\"barras\", nome=\"salto em desvios-padrão\")",
+     "en": "import numpy as np\nimport pandas as pd\n\nrng = np.random.default_rng(1)\n\ndef measure(n, turbidity_offset):\n    temperature = rng.normal(27, 2, n)\n    turbidity = rng.normal(20, 6, n)\n    oxygen = rng.normal(6, 1, n)\n    risk = 0.8 * (temperature - 27) + 0.25 * (turbidity - 20) - 0.9 * (oxygen - 6)\n    bloom = (risk + rng.normal(0, 1, n) > 1).astype(int)\n    return pd.DataFrame({\"temperature\": temperature.round(1), \"turbidity\": (turbidity + turbidity_offset).round(1),\n                         \"oxygen\": oxygen.round(2), \"bloom\": bloom})\n\nold = measure(240, 0)  # before the sensor swap\nnew = measure(60, 12)    # after the swap: 60 checked samples\ncols = [\"temperature\", \"turbidity\", \"oxygen\"]\ncomparison = pd.DataFrame({\"before\": old[cols].mean(), \"after\": new[cols].mean()})\ncomparison[\"jump\"] = (comparison[\"after\"] - comparison[\"before\"]) / old[cols].___()\nchanged = comparison[\"jump\"].abs().___()\nprint(comparison.round(2))\nprint(\"what changed most:\", changed)\nplot(cols, comparison[\"jump\"], kind=\"bars\", name=\"jump in standard deviations\")"
+    },
+    "solucao": {
+     "pt": "import numpy as np\nimport pandas as pd\n\nrng = np.random.default_rng(1)\n\ndef medir(n, desvio_turbidez):\n    temperatura = rng.normal(27, 2, n)\n    turbidez = rng.normal(20, 6, n)\n    oxigenio = rng.normal(6, 1, n)\n    risco = 0.8 * (temperatura - 27) + 0.25 * (turbidez - 20) - 0.9 * (oxigenio - 6)\n    floracao = (risco + rng.normal(0, 1, n) > 1).astype(int)\n    return pd.DataFrame({\"temperatura\": temperatura.round(1), \"turbidez\": (turbidez + desvio_turbidez).round(1),\n                         \"oxigenio\": oxigenio.round(2), \"floracao\": floracao})\n\nantigo = medir(240, 0)  # antes da troca dos sensores\nnovo = medir(60, 12)    # depois da troca: 60 amostras conferidas\ncols = [\"temperatura\", \"turbidez\", \"oxigenio\"]\ncomparacao = pd.DataFrame({\"antes\": antigo[cols].mean(), \"depois\": novo[cols].mean()})\ncomparacao[\"salto\"] = (comparacao[\"depois\"] - comparacao[\"antes\"]) / antigo[cols].std()\nmudou = comparacao[\"salto\"].abs().idxmax()\nprint(comparacao.round(2))\nprint(\"o que mais mudou:\", mudou)\nplotar(cols, comparacao[\"salto\"], tipo=\"barras\", nome=\"salto em desvios-padrão\")",
+     "en": "import numpy as np\nimport pandas as pd\n\nrng = np.random.default_rng(1)\n\ndef measure(n, turbidity_offset):\n    temperature = rng.normal(27, 2, n)\n    turbidity = rng.normal(20, 6, n)\n    oxygen = rng.normal(6, 1, n)\n    risk = 0.8 * (temperature - 27) + 0.25 * (turbidity - 20) - 0.9 * (oxygen - 6)\n    bloom = (risk + rng.normal(0, 1, n) > 1).astype(int)\n    return pd.DataFrame({\"temperature\": temperature.round(1), \"turbidity\": (turbidity + turbidity_offset).round(1),\n                         \"oxygen\": oxygen.round(2), \"bloom\": bloom})\n\nold = measure(240, 0)  # before the sensor swap\nnew = measure(60, 12)    # after the swap: 60 checked samples\ncols = [\"temperature\", \"turbidity\", \"oxygen\"]\ncomparison = pd.DataFrame({\"before\": old[cols].mean(), \"after\": new[cols].mean()})\ncomparison[\"jump\"] = (comparison[\"after\"] - comparison[\"before\"]) / old[cols].std()\nchanged = comparison[\"jump\"].abs().idxmax()\nprint(comparison.round(2))\nprint(\"what changed most:\", changed)\nplot(cols, comparison[\"jump\"], kind=\"bars\", name=\"jump in standard deviations\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "_perto(comparacao.loc[\"turbidez\", \"salto\"], 2.197, 0.02)",
+       "fb": "Divida a diferença das médias pelo desvio-padrão do período antigo: `antigo[cols].std()`."
+      },
+      {
+       "teste": "mudou == \"turbidez\"",
+       "fb": "Para achar o nome da linha com o maior salto (em módulo), use `.idxmax()`."
+      },
+      {
+       "teste": "len(_camadas) == 1",
+       "fb": "Deixe as barras na prancha."
+      }
+     ],
+     "en": [
+      {
+       "teste": "_perto(comparison.loc[\"turbidity\", \"jump\"], 2.197, 0.02)",
+       "fb": "Divide the difference in means by the old period's standard deviation: `old[cols].std()`."
+      },
+      {
+       "teste": "changed == \"turbidity\"",
+       "fb": "To find the name of the row with the largest jump (in absolute value), use `.idxmax()`."
+      },
+      {
+       "teste": "len(_camadas) == 1",
+       "fb": "Keep the bars on the board."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "O desvio-padrão de qual período serve de régua?",
+      "en": "Whose standard deviation serves as the ruler?"
+     },
+     {
+      "pt": "`antigo[cols].std()` dá o desvio de cada coluna. `idxmax()` devolve o rótulo do maior valor; `argmax()` devolveria só a posição.",
+      "en": "`old[cols].std()` gives each column's std. `idxmax()` returns the label of the largest value; `argmax()` would return only the position."
+     },
+     {
+      "pt": "Para o menor salto: `comparacao[\"salto\"].abs().idxmin()`.",
+      "en": "For the smallest jump: `comparison[\"jump\"].abs().idxmin()`."
+     }
+    ],
+    "certo": {
+     "pt": "Turbidez saltou 2.2 desvios; temperatura e oxigênio mal se mexeram. A suspeita recai sobre os sensores novos.",
+     "en": "Turbidity jumped 2.2 standard deviations; temperature and oxygen barely moved. Suspicion falls on the new sensors."
+    },
+    "pecas": {
+     "pt": [
+      "std",
+      "mean",
+      "idxmax",
+      "max"
+     ],
+     "en": [
+      "std",
+      "mean",
+      "idxmax",
+      "max"
+     ]
+    },
+    "pacotes": [
+     "pandas"
+    ],
+    "painel": {
+     "eixos": {
+      "x": {
+       "pt": "atributo",
+       "en": "feature"
+      },
+      "y": {
+       "pt": "salto (desvios-padrão)",
+       "en": "jump (standard deviations)"
+      }
+     }
+    },
+    "id": "m17-3.1"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Treine o detector de período: rotule as amostras antigas com 0 e as novas com 1, meça a AUC com todas as colunas e depois com uma de cada vez.",
+     "en": "Train the period detector: label old samples 0 and new ones 1, measure the AUC with all columns and then with one at a time."
+    },
+    "base": {
+     "pt": "import numpy as np\nimport pandas as pd\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.model_selection import cross_val_score\n\nrng = np.random.default_rng(1)\n\ndef medir(n, desvio_turbidez):\n    temperatura = rng.normal(27, 2, n)\n    turbidez = rng.normal(20, 6, n)\n    oxigenio = rng.normal(6, 1, n)\n    risco = 0.8 * (temperatura - 27) + 0.25 * (turbidez - 20) - 0.9 * (oxigenio - 6)\n    floracao = (risco + rng.normal(0, 1, n) > 1).astype(int)\n    return pd.DataFrame({\"temperatura\": temperatura.round(1), \"turbidez\": (turbidez + desvio_turbidez).round(1),\n                         \"oxigenio\": oxigenio.round(2), \"floracao\": floracao})\n\nantigo = medir(240, 0)  # antes da troca dos sensores\nnovo = medir(60, 12)    # depois da troca: 60 amostras conferidas\ncols = [\"temperatura\", \"turbidez\", \"oxigenio\"]\njuntos = pd.concat([antigo[cols], novo[cols]])\nperiodo = [0] * len(antigo) + [___] * len(novo)\ndetector = RandomForestClassifier(n_estimators=30, random_state=0)\n\nauc = cross_val_score(detector, juntos, periodo, cv=5, scoring=\"___\").mean()\nprint(\"AUC com todas as colunas:\", round(auc, 3))\nauc_coluna = {}\nfor c in cols:\n    auc_coluna[c] = cross_val_score(detector, juntos[[c]], periodo, cv=5, scoring=\"roc_auc\").mean()\nprint({c: round(float(v), 3) for c, v in auc_coluna.items()})\nplotar(cols, [auc_coluna[c] for c in cols], tipo=\"barras\", nome=\"AUC de cada coluna\")",
+     "en": "import numpy as np\nimport pandas as pd\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.model_selection import cross_val_score\n\nrng = np.random.default_rng(1)\n\ndef measure(n, turbidity_offset):\n    temperature = rng.normal(27, 2, n)\n    turbidity = rng.normal(20, 6, n)\n    oxygen = rng.normal(6, 1, n)\n    risk = 0.8 * (temperature - 27) + 0.25 * (turbidity - 20) - 0.9 * (oxygen - 6)\n    bloom = (risk + rng.normal(0, 1, n) > 1).astype(int)\n    return pd.DataFrame({\"temperature\": temperature.round(1), \"turbidity\": (turbidity + turbidity_offset).round(1),\n                         \"oxygen\": oxygen.round(2), \"bloom\": bloom})\n\nold = measure(240, 0)  # before the sensor swap\nnew = measure(60, 12)    # after the swap: 60 checked samples\ncols = [\"temperature\", \"turbidity\", \"oxygen\"]\ncombined = pd.concat([old[cols], new[cols]])\nperiod = [0] * len(old) + [___] * len(new)\ndetector = RandomForestClassifier(n_estimators=30, random_state=0)\n\nauc = cross_val_score(detector, combined, period, cv=5, scoring=\"___\").mean()\nprint(\"AUC with all columns:\", round(auc, 3))\ncolumn_auc = {}\nfor c in cols:\n    column_auc[c] = cross_val_score(detector, combined[[c]], period, cv=5, scoring=\"roc_auc\").mean()\nprint({c: round(float(v), 3) for c, v in column_auc.items()})\nplot(cols, [column_auc[c] for c in cols], kind=\"bars\", name=\"AUC per column\")"
+    },
+    "solucao": {
+     "pt": "import numpy as np\nimport pandas as pd\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.model_selection import cross_val_score\n\nrng = np.random.default_rng(1)\n\ndef medir(n, desvio_turbidez):\n    temperatura = rng.normal(27, 2, n)\n    turbidez = rng.normal(20, 6, n)\n    oxigenio = rng.normal(6, 1, n)\n    risco = 0.8 * (temperatura - 27) + 0.25 * (turbidez - 20) - 0.9 * (oxigenio - 6)\n    floracao = (risco + rng.normal(0, 1, n) > 1).astype(int)\n    return pd.DataFrame({\"temperatura\": temperatura.round(1), \"turbidez\": (turbidez + desvio_turbidez).round(1),\n                         \"oxigenio\": oxigenio.round(2), \"floracao\": floracao})\n\nantigo = medir(240, 0)  # antes da troca dos sensores\nnovo = medir(60, 12)    # depois da troca: 60 amostras conferidas\ncols = [\"temperatura\", \"turbidez\", \"oxigenio\"]\njuntos = pd.concat([antigo[cols], novo[cols]])\nperiodo = [0] * len(antigo) + [1] * len(novo)\ndetector = RandomForestClassifier(n_estimators=30, random_state=0)\n\nauc = cross_val_score(detector, juntos, periodo, cv=5, scoring=\"roc_auc\").mean()\nprint(\"AUC com todas as colunas:\", round(auc, 3))\nauc_coluna = {}\nfor c in cols:\n    auc_coluna[c] = cross_val_score(detector, juntos[[c]], periodo, cv=5, scoring=\"roc_auc\").mean()\nprint({c: round(float(v), 3) for c, v in auc_coluna.items()})\nplotar(cols, [auc_coluna[c] for c in cols], tipo=\"barras\", nome=\"AUC de cada coluna\")",
+     "en": "import numpy as np\nimport pandas as pd\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.model_selection import cross_val_score\n\nrng = np.random.default_rng(1)\n\ndef measure(n, turbidity_offset):\n    temperature = rng.normal(27, 2, n)\n    turbidity = rng.normal(20, 6, n)\n    oxygen = rng.normal(6, 1, n)\n    risk = 0.8 * (temperature - 27) + 0.25 * (turbidity - 20) - 0.9 * (oxygen - 6)\n    bloom = (risk + rng.normal(0, 1, n) > 1).astype(int)\n    return pd.DataFrame({\"temperature\": temperature.round(1), \"turbidity\": (turbidity + turbidity_offset).round(1),\n                         \"oxygen\": oxygen.round(2), \"bloom\": bloom})\n\nold = measure(240, 0)  # before the sensor swap\nnew = measure(60, 12)    # after the swap: 60 checked samples\ncols = [\"temperature\", \"turbidity\", \"oxygen\"]\ncombined = pd.concat([old[cols], new[cols]])\nperiod = [0] * len(old) + [1] * len(new)\ndetector = RandomForestClassifier(n_estimators=30, random_state=0)\n\nauc = cross_val_score(detector, combined, period, cv=5, scoring=\"roc_auc\").mean()\nprint(\"AUC with all columns:\", round(auc, 3))\ncolumn_auc = {}\nfor c in cols:\n    column_auc[c] = cross_val_score(detector, combined[[c]], period, cv=5, scoring=\"roc_auc\").mean()\nprint({c: round(float(v), 3) for c, v in column_auc.items()})\nplot(cols, [column_auc[c] for c in cols], kind=\"bars\", name=\"AUC per column\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "sum(periodo) == 60",
+       "fb": "As amostras novas recebem o rótulo 1: `[1] * len(novo)`."
+      },
+      {
+       "teste": "_usa(_codigo, \"roc_auc\")",
+       "fb": "A métrica do detector é a AUC: `scoring=\"roc_auc\"`."
+      },
+      {
+       "teste": "_perto(auc, 0.870, 0.02)",
+       "fb": "A AUC com todas as colunas deveria dar cerca de 0.87."
+      },
+      {
+       "teste": "max(auc_coluna, key=auc_coluna.get) == \"turbidez\"",
+       "fb": "Não mude o laço das colunas."
+      },
+      {
+       "teste": "len(_camadas) == 1",
+       "fb": "Deixe as barras na prancha."
+      }
+     ],
+     "en": [
+      {
+       "teste": "sum(period) == 60",
+       "fb": "New samples get label 1: `[1] * len(new)`."
+      },
+      {
+       "teste": "_usa(_codigo, \"roc_auc\")",
+       "fb": "The detector's metric is AUC: `scoring=\"roc_auc\"`."
+      },
+      {
+       "teste": "_perto(auc, 0.870, 0.02)",
+       "fb": "The AUC with all columns should be about 0.87."
+      },
+      {
+       "teste": "max(column_auc, key=column_auc.get) == \"turbidity\"",
+       "fb": "Do not change the column loop."
+      },
+      {
+       "teste": "len(_camadas) == 1",
+       "fb": "Keep the bars on the board."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Que rótulo diferencia uma amostra nova de uma antiga? E qual nome a AUC tem no scikit-learn?",
+      "en": "Which label tells a new sample from an old one? And what is AUC called in scikit-learn?"
+     },
+     {
+      "pt": "Antigas são 0, novas são 1. A métrica é `\"roc_auc\"`.",
+      "en": "Old ones are 0, new ones are 1. The metric is `\"roc_auc\"`."
+     },
+     {
+      "pt": "Para medir acurácia em vez de AUC, seria `scoring=\"accuracy\"`. Aqui as classes são desiguais (240 contra 60), e a AUC não se ilude com isso.",
+      "en": "To measure accuracy instead of AUC, it would be `scoring=\"accuracy\"`. Here the classes are uneven (240 against 60), and AUC is not fooled by that."
+     }
+    ],
+    "certo": {
+     "pt": "AUC de 0.87: os períodos se distinguem. Sozinha, a turbidez já separa; temperatura e oxigênio ficam perto de 0.5, o chute.",
+     "en": "AUC of 0.87: the periods can be told apart. Turbidity alone already separates them; temperature and oxygen stay near 0.5, a guess."
+    },
+    "pecas": {
+     "pt": [
+      "1",
+      "0",
+      "\"roc_auc\"",
+      "\"accuracy\""
+     ],
+     "en": [
+      "1",
+      "0",
+      "\"roc_auc\"",
+      "\"accuracy\""
+     ]
+    },
+    "pacotes": [
+     "sklearn"
+    ],
+    "painel": {
+     "eixos": {
+      "x": {
+       "pt": "atributo",
+       "en": "feature"
+      },
+      "y": {
+       "pt": "AUC do detector",
+       "en": "detector AUC"
+      }
+     }
+    },
+    "id": "m17-3.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Dr. Tavares quer um plano para não ser pego de surpresa de novo. Qual é o melhor?",
+     "en": "Dr. Tavares wants a plan so the station is not caught off guard again. Which is best?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Retreinar o modelo todo dia, automaticamente, com o que chegar, sem olhar mais nada",
+       "en": "Retrain the model every day, automatically, on whatever arrives, looking at nothing else"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Sem olhar, um sensor quebrado vira dado de treino, e ninguém percebe.",
+       "en": "Without looking, a broken sensor becomes training data, and nobody notices."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Comparar os atributos toda semana e, quando houver rótulos, medir contra a baseline",
+       "en": "Compare features weekly and, once labels arrive, score against the baseline"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: vigia os X sem esperar, confirma com rótulos e tem uma régua para decidir quando retreinar.",
+       "en": "Yes: it watches X without waiting, confirms with labels and has a bar for deciding when to retrain."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Acompanhar a acurácia de treino a cada mês e agir quando ela cair abaixo de 90%",
+       "en": "Track training accuracy monthly and act when it falls below 90%"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Acurácia de treino é sobre dados antigos. Ela não muda quando o mundo muda.",
+       "en": "Training accuracy is about old data. It does not move when the world changes."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Esperar as reclamações dos pescadores, que são o sinal mais confiável de problema",
+       "en": "Wait for complaints from fishers, the most reliable sign of trouble"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Reclamação chega tarde, depois do prejuízo. Os atributos avisam antes.",
+       "en": "Complaints arrive late, after the damage. The features warn earlier."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "O que dá para vigiar já, e o que só depois dos rótulos?",
+      "en": "What can be watched now, and what only after labels?"
+     },
+     {
+      "pt": "Monitorar: X sem rótulo, desempenho com rótulo, uma régua (baseline) e um gatilho para agir.",
+      "en": "Monitoring: X without labels, performance with labels, a bar (baseline) and a trigger to act."
+     },
+     {
+      "pt": "Um carro tem o painel (sinais na hora) e a revisão (medida completa de tempos em tempos).",
+      "en": "A car has the dashboard (instant signals) and the service check (a full measurement from time to time)."
+     }
+    ],
+    "explicacao": {
+     "pt": "Monitorar é vigiar os atributos sem esperar, confirmar com rótulos e decidir retreinar com uma régua clara.",
+     "en": "Monitoring is watching features without waiting, confirming with labels and deciding to retrain against a clear bar."
+    },
+    "id": "m17-3.3"
+   }
+  ],
+  "diario": {
+   "pt": "`(novo.mean() - antigo.mean()) / antigo.std()` mostra o salto de cada atributo. O detector de período usa `cross_val_score(..., scoring=\"roc_auc\")`, com todas as colunas e uma de cada vez.",
+   "en": "`(new.mean() - old.mean()) / old.std()` shows each feature's jump. The period detector uses `cross_val_score(..., scoring=\"roc_auc\")`, with all columns and one at a time."
+  }
+ },
+ {
+  "id": "m17-missao",
+  "mundo": "17",
+  "tipo": "desafio",
+  "titulo": {
+   "pt": "Os sensores novos",
+   "en": "The new sensors"
+  },
+  "minutos": 9,
+  "quem": "raccoon",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Alertas demais",
+     "en": "Too many alerts"
+    },
+    "texto": [
+     {
+      "pt": "Desde a troca dos sensores de turbidez, o alerta de floração toca quase todo dia. Os biólogos conferiram 60 amostras do período novo.",
+      "en": "Since the turbidity sensors were swapped, the bloom alert goes off almost every day. The biologists checked 60 samples from the new period."
+     },
+     {
+      "pt": "Quero três números: a acurácia de antes, a de agora, e o atributo culpado. E, se der, uma correção que não dependa de esperar meses de rótulos novos.",
+      "en": "I want three numbers: accuracy before, accuracy now, and the culprit feature. And, if possible, a fix that does not mean waiting months for new labels."
+     }
+    ],
+    "quem": "tavares"
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Meça a acurácia do modelo no teste antigo e nas 60 amostras novas, ache o atributo que mais saltou e teste a correção do fabricante.",
+     "en": "Measure the model's accuracy on the old test and on the 60 new samples, find the feature that jumped most and try the manufacturer's correction."
+    },
+    "base": {
+     "pt": "import numpy as np\nimport pandas as pd\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\n\nrng = np.random.default_rng(1)\n\ndef medir(n, desvio_turbidez):\n    temperatura = rng.normal(27, 2, n)\n    turbidez = rng.normal(20, 6, n)\n    oxigenio = rng.normal(6, 1, n)\n    risco = 0.8 * (temperatura - 27) + 0.25 * (turbidez - 20) - 0.9 * (oxigenio - 6)\n    floracao = (risco + rng.normal(0, 1, n) > 1).astype(int)\n    return pd.DataFrame({\"temperatura\": temperatura.round(1), \"turbidez\": (turbidez + desvio_turbidez).round(1),\n                         \"oxigenio\": oxigenio.round(2), \"floracao\": floracao})\n\nantigo = medir(240, 0)  # antes da troca dos sensores\nnovo = medir(60, 12)    # depois da troca: 60 amostras conferidas\ncols = [\"temperatura\", \"turbidez\", \"oxigenio\"]\nx_treino, x_teste, y_treino, y_teste = train_test_split(antigo[cols], antigo[\"floracao\"], test_size=0.25, random_state=0, stratify=antigo[\"floracao\"])\nmodelo = LogisticRegression(max_iter=1000).fit(x_treino, y_treino)\nx_novo, y_novo = novo[cols], novo[\"floracao\"]\n\nacc_antes = modelo.score(x_teste, y_teste)\nacc_depois = modelo.score(___, ___)\nbase_depois = max(y_novo.mean(), 1 - y_novo.mean())\nsalto = (x_novo.mean() - x_treino.mean()) / x_treino.std()\nculpado = salto.abs().___()\n\n# ficha do fabricante: o sensor novo lê 12 NTU a mais na mesma água\ncorrigido = x_novo.copy()\ncorrigido[\"turbidez\"] = corrigido[\"turbidez\"] - 12\nacc_corrigido = modelo.score(corrigido, y_novo)\n\nprint(\"antes:\", round(acc_antes, 3), \"| agora:\", round(acc_depois, 3), \"| baseline agora:\", round(base_depois, 3))\nprint(\"culpado:\", culpado, \"| corrigido:\", round(acc_corrigido, 3))\nplotar([\"antes\", \"agora\", \"corrigido\", \"baseline\"], [acc_antes, acc_depois, acc_corrigido, base_depois], tipo=\"barras\", nome=\"acurácia\")",
+     "en": "import numpy as np\nimport pandas as pd\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\n\nrng = np.random.default_rng(1)\n\ndef measure(n, turbidity_offset):\n    temperature = rng.normal(27, 2, n)\n    turbidity = rng.normal(20, 6, n)\n    oxygen = rng.normal(6, 1, n)\n    risk = 0.8 * (temperature - 27) + 0.25 * (turbidity - 20) - 0.9 * (oxygen - 6)\n    bloom = (risk + rng.normal(0, 1, n) > 1).astype(int)\n    return pd.DataFrame({\"temperature\": temperature.round(1), \"turbidity\": (turbidity + turbidity_offset).round(1),\n                         \"oxygen\": oxygen.round(2), \"bloom\": bloom})\n\nold = measure(240, 0)  # before the sensor swap\nnew = measure(60, 12)    # after the swap: 60 checked samples\ncols = [\"temperature\", \"turbidity\", \"oxygen\"]\nX_train, X_test, y_train, y_test = train_test_split(old[cols], old[\"bloom\"], test_size=0.25, random_state=0, stratify=old[\"bloom\"])\nmodel = LogisticRegression(max_iter=1000).fit(X_train, y_train)\nX_new, y_new = new[cols], new[\"bloom\"]\n\nacc_before = model.score(X_test, y_test)\nacc_after = model.score(___, ___)\nbaseline_after = max(y_new.mean(), 1 - y_new.mean())\njump = (X_new.mean() - X_train.mean()) / X_train.std()\nculprit = jump.abs().___()\n\n# manufacturer sheet: the new sensor reads 12 NTU higher in the same water\ncorrected = X_new.copy()\ncorrected[\"turbidity\"] = corrected[\"turbidity\"] - 12\nacc_corrected = model.score(corrected, y_new)\n\nprint(\"before:\", round(acc_before, 3), \"| now:\", round(acc_after, 3), \"| baseline now:\", round(baseline_after, 3))\nprint(\"culprit:\", culprit, \"| corrected:\", round(acc_corrected, 3))\nplot([\"before\", \"now\", \"corrected\", \"baseline\"], [acc_before, acc_after, acc_corrected, baseline_after], kind=\"bars\", name=\"accuracy\")"
+    },
+    "solucao": {
+     "pt": "import numpy as np\nimport pandas as pd\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\n\nrng = np.random.default_rng(1)\n\ndef medir(n, desvio_turbidez):\n    temperatura = rng.normal(27, 2, n)\n    turbidez = rng.normal(20, 6, n)\n    oxigenio = rng.normal(6, 1, n)\n    risco = 0.8 * (temperatura - 27) + 0.25 * (turbidez - 20) - 0.9 * (oxigenio - 6)\n    floracao = (risco + rng.normal(0, 1, n) > 1).astype(int)\n    return pd.DataFrame({\"temperatura\": temperatura.round(1), \"turbidez\": (turbidez + desvio_turbidez).round(1),\n                         \"oxigenio\": oxigenio.round(2), \"floracao\": floracao})\n\nantigo = medir(240, 0)  # antes da troca dos sensores\nnovo = medir(60, 12)    # depois da troca: 60 amostras conferidas\ncols = [\"temperatura\", \"turbidez\", \"oxigenio\"]\nx_treino, x_teste, y_treino, y_teste = train_test_split(antigo[cols], antigo[\"floracao\"], test_size=0.25, random_state=0, stratify=antigo[\"floracao\"])\nmodelo = LogisticRegression(max_iter=1000).fit(x_treino, y_treino)\nx_novo, y_novo = novo[cols], novo[\"floracao\"]\n\nacc_antes = modelo.score(x_teste, y_teste)\nacc_depois = modelo.score(x_novo, y_novo)\nbase_depois = max(y_novo.mean(), 1 - y_novo.mean())\nsalto = (x_novo.mean() - x_treino.mean()) / x_treino.std()\nculpado = salto.abs().idxmax()\n\n# ficha do fabricante: o sensor novo lê 12 NTU a mais na mesma água\ncorrigido = x_novo.copy()\ncorrigido[\"turbidez\"] = corrigido[\"turbidez\"] - 12\nacc_corrigido = modelo.score(corrigido, y_novo)\n\nprint(\"antes:\", round(acc_antes, 3), \"| agora:\", round(acc_depois, 3), \"| baseline agora:\", round(base_depois, 3))\nprint(\"culpado:\", culpado, \"| corrigido:\", round(acc_corrigido, 3))\nplotar([\"antes\", \"agora\", \"corrigido\", \"baseline\"], [acc_antes, acc_depois, acc_corrigido, base_depois], tipo=\"barras\", nome=\"acurácia\")",
+     "en": "import numpy as np\nimport pandas as pd\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\n\nrng = np.random.default_rng(1)\n\ndef measure(n, turbidity_offset):\n    temperature = rng.normal(27, 2, n)\n    turbidity = rng.normal(20, 6, n)\n    oxygen = rng.normal(6, 1, n)\n    risk = 0.8 * (temperature - 27) + 0.25 * (turbidity - 20) - 0.9 * (oxygen - 6)\n    bloom = (risk + rng.normal(0, 1, n) > 1).astype(int)\n    return pd.DataFrame({\"temperature\": temperature.round(1), \"turbidity\": (turbidity + turbidity_offset).round(1),\n                         \"oxygen\": oxygen.round(2), \"bloom\": bloom})\n\nold = measure(240, 0)  # before the sensor swap\nnew = measure(60, 12)    # after the swap: 60 checked samples\ncols = [\"temperature\", \"turbidity\", \"oxygen\"]\nX_train, X_test, y_train, y_test = train_test_split(old[cols], old[\"bloom\"], test_size=0.25, random_state=0, stratify=old[\"bloom\"])\nmodel = LogisticRegression(max_iter=1000).fit(X_train, y_train)\nX_new, y_new = new[cols], new[\"bloom\"]\n\nacc_before = model.score(X_test, y_test)\nacc_after = model.score(X_new, y_new)\nbaseline_after = max(y_new.mean(), 1 - y_new.mean())\njump = (X_new.mean() - X_train.mean()) / X_train.std()\nculprit = jump.abs().idxmax()\n\n# manufacturer sheet: the new sensor reads 12 NTU higher in the same water\ncorrected = X_new.copy()\ncorrected[\"turbidity\"] = corrected[\"turbidity\"] - 12\nacc_corrected = model.score(corrected, y_new)\n\nprint(\"before:\", round(acc_before, 3), \"| now:\", round(acc_after, 3), \"| baseline now:\", round(baseline_after, 3))\nprint(\"culprit:\", culprit, \"| corrected:\", round(acc_corrected, 3))\nplot([\"before\", \"now\", \"corrected\", \"baseline\"], [acc_before, acc_after, acc_corrected, baseline_after], kind=\"bars\", name=\"accuracy\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "_perto(acc_depois, 0.5333, 0.01)",
+       "fb": "A acurácia de agora se mede nas amostras novas, com os rótulos dos biólogos: `modelo.score(x_novo, y_novo)`."
+      },
+      {
+       "teste": "culpado == \"turbidez\"",
+       "fb": "O culpado é o atributo com o maior salto em módulo: `salto.abs().idxmax()`."
+      },
+      {
+       "teste": "_perto(acc_antes, 0.95, 0.01) and _perto(acc_corrigido, 0.8833, 0.01)",
+       "fb": "Não mude o treino nem a correção."
+      },
+      {
+       "teste": "len(_camadas) == 1",
+       "fb": "Deixe as barras na prancha."
+      }
+     ],
+     "en": [
+      {
+       "teste": "_perto(acc_after, 0.5333, 0.01)",
+       "fb": "Accuracy now is measured on the new samples, with the biologists' labels: `model.score(X_new, y_new)`."
+      },
+      {
+       "teste": "culprit == \"turbidity\"",
+       "fb": "The culprit is the feature with the largest absolute jump: `jump.abs().idxmax()`."
+      },
+      {
+       "teste": "_perto(acc_before, 0.95, 0.01) and _perto(acc_corrected, 0.8833, 0.01)",
+       "fb": "Do not change the training or the correction."
+      },
+      {
+       "teste": "len(_camadas) == 1",
+       "fb": "Keep the bars on the board."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Quais dados representam “agora”, e quem tem os rótulos deles?",
+      "en": "Which data represents “now”, and who has its labels?"
+     },
+     {
+      "pt": "`modelo.score(X, y)` com `x_novo, y_novo`. Para o nome do maior valor de uma Series: `idxmax()`.",
+      "en": "`model.score(X, y)` with `X_new, y_new`. For the name of a Series' largest value: `idxmax()`."
+     },
+     {
+      "pt": "Se o culpado fosse o menor salto, seria `salto.abs().idxmin()`; e a acurácia antiga é `modelo.score(x_teste, y_teste)`.",
+      "en": "If the culprit were the smallest jump, it would be `jump.abs().idxmin()`; and the old accuracy is `model.score(X_test, y_test)`."
+     }
+    ],
+    "certo": {
+     "pt": "De 95% para 53%, abaixo até da baseline de agora (72%). A turbidez saltou 2.3 desvios. Com a correção do fabricante, o mesmo modelo volta a 88%, sem retreinar.",
+     "en": "From 95% to 53%, below even the current baseline (72%). Turbidity jumped 2.3 standard deviations. With the manufacturer's correction, the same model is back to 88%, without retraining."
+    },
+    "pecas": {
+     "pt": [
+      "x_novo, y_novo",
+      "x_teste, y_teste",
+      "idxmax",
+      "max"
+     ],
+     "en": [
+      "X_new, y_new",
+      "X_test, y_test",
+      "idxmax",
+      "max"
+     ]
+    },
+    "pacotes": [
+     "sklearn"
+    ],
+    "painel": {
+     "eixos": {
+      "x": {
+       "pt": "situação",
+       "en": "situation"
+      },
+      "y": {
+       "pt": "acurácia",
+       "en": "accuracy"
+      }
+     }
+    },
+    "id": "m17-missao.1"
+   },
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "Ponha em ordem a resposta da estação a uma mudança de distribuição.",
+     "en": "Put the station's response to a distribution shift in order."
+    },
+    "bancada": {
+     "tipo": "ordenar",
+     "cartoes": [
+      {
+       "texto": {
+        "pt": "Perceber o sinal: alertas demais e atributos fora do normal",
+        "en": "Notice the signal: too many alerts and features out of range"
+       },
+       "fb": {
+        "pt": "O monitoramento dos X dá o primeiro aviso.",
+        "en": "Monitoring X gives the first warning."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Confirmar a queda com amostras rotuladas do período novo",
+        "en": "Confirm the drop with labelled samples from the new period"
+       },
+       "fb": {
+        "pt": "Sem rótulos, é suspeita; com eles, é medida.",
+        "en": "Without labels it is suspicion; with them it is a measurement."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Achar o atributo que mudou e a causa no equipamento",
+        "en": "Find the feature that changed and its cause in the equipment"
+       },
+       "fb": {
+        "pt": "Comparação de médias e detector de período apontam a turbidez; a ficha do sensor explica.",
+        "en": "Mean comparison and the period detector point to turbidity; the sensor sheet explains it."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Corrigir a causa ou retreinar com dados do período novo",
+        "en": "Fix the cause or retrain with new-period data"
+       },
+       "fb": {
+        "pt": "Recalibrar quando a causa é conhecida; retreinar quando o mundo mudou de verdade.",
+        "en": "Recalibrate when the cause is known; retrain when the world really changed."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Medir de novo contra a baseline e seguir monitorando",
+        "en": "Measure again against the baseline and keep monitoring"
+       },
+       "fb": {
+        "pt": "A correção também precisa provar que funciona, e o mundo pode mudar outra vez.",
+        "en": "The fix also has to prove it works, and the world may change again."
+       }
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Dá para corrigir antes de saber o que mudou?",
+      "en": "Can you fix it before knowing what changed?"
+     },
+     {
+      "pt": "Sinal, confirmação com rótulos, causa, remédio, nova medida e monitoramento.",
+      "en": "Signal, confirmation with labels, cause, remedy, new measurement and monitoring."
+     },
+     {
+      "pt": "No médico: sintoma, exame, diagnóstico, tratamento, retorno.",
+      "en": "At the doctor: symptom, test, diagnosis, treatment, follow-up."
+     }
+    ],
+    "explicacao": {
+     "pt": "Mudança de distribuição se trata como um diagnóstico: sinal, confirmação, causa, remédio e acompanhamento.",
+     "en": "Distribution shift is handled like a diagnosis: signal, confirmation, cause, remedy and follow-up."
+    },
+    "id": "m17-missao.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "O que a estação faz agora com o modelo de floração?",
+     "en": "What does the station do now with the bloom model?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Corrigir a turbidez nova já e retreinar quando houver mais rótulos novos, vigiando",
+       "en": "Correct new turbidity now, retrain once more new labels exist, and keep watching"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: a correção resolve a causa conhecida hoje, e o retreino e o monitoramento cobrem o que a ficha não explica.",
+       "en": "Yes: the correction fixes today's known cause, and retraining and monitoring cover what the sheet does not explain."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Retreinar já, só com as 60 amostras novas, e descartar os dados antigos de vez",
+       "en": "Retrain now, on the 60 new samples only, and discard the old data for good"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "60 amostras é pouco, e os dados antigos ainda valem depois de convertidos para a mesma escala.",
+       "en": "60 samples is little, and the old data is still useful once converted to the same scale."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Tirar a turbidez do modelo, porque um atributo que muda não é confiável",
+       "en": "Drop turbidity from the model, because a feature that changes is not reliable"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A turbidez ajuda a prever floração; o problema era a escala do sensor, que tem conserto.",
+       "en": "Turbidity helps predict blooms; the problem was the sensor's scale, which can be fixed."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Manter o modelo como está, porque ele acertou 95% no teste e o teste não mente",
+       "en": "Keep the model as it is, because it scored 95% on the test and the test does not lie"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O teste mediu o período antigo. Agora ele acerta 53%, menos que a baseline.",
+       "en": "The test measured the old period. Now it scores 53%, less than the baseline."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "A causa é conhecida? E ela explica tudo para sempre?",
+      "en": "Is the cause known? And does it explain everything forever?"
+     },
+     {
+      "pt": "Causa conhecida: corrija na entrada. Para o resto: mais rótulos, retreino e monitoramento.",
+      "en": "Known cause: fix it at the input. For the rest: more labels, retraining and monitoring."
+     },
+     {
+      "pt": "Se a balança da padaria passou a marcar 50 g a mais, primeiro você desconta os 50 g; depois manda calibrar e confere toda semana.",
+      "en": "If the bakery scale started reading 50 g more, first you subtract the 50 g; then you get it calibrated and check every week."
+     }
+    ],
+    "explicacao": {
+     "pt": "Quando o mundo muda: meça de novo, ache a causa, corrija o que dá para corrigir, retreine quando houver dados e não pare de monitorar.",
+     "en": "When the world changes: measure again, find the cause, fix what can be fixed, retrain when there is data and never stop monitoring."
+    },
+    "id": "m17-missao.3"
+   }
+  ],
+  "diario": {
+   "pt": "Um modelo validado vale para o mundo em que foi validado. Vigie os atributos, confirme com rótulos, ache a causa e decida entre corrigir e retreinar.",
+   "en": "A validated model holds for the world it was validated in. Watch the features, confirm with labels, find the cause and decide between fixing and retraining."
+  },
+  "entrega": {
+   "pt": "A turbidez dos sensores novos agora é convertida antes de entrar no modelo, e um painel compara os atributos toda semana. O alerta de floração voltou a ser levado a sério.",
+   "en": "Turbidity from the new sensors is now converted before entering the model, and a dashboard compares the features every week. The bloom alert is taken seriously again."
+  }
+ }
+]

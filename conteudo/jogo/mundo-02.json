@@ -1,0 +1,1313 @@
+[
+ {
+  "id": "m02-1",
+  "mundo": "02",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Rótulos e qualidade",
+   "en": "Labels and quality"
+  },
+  "minutos": 4,
+  "quem": "raccoon",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Quem rotulou?",
+     "en": "Who labelled it?"
+    },
+    "texto": [
+     {
+      "pt": "Cada rótulo da estação foi escrito por alguém: uma pessoa olhou a folha e anotou “mangue-vermelho”. Pessoas cansam, se distraem e discordam.",
+      "en": "Every label at the station was written by someone: a person looked at the leaf and wrote “red mangrove”. People get tired, get distracted and disagree."
+     },
+     {
+      "pt": "Quando o rótulo está errado, o modelo aprende o erro com a mesma vontade com que aprende o acerto. Antes de treinar, a gente olha os dados.",
+      "en": "When a label is wrong, the model learns the mistake as eagerly as it learns the truth. Before training, we look at the data."
+     }
+    ],
+    "termo": {
+     "termo": {
+      "pt": "Ruído de rótulo",
+      "en": "Label noise"
+     },
+     "def": {
+      "pt": "Rótulos errados ou duvidosos misturados aos certos. Em inglês, label noise.",
+      "en": "Wrong or doubtful labels mixed in with the right ones."
+     }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "A planilha da Nina",
+     "en": "Nina's spreadsheet"
+    },
+    "texto": [
+     {
+      "pt": "Pedi para dois anotadores classificarem as mesmas folhas, sem um ver a resposta do outro. Olha só a terceira linha.",
+      "en": "I asked two annotators to label the same leaves, without either one seeing the other's answer. Look at the third row."
+     },
+     {
+      "pt": "Discordância não é vergonha: é informação. Ela mostra onde até uma pessoa atenta tem dúvida.",
+      "en": "Disagreement is not a failure: it is information. It shows where even a careful person is unsure."
+     }
+    ],
+    "quem": "nina",
+    "tabela": {
+     "colunas": [
+      {
+       "pt": "folha",
+       "en": "leaf"
+      },
+      {
+       "pt": "comprimento (cm)",
+       "en": "length (cm)"
+      },
+      {
+       "pt": "anotador 1",
+       "en": "annotator 1"
+      },
+      {
+       "pt": "anotador 2",
+       "en": "annotator 2"
+      }
+     ],
+     "linhas": [
+      [
+       1,
+       11.2,
+       {
+        "pt": "vermelho",
+        "en": "red"
+       },
+       {
+        "pt": "vermelho",
+        "en": "red"
+       }
+      ],
+      [
+       2,
+       7.9,
+       {
+        "pt": "branco",
+        "en": "white"
+       },
+       {
+        "pt": "branco",
+        "en": "white"
+       }
+      ],
+      [
+       3,
+       9.6,
+       {
+        "pt": "vermelho",
+        "en": "red"
+       },
+       {
+        "pt": "branco",
+        "en": "white"
+       }
+      ]
+     ],
+     "legenda": {
+      "pt": "Duas pessoas rotulando as mesmas folhas de mangue",
+      "en": "Two people labelling the same mangrove leaves"
+     }
+    }
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "Cada ficha abaixo saiu do catálogo da estação. Que problema ela tem?",
+     "en": "Each record below came from the station catalogue. What problem does it have?"
+    },
+    "bancada": {
+     "tipo": "classificar",
+     "categorias": [
+      {
+       "id": "dup",
+       "texto": {
+        "pt": "Duplicata",
+        "en": "Duplicate"
+       }
+      },
+      {
+       "id": "imp",
+       "texto": {
+        "pt": "Valor impossível",
+        "en": "Impossible value"
+       }
+      },
+      {
+       "id": "rot",
+       "texto": {
+        "pt": "Rótulo duvidoso",
+        "en": "Doubtful label"
+       }
+      },
+      {
+       "id": "ok",
+       "texto": {
+        "pt": "Parece ok",
+        "en": "Looks fine"
+       }
+      }
+     ],
+     "itens": [
+      {
+       "texto": {
+        "pt": "Duas fichas idênticas da mesma folha, com o mesmo horário de entrada",
+        "en": "Two identical records of the same leaf, with the same entry time"
+       },
+       "certa": "dup",
+       "fb": {
+        "pt": "Mesma folha, mesmo horário: foi cadastrada duas vezes.",
+        "en": "Same leaf, same time: it was entered twice."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Salinidade da água igual a **-3**",
+        "en": "Water salinity equal to **-3**"
+       },
+       "certa": "imp",
+       "fb": {
+        "pt": "Não existe salinidade negativa. Provavelmente um sensor com defeito.",
+        "en": "There is no negative salinity. Probably a faulty sensor."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Caranguejo-uçá de **4 kg** na ficha de pesagem",
+        "en": "A mangrove crab of **4 kg** on the weighing sheet"
+       },
+       "certa": "imp",
+       "fb": {
+        "pt": "Um caranguejo-uçá pesa centenas de gramas. 4 kg é erro de digitação ou de unidade.",
+        "en": "A mangrove crab weighs a few hundred grams. 4 kg is a typo or a unit mix-up."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Folha marcada “vermelho” por um anotador e “branco” pelo outro",
+        "en": "Leaf marked “red” by one annotator and “white” by the other"
+       },
+       "certa": "rot",
+       "fb": {
+        "pt": "Se duas pessoas discordam, o rótulo dessa folha é incerto.",
+        "en": "If two people disagree, that leaf's label is uncertain."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Água a 29 °C às duas da tarde, num dia de verão",
+        "en": "Water at 29 °C at two in the afternoon, on a summer day"
+       },
+       "certa": "ok",
+       "fb": {
+        "pt": "Valor plausível para um manguezal no verão.",
+        "en": "A plausible value for a mangrove in summer."
+       }
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Para cada ficha: isso poderia acontecer de verdade?",
+      "en": "For each record: could this really happen?"
+     },
+     {
+      "pt": "Repetido é duplicata; fisicamente impossível é valor impossível; pessoas discordando é rótulo duvidoso.",
+      "en": "Repeated is a duplicate; physically impossible is an impossible value; people disagreeing is a doubtful label."
+     },
+     {
+      "pt": "Numa ficha de alunos, “idade: 230 anos” é impossível, e o mesmo aluno cadastrado duas vezes é duplicata.",
+      "en": "In a student file, “age: 230 years” is impossible, and the same student entered twice is a duplicate."
+     }
+    ],
+    "explicacao": {
+     "pt": "Olhar a tabela antes de treinar acha problemas que nenhum modelo conserta sozinho.",
+     "en": "Looking at the table before training finds problems no model fixes on its own."
+    },
+    "id": "m02-1.1"
+   },
+   {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "Os dois anotadores rotularam as mesmas 200 folhas e deram a mesma resposta em 170. Qual é a **concordância** entre eles, em %?",
+     "en": "The two annotators labelled the same 200 leaves and gave the same answer on 170. What is their **agreement**, in %?"
+    },
+    "valor": 85,
+    "tol": 0.01,
+    "erros": [
+     {
+      "valor": 15,
+      "fb": {
+       "pt": "Essa é a discordância. A pergunta é sobre quantas eles concordaram.",
+       "en": "That is the disagreement. The question asks how many they agreed on."
+      }
+     },
+     {
+      "valor": 0.85,
+      "fb": {
+       "pt": "Certo como fração. Escreva em porcentagem: 85.",
+       "en": "Right as a fraction. Write it as a percentage: 85."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Concordância é a fração de folhas com a mesma resposta.",
+      "en": "Agreement is the share of leaves with the same answer."
+     },
+     {
+      "pt": "Divida as folhas em que concordaram pelo total e passe para porcentagem.",
+      "en": "Divide the leaves they agreed on by the total and turn it into a percentage."
+     },
+     {
+      "pt": "Se dois juízes concordam em 45 de 50 provas, a concordância é 90%.",
+      "en": "If two judges agree on 45 of 50 exams, their agreement is 90%."
+     }
+    ],
+    "explicacao": {
+     "pt": "170 de 200: 85%. Em 30 folhas, pelo menos um dos dois errou.",
+     "en": "170 out of 200: 85%. On 30 leaves, at least one of them was wrong."
+    },
+    "unidade": {
+     "pt": "%",
+     "en": "%"
+    },
+    "id": "m02-1.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Com 85% de concordância entre pessoas, a Nina treinou um modelo de folhas e mediu **99%** de acurácia. O que pensar?",
+     "en": "With 85% agreement between people, Nina trained a leaf model and measured **99%** accuracy. What should we think?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Desconfiar: nem as pessoas concordam tanto assim",
+       "en": "Be suspicious: not even people agree that much"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Se os próprios rótulos discordam em 15%, passar muito disso pede investigação.",
+       "en": "Yes. If the labels themselves disagree on 15%, scoring far above that calls for an investigation."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Comemorar: o modelo já enxerga melhor que os anotadores",
+       "en": "Celebrate: the model already sees better than the annotators"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Ele foi avaliado com rótulos dessas mesmas pessoas. Não tem como medir que é melhor que elas.",
+       "en": "It was scored against those same people's labels. There is no way to measure that it beats them."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Ignorar a concordância: ela não tem relação com o modelo",
+       "en": "Ignore the agreement: it has nothing to do with the model"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Tem tudo a ver: o modelo é treinado e medido com esses rótulos.",
+       "en": "It has everything to do with it: the model is trained and scored on those labels."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Apagar as 30 folhas difíceis e repetir a conta toda",
+       "en": "Delete the 30 hard leaves and redo the whole calculation"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Apagar os casos difíceis deixa a prova mais fácil e o número mais bonito, não mais verdadeiro.",
+       "en": "Deleting the hard cases makes the exam easier and the number prettier, not truer."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Contra quais rótulos o 99% foi medido?",
+      "en": "Against which labels was the 99% measured?"
+     },
+     {
+      "pt": "A concordância entre pessoas dá uma ideia do teto realista.",
+      "en": "Agreement between people gives an idea of the realistic ceiling."
+     },
+     {
+      "pt": "Se dois médicos concordam em 80% dos raios-X, um sistema com 99% “contra os médicos” é suspeito.",
+      "en": "If two doctors agree on 80% of X-rays, a system scoring 99% “against the doctors” is suspicious."
+     }
+    ],
+    "explicacao": {
+     "pt": "Rótulo é feito por gente. A concordância entre pessoas é um bom termômetro do quanto dá para acertar.",
+     "en": "Labels are made by people. Agreement between people is a good gauge of how much can be gotten right."
+    },
+    "id": "m02-1.3"
+   }
+  ],
+  "diario": {
+   "pt": "Antes de treinar, olhe a tabela: duplicatas, valores impossíveis e rótulos duvidosos. A **concordância** entre anotadores dá o teto realista.",
+   "en": "Before training, look at the table: duplicates, impossible values and doubtful labels. Annotator **agreement** gives the realistic ceiling."
+  }
+ },
+ {
+  "id": "m02-2",
+  "mundo": "02",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Treino, validação e teste",
+   "en": "Train, validation and test"
+  },
+  "minutos": 4,
+  "quem": "raccoon",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Três pilhas, três papéis",
+     "en": "Three piles, three jobs"
+    },
+    "texto": [
+     {
+      "pt": "O **treino** é onde o modelo aprende. A **validação** é onde a gente compara modelos e ajustes. O **teste** é a prova final: fica guardado e é usado **uma vez**.",
+      "en": "The **training set** is where the model learns. The **validation set** is where we compare models and settings. The **test set** is the final exam: it stays locked away and is used **once**."
+     },
+     {
+      "pt": "Uma divisão comum é 60% treino, 20% validação e 20% teste. Com poucos dados, 70/15/15 ou validação cruzada, que vem mais adiante.",
+      "en": "A common split is 60% train, 20% validation and 20% test. With little data, 70/15/15 or cross-validation, which comes later."
+     }
+    ],
+    "termo": {
+     "termo": {
+      "pt": "Conjunto de teste",
+      "en": "Test set"
+     },
+     "def": {
+      "pt": "Dados separados no começo e usados só no fim, uma vez, para estimar como o modelo vai se sair em dados novos.",
+      "en": "Data set aside at the start and used only at the end, once, to estimate how the model will do on new data."
+     }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "A gaveta trancada",
+     "en": "The locked drawer"
+    },
+    "texto": [
+     {
+      "pt": "Testei 30 configurações direto no teste e fiquei com a melhor: 94%! Assim eu já sei o resultado final, certo?",
+      "en": "I tried 30 settings straight on the test set and kept the best one: 94%! That way I already know the final result, right?"
+     },
+     {
+      "pt": "Errado, Nina. Se o teste ajudou a escolher, ele virou validação. A estação precisa de um número que não tenha participado de nenhuma escolha.",
+      "en": "Wrong, Nina. If the test set helped you choose, it became validation. The station needs a number that took part in no choice at all."
+     }
+    ],
+    "quem": "tavares"
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "Coloque o trabalho com treino, validação e teste na ordem certa.",
+     "en": "Put the work with train, validation and test in the right order."
+    },
+    "bancada": {
+     "tipo": "ordenar",
+     "cartoes": [
+      {
+       "texto": {
+        "pt": "Separar o teste e guardar na gaveta",
+        "en": "Split off the test set and lock it away"
+       },
+       "fb": {
+        "pt": "Primeiro de tudo, antes de olhar qualquer resultado.",
+        "en": "First of all, before looking at any result."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Treinar os modelos candidatos no treino",
+        "en": "Train the candidate models on the training set"
+       },
+       "fb": {
+        "pt": "Os modelos aprendem só com o treino.",
+        "en": "The models learn only from the training set."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Comparar os candidatos na validação",
+        "en": "Compare the candidates on the validation set"
+       },
+       "fb": {
+        "pt": "A validação é a régua para escolher.",
+        "en": "Validation is the ruler for choosing."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Avaliar o escolhido no teste, uma única vez",
+        "en": "Score the chosen one on the test set, a single time"
+       },
+       "fb": {
+        "pt": "Só depois de tudo decidido a gaveta abre.",
+        "en": "Only once everything is decided does the drawer open."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Relatar o número do teste ao lado da baseline",
+        "en": "Report the test number beside the baseline"
+       },
+       "fb": {
+        "pt": "O relatório honesto fecha o ciclo.",
+        "en": "The honest report closes the loop."
+       }
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Em que momento a gente pode olhar o teste?",
+      "en": "At what moment are we allowed to look at the test set?"
+     },
+     {
+      "pt": "Escolher vem antes de provar. O teste é a prova.",
+      "en": "Choosing comes before proving. The test is the proof."
+     },
+     {
+      "pt": "Numa receita: separar os ingredientes, testar temperos provando a panela, e só servir o prato ao convidado no fim.",
+      "en": "In a recipe: set out the ingredients, try seasonings by tasting the pot, and serve the guest only at the end."
+     }
+    ],
+    "explicacao": {
+     "pt": "Separar, treinar, comparar, provar uma vez, relatar. A ordem é o que deixa o número final honesto.",
+     "en": "Split, train, compare, prove once, report. The order is what keeps the final number honest."
+    },
+    "previsao": {
+     "pergunta": {
+      "pt": "Antes de ordenar: quantas vezes o teste deve ser usado?",
+      "en": "Before ordering: how many times should the test set be used?"
+     },
+     "opcoes": [
+      {
+       "pt": "Uma vez, no fim",
+       "en": "Once, at the end"
+      },
+      {
+       "pt": "Uma vez por modelo testado",
+       "en": "Once per model tried"
+      },
+      {
+       "pt": "Sempre que o resultado mudar",
+       "en": "Whenever the result changes"
+      }
+     ],
+     "certa": 0,
+     "explica": {
+      "pt": "Uma vez. Cada olhada a mais transforma o teste em validação.",
+      "en": "Once. Every extra look turns the test set into validation."
+     }
+    },
+    "id": "m02-2.1"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Por que os 94% que a Nina achou testando 30 configurações no teste são **otimistas**?",
+     "en": "Why are the 94% Nina found by trying 30 settings on the test set **optimistic**?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Trinta configurações são poucas para achar o modelo ideal",
+       "en": "Thirty settings are too few to find the ideal model"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O problema não é a quantidade de tentativas, é onde elas foram medidas.",
+       "en": "The problem is not the number of attempts, it is where they were measured."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O teste tem menos linhas que o treino, por isso o número oscila",
+       "en": "The test has fewer rows than training, so the number wobbles"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Um teste menor oscila mais, mas isso não deixa o número sistematicamente otimista.",
+       "en": "A smaller test wobbles more, but that does not make the number systematically optimistic."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Faltou embaralhar as linhas antes de cada uma das tentativas",
+       "en": "The rows should have been shuffled before each attempt"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Embaralhar não resolve: a escolha continuaria olhando o teste.",
+       "en": "Shuffling does not help: the choice would still be looking at the test set."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O teste ajudou a escolher, então deixou de ser dado novo",
+       "en": "The test helped choose, so it stopped being new data"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Entre 30 tentativas, a melhor teve também um pouco de sorte naquelas linhas.",
+       "en": "Yes. Among 30 attempts, the best one also got a bit lucky on those particular rows."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Se você joga 30 moedas e escolhe a que deu mais caras, ela é uma moeda especial?",
+      "en": "If you toss 30 coins and pick the one with the most heads, is it a special coin?"
+     },
+     {
+      "pt": "Escolher o melhor entre muitos, no mesmo conjunto, infla o resultado nesse conjunto.",
+      "en": "Picking the best of many, on the same set, inflates the result on that set."
+     },
+     {
+      "pt": "Quem faz 30 versões de uma prova e entrega só a de maior nota não sabe quanto realmente aprendeu.",
+      "en": "Someone who takes 30 versions of an exam and hands in only the best one does not know how much they really learned."
+     }
+    ],
+    "explicacao": {
+     "pt": "Escolha na validação. O teste só mede o que já foi escolhido.",
+     "en": "Choose on validation. The test only measures what was already chosen."
+    },
+    "id": "m02-2.2"
+   },
+   {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "A estação tem 1000 leituras e vai dividir em 70% treino, 15% validação e 15% teste. Quantas leituras vão para a **validação**?",
+     "en": "The station has 1000 readings and will split them 70% train, 15% validation and 15% test. How many readings go to **validation**?"
+    },
+    "valor": 150,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 700,
+      "fb": {
+       "pt": "Esse é o treino. A pergunta é sobre a validação.",
+       "en": "That is the training set. The question is about validation."
+      }
+     },
+     {
+      "valor": 300,
+      "fb": {
+       "pt": "Essa é a validação junto com o teste. Só a validação, por favor.",
+       "en": "That is validation and test together. Validation only, please."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Qual fatia é a da validação?",
+      "en": "Which slice belongs to validation?"
+     },
+     {
+      "pt": "Multiplique o total pela fração da validação.",
+      "en": "Multiply the total by the validation fraction."
+     },
+     {
+      "pt": "Com 400 linhas e 25% de validação, são 100 linhas.",
+      "en": "With 400 rows and 25% validation, that is 100 rows."
+     }
+    ],
+    "explicacao": {
+     "pt": "15% de 1000: 150 leituras para comparar modelos.",
+     "en": "15% of 1000: 150 readings to compare models."
+    },
+    "unidade": {
+     "pt": "leituras",
+     "en": "readings"
+    },
+    "id": "m02-2.3"
+   }
+  ],
+  "diario": {
+   "pt": "**Treino** ensina, **validação** escolhe, **teste** prova. O teste é usado uma vez, no fim; se ajudou a escolher, virou validação.",
+   "en": "**Train** teaches, **validation** chooses, **test** proves. The test is used once, at the end; if it helped choose, it became validation."
+  }
+ },
+ {
+  "id": "m02-3",
+  "mundo": "02",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Dividir em Python",
+   "en": "Splitting in Python"
+  },
+  "minutos": 6,
+  "quem": "raccoon",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Duas tesouradas",
+     "en": "Two cuts"
+    },
+    "texto": [
+     {
+      "pt": "O `train_test_split` corta os dados em dois. Para ter três pilhas, a gente corta duas vezes: primeiro separa o teste, depois divide o resto em treino e validação.",
+      "en": "`train_test_split` cuts the data in two. To get three piles, we cut twice: first split off the test set, then split the rest into train and validation."
+     },
+     {
+      "pt": "O `random_state` fixa o sorteio: rodando de novo, a divisão é a mesma.",
+      "en": "`random_state` fixes the draw: run it again and the split is the same."
+     }
+    ],
+    "trecho": {
+     "pt": "from sklearn.model_selection import train_test_split\n\nx_resto, x_teste, y_resto, y_teste = train_test_split(X, y, test_size=0.2, random_state=0)",
+     "en": "from sklearn.model_selection import train_test_split\n\nX_rest, X_test, y_rest, y_test = train_test_split(X, y, test_size=0.2, random_state=0)"
+    }
+   },
+   {
+    "titulo": {
+     "pt": "Classe rara, sorteio perigoso",
+     "en": "Rare class, risky draw"
+    },
+    "texto": [
+     {
+      "pt": "Quando só 10% das conchas estão doentes, um sorteio azarado pode jogar quase todas as doentes no teste, ou nenhuma.",
+      "en": "When only 10% of the shells are sick, an unlucky draw can throw almost all the sick ones into the test set, or none."
+     },
+     {
+      "pt": "Com `stratify=y`, a divisão mantém a mesma proporção de cada classe nas duas pilhas. É a **divisão estratificada**.",
+      "en": "With `stratify=y`, the split keeps the same share of each class in both piles. That is a **stratified split**."
+     }
+    ],
+    "quem": "tavares"
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Divida as 100 leituras em 60 de treino, 20 de validação e 20 de teste: complete as duas tesouradas.",
+     "en": "Split the 100 readings into 60 train, 20 validation and 20 test: fill in the two cuts."
+    },
+    "base": {
+     "pt": "import numpy as np\nfrom sklearn.model_selection import train_test_split\n\nrng = np.random.default_rng(7)\nleituras = rng.normal(28, 2, size=(100, 2))  # temperatura e salinidade (inventadas)\nalerta = (leituras[:, 0] > 29).astype(int)\n\n# 1ª tesourada: separa o teste\nx_resto, x_teste, y_resto, y_teste = train_test_split(leituras, alerta, test_size=___, random_state=0)\n# 2ª tesourada: divide o resto em treino e validação\nx_treino, x_val, y_treino, y_val = train_test_split(x_resto, y_resto, test_size=___, random_state=0)\n\nprint(\"treino:\", len(x_treino), \"| validação:\", len(x_val), \"| teste:\", len(x_teste))\nplotar(x_treino, nome=\"treino\")\nplotar(x_val, tinta=\"ambar\", nome=\"validação\")\nplotar(x_teste, tinta=\"vermelho\", nome=\"teste\")",
+     "en": "import numpy as np\nfrom sklearn.model_selection import train_test_split\n\nrng = np.random.default_rng(7)\nreadings = rng.normal(28, 2, size=(100, 2))  # temperature and salinity (made up)\nalert = (readings[:, 0] > 29).astype(int)\n\n# 1st cut: split off the test set\nX_rest, X_test, y_rest, y_test = train_test_split(readings, alert, test_size=___, random_state=0)\n# 2nd cut: split the rest into train and validation\nX_train, X_val, y_train, y_val = train_test_split(X_rest, y_rest, test_size=___, random_state=0)\n\nprint(\"train:\", len(X_train), \"| validation:\", len(X_val), \"| test:\", len(X_test))\nplot(X_train, name=\"train\")\nplot(X_val, ink=\"amber\", name=\"validation\")\nplot(X_test, ink=\"red\", name=\"test\")"
+    },
+    "solucao": {
+     "pt": "import numpy as np\nfrom sklearn.model_selection import train_test_split\n\nrng = np.random.default_rng(7)\nleituras = rng.normal(28, 2, size=(100, 2))  # temperatura e salinidade (inventadas)\nalerta = (leituras[:, 0] > 29).astype(int)\n\n# 1ª tesourada: separa o teste\nx_resto, x_teste, y_resto, y_teste = train_test_split(leituras, alerta, test_size=0.2, random_state=0)\n# 2ª tesourada: divide o resto em treino e validação\nx_treino, x_val, y_treino, y_val = train_test_split(x_resto, y_resto, test_size=0.25, random_state=0)\n\nprint(\"treino:\", len(x_treino), \"| validação:\", len(x_val), \"| teste:\", len(x_teste))\nplotar(x_treino, nome=\"treino\")\nplotar(x_val, tinta=\"ambar\", nome=\"validação\")\nplotar(x_teste, tinta=\"vermelho\", nome=\"teste\")",
+     "en": "import numpy as np\nfrom sklearn.model_selection import train_test_split\n\nrng = np.random.default_rng(7)\nreadings = rng.normal(28, 2, size=(100, 2))  # temperature and salinity (made up)\nalert = (readings[:, 0] > 29).astype(int)\n\n# 1st cut: split off the test set\nX_rest, X_test, y_rest, y_test = train_test_split(readings, alert, test_size=0.2, random_state=0)\n# 2nd cut: split the rest into train and validation\nX_train, X_val, y_train, y_val = train_test_split(X_rest, y_rest, test_size=0.25, random_state=0)\n\nprint(\"train:\", len(X_train), \"| validation:\", len(X_val), \"| test:\", len(X_test))\nplot(X_train, name=\"train\")\nplot(X_val, ink=\"amber\", name=\"validation\")\nplot(X_test, ink=\"red\", name=\"test\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "len(x_teste) == 20",
+       "fb": "O teste deveria ter 20 leituras: 20% de 100, ou seja, `test_size=0.2` na primeira tesourada."
+      },
+      {
+       "teste": "len(x_val) == 20",
+       "fb": "Sobraram 80. Para a validação ter 20, ela é **um quarto** do resto: `test_size=0.25` na segunda tesourada."
+      },
+      {
+       "teste": "len(x_treino) == 60",
+       "fb": "O treino deveria ficar com 60 leituras."
+      },
+      {
+       "teste": "len(_camadas) == 3",
+       "fb": "Deixe as três camadas na prancha: treino, validação e teste."
+      }
+     ],
+     "en": [
+      {
+       "teste": "len(X_test) == 20",
+       "fb": "The test set should have 20 readings: 20% of 100, so `test_size=0.2` in the first cut."
+      },
+      {
+       "teste": "len(X_val) == 20",
+       "fb": "80 are left. For validation to have 20, it is **a quarter** of the rest: `test_size=0.25` in the second cut."
+      },
+      {
+       "teste": "len(X_train) == 60",
+       "fb": "The training set should end up with 60 readings."
+      },
+      {
+       "teste": "len(_camadas) == 3",
+       "fb": "Keep the three layers on the board: train, validation and test."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Depois da primeira tesourada, quantas leituras sobram para dividir?",
+      "en": "After the first cut, how many readings are left to split?"
+     },
+     {
+      "pt": "`test_size` é a fração do que entra no corte, não do total original.",
+      "en": "`test_size` is the fraction of what goes into the cut, not of the original total."
+     },
+     {
+      "pt": "Para 30 de 200 no teste: `test_size=0.15`. Se sobram 170 e você quer 34 de validação, `34 / 170 = 0.2`.",
+      "en": "For 30 of 200 in the test set: `test_size=0.15`. If 170 are left and you want 34 for validation, `34 / 170 = 0.2`."
+     }
+    ],
+    "certo": {
+     "pt": "60, 20 e 20. As três pilhas se misturam na prancha porque o sorteio foi justo: nenhuma região ficou só para uma delas.",
+     "en": "60, 20 and 20. The three piles mix on the board because the draw was fair: no region went to just one of them."
+    },
+    "pecas": {
+     "pt": [
+      "0.2",
+      "0.25",
+      "0.5",
+      "random_state=0"
+     ],
+     "en": [
+      "0.2",
+      "0.25",
+      "0.5",
+      "random_state=0"
+     ]
+    },
+    "pacotes": [
+     "sklearn"
+    ],
+    "painel": {
+     "eixos": {
+      "x": {
+       "pt": "temperatura (°C)",
+       "en": "temperature (°C)"
+      },
+      "y": {
+       "pt": "salinidade",
+       "en": "salinity"
+      }
+     }
+    },
+    "id": "m02-3.1"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Só 10 das 100 conchas estão doentes. Faça uma divisão **estratificada** para que o teste tenha a mesma proporção de doentes que o treino.",
+     "en": "Only 10 of the 100 shells are sick. Make a **stratified** split so the test set has the same share of sick shells as the training set."
+    },
+    "base": {
+     "pt": "from sklearn.model_selection import train_test_split\n\nlargura = [[40 + i % 7] for i in range(100)]\ndoente = [1 if i % 10 == 3 else 0 for i in range(100)]  # 10 doentes em 100\n\nx_treino, x_teste, y_treino, y_teste = train_test_split(largura, doente, test_size=0.2, random_state=0, stratify=___)\n\nprint(\"doentes no treino:\", sum(y_treino), \"| doentes no teste:\", sum(y_teste))\nplotar([\"treino\", \"teste\"], [sum(y_treino) / len(y_treino), sum(y_teste) / len(y_teste)], tipo=\"barras\", nome=\"fração de doentes\")",
+     "en": "from sklearn.model_selection import train_test_split\n\nwidth = [[40 + i % 7] for i in range(100)]\nsick = [1 if i % 10 == 3 else 0 for i in range(100)]  # 10 sick out of 100\n\nX_train, X_test, y_train, y_test = train_test_split(width, sick, test_size=0.2, random_state=0, stratify=___)\n\nprint(\"sick in train:\", sum(y_train), \"| sick in test:\", sum(y_test))\nplot([\"train\", \"test\"], [sum(y_train) / len(y_train), sum(y_test) / len(y_test)], kind=\"bars\", name=\"share of sick\")"
+    },
+    "solucao": {
+     "pt": "from sklearn.model_selection import train_test_split\n\nlargura = [[40 + i % 7] for i in range(100)]\ndoente = [1 if i % 10 == 3 else 0 for i in range(100)]  # 10 doentes em 100\n\nx_treino, x_teste, y_treino, y_teste = train_test_split(largura, doente, test_size=0.2, random_state=0, stratify=doente)\n\nprint(\"doentes no treino:\", sum(y_treino), \"| doentes no teste:\", sum(y_teste))\nplotar([\"treino\", \"teste\"], [sum(y_treino) / len(y_treino), sum(y_teste) / len(y_teste)], tipo=\"barras\", nome=\"fração de doentes\")",
+     "en": "from sklearn.model_selection import train_test_split\n\nwidth = [[40 + i % 7] for i in range(100)]\nsick = [1 if i % 10 == 3 else 0 for i in range(100)]  # 10 sick out of 100\n\nX_train, X_test, y_train, y_test = train_test_split(width, sick, test_size=0.2, random_state=0, stratify=sick)\n\nprint(\"sick in train:\", sum(y_train), \"| sick in test:\", sum(y_test))\nplot([\"train\", \"test\"], [sum(y_train) / len(y_train), sum(y_test) / len(y_test)], kind=\"bars\", name=\"share of sick\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "sum(y_teste) == 2",
+       "fb": "O teste deveria ter 2 doentes em 20 (10%). Estratifique pelo alvo: `stratify=doente`."
+      },
+      {
+       "teste": "sum(y_treino) == 8",
+       "fb": "O treino deveria ficar com 8 doentes em 80."
+      },
+      {
+       "teste": "len(_camadas) == 1",
+       "fb": "Deixe o gráfico de barras na prancha."
+      }
+     ],
+     "en": [
+      {
+       "teste": "sum(y_test) == 2",
+       "fb": "The test set should have 2 sick shells out of 20 (10%). Stratify by the target: `stratify=sick`."
+      },
+      {
+       "teste": "sum(y_train) == 8",
+       "fb": "The training set should keep 8 sick shells out of 80."
+      },
+      {
+       "teste": "len(_camadas) == 1",
+       "fb": "Keep the bar chart on the board."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "A proporção de qual coluna precisa ser mantida?",
+      "en": "Which column's proportion has to be kept?"
+     },
+     {
+      "pt": "`stratify` recebe o alvo, a lista com as classes de cada exemplo.",
+      "en": "`stratify` takes the target, the list with each example's class."
+     },
+     {
+      "pt": "Para manter a proporção de espécies num conjunto de flores: `stratify=especie`.",
+      "en": "To keep the share of species in a flower dataset: `stratify=species`."
+     }
+    ],
+    "certo": {
+     "pt": "10% de doentes nas duas pilhas. Sem estratificar, este mesmo sorteio mandava 5 das 10 doentes para o teste.",
+     "en": "10% sick in both piles. Without stratifying, this same draw sent 5 of the 10 sick shells to the test set."
+    },
+    "pecas": {
+     "pt": [
+      "doente",
+      "largura",
+      "0.1",
+      "True"
+     ],
+     "en": [
+      "sick",
+      "width",
+      "0.1",
+      "True"
+     ]
+    },
+    "pacotes": [
+     "sklearn"
+    ],
+    "painel": {
+     "eixos": {
+      "x": {
+       "pt": "pilha",
+       "en": "pile"
+      },
+      "y": {
+       "pt": "fração de doentes",
+       "en": "share of sick"
+      }
+     }
+    },
+    "id": "m02-3.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Por que estratificar importa mais quando a classe é **rara**?",
+     "en": "Why does stratifying matter more when the class is **rare**?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Porque estratificar aumenta o número de exemplos da classe rara",
+       "en": "Because stratifying increases the number of rare-class examples"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Estratificar não cria exemplos. Só reparte os que já existem na mesma proporção.",
+       "en": "Stratifying creates no examples. It only shares out the existing ones in the same proportion."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Com poucos casos, o sorteio pode deixar o teste quase sem eles",
+       "en": "With few cases, the draw can leave the test with almost none"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Com 10 doentes, um sorteio azarado manda 0 ou 6 para o teste, e a medida fica sem sentido.",
+       "en": "Yes. With 10 sick shells, an unlucky draw sends 0 or 6 to the test set, and the score becomes meaningless."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Porque sem estratificar o modelo não consegue aprender classes raras",
+       "en": "Because without stratifying the model cannot learn rare classes"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O modelo pode aprender igual. O problema é a medida ficar torta.",
+       "en": "The model can learn just the same. The problem is the score coming out skewed."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Porque a estratificação dispensa o uso de uma baseline",
+       "en": "Because stratification makes a baseline unnecessary"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Baseline continua obrigatória. Estratificar só reparte as classes.",
+       "en": "A baseline is still required. Stratifying only shares out the classes."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Quantas doentes caberiam no teste num sorteio azarado?",
+      "en": "How many sick shells could land in the test set in an unlucky draw?"
+     },
+     {
+      "pt": "Estratificar mantém a proporção de cada classe igual nas pilhas.",
+      "en": "Stratifying keeps each class's share equal across the piles."
+     },
+     {
+      "pt": "Numa urna com 95 bolas brancas e 5 pretas, tirar 20 ao acaso pode não trazer nenhuma preta.",
+      "en": "From an urn with 95 white balls and 5 black ones, drawing 20 at random may bring no black ball at all."
+     }
+    ],
+    "explicacao": {
+     "pt": "Classe rara pede `stratify=y`: cada pilha fica com a sua parte justa dos casos raros.",
+     "en": "A rare class calls for `stratify=y`: each pile gets its fair share of the rare cases."
+    },
+    "id": "m02-3.3"
+   }
+  ],
+  "diario": {
+   "pt": "`train_test_split` duas vezes dá treino, validação e teste. `random_state` fixa o sorteio e `stratify=y` mantém a proporção das classes.",
+   "en": "`train_test_split` twice gives train, validation and test. `random_state` fixes the draw and `stratify=y` keeps the class proportions."
+  }
+ },
+ {
+  "id": "m02-missao",
+  "mundo": "02",
+  "tipo": "desafio",
+  "titulo": {
+   "pt": "Os dias de coleta",
+   "en": "The collection days"
+  },
+  "minutos": 8,
+  "quem": "raccoon",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Leituras gêmeas",
+     "en": "Twin readings"
+    },
+    "texto": [
+     {
+      "pt": "A estação mediu a água em 12 dias, oito vezes por dia. Leituras do mesmo dia são quase gêmeas: mesma maré, mesmo sol, mesma chuva.",
+      "en": "The station measured the water on 12 days, eight times a day. Readings from the same day are almost twins: same tide, same sun, same rain."
+     },
+     {
+      "pt": "A Nina sorteou leituras soltas e mediu 97% na validação. Mas o modelo vai ser usado em **dias novos**. Quero treino, validação e teste com dias inteiros, sem misturar. Os dados são inventados, mas o problema é bem real.",
+      "en": "Nina drew individual readings at random and measured 97% on validation. But the model will be used on **new days**. I want train, validation and test made of whole days, never mixed. The data is made up, but the problem is very real."
+     }
+    ],
+    "quem": "tavares",
+    "termo": {
+     "termo": {
+      "pt": "Vazamento por grupo",
+      "en": "Group leakage"
+     },
+     "def": {
+      "pt": "Quando exemplos de um mesmo grupo (dia, paciente, local) caem no treino e no teste: o modelo reconhece o grupo em vez de aprender a regra.",
+      "en": "When examples from the same group (day, patient, place) land in both train and test: the model recognises the group instead of learning the rule."
+     }
+    }
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "Quais destas divisões vazam informação para o teste?",
+     "en": "Which of these splits leak information into the test set?"
+    },
+    "bancada": {
+     "tipo": "classificar",
+     "categorias": [
+      {
+       "id": "vaza",
+       "texto": {
+        "pt": "Vaza",
+        "en": "Leaks"
+       }
+      },
+      {
+       "id": "ok",
+       "texto": {
+        "pt": "Não vaza",
+        "en": "No leak"
+       }
+      }
+     ],
+     "itens": [
+      {
+       "texto": {
+        "pt": "Sortear leituras soltas para treino e teste, misturando os dias",
+        "en": "Draw individual readings for train and test, mixing the days"
+       },
+       "certa": "vaza",
+       "fb": {
+        "pt": "Gêmeas do mesmo dia ficam dos dois lados: o teste vira reconhecimento.",
+        "en": "Twins from the same day end up on both sides: the test becomes recognition."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Guardar os dias 11 e 12 inteiros para o teste",
+        "en": "Keep days 11 and 12 whole for the test set"
+       },
+       "certa": "ok",
+       "fb": {
+        "pt": "Dias inteiros e posteriores: é exatamente a situação de uso.",
+        "en": "Whole, later days: exactly the situation the model will face."
+       }
+      },
+      {
+       "texto": {
+        "pt": "A mesma leitura, duplicada, aparece no treino e no teste",
+        "en": "The same reading, duplicated, shows up in train and test"
+       },
+       "certa": "vaza",
+       "fb": {
+        "pt": "O modelo vê a resposta do teste durante o treino.",
+        "en": "The model sees the test answer during training."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Treinar com janeiro a outubro e testar em novembro e dezembro",
+        "en": "Train on January to October and test on November and December"
+       },
+       "certa": "ok",
+       "fb": {
+        "pt": "Respeita o tempo: o passado prevê o futuro.",
+        "en": "It respects time: the past predicts the future."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Escolher quais dias vão para o teste depois de ver onde o modelo vai melhor",
+        "en": "Pick which days go to the test after seeing where the model does best"
+       },
+       "certa": "vaza",
+       "fb": {
+        "pt": "O teste foi escolhido olhando o resultado. Deixou de ser prova.",
+        "en": "The test was chosen by looking at the result. It is no longer an exam."
+       }
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "O teste parece com o que o modelo vai encontrar de verdade?",
+      "en": "Does the test look like what the model will really meet?"
+     },
+     {
+      "pt": "Vaza quando algo do teste (a mesma leitura, o mesmo dia, o resultado) influencia o treino ou a escolha.",
+      "en": "It leaks when something from the test (the same reading, the same day, the result) influences training or choice."
+     },
+     {
+      "pt": "Fotos do mesmo paciente no treino e no teste: o modelo aprende o paciente, não a doença.",
+      "en": "Scans of the same patient in train and test: the model learns the patient, not the disease."
+     }
+    ],
+    "explicacao": {
+     "pt": "Divida pelo que vai ser novo de verdade: dias, pacientes, locais. E respeite a ordem do tempo.",
+     "en": "Split by what will truly be new: days, patients, places. And respect the order of time."
+    },
+    "id": "m02-missao.1"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Use os dias 1 a 8 para treino, 9 e 10 para validação e 11 e 12 para teste. Confira que nenhum dia aparece em duas pilhas.",
+     "en": "Use days 1 to 8 for training, 9 and 10 for validation and 11 and 12 for testing. Check that no day appears in two piles."
+    },
+    "base": {
+     "pt": "import pandas as pd\n\ndados = pd.read_csv(\"leituras.csv\")\n\ntreino = dados[dados[\"dia\"] <= 8]\nvalidacao = dados[(dados[\"dia\"] >= 9) & (dados[\"dia\"] <= ___)]\nteste = dados[dados[\"dia\"] >= ___]\n\n# dias que aparecem no treino e também no teste (deveria ser nenhum)\ndias_comuns = set(treino[\"dia\"]) & set(teste[\"dia\"])\nprint(\"treino:\", len(treino), \"| validação:\", len(validacao), \"| teste:\", len(teste), \"| dias em comum:\", dias_comuns)\n\nconjunto = [\"treino\" if d <= 8 else \"validacao\" if d <= 10 else \"teste\" for d in dados[\"dia\"]]\nplotar(dados[\"dia\"], dados[\"temperatura\"], classes=conjunto)",
+     "en": "import pandas as pd\n\ndata = pd.read_csv(\"readings.csv\")\n\ntrain = data[data[\"day\"] <= 8]\nvalidation = data[(data[\"day\"] >= 9) & (data[\"day\"] <= ___)]\ntest = data[data[\"day\"] >= ___]\n\n# days in both train and test (should be none)\nshared_days = set(train[\"day\"]) & set(test[\"day\"])\nprint(\"train:\", len(train), \"| validation:\", len(validation), \"| test:\", len(test), \"| shared days:\", shared_days)\n\nsubset = [\"train\" if d <= 8 else \"validation\" if d <= 10 else \"test\" for d in data[\"day\"]]\nplot(data[\"day\"], data[\"temperature\"], classes=subset)"
+    },
+    "solucao": {
+     "pt": "import pandas as pd\n\ndados = pd.read_csv(\"leituras.csv\")\n\ntreino = dados[dados[\"dia\"] <= 8]\nvalidacao = dados[(dados[\"dia\"] >= 9) & (dados[\"dia\"] <= 10)]\nteste = dados[dados[\"dia\"] >= 11]\n\n# dias que aparecem no treino e também no teste (deveria ser nenhum)\ndias_comuns = set(treino[\"dia\"]) & set(teste[\"dia\"])\nprint(\"treino:\", len(treino), \"| validação:\", len(validacao), \"| teste:\", len(teste), \"| dias em comum:\", dias_comuns)\n\nconjunto = [\"treino\" if d <= 8 else \"validacao\" if d <= 10 else \"teste\" for d in dados[\"dia\"]]\nplotar(dados[\"dia\"], dados[\"temperatura\"], classes=conjunto)",
+     "en": "import pandas as pd\n\ndata = pd.read_csv(\"readings.csv\")\n\ntrain = data[data[\"day\"] <= 8]\nvalidation = data[(data[\"day\"] >= 9) & (data[\"day\"] <= 10)]\ntest = data[data[\"day\"] >= 11]\n\n# days in both train and test (should be none)\nshared_days = set(train[\"day\"]) & set(test[\"day\"])\nprint(\"train:\", len(train), \"| validation:\", len(validation), \"| test:\", len(test), \"| shared days:\", shared_days)\n\nsubset = [\"train\" if d <= 8 else \"validation\" if d <= 10 else \"test\" for d in data[\"day\"]]\nplot(data[\"day\"], data[\"temperature\"], classes=subset)"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "len(validacao) == 16",
+       "fb": "A validação são os dias 9 e 10: 16 leituras. O limite de cima é `10`."
+      },
+      {
+       "teste": "len(teste) == 16",
+       "fb": "O teste são os dias 11 e 12: 16 leituras. Comece no `11`."
+      },
+      {
+       "teste": "len(dias_comuns) == 0 and not set(validacao[\"dia\"]) & set(teste[\"dia\"])",
+       "fb": "Há dias em duas pilhas ao mesmo tempo. Cada dia vai inteiro para uma pilha só."
+      },
+      {
+       "teste": "len(treino) + len(validacao) + len(teste) == len(dados)",
+       "fb": "Sobrou ou repetiu leitura: as três pilhas juntas devem ter as 96."
+      },
+      {
+       "teste": "len(_camadas) == 1",
+       "fb": "Deixe o gráfico das leituras por dia na prancha."
+      }
+     ],
+     "en": [
+      {
+       "teste": "len(validation) == 16",
+       "fb": "Validation is days 9 and 10: 16 readings. The upper limit is `10`."
+      },
+      {
+       "teste": "len(test) == 16",
+       "fb": "The test set is days 11 and 12: 16 readings. Start at `11`."
+      },
+      {
+       "teste": "len(shared_days) == 0 and not set(validation[\"day\"]) & set(test[\"day\"])",
+       "fb": "Some days are in two piles at once. Each day goes whole into one pile only."
+      },
+      {
+       "teste": "len(train) + len(validation) + len(test) == len(data)",
+       "fb": "Readings were left out or repeated: the three piles together must hold all 96."
+      },
+      {
+       "teste": "len(_camadas) == 1",
+       "fb": "Keep the chart of readings by day on the board."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Quais dias sobram depois do treino, e como eles se dividem?",
+      "en": "Which days are left after training, and how are they shared out?"
+     },
+     {
+      "pt": "Filtre pela coluna `dia` com `>=` e `<=`: dias inteiros, nunca leituras soltas.",
+      "en": "Filter on the `day` column with `>=` and `<=`: whole days, never loose readings."
+     },
+     {
+      "pt": "Para semanas 1 a 10, com 9 e 10 no teste: `dados[dados[\"semana\"] >= 9]`.",
+      "en": "For weeks 1 to 10, with 9 and 10 in the test: `data[data[\"week\"] >= 9]`."
+     }
+    ],
+    "certo": {
+     "pt": "64, 16 e 16, sem nenhum dia em comum. Na prancha, cada dia forma um bloquinho de leituras parecidas: é por isso que misturar vazava.",
+     "en": "64, 16 and 16, with no shared day. On the board, each day forms a little block of similar readings: that is why mixing leaked."
+    },
+    "pecas": {
+     "pt": [
+      "10",
+      "11",
+      "12",
+      "9"
+     ],
+     "en": [
+      "10",
+      "11",
+      "12",
+      "9"
+     ]
+    },
+    "pacotes": [
+     "pandas"
+    ],
+    "arquivos": {
+     "pt": {
+      "leituras.csv": "dia,hora,temperatura,salinidade,turbidez\n1,6,30.7,33.7,12\n1,8,29.9,33.1,16\n1,10,30.2,32.9,14\n1,12,30.9,32.8,15\n1,14,31.5,33.2,9\n1,16,30.9,33.3,13\n1,18,31.5,33.3,11\n1,20,31.6,33.6,10\n2,6,27.7,23.5,0\n2,8,27.9,23.2,9\n2,10,28.5,22.9,10\n2,12,27.6,23.4,6\n2,14,27.9,24.2,13\n2,16,28.6,23.3,6\n2,18,28.4,23.4,4\n2,20,29.0,22.6,11\n3,6,26.2,32.5,50\n3,8,26.5,32.1,46\n3,10,26.7,32.9,49\n3,12,27.6,32.3,53\n3,14,26.9,33.3,45\n3,16,27.0,31.8,46\n3,18,27.3,32.2,47\n3,20,28.0,32.9,44\n4,6,25.1,31.3,39\n4,8,24.9,31.3,37\n4,10,25.3,32.3,42\n4,12,25.6,31.7,37\n4,14,25.7,32.3,35\n4,16,25.9,31.9,40\n4,18,26.1,32.0,46\n4,20,26.4,32.1,40\n5,6,24.7,23.8,41\n5,8,24.5,24.7,45\n5,10,24.9,23.7,40\n5,12,25.4,23.6,41\n5,14,25.2,23.7,38\n5,16,25.5,23.5,36\n5,18,25.5,22.8,42\n5,20,25.4,23.7,47\n6,6,26.4,21.3,25\n6,8,26.3,21.2,28\n6,10,26.9,21.4,25\n6,12,26.6,21.9,28\n6,14,27.0,21.5,30\n6,16,27.2,21.9,30\n6,18,26.4,21.4,37\n6,20,27.1,21.5,31\n7,6,26.1,27.7,35\n7,8,26.4,28.2,35\n7,10,26.6,28.4,39\n7,12,26.7,28.3,36\n7,14,26.7,28.5,36\n7,16,27.1,27.9,36\n7,18,26.8,28.1,41\n7,20,26.6,28.2,32\n8,6,27.2,28.4,13\n8,8,27.8,28.3,9\n8,10,27.2,28.0,10\n8,12,27.8,28.5,12\n8,14,28.6,28.2,14\n8,16,28.5,28.5,8\n8,18,28.8,28.2,9\n8,20,28.8,28.3,16\n9,6,25.0,23.9,25\n9,8,24.8,23.6,24\n9,10,24.7,24.1,24\n9,12,25.5,24.1,26\n9,14,25.8,23.5,29\n9,16,25.6,24.6,26\n9,18,25.9,23.3,22\n9,20,26.0,23.3,26\n10,6,26.6,27.2,34\n10,8,26.0,27.3,31\n10,10,26.1,27.4,25\n10,12,26.7,27.8,27\n10,14,26.7,27.2,23\n10,16,27.7,27.6,32\n10,18,27.1,27.4,36\n10,20,26.6,27.2,28\n11,6,26.1,22.9,35\n11,8,26.4,22.3,35\n11,10,26.5,23.1,32\n11,12,26.6,23.2,43\n11,14,26.4,23.4,29\n11,16,27.6,23.4,33\n11,18,27.4,23.6,41\n11,20,27.4,23.4,36\n12,6,27.3,25.8,25\n12,8,27.3,27.1,26\n12,10,27.8,26.2,27\n12,12,27.4,26.8,30\n12,14,27.8,27.1,30\n12,16,28.2,27.2,26\n12,18,28.3,25.9,23\n12,20,28.2,27.7,27\n"
+     },
+     "en": {
+      "readings.csv": "day,hour,temperature,salinity,turbidity\n1,6,30.7,33.7,12\n1,8,29.9,33.1,16\n1,10,30.2,32.9,14\n1,12,30.9,32.8,15\n1,14,31.5,33.2,9\n1,16,30.9,33.3,13\n1,18,31.5,33.3,11\n1,20,31.6,33.6,10\n2,6,27.7,23.5,0\n2,8,27.9,23.2,9\n2,10,28.5,22.9,10\n2,12,27.6,23.4,6\n2,14,27.9,24.2,13\n2,16,28.6,23.3,6\n2,18,28.4,23.4,4\n2,20,29.0,22.6,11\n3,6,26.2,32.5,50\n3,8,26.5,32.1,46\n3,10,26.7,32.9,49\n3,12,27.6,32.3,53\n3,14,26.9,33.3,45\n3,16,27.0,31.8,46\n3,18,27.3,32.2,47\n3,20,28.0,32.9,44\n4,6,25.1,31.3,39\n4,8,24.9,31.3,37\n4,10,25.3,32.3,42\n4,12,25.6,31.7,37\n4,14,25.7,32.3,35\n4,16,25.9,31.9,40\n4,18,26.1,32.0,46\n4,20,26.4,32.1,40\n5,6,24.7,23.8,41\n5,8,24.5,24.7,45\n5,10,24.9,23.7,40\n5,12,25.4,23.6,41\n5,14,25.2,23.7,38\n5,16,25.5,23.5,36\n5,18,25.5,22.8,42\n5,20,25.4,23.7,47\n6,6,26.4,21.3,25\n6,8,26.3,21.2,28\n6,10,26.9,21.4,25\n6,12,26.6,21.9,28\n6,14,27.0,21.5,30\n6,16,27.2,21.9,30\n6,18,26.4,21.4,37\n6,20,27.1,21.5,31\n7,6,26.1,27.7,35\n7,8,26.4,28.2,35\n7,10,26.6,28.4,39\n7,12,26.7,28.3,36\n7,14,26.7,28.5,36\n7,16,27.1,27.9,36\n7,18,26.8,28.1,41\n7,20,26.6,28.2,32\n8,6,27.2,28.4,13\n8,8,27.8,28.3,9\n8,10,27.2,28.0,10\n8,12,27.8,28.5,12\n8,14,28.6,28.2,14\n8,16,28.5,28.5,8\n8,18,28.8,28.2,9\n8,20,28.8,28.3,16\n9,6,25.0,23.9,25\n9,8,24.8,23.6,24\n9,10,24.7,24.1,24\n9,12,25.5,24.1,26\n9,14,25.8,23.5,29\n9,16,25.6,24.6,26\n9,18,25.9,23.3,22\n9,20,26.0,23.3,26\n10,6,26.6,27.2,34\n10,8,26.0,27.3,31\n10,10,26.1,27.4,25\n10,12,26.7,27.8,27\n10,14,26.7,27.2,23\n10,16,27.7,27.6,32\n10,18,27.1,27.4,36\n10,20,26.6,27.2,28\n11,6,26.1,22.9,35\n11,8,26.4,22.3,35\n11,10,26.5,23.1,32\n11,12,26.6,23.2,43\n11,14,26.4,23.4,29\n11,16,27.6,23.4,33\n11,18,27.4,23.6,41\n11,20,27.4,23.4,36\n12,6,27.3,25.8,25\n12,8,27.3,27.1,26\n12,10,27.8,26.2,27\n12,12,27.4,26.8,30\n12,14,27.8,27.1,30\n12,16,28.2,27.2,26\n12,18,28.3,25.9,23\n12,20,28.2,27.7,27\n"
+     }
+    },
+    "painel": {
+     "eixos": {
+      "x": {
+       "pt": "dia de coleta",
+       "en": "collection day"
+      },
+      "y": {
+       "pt": "temperatura (°C)",
+       "en": "temperature (°C)"
+      }
+     }
+    },
+    "id": "m02-missao.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Com o sorteio que mistura dias, a validação deu 97%. Com dias inteiros, 78%. Que número vai para o relatório do Dr. Tavares?",
+     "en": "With the draw that mixes days, validation gave 97%. With whole days, 78%. Which number goes into Dr. Tavares's report?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "97%, porque o sorteio usou leituras de mais dias diferentes",
+       "en": "97%, because the draw used readings from more different days"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Usou, e por isso mesmo vazou: gêmeas do mesmo dia nos dois lados.",
+       "en": "It did, and that is exactly why it leaked: twins from the same day on both sides."
+      }
+     },
+     {
+      "texto": {
+       "pt": "78%, porque mede o modelo em dias que ele nunca viu",
+       "en": "78%, because it scores the model on days it never saw"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. A estação vai usar o modelo em dias novos, e é isso que esse número mede.",
+       "en": "Yes. The station will use the model on new days, and that is what this number measures."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A média dos dois, 87,5%, para equilibrar otimismo e pessimismo",
+       "en": "The mean of both, 87.5%, to balance optimism and pessimism"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Misturar um número vazado com um honesto não dá um número honesto.",
+       "en": "Mixing a leaked number with an honest one does not give an honest number."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Nenhum: é preciso abrir o teste agora para decidir qual vale",
+       "en": "Neither: the test set must be opened now to decide which counts"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O teste não serve para escolher o jeito de validar. Ele fica para o fim.",
+       "en": "The test is not for choosing how to validate. It stays for the end."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Onde o modelo vai ser usado de verdade?",
+      "en": "Where will the model really be used?"
+     },
+     {
+      "pt": "A validação boa imita a situação de uso: aqui, dias novos.",
+      "en": "Good validation mimics real use: here, new days."
+     },
+     {
+      "pt": "Um modelo de voz testado com frases das mesmas pessoas do treino parece ótimo, até ouvir uma voz nova.",
+      "en": "A voice model tested on sentences from the same people as in training looks great, until it hears a new voice."
+     }
+    ],
+    "explicacao": {
+     "pt": "Valide do jeito que o modelo vai ser usado. Número bonito com vazamento não vale nada.",
+     "en": "Validate the way the model will be used. A pretty number with leakage is worth nothing."
+    },
+    "id": "m02-missao.3"
+   }
+  ],
+  "diario": {
+   "pt": "Exemplos do mesmo grupo (dia, local, paciente) vão inteiros para uma pilha só. Respeite o tempo: treine no passado, teste no futuro.",
+   "en": "Examples from the same group (day, place, patient) go whole into a single pile. Respect time: train on the past, test on the future."
+  },
+  "entrega": {
+   "pt": "A estação agora tem treino, validação e teste feitos de dias inteiros, e o teste está trancado na gaveta. Falta preparar as colunas para o modelo: é o próximo passo.",
+   "en": "The station now has train, validation and test sets made of whole days, and the test set is locked in the drawer. The columns still need preparing for the model: that is the next step."
+  }
+ }
+]

@@ -1,0 +1,1193 @@
+[
+ {
+  "id": "m10-1",
+  "mundo": "10",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Para onde os dados se espalham",
+   "en": "Where the data spreads"
+  },
+  "minutos": 4,
+  "quem": "raccoon",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Duas medições que andam juntas",
+     "en": "Two measurements that move together"
+    },
+    "texto": [
+     {
+      "pt": "Folha comprida costuma ser folha larga. No gráfico de comprimento por largura, os pontos formam uma nuvem esticada na diagonal. Quase toda a variação está numa direção só: “tamanho da folha”.",
+      "en": "A long leaf is usually a wide leaf. On a length-by-width chart, the points form a cloud stretched along the diagonal. Almost all the variation lies in one direction: “leaf size”."
+     },
+     {
+      "pt": "O **PCA** (análise de componentes principais) acha essas direções. A primeira componente aponta para onde os dados mais se espalham; a segunda, perpendicular a ela, para onde sobra mais espalhamento; e assim por diante.",
+      "en": "**PCA** (principal component analysis) finds those directions. The first component points where the data spreads the most; the second, perpendicular to it, where the most spread is left; and so on."
+     }
+    ],
+    "termo": {
+     "termo": {
+      "pt": "Componente principal",
+      "en": "Principal component"
+     },
+     "def": {
+      "pt": "Uma direção nova, combinação das medições originais, ao longo da qual os dados variam muito. Elas vêm em ordem: da que mais varia à que menos varia.",
+      "en": "A new direction, a combination of the original measurements, along which the data varies a lot. They come in order: from the one that varies most to the one that varies least."
+     }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "Variância explicada",
+     "en": "Explained variance"
+    },
+    "texto": [
+     {
+      "pt": "Cada componente explica uma fração da variação total. Somadas, todas explicam 100%. Se as duas primeiras já explicam 95%, dá para trocar muitas colunas por duas, perdendo pouco.",
+      "en": "Each component explains a share of the total variation. All together, they explain 100%. If the first two already explain 95%, you can swap many columns for two, losing little."
+     },
+     {
+      "pt": "Então o PCA escolhe as melhores colunas e joga as outras fora?",
+      "en": "So PCA picks the best columns and throws the others away?"
+     },
+     {
+      "pt": "Não: cada componente mistura **todas** as colunas, com pesos. Nenhuma medição é descartada; elas são recombinadas.",
+      "en": "No: each component mixes **all** the columns, with weights. No measurement is thrown away; they are recombined."
+     }
+    ],
+    "quem": "nina"
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "O que é a **primeira componente principal**?",
+     "en": "What is the **first principal component**?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "A coluna original de maior variância",
+       "en": "The original column with the most variance"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O PCA não escolhe colunas: ele cria direções novas que misturam todas.",
+       "en": "PCA does not pick columns: it creates new directions that mix all of them."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A coluna mais parecida com o alvo, que o PCA encontra comparando com os rótulos",
+       "en": "The column most similar to the target, which PCA finds by comparing with the labels"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O PCA nem olha o alvo. Ele só vê como os atributos variam.",
+       "en": "PCA does not even look at the target. It only sees how the features vary."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A média de todas as medições de cada amostra, calculada antes de qualquer modelo",
+       "en": "The mean of all of a sample's measurements, computed before any model"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Média simples dá o mesmo peso a tudo. A componente usa pesos que seguem a variância.",
+       "en": "A plain mean weighs everything equally. The component uses weights that follow the variance."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A direção, misturando as medições, em que os dados mais se espalham",
+       "en": "The direction, mixing the measurements, in which the data spreads the most"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: uma combinação das colunas, escolhida pela variância.",
+       "en": "Yes: a combination of the columns, chosen by variance."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "O PCA cria colunas novas ou escolhe entre as antigas?",
+      "en": "Does PCA create new columns or choose among the old ones?"
+     },
+     {
+      "pt": "Componente = combinação com pesos de todas as medições, na direção de maior variância. Sem usar o alvo.",
+      "en": "Component = a weighted combination of all measurements, in the direction of greatest variance. Without using the target."
+     },
+     {
+      "pt": "Altura e peso de pessoas viram uma direção “tamanho do corpo”, que mistura as duas.",
+      "en": "People's height and weight become one “body size” direction, which mixes both."
+     }
+    ],
+    "explicacao": {
+     "pt": "PC1 é a direção de maior variância, uma mistura das colunas. O PCA não usa o alvo.",
+     "en": "PC1 is the direction of greatest variance, a mix of the columns. PCA does not use the target."
+    },
+    "id": "m10-1.1"
+   },
+   {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "PCA em três medições de folha: as componentes têm variâncias 6, 3 e 1. Que porcentagem da variação as **duas primeiras** explicam juntas?",
+     "en": "PCA on three leaf measurements: the components have variances 6, 3 and 1. What percentage of the variation do the **first two** explain together?"
+    },
+    "valor": 90,
+    "tol": 0.5,
+    "erros": [
+     {
+      "valor": 60,
+      "fb": {
+       "pt": "Essa é só a primeira (6 / 10). Some a segunda.",
+       "en": "That is only the first (6 / 10). Add the second."
+      }
+     },
+     {
+      "valor": 9,
+      "fb": {
+       "pt": "Essa é a soma das variâncias. Divida pelo total, 10.",
+       "en": "That is the sum of the variances. Divide by the total, 10."
+      }
+     },
+     {
+      "valor": 0.9,
+      "fb": {
+       "pt": "Certo como fração. Escreva em porcentagem: 90.",
+       "en": "Right as a fraction. Write it as a percentage: 90."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Qual é a variância total?",
+      "en": "What is the total variance?"
+     },
+     {
+      "pt": "Fração explicada = variância das componentes escolhidas ÷ variância total.",
+      "en": "Explained share = variance of the chosen components ÷ total variance."
+     },
+     {
+      "pt": "Variâncias 8 e 2: a primeira explica 8 / 10 = 80%.",
+      "en": "Variances 8 and 2: the first explains 8 / 10 = 80%."
+     }
+    ],
+    "explicacao": {
+     "pt": "(6 + 3) / 10 = 90%. Duas direções guardam quase tudo; a terceira é quase só ruído.",
+     "en": "(6 + 3) / 10 = 90%. Two directions keep almost everything; the third is mostly noise."
+    },
+    "unidade": {
+     "pt": "%",
+     "en": "%"
+    },
+    "id": "m10-1.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Comprimento e largura das folhas andam quase juntos, numa nuvem bem fina na diagonal. O que o PCA vai mostrar?",
+     "en": "Leaf length and width move almost together, in a thin cloud along the diagonal. What will PCA show?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "A primeira componente explica quase toda a variação; a segunda, quase nada",
+       "en": "The first component explains almost all the variation; the second, almost nothing"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: nuvem fina na diagonal é praticamente uma direção só.",
+       "en": "Yes: a thin diagonal cloud is practically a single direction."
+      }
+     },
+     {
+      "texto": {
+       "pt": "As duas componentes explicam 50% cada, porque comprimento e largura entram com o mesmo peso",
+       "en": "The two components explain 50% each, because length and width come in with the same weight"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Peso igual na mistura não quer dizer variância igual. A nuvem fina varia numa direção só.",
+       "en": "Equal weights in the mix do not mean equal variance. A thin cloud varies in one direction only."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A primeira componente vai ser o comprimento, e a segunda vai ser a largura, nessa ordem",
+       "en": "The first component will be length, and the second will be width, in that order"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "As componentes misturam as duas. A primeira é algo como “tamanho”.",
+       "en": "Components mix both. The first is something like “size”."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Nada útil: o PCA exige medições sem relação",
+       "en": "Nothing useful: PCA needs unrelated measurements"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "É o contrário: PCA brilha justamente quando as medições andam juntas.",
+       "en": "It is the opposite: PCA shines precisely when measurements move together."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Se você souber o comprimento, já sabe mais ou menos a largura?",
+      "en": "If you know the length, do you roughly know the width already?"
+     },
+     {
+      "pt": "Medições correlacionadas concentram a variação em poucas componentes.",
+      "en": "Correlated measurements concentrate variation in a few components."
+     },
+     {
+      "pt": "Temperatura em °C e em °F: duas colunas, uma informação. O PCA junta as duas numa componente com 100%.",
+      "en": "Temperature in °C and in °F: two columns, one piece of information. PCA merges them into one component with 100%."
+     }
+    ],
+    "explicacao": {
+     "pt": "Medições que andam juntas viram uma componente forte. É aí que o PCA economiza colunas.",
+     "en": "Measurements that move together become one strong component. That is where PCA saves columns."
+    },
+    "id": "m10-1.3"
+   }
+  ],
+  "diario": {
+   "pt": "O **PCA** acha direções novas (misturas das colunas) em ordem de variância. A **variância explicada** diz quanto cada uma guarda; poucas componentes podem guardar quase tudo.",
+   "en": "**PCA** finds new directions (mixes of the columns) in order of variance. **Explained variance** says how much each one keeps; a few components can keep almost everything."
+  }
+ },
+ {
+  "id": "m10-2",
+  "mundo": "10",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Padronize antes",
+   "en": "Standardise first"
+  },
+  "minutos": 5,
+  "quem": "raccoon",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Unidades enganam o PCA",
+     "en": "Units fool PCA"
+    },
+    "texto": [
+     {
+      "pt": "O PCA persegue variância. Condutividade em µS/cm varia em milhares; pH varia em décimos. Sem padronizar, a primeira componente vira “condutividade” e explica 99%, só por causa da unidade.",
+      "en": "PCA chases variance. Conductivity in µS/cm varies by thousands; pH varies by tenths. Without standardising, the first component becomes “conductivity” and explains 99%, just because of the unit."
+     },
+     {
+      "pt": "Padronize antes (`StandardScaler`), e ajuste escalonador e PCA **só no treino**, num pipeline. Depois, treino, validação e teste passam pela mesma transformação.",
+      "en": "Standardise first (`StandardScaler`), and fit the scaler and PCA **on training only**, in a pipeline. Then training, validation and test go through the same transformation."
+     }
+    ],
+    "quem": "tavares"
+   },
+   {
+    "titulo": {
+     "pt": "A maldição da dimensão",
+     "en": "The curse of dimensionality"
+    },
+    "texto": [
+     {
+      "pt": "Com muitas medições, o espaço fica enorme e os pontos ficam longe uns dos outros. Para cobrir o espaço com a mesma densidade, os dados precisariam crescer exponencialmente.",
+      "en": "With many measurements, the space becomes huge and points end up far from each other. To cover the space with the same density, the data would have to grow exponentially."
+     },
+     {
+      "pt": "Pior: em dimensão alta, o vizinho mais perto e o mais longe ficam quase à mesma distância. kNN, k-means e SVM, que vivem de distância, sofrem. Reduzir dimensões ajuda.",
+      "en": "Worse: in high dimensions, the nearest and the farthest neighbour end up at almost the same distance. kNN, k-means and SVMs, which live on distance, suffer. Reducing dimensions helps."
+     }
+    ],
+    "termo": {
+     "termo": {
+      "pt": "Maldição da dimensão",
+      "en": "Curse of dimensionality"
+     },
+     "def": {
+      "pt": "Conjunto de problemas que aparecem com muitas dimensões: dados esparsos, distâncias parecidas, necessidade de muito mais exemplos.",
+      "en": "A set of problems that show up with many dimensions: sparse data, similar distances, the need for far more examples."
+     }
+    }
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "Coloque em ordem os passos para usar PCA antes de um classificador.",
+     "en": "Put in order the steps for using PCA before a classifier."
+    },
+    "bancada": {
+     "tipo": "ordenar",
+     "cartoes": [
+      {
+       "texto": {
+        "pt": "Separar treino, validação e teste",
+        "en": "Split training, validation and test"
+       },
+       "fb": {
+        "pt": "Primeiro a separação: nada pode aprender com validação e teste.",
+        "en": "First the split: nothing may learn from validation and test."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Ajustar o `StandardScaler` no treino",
+        "en": "Fit the `StandardScaler` on training data"
+       },
+       "fb": {
+        "pt": "Média e desvio vêm só do treino.",
+        "en": "Mean and deviation come from training only."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Ajustar o PCA no treino padronizado e olhar a variância explicada",
+        "en": "Fit PCA on the standardised training data and look at explained variance"
+       },
+       "fb": {
+        "pt": "As direções também são aprendidas só no treino.",
+        "en": "The directions are also learned on training only."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Escolher quantas componentes manter, pela variância ou pela validação",
+        "en": "Choose how many components to keep, by variance or by validation"
+       },
+       "fb": {
+        "pt": "A escolha usa treino e validação, nunca o teste.",
+        "en": "The choice uses training and validation, never the test."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Transformar o teste com o mesmo escalonador e o mesmo PCA, uma vez, no fim",
+        "en": "Transform the test set with the same scaler and the same PCA, once, at the end"
+       },
+       "fb": {
+        "pt": "O teste passa pela mesma transformação, sem reajuste.",
+        "en": "The test goes through the same transformation, with no refitting."
+       }
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "O que pode ver o teste, e quando?",
+      "en": "What may see the test set, and when?"
+     },
+     {
+      "pt": "Tudo que aprende (escalonador, PCA, modelo) se ajusta no treino. Validação escolhe. Teste confirma no fim.",
+      "en": "Everything that learns (scaler, PCA, model) is fitted on training. Validation chooses. The test confirms at the end."
+     },
+     {
+      "pt": "Com o SVM foi igual: `make_pipeline(StandardScaler(), SVC())` ajustado em `x_treino`.",
+      "en": "It was the same with the SVM: `make_pipeline(StandardScaler(), SVC())` fitted on `X_train`."
+     }
+    ],
+    "explicacao": {
+     "pt": "O PCA é um passo do pipeline como outro qualquer: aprende no treino e só transforma o resto.",
+     "en": "PCA is a pipeline step like any other: it learns on training and only transforms the rest."
+    },
+    "previsao": {
+     "pergunta": {
+      "pt": "Antes de ordenar: ajustar o PCA nos dados todos, teste incluso, é vazamento?",
+      "en": "Before ordering: is fitting PCA on all the data, test included, leakage?"
+     },
+     "opcoes": [
+      {
+       "pt": "Sim: as direções aprenderiam com o teste",
+       "en": "Yes: the directions would learn from the test"
+      },
+      {
+       "pt": "Não: o PCA não usa o alvo, então não vaza",
+       "en": "No: PCA does not use the target, so it cannot leak"
+      },
+      {
+       "pt": "Só se o teste for maior que o treino",
+       "en": "Only if the test set is larger than training"
+      }
+     ],
+     "certa": 0,
+     "explica": {
+      "pt": "Mesmo sem olhar o alvo, o PCA aprende médias e direções. Se elas vêm do teste, o teste deixa de ser novidade.",
+      "en": "Even without looking at the target, PCA learns means and directions. If they come from the test, the test is no longer new."
+     }
+    },
+    "id": "m10-2.1"
+   },
+   {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "Para pegar uma faixa de 10% do alcance de **cada** medição, num espaço de 3 medições, que porcentagem do espaço essa caixa cobre?",
+     "en": "To take a band of 10% of the range of **each** measurement, in a space of 3 measurements, what percentage of the space does that box cover?"
+    },
+    "valor": 0.1,
+    "tol": 0.001,
+    "erros": [
+     {
+      "valor": 30,
+      "fb": {
+       "pt": "Você somou os 10% de cada eixo. O volume multiplica.",
+       "en": "You added up 10% per axis. Volume multiplies."
+      }
+     },
+     {
+      "valor": 10,
+      "fb": {
+       "pt": "Isso vale para uma medição só. Com três, multiplique.",
+       "en": "That holds for a single measurement. With three, multiply."
+      }
+     },
+     {
+      "valor": 0.001,
+      "fb": {
+       "pt": "Certo como fração. Em porcentagem: 0,1.",
+       "en": "Right as a fraction. As a percentage: 0.1."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Em uma medição, a faixa cobre 10%. E em duas?",
+      "en": "With one measurement, the band covers 10%. And with two?"
+     },
+     {
+      "pt": "Volume da caixa = produto das frações de cada eixo: 0,1 × 0,1 × 0,1.",
+      "en": "Box volume = product of each axis's fraction: 0.1 × 0.1 × 0.1."
+     },
+     {
+      "pt": "Em 2 medições: 0,1 × 0,1 = 0,01, ou 1% do espaço.",
+      "en": "With 2 measurements: 0.1 × 0.1 = 0.01, or 1% of the space."
+     }
+    ],
+    "explicacao": {
+     "pt": "0,1³ = 0,001 = 0,1%. Com 40 medições seria 10⁻⁴⁰: nenhum ponto cai perto de outro. É a maldição da dimensão.",
+     "en": "0.1³ = 0.001 = 0.1%. With 40 measurements it would be 10⁻⁴⁰: no point lands near another. That is the curse of dimensionality."
+    },
+    "unidade": {
+     "pt": "%",
+     "en": "%"
+    },
+    "id": "m10-2.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "A Nina tem 60 amostras com 40 medições e um kNN que vai mal na validação. Qual explicação faz mais sentido?",
+     "en": "Nina has 60 samples with 40 measurements and a kNN that does badly on validation. Which explanation makes the most sense?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "O kNN precisa de mais medições por amostra; com 80 colunas em vez de 40 ele passaria a acertar",
+       "en": "kNN needs more measurements per sample; with 80 columns instead of 40 it would start getting it right"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Mais colunas pioram a maldição: o espaço fica ainda mais vazio.",
+       "en": "More columns make the curse worse: the space gets even emptier."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O problema é o k: com qualquer número de dimensões, basta trocar k = 5 por k = 1",
+       "en": "The problem is k: with any number of dimensions, just switch k = 5 for k = 1"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "k = 1 fica ainda mais sensível ao ruído. O problema começa nas distâncias.",
+       "en": "k = 1 is even more sensitive to noise. The problem starts with the distances."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Muitas dimensões e poucas amostras: as distâncias ficam parecidas e o “vizinho” perde sentido",
+       "en": "With so many dimensions and few samples, distances look alike and the “neighbour” loses meaning"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: reduzir dimensões (PCA) ou juntar dados costuma ajudar.",
+       "en": "Yes: reducing dimensions (PCA) or getting more data usually helps."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A validação está errada, porque com 40 medições o modelo sempre tem informação de sobra",
+       "en": "The validation is wrong, because with 40 measurements the model always has plenty of information"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Medição a mais não é informação a mais. Muitas repetem a mesma coisa, ou são ruído.",
+       "en": "More measurements are not more information. Many repeat the same thing, or are noise."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "O que acontece com as distâncias entre pontos quando o número de dimensões cresce?",
+      "en": "What happens to distances between points as the number of dimensions grows?"
+     },
+     {
+      "pt": "Em dimensão alta, com poucos dados, todo ponto fica longe de todo ponto. Modelos de distância sofrem primeiro.",
+      "en": "In high dimensions, with little data, every point is far from every other. Distance-based models suffer first."
+     },
+     {
+      "pt": "Procurar alguém “parecido” comparando 40 características com só 60 pessoas: quase ninguém se parece com ninguém.",
+      "en": "Looking for someone “similar” across 40 traits among just 60 people: almost nobody resembles anybody."
+     }
+    ],
+    "explicacao": {
+     "pt": "Muitas dimensões e poucos dados: distâncias perdem sentido. PCA ou mais dados ajudam.",
+     "en": "Many dimensions and little data: distances lose meaning. PCA or more data helps."
+    },
+    "id": "m10-2.3"
+   }
+  ],
+  "diario": {
+   "pt": "Padronize antes do PCA (senão a maior unidade manda) e ajuste tudo **só no treino**, num pipeline. Muitas dimensões com poucos dados: **maldição da dimensão**.",
+   "en": "Standardise before PCA (or the biggest unit rules) and fit everything **on training only**, in a pipeline. Many dimensions with little data: **curse of dimensionality**."
+  }
+ },
+ {
+  "id": "m10-3",
+  "mundo": "10",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "PCA em Python",
+   "en": "PCA in Python"
+  },
+  "minutos": 7,
+  "quem": "raccoon",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "PCA no scikit-learn",
+     "en": "PCA in scikit-learn"
+    },
+    "texto": [
+     {
+      "pt": "Para treinar a mão, um conjunto clássico que vem no scikit-learn: 178 vinhos com 13 medições químicas cada, de três produtores. Nada de manguezal, mas é o mesmo problema: muitas colunas que contam histórias parecidas.",
+      "en": "To practise, a classic dataset that ships with scikit-learn: 178 wines with 13 chemical measurements each, from three producers. No mangrove, but the same problem: many columns telling similar stories."
+     },
+     {
+      "pt": "`PCA()` depois do `fit` guarda `explained_variance_ratio_`. `np.cumsum` acumula: quanto as primeiras k componentes explicam juntas.",
+      "en": "After `fit`, `PCA()` holds `explained_variance_ratio_`. `np.cumsum` accumulates it: how much the first k components explain together."
+     }
+    ],
+    "trecho": {
+     "pt": "from sklearn.decomposition import PCA\n\npca = PCA().fit(Z)\nacumulada = np.cumsum(pca.explained_variance_ratio_)",
+     "en": "from sklearn.decomposition import PCA\n\npca = PCA().fit(Z)\ncumulative = np.cumsum(pca.explained_variance_ratio_)"
+    }
+   },
+   {
+    "titulo": {
+     "pt": "PCA como passo",
+     "en": "PCA as a step"
+    },
+    "texto": [
+     {
+      "pt": "No pipeline, o PCA fica entre o escalonador e o modelo: `make_pipeline(StandardScaler(), PCA(n_components=2), LogisticRegression())`. Tudo se ajusta no treino de uma vez.",
+      "en": "In a pipeline, PCA sits between the scaler and the model: `make_pipeline(StandardScaler(), PCA(n_components=2), LogisticRegression())`. Everything is fitted on training in one go."
+     },
+     {
+      "pt": "Com 2 componentes, ainda dá para **ver** os dados num gráfico. Às vezes isso já vale o PCA.",
+      "en": "With 2 components, you can still **see** the data on a chart. Sometimes that alone makes PCA worth it."
+     }
+    ],
+    "quem": "tavares"
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Padronize os vinhos, rode o PCA e descubra quantas componentes guardam 80% da variação.",
+     "en": "Standardise the wines, run PCA and find out how many components keep 80% of the variation."
+    },
+    "base": {
+     "pt": "import numpy as np\nfrom sklearn.datasets import load_wine\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.decomposition import PCA\n\nX, y = load_wine(return_X_y=True)\nZ = ___\npca = PCA().fit(Z)\nproporcoes = pca.___\nacumulada = np.cumsum(proporcoes)\nn80 = int(np.argmax(acumulada >= 0.8)) + 1\n\nprint(\"por componente:\", np.round(proporcoes, 3).tolist())\nprint(\"componentes para 80%:\", n80, \"de\", X.shape[1])\nplotar(list(range(1, 14)), proporcoes, tipo=\"barras\", nome=\"variância explicada\")",
+     "en": "import numpy as np\nfrom sklearn.datasets import load_wine\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.decomposition import PCA\n\nX, y = load_wine(return_X_y=True)\nZ = ___\npca = PCA().fit(Z)\nratios = pca.___\ncumulative = np.cumsum(ratios)\nn80 = int(np.argmax(cumulative >= 0.8)) + 1\n\nprint(\"per component:\", np.round(ratios, 3).tolist())\nprint(\"components for 80%:\", n80, \"of\", X.shape[1])\nplot(list(range(1, 14)), ratios, kind=\"bars\", name=\"explained variance\")"
+    },
+    "solucao": {
+     "pt": "import numpy as np\nfrom sklearn.datasets import load_wine\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.decomposition import PCA\n\nX, y = load_wine(return_X_y=True)\nZ = StandardScaler().fit_transform(X)\npca = PCA().fit(Z)\nproporcoes = pca.explained_variance_ratio_\nacumulada = np.cumsum(proporcoes)\nn80 = int(np.argmax(acumulada >= 0.8)) + 1\n\nprint(\"por componente:\", np.round(proporcoes, 3).tolist())\nprint(\"componentes para 80%:\", n80, \"de\", X.shape[1])\nplotar(list(range(1, 14)), proporcoes, tipo=\"barras\", nome=\"variância explicada\")",
+     "en": "import numpy as np\nfrom sklearn.datasets import load_wine\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.decomposition import PCA\n\nX, y = load_wine(return_X_y=True)\nZ = StandardScaler().fit_transform(X)\npca = PCA().fit(Z)\nratios = pca.explained_variance_ratio_\ncumulative = np.cumsum(ratios)\nn80 = int(np.argmax(cumulative >= 0.8)) + 1\n\nprint(\"per component:\", np.round(ratios, 3).tolist())\nprint(\"components for 80%:\", n80, \"of\", X.shape[1])\nplot(list(range(1, 14)), ratios, kind=\"bars\", name=\"explained variance\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "_usa(_codigo, \"StandardScaler\") and abs(float(Z.std()) - 1) < 0.01",
+       "fb": "Padronize antes: `Z = StandardScaler().fit_transform(X)`."
+      },
+      {
+       "teste": "_perto(sum(proporcoes), 1.0) and len(proporcoes) == 13",
+       "fb": "As frações de cada componente ficam em `pca.explained_variance_ratio_`."
+      },
+      {
+       "teste": "proporcoes[0] < 0.5",
+       "fb": "A primeira componente não deveria passar de 50%. Se passou, o PCA rodou sem padronizar."
+      },
+      {
+       "teste": "n80 == 5",
+       "fb": "Deveriam ser 5 componentes para 80%. Confira a padronização."
+      },
+      {
+       "teste": "len(_camadas) == 1",
+       "fb": "Deixe as barras na prancha."
+      }
+     ],
+     "en": [
+      {
+       "teste": "_usa(_codigo, \"StandardScaler\") and abs(float(Z.std()) - 1) < 0.01",
+       "fb": "Standardise first: `Z = StandardScaler().fit_transform(X)`."
+      },
+      {
+       "teste": "_perto(sum(ratios), 1.0) and len(ratios) == 13",
+       "fb": "Each component's share is in `pca.explained_variance_ratio_`."
+      },
+      {
+       "teste": "ratios[0] < 0.5",
+       "fb": "The first component should not exceed 50%. If it does, PCA ran without standardising."
+      },
+      {
+       "teste": "n80 == 5",
+       "fb": "It should take 5 components for 80%. Check the standardisation."
+      },
+      {
+       "teste": "len(_camadas) == 1",
+       "fb": "Keep the bars on the board."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Qual passo vem antes do PCA, e qual atributo guarda a fração de cada componente?",
+      "en": "Which step comes before PCA, and which attribute holds each component's share?"
+     },
+     {
+      "pt": "`StandardScaler().fit_transform(X)` e `pca.explained_variance_ratio_` (com `_` no fim).",
+      "en": "`StandardScaler().fit_transform(X)` and `pca.explained_variance_ratio_` (with `_` at the end)."
+     },
+     {
+      "pt": "Na floresta era `feature_importances_`: atributo aprendido termina em `_`.",
+      "en": "With forests it was `feature_importances_`: learned attributes end in `_`."
+     }
+    ],
+    "certo": {
+     "pt": "5 de 13 componentes guardam 80%. Sem padronizar, a prolina (em mg/L, números na casa dos mil) daria 99,8% à primeira componente sozinha.",
+     "en": "5 of 13 components keep 80%. Without standardising, proline (in mg/L, numbers in the thousands) would give 99.8% to the first component alone."
+    },
+    "pecas": {
+     "pt": [
+      "StandardScaler().fit_transform(X)",
+      "explained_variance_ratio_",
+      "feature_importances_",
+      "PCA().fit_transform(X)"
+     ],
+     "en": [
+      "StandardScaler().fit_transform(X)",
+      "explained_variance_ratio_",
+      "feature_importances_",
+      "PCA().fit_transform(X)"
+     ]
+    },
+    "pacotes": [
+     "sklearn"
+    ],
+    "painel": {
+     "eixos": {
+      "x": {
+       "pt": "componente",
+       "en": "component"
+      },
+      "y": {
+       "pt": "fração da variância",
+       "en": "share of variance"
+      }
+     }
+    },
+    "id": "m10-3.1"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Use o PCA como passo de um pipeline com 2 componentes, compare com o mesmo pipeline sem padronizar e desenhe os vinhos nas 2 componentes.",
+     "en": "Use PCA as a pipeline step with 2 components, compare with the same pipeline without standardising and draw the wines on the 2 components."
+    },
+    "base": {
+     "pt": "from sklearn.datasets import load_wine\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.decomposition import PCA\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.model_selection import train_test_split\n\nX, y = load_wine(return_X_y=True)\nx_treino, x_val, y_treino, y_val = train_test_split(X, y, test_size=0.3, random_state=0, stratify=y)\n\nsem_escala = make_pipeline(PCA(n_components=2), LogisticRegression(max_iter=1000))\ncom_escala = make_pipeline(___, PCA(n_components=___), LogisticRegression(max_iter=1000))\nacc_sem = sem_escala.fit(x_treino, y_treino).score(x_val, y_val)\nacc_com = com_escala.fit(x_treino, y_treino).score(x_val, y_val)\nprint(\"sem escala:\", round(acc_sem, 3), \"| com escala:\", round(acc_com, 3))\n\nprojecao = com_escala[:-1].transform(X)  # só escalonador + PCA\nplotar(projecao[:, 0], projecao[:, 1], classes=y)",
+     "en": "from sklearn.datasets import load_wine\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.decomposition import PCA\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.model_selection import train_test_split\n\nX, y = load_wine(return_X_y=True)\nX_train, X_val, y_train, y_val = train_test_split(X, y, test_size=0.3, random_state=0, stratify=y)\n\nunscaled = make_pipeline(PCA(n_components=2), LogisticRegression(max_iter=1000))\nscaled = make_pipeline(___, PCA(n_components=___), LogisticRegression(max_iter=1000))\nacc_unscaled = unscaled.fit(X_train, y_train).score(X_val, y_val)\nacc_scaled = scaled.fit(X_train, y_train).score(X_val, y_val)\nprint(\"unscaled:\", round(acc_unscaled, 3), \"| scaled:\", round(acc_scaled, 3))\n\nprojection = scaled[:-1].transform(X)  # just scaler + PCA\nplot(projection[:, 0], projection[:, 1], classes=y)"
+    },
+    "solucao": {
+     "pt": "from sklearn.datasets import load_wine\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.decomposition import PCA\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.model_selection import train_test_split\n\nX, y = load_wine(return_X_y=True)\nx_treino, x_val, y_treino, y_val = train_test_split(X, y, test_size=0.3, random_state=0, stratify=y)\n\nsem_escala = make_pipeline(PCA(n_components=2), LogisticRegression(max_iter=1000))\ncom_escala = make_pipeline(StandardScaler(), PCA(n_components=2), LogisticRegression(max_iter=1000))\nacc_sem = sem_escala.fit(x_treino, y_treino).score(x_val, y_val)\nacc_com = com_escala.fit(x_treino, y_treino).score(x_val, y_val)\nprint(\"sem escala:\", round(acc_sem, 3), \"| com escala:\", round(acc_com, 3))\n\nprojecao = com_escala[:-1].transform(X)  # só escalonador + PCA\nplotar(projecao[:, 0], projecao[:, 1], classes=y)",
+     "en": "from sklearn.datasets import load_wine\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.decomposition import PCA\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.model_selection import train_test_split\n\nX, y = load_wine(return_X_y=True)\nX_train, X_val, y_train, y_val = train_test_split(X, y, test_size=0.3, random_state=0, stratify=y)\n\nunscaled = make_pipeline(PCA(n_components=2), LogisticRegression(max_iter=1000))\nscaled = make_pipeline(StandardScaler(), PCA(n_components=2), LogisticRegression(max_iter=1000))\nacc_unscaled = unscaled.fit(X_train, y_train).score(X_val, y_val)\nacc_scaled = scaled.fit(X_train, y_train).score(X_val, y_val)\nprint(\"unscaled:\", round(acc_unscaled, 3), \"| scaled:\", round(acc_scaled, 3))\n\nprojection = scaled[:-1].transform(X)  # just scaler + PCA\nplot(projection[:, 0], projection[:, 1], classes=y)"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "len(com_escala.steps) == 3 and type(com_escala.steps[0][1]).__name__ == \"StandardScaler\"",
+       "fb": "O primeiro passo do pipeline com escala é `StandardScaler()`."
+      },
+      {
+       "teste": "com_escala.steps[1][1].n_components == 2",
+       "fb": "Use 2 componentes, para dar para desenhar: `PCA(n_components=2)`."
+      },
+      {
+       "teste": "acc_com > 0.9 and acc_sem < 0.7",
+       "fb": "Com escala deveria passar de 90% e sem escala ficar abaixo de 70%. Não mude o pipeline sem escala."
+      },
+      {
+       "teste": "len(_camadas) == 1",
+       "fb": "Deixe os vinhos na prancha."
+      }
+     ],
+     "en": [
+      {
+       "teste": "len(scaled.steps) == 3 and type(scaled.steps[0][1]).__name__ == \"StandardScaler\"",
+       "fb": "The first step of the scaled pipeline is `StandardScaler()`."
+      },
+      {
+       "teste": "scaled.steps[1][1].n_components == 2",
+       "fb": "Use 2 components, so it can be drawn: `PCA(n_components=2)`."
+      },
+      {
+       "teste": "acc_scaled > 0.9 and acc_unscaled < 0.7",
+       "fb": "Scaled should pass 90% and unscaled stay below 70%. Do not change the unscaled pipeline."
+      },
+      {
+       "teste": "len(_camadas) == 1",
+       "fb": "Keep the wines on the board."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "O que falta no pipeline com escala, antes do PCA?",
+      "en": "What is missing in the scaled pipeline, before PCA?"
+     },
+     {
+      "pt": "`make_pipeline(StandardScaler(), PCA(n_components=2), LogisticRegression(...))`.",
+      "en": "`make_pipeline(StandardScaler(), PCA(n_components=2), LogisticRegression(...))`."
+     },
+     {
+      "pt": "No SVM era `make_pipeline(StandardScaler(), SVC())`: o escalonador vem sempre primeiro.",
+      "en": "With the SVM it was `make_pipeline(StandardScaler(), SVC())`: the scaler always comes first."
+     }
+    ],
+    "certo": {
+     "pt": "Sem escala, uns 65%: as 2 componentes são quase só prolina. Com escala, mais de 92% com só 2 colunas, e na prancha os três produtores aparecem separados.",
+     "en": "Unscaled, about 65%: the 2 components are almost all proline. Scaled, over 92% with just 2 columns, and on the board the three producers show up apart."
+    },
+    "pecas": {
+     "pt": [
+      "StandardScaler()",
+      "2",
+      "13",
+      "PCA()"
+     ],
+     "en": [
+      "StandardScaler()",
+      "2",
+      "13",
+      "PCA()"
+     ]
+    },
+    "pacotes": [
+     "sklearn"
+    ],
+    "painel": {
+     "eixos": {
+      "x": {
+       "pt": "componente 1",
+       "en": "component 1"
+      },
+      "y": {
+       "pt": "componente 2",
+       "en": "component 2"
+      }
+     }
+    },
+    "id": "m10-3.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Com PCA de 2 componentes, 92,6% na validação; sem PCA, com as 13 medições padronizadas, 100%. O que concluir?",
+     "en": "With 2-component PCA, 92.6% on validation; without PCA, with all 13 standardised measurements, 100%. What do you conclude?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "O PCA estragou o modelo e nunca deve ser usado antes de uma regressão logística",
+       "en": "PCA ruined the model and should never be used before a logistic regression"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "7 pontos com 11 colunas a menos não é estragar. E em outros dados o PCA pode até ajudar.",
+       "en": "7 points with 11 fewer columns is not ruining it. And on other data PCA can even help."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O PCA perdeu um pouco de informação; compensa se ver, simplificar ou acelerar for mais importante",
+       "en": "PCA lost a little information; it pays off if seeing, simplifying or speed matter more"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: reduzir é uma troca, não uma melhoria garantida.",
+       "en": "Yes: reducing is a trade-off, not a guaranteed improvement."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Os 100% provam vazamento, então o certo é sempre ficar com o modelo de 2 componentes",
+       "en": "The 100% proves leakage, so the right move is always to keep the 2-component model"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "100% em dados fáceis como estes pode ser real. Desconfiar é bom, mas isso não prova vazamento.",
+       "en": "100% on easy data like this can be real. Being suspicious is good, but it does not prove leakage."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Basta usar o teste para decidir entre os dois, porque ele mostra qual deles é o melhor de verdade",
+       "en": "Just use the test set to decide between the two, because it shows which one is truly better"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A escolha é na validação. O teste mede o escolhido uma vez.",
+       "en": "The choice is made on validation. The test measures the chosen one once."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "O que o modelo com 2 componentes ganha em troca dos pontos perdidos?",
+      "en": "What does the 2-component model gain in exchange for the points lost?"
+     },
+     {
+      "pt": "PCA descarta as direções de menor variância. Às vezes elas eram ruído; às vezes tinham sinal.",
+      "en": "PCA discards the low-variance directions. Sometimes they were noise; sometimes they carried signal."
+     },
+     {
+      "pt": "Resumir um livro em uma página perde detalhes, mas cabe no bolso. Depende do que você precisa.",
+      "en": "Summarising a book on one page loses detail, but it fits in your pocket. It depends on what you need."
+     }
+    ],
+    "explicacao": {
+     "pt": "PCA é uma troca: menos colunas, um pouco menos de informação. Decida pela validação e pelo objetivo.",
+     "en": "PCA is a trade-off: fewer columns, a little less information. Decide by validation and by the goal."
+    },
+    "id": "m10-3.3"
+   }
+  ],
+  "diario": {
+   "pt": "`StandardScaler` antes, `PCA().fit(Z)`, `explained_variance_ratio_` e `np.cumsum` para escolher k. Como passo: `make_pipeline(StandardScaler(), PCA(n_components=k), modelo)`.",
+   "en": "`StandardScaler` first, `PCA().fit(Z)`, `explained_variance_ratio_` and `np.cumsum` to choose k. As a step: `make_pipeline(StandardScaler(), PCA(n_components=k), model)`."
+  }
+ },
+ {
+  "id": "m10-missao",
+  "mundo": "10",
+  "tipo": "desafio",
+  "titulo": {
+   "pt": "Quarenta medições",
+   "en": "Forty measurements"
+  },
+  "minutos": 10,
+  "quem": "raccoon",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "O último pedido do Ato 2",
+     "en": "The last request of Act 2"
+    },
+    "texto": [
+     {
+      "pt": "Cada coleta da estação agora tem 40 medições: sais, gases, luz, turbidez, cada uma na sua unidade. Ninguém consegue olhar 40 colunas. Quero um resumo em poucas direções que guardem pelo menos 90% da variação.",
+      "en": "Every station sample now has 40 measurements: salts, gases, light, turbidity, each in its own unit. Nobody can look at 40 columns. I want a summary in a few directions that keep at least 90% of the variation."
+     },
+     {
+      "pt": "Os dados são inventados e a gente sabe o segredo: três causas escondidas (maré, sol e nutrientes) geram as 40 medições. O PCA não sabe disso. Vamos ver se ele descobre.",
+      "en": "The data is made up and we know the secret: three hidden causes (tide, sun and nutrients) generate the 40 measurements. PCA does not know that. Let us see whether it finds out."
+     }
+    ],
+    "quem": "tavares"
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Compare o PCA sem e com padronização, ache quantas componentes guardam 90% e resuma as 40 medições nelas.",
+     "en": "Compare PCA without and with standardisation, find how many components keep 90% and summarise the 40 measurements in them."
+    },
+    "base": {
+     "pt": "import numpy as np\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.decomposition import PCA\n\n# dados inventados: 3 causas escondidas geram 40 medições, cada uma numa unidade diferente\nrng = np.random.default_rng(20)\nn = 150\ncausas = rng.normal(0, 1, (n, 3))\ncargas = rng.normal(0, 1, (3, 40))\nruido = rng.normal(0, 0.35, (n, 40))\nunidades = 10 ** rng.uniform(-2, 3, 40)\nX = (causas @ cargas + ruido) * unidades\n\npca_bruto = PCA().fit(X)\nacum_bruto = np.cumsum(pca_bruto.explained_variance_ratio_)\nk_bruto = int(np.argmax(acum_bruto >= 0.9)) + 1\n\nZ = ___\npca = PCA().fit(Z)\nacumulada = ___\nk = int(np.argmax(acumulada >= 0.9)) + 1\nprint(\"sem padronizar:\", k_bruto, \"componentes\", \"| padronizado:\", k, \"componentes\")\n\nresumo = PCA(n_components=___).fit_transform(Z)\nprint(\"de\", X.shape, \"para\", resumo.shape)\nplotar(list(range(1, 11)), acum_bruto[:10], tipo=\"linha\", tinta=\"ambar\", nome=\"sem padronizar\")\nplotar(list(range(1, 11)), acumulada[:10], tipo=\"linha\", nome=\"padronizado\")",
+     "en": "import numpy as np\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.decomposition import PCA\n\n# made-up data: 3 hidden causes generate 40 measurements, each in a different unit\nrng = np.random.default_rng(20)\nn = 150\ncauses = rng.normal(0, 1, (n, 3))\nloadings = rng.normal(0, 1, (3, 40))\nnoise = rng.normal(0, 0.35, (n, 40))\nunits = 10 ** rng.uniform(-2, 3, 40)\nX = (causes @ loadings + noise) * units\n\npca_raw = PCA().fit(X)\nraw_cumulative = np.cumsum(pca_raw.explained_variance_ratio_)\nk_raw = int(np.argmax(raw_cumulative >= 0.9)) + 1\n\nZ = ___\npca = PCA().fit(Z)\ncumulative = ___\nk = int(np.argmax(cumulative >= 0.9)) + 1\nprint(\"unscaled:\", k_raw, \"components\", \"| standardised:\", k, \"components\")\n\nsummary = PCA(n_components=___).fit_transform(Z)\nprint(\"from\", X.shape, \"to\", summary.shape)\nplot(list(range(1, 11)), raw_cumulative[:10], kind=\"line\", ink=\"amber\", name=\"unscaled\")\nplot(list(range(1, 11)), cumulative[:10], kind=\"line\", name=\"standardised\")"
+    },
+    "solucao": {
+     "pt": "import numpy as np\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.decomposition import PCA\n\n# dados inventados: 3 causas escondidas geram 40 medições, cada uma numa unidade diferente\nrng = np.random.default_rng(20)\nn = 150\ncausas = rng.normal(0, 1, (n, 3))\ncargas = rng.normal(0, 1, (3, 40))\nruido = rng.normal(0, 0.35, (n, 40))\nunidades = 10 ** rng.uniform(-2, 3, 40)\nX = (causas @ cargas + ruido) * unidades\n\npca_bruto = PCA().fit(X)\nacum_bruto = np.cumsum(pca_bruto.explained_variance_ratio_)\nk_bruto = int(np.argmax(acum_bruto >= 0.9)) + 1\n\nZ = StandardScaler().fit_transform(X)\npca = PCA().fit(Z)\nacumulada = np.cumsum(pca.explained_variance_ratio_)\nk = int(np.argmax(acumulada >= 0.9)) + 1\nprint(\"sem padronizar:\", k_bruto, \"componentes\", \"| padronizado:\", k, \"componentes\")\n\nresumo = PCA(n_components=k).fit_transform(Z)\nprint(\"de\", X.shape, \"para\", resumo.shape)\nplotar(list(range(1, 11)), acum_bruto[:10], tipo=\"linha\", tinta=\"ambar\", nome=\"sem padronizar\")\nplotar(list(range(1, 11)), acumulada[:10], tipo=\"linha\", nome=\"padronizado\")",
+     "en": "import numpy as np\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.decomposition import PCA\n\n# made-up data: 3 hidden causes generate 40 measurements, each in a different unit\nrng = np.random.default_rng(20)\nn = 150\ncauses = rng.normal(0, 1, (n, 3))\nloadings = rng.normal(0, 1, (3, 40))\nnoise = rng.normal(0, 0.35, (n, 40))\nunits = 10 ** rng.uniform(-2, 3, 40)\nX = (causes @ loadings + noise) * units\n\npca_raw = PCA().fit(X)\nraw_cumulative = np.cumsum(pca_raw.explained_variance_ratio_)\nk_raw = int(np.argmax(raw_cumulative >= 0.9)) + 1\n\nZ = StandardScaler().fit_transform(X)\npca = PCA().fit(Z)\ncumulative = np.cumsum(pca.explained_variance_ratio_)\nk = int(np.argmax(cumulative >= 0.9)) + 1\nprint(\"unscaled:\", k_raw, \"components\", \"| standardised:\", k, \"components\")\n\nsummary = PCA(n_components=k).fit_transform(Z)\nprint(\"from\", X.shape, \"to\", summary.shape)\nplot(list(range(1, 11)), raw_cumulative[:10], kind=\"line\", ink=\"amber\", name=\"unscaled\")\nplot(list(range(1, 11)), cumulative[:10], kind=\"line\", name=\"standardised\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "_usa(_codigo, \"StandardScaler\") and abs(float(Z.std()) - 1) < 0.01",
+       "fb": "Padronize as 40 medições: `Z = StandardScaler().fit_transform(X)`."
+      },
+      {
+       "teste": "_perto(acumulada[-1], 1.0) and acumulada[0] < acumulada[1]",
+       "fb": "A variância acumulada é `np.cumsum(pca.explained_variance_ratio_)`."
+      },
+      {
+       "teste": "k == 3",
+       "fb": "Padronizado, deveriam bastar 3 componentes para 90%. Confira `Z` e a soma acumulada."
+      },
+      {
+       "teste": "resumo.shape == (150, 3)",
+       "fb": "O resumo usa as k componentes: `PCA(n_components=k)`."
+      },
+      {
+       "teste": "k_bruto == 2",
+       "fb": "Não mude a conta sem padronizar: ela é a comparação."
+      }
+     ],
+     "en": [
+      {
+       "teste": "_usa(_codigo, \"StandardScaler\") and abs(float(Z.std()) - 1) < 0.01",
+       "fb": "Standardise the 40 measurements: `Z = StandardScaler().fit_transform(X)`."
+      },
+      {
+       "teste": "_perto(cumulative[-1], 1.0) and cumulative[0] < cumulative[1]",
+       "fb": "The cumulative variance is `np.cumsum(pca.explained_variance_ratio_)`."
+      },
+      {
+       "teste": "k == 3",
+       "fb": "Standardised, 3 components should be enough for 90%. Check `Z` and the cumulative sum."
+      },
+      {
+       "teste": "summary.shape == (150, 3)",
+       "fb": "The summary uses the k components: `PCA(n_components=k)`."
+      },
+      {
+       "teste": "k_raw == 2",
+       "fb": "Do not change the unscaled calculation: it is the comparison."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "O que precisa acontecer antes do PCA, e como somar as frações uma a uma?",
+      "en": "What must happen before PCA, and how do you add up the shares one by one?"
+     },
+     {
+      "pt": "`StandardScaler().fit_transform(X)`, `np.cumsum(pca.explained_variance_ratio_)` e `PCA(n_components=k)`.",
+      "en": "`StandardScaler().fit_transform(X)`, `np.cumsum(pca.explained_variance_ratio_)` and `PCA(n_components=k)`."
+     },
+     {
+      "pt": "Nos vinhos foi igual, com meta de 80%: `n80 = int(np.argmax(acumulada >= 0.8)) + 1`.",
+      "en": "With the wines it was the same, with an 80% target: `n80 = int(np.argmax(cumulative >= 0.8)) + 1`."
+     }
+    ],
+    "certo": {
+     "pt": "Padronizado: 3 componentes guardam mais de 90%, as três causas escondidas. Sem padronizar, “2 componentes” parecia bastar, mas só porque poucas colunas de unidade enorme dominavam a variância.",
+     "en": "Standardised: 3 components keep over 90%, the three hidden causes. Unscaled, “2 components” seemed enough, but only because a few columns with huge units dominated the variance."
+    },
+    "pecas": {
+     "pt": [
+      "StandardScaler().fit_transform(X)",
+      "np.cumsum(pca.explained_variance_ratio_)",
+      "k",
+      "k_bruto"
+     ],
+     "en": [
+      "StandardScaler().fit_transform(X)",
+      "np.cumsum(pca.explained_variance_ratio_)",
+      "k",
+      "k_raw"
+     ]
+    },
+    "pacotes": [
+     "sklearn"
+    ],
+    "painel": {
+     "eixos": {
+      "x": {
+       "pt": "componentes",
+       "en": "components"
+      },
+      "y": {
+       "pt": "variância acumulada",
+       "en": "cumulative variance"
+      }
+     }
+    },
+    "id": "m10-missao.1"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Sem padronizar, 2 componentes já passavam de 90%. Por que esse número engana?",
+     "en": "Unscaled, 2 components already passed 90%. Why is that number misleading?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Não engana: menos componentes é sempre melhor, então o resultado sem padronizar é o mais útil",
+       "en": "It is not misleading: fewer components is always better, so the unscaled result is the most useful"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Menos componentes só é melhor se guardarem a informação de todas as medições.",
+       "en": "Fewer components is only better if they keep the information from all measurements."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Poucas colunas de unidade enorme dominam a variância, e o PCA só segue essas",
+       "en": "A few columns with huge units dominate the variance, and PCA just follows them"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: a variância bruta mede a unidade, não a informação.",
+       "en": "Yes: raw variance measures the unit, not the information."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Porque o PCA sem padronizar usa o alvo",
+       "en": "Because unscaled PCA uses the target"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "PCA nunca usa alvo, padronizado ou não. O problema é a unidade.",
+       "en": "PCA never uses a target, standardised or not. The problem is the unit."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Porque faltou ajustar o PCA no teste também, que corrigiria a variância das colunas grandes",
+       "en": "Because PCA should also have been fitted on the test set, which would correct the big columns' variance"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Ajustar no teste seria vazamento, e não resolveria a unidade.",
+       "en": "Fitting on the test would be leakage, and would not fix the units."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Que colunas têm a maior variância bruta?",
+      "en": "Which columns have the largest raw variance?"
+     },
+     {
+      "pt": "Variância depende da unidade. Padronizar dá a cada medição variância 1 antes do PCA.",
+      "en": "Variance depends on the unit. Standardising gives every measurement variance 1 before PCA."
+     },
+     {
+      "pt": "Medir uma coluna em milímetros em vez de metros multiplica a variância dela por um milhão, sem mudar a informação.",
+      "en": "Measuring a column in millimetres instead of metres multiplies its variance by a million, without changing the information."
+     }
+    ],
+    "explicacao": {
+     "pt": "Variância bruta mede unidade. Padronize antes do PCA.",
+     "en": "Raw variance measures units. Standardise before PCA."
+    },
+    "id": "m10-missao.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Fechando o Ato 2: qual é a **melhor explicação do raciocínio** desta missão?",
+     "en": "Closing Act 2: what is the **best explanation of the reasoning** in this mission?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Usei 2 componentes porque sem padronizar elas já explicavam 90%, e menos colunas sempre deixam qualquer modelo melhor e mais rápido",
+       "en": "I used 2 components because unscaled they already explained 90%, and fewer columns always make any model better and faster"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O número sem padronizar mede unidades. E menos colunas nem sempre melhora o modelo.",
+       "en": "The unscaled number measures units. And fewer columns do not always improve the model."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Fiquei com as 3 medições originais de maior variância, porque o PCA serve para escolher as colunas mais importantes da tabela",
+       "en": "I kept the 3 original measurements with the largest variance, because PCA is for choosing the table's most important columns"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O PCA não escolhe colunas: cria direções que misturam todas as 40.",
+       "en": "PCA does not choose columns: it creates directions that mix all 40."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Padronizei porque o PCA segue variância e a unidade inventa variância; fiquei com as componentes que somam 90%: 3, as três causas",
+       "en": "I standardised because PCA follows variance and units fake it; I kept the components adding up to 90%: 3, the three causes"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: cada passo tem um porquê, e o resultado bate com o que se sabia dos dados.",
+       "en": "Yes: every step has a reason, and the result matches what we knew about the data."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Padronizei só para o PCA rodar mais rápido, e escolhi o número de componentes pela acurácia de um modelo no conjunto de teste",
+       "en": "I standardised only to make PCA run faster, and chose the number of components by a model's accuracy on the test set"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Padronizar não é por velocidade, e escolher pelo teste gasta o teste.",
+       "en": "Standardising is not about speed, and choosing by the test spends the test."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Para cada passo, qual problema ele resolve?",
+      "en": "For each step, what problem does it solve?"
+     },
+     {
+      "pt": "Um bom raciocínio liga cada decisão a um motivo: escala porque o PCA segue variância; k pela meta de variância explicada; teste fora da escolha.",
+      "en": "Good reasoning ties each decision to a reason: scaling because PCA follows variance; k by the explained-variance target; the test kept out of the choice."
+     },
+     {
+      "pt": "“Escolhi profundidade 2 porque teve a melhor validação, e só depois usei o teste” é um raciocínio completo: decisão, critério, ordem.",
+      "en": "“I chose depth 2 because it had the best validation, and only then used the test” is complete reasoning: decision, criterion, order."
+     }
+    ],
+    "explicacao": {
+     "pt": "Padronizar, ver a variância explicada e escolher k por uma meta: o resumo de 40 colunas em 3 tem motivo em cada passo. É assim que se fecha o Ato 2.",
+     "en": "Standardise, read the explained variance and choose k by a target: the 40-to-3 summary has a reason at every step. That is how Act 2 closes."
+    },
+    "id": "m10-missao.3"
+   }
+  ],
+  "diario": {
+   "pt": "Padronize antes do PCA, escolha k pela variância acumulada e explique cada passo. Variância bruta mede unidade, não informação.",
+   "en": "Standardise before PCA, choose k by cumulative variance and explain every step. Raw variance measures units, not information."
+  },
+  "entrega": {
+   "pt": "As 40 medições de cada coleta agora cabem em 3 direções, que a equipe já chama de maré, sol e nutrientes. O painel da estação mostra essas três, e o Ato 2 termina: árvores, margens, Bayes, grupos e dimensões, cada um com seu porquê.",
+   "en": "Each sample's 40 measurements now fit in 3 directions, which the team already calls tide, sun and nutrients. The station dashboard shows those three, and Act 2 ends: trees, margins, Bayes, groups and dimensions, each with its reason."
+  }
+ }
+]

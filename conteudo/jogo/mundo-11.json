@@ -1,0 +1,1150 @@
+[
+ {
+  "id": "m11-1",
+  "mundo": "11",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Quanto erra, em centímetros?",
+   "en": "How far off, in centimetres?"
+  },
+  "minutos": 4,
+  "quem": "raccoon",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "O erro médio absoluto",
+     "en": "The mean absolute error"
+    },
+    "texto": [
+     {
+      "pt": "A estação prevê a altura da maré todo dia. Para saber se a previsão presta, olho o **erro** de cada dia: real menos previsto. Uns são positivos, outros negativos.",
+      "en": "The station forecasts the tide height every day. To know if the forecast is any good, I look at each day's **error**: actual minus forecast. Some are positive, some negative."
+     },
+     {
+      "pt": "O **MAE** tira o sinal (valor absoluto) e faz a média. Ele fica na mesma unidade do alvo: “erramos, em média, 3 cm”.",
+      "en": "**MAE** drops the sign (absolute value) and takes the mean. It stays in the target's unit: “on average, we are off by 3 cm”."
+     }
+    ],
+    "termo": {
+     "termo": {
+      "pt": "MAE (erro médio absoluto)",
+      "en": "MAE (mean absolute error)"
+     },
+     "def": {
+      "pt": "Média dos erros sem sinal. Em inglês, mean absolute error. Cada centímetro de erro pesa igual.",
+      "en": "The mean of the errors without their sign. Every centimetre of error weighs the same."
+     }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "Quando o erro grande dói mais",
+     "en": "When a big error hurts more"
+    },
+    "texto": [
+     {
+      "pt": "O **RMSE** eleva cada erro ao quadrado, tira a média e depois a raiz. Um erro de 10 vira 100 antes da média: os erros grandes pesam muito mais.",
+      "en": "**RMSE** squares each error, takes the mean and then the square root. An error of 10 becomes 100 before the mean: big errors weigh much more."
+     },
+     {
+      "pt": "Errar a maré por 30 cm num dia de ressaca alaga o depósito. Se um erro grande é muito pior que vários pequenos, o RMSE conta melhor essa história.",
+      "en": "Missing the tide by 30 cm on a storm-surge day floods the storeroom. If one big error is much worse than several small ones, RMSE tells that story better."
+     }
+    ],
+    "quem": "tavares",
+    "termo": {
+     "termo": {
+      "pt": "RMSE (raiz do erro quadrático médio)",
+      "en": "RMSE (root mean squared error)"
+     },
+     "def": {
+      "pt": "Raiz da média dos erros ao quadrado. Em inglês, root mean squared error. Está na unidade do alvo e pune erros grandes.",
+      "en": "The square root of the mean squared error. It is in the target's unit and punishes big errors."
+     }
+    }
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "A previsão da maré errou por +2, −4, +1 e −3 cm em quatro dias. Qual é o **MAE**, em cm?",
+     "en": "The tide forecast was off by +2, −4, +1 and −3 cm over four days. What is the **MAE**, in cm?"
+    },
+    "valor": 2.5,
+    "tol": 0.01,
+    "erros": [
+     {
+      "valor": -1,
+      "fb": {
+       "pt": "Você somou com sinal: os erros se cancelaram. O MAE usa o valor absoluto.",
+       "en": "You added with signs: the errors cancelled out. MAE uses the absolute value."
+      }
+     },
+     {
+      "valor": 10,
+      "fb": {
+       "pt": "Essa é a soma dos erros. Falta dividir pelos 4 dias.",
+       "en": "That is the sum of the errors. Divide by the 4 days."
+      }
+     },
+     {
+      "valor": 4,
+      "fb": {
+       "pt": "Esse é o maior erro, não a média.",
+       "en": "That is the largest error, not the mean."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "O sinal importa para o MAE?",
+      "en": "Does the sign matter for MAE?"
+     },
+     {
+      "pt": "Tire o sinal de cada erro, some e divida pelo número de dias.",
+      "en": "Drop the sign of each error, add them up and divide by the number of days."
+     },
+     {
+      "pt": "Erros de +3 e −5 dão MAE (3 + 5) / 2 = 4.",
+      "en": "Errors of +3 and −5 give MAE (3 + 5) / 2 = 4."
+     }
+    ],
+    "explicacao": {
+     "pt": "(2 + 4 + 1 + 3) / 4 = 2,5 cm. Sem o valor absoluto, os erros se cancelam e parece que a previsão é perfeita.",
+     "en": "(2 + 4 + 1 + 3) / 4 = 2.5 cm. Without the absolute value, the errors cancel out and the forecast looks perfect."
+    },
+    "unidade": {
+     "pt": "cm",
+     "en": "cm"
+    },
+    "id": "m11-1.1"
+   },
+   {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "Outra previsão errou por 1, 1, 1, 1 e 4 cm. O MAE dá 1,6 cm. Qual é o **RMSE**, em cm?",
+     "en": "Another forecast was off by 1, 1, 1, 1 and 4 cm. Its MAE is 1.6 cm. What is the **RMSE**, in cm?"
+    },
+    "valor": 2,
+    "tol": 0.01,
+    "erros": [
+     {
+      "valor": 4,
+      "fb": {
+       "pt": "Essa é a média dos quadrados. Falta tirar a raiz.",
+       "en": "That is the mean of the squares. Take the square root."
+      }
+     },
+     {
+      "valor": 1.6,
+      "fb": {
+       "pt": "Esse é o MAE. O RMSE eleva os erros ao quadrado.",
+       "en": "That is the MAE. RMSE squares the errors first."
+      }
+     },
+     {
+      "valor": 20,
+      "fb": {
+       "pt": "Essa é a soma dos quadrados. Divida por 5 e tire a raiz.",
+       "en": "That is the sum of the squares. Divide by 5 and take the root."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Eleve cada erro ao quadrado antes da média.",
+      "en": "Square each error before taking the mean."
+     },
+     {
+      "pt": "RMSE = raiz((1 + 1 + 1 + 1 + 16) / 5).",
+      "en": "RMSE = root((1 + 1 + 1 + 1 + 16) / 5)."
+     },
+     {
+      "pt": "Para erros 3 e 3, os quadrados dão 9 e 9, a média é 9 e a raiz é 3.",
+      "en": "For errors 3 and 3, the squares are 9 and 9, the mean is 9 and the root is 3."
+     }
+    ],
+    "explicacao": {
+     "pt": "A média dos quadrados é 20 / 5 = 4, e a raiz é 2 cm. O único erro de 4 cm puxou o RMSE para longe do MAE.",
+     "en": "The mean of the squares is 20 / 5 = 4, and the root is 2 cm. The single 4 cm error pulled RMSE away from MAE."
+    },
+    "unidade": {
+     "pt": "cm",
+     "en": "cm"
+    },
+    "id": "m11-1.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Dois modelos de maré têm o mesmo MAE de 2 cm. O A erra 2 cm todo dia. O B acerta quase sempre, mas uma vez errou por 10 cm. A estação teme alagamentos. Qual métrica decide, e quem ganha?",
+     "en": "Two tide models have the same MAE of 2 cm. A is off by 2 cm every day. B is almost always right, but once missed by 10 cm. The station fears flooding. Which metric decides, and who wins?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "O MAE mesmo, e dá empate: os dois modelos são igualmente úteis aqui",
+       "en": "MAE itself, and it is a tie: both models are equally useful here"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O MAE empata justamente porque trata o erro de 10 cm como cinco erros de 2 cm. Para alagamento, não são iguais.",
+       "en": "MAE ties precisely because it treats one 10 cm error like five 2 cm errors. For flooding, they are not the same."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O RMSE, e o B ganha, porque acerta quase todos os dias",
+       "en": "RMSE, and B wins, because it is right almost every day"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O RMSE faz o contrário: o erro de 10 cm vira 100 no quadrado e derruba o B.",
+       "en": "RMSE does the opposite: the 10 cm error becomes 100 when squared and sinks B."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A acurácia, contando os dias em que cada modelo acertou em cheio",
+       "en": "Accuracy, counting the days each model was spot on"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Acurácia é para classes. Num alvo numérico, quase nunca se acerta em cheio, e o tamanho do erro some.",
+       "en": "Accuracy is for classes. With a numeric target, you almost never hit it exactly, and the error size disappears."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O RMSE, e o A ganha: nunca dá um erro grande",
+       "en": "RMSE, and A wins: it never makes a big error"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. O RMSE de B fica perto de 4,5 cm, o de A fica em 2 cm. Se o erro grande alaga, ele pesa mais.",
+       "en": "Yes. B's RMSE is close to 4.5 cm, A's stays at 2 cm. If the big error floods, it weighs more."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "O que acontece com um erro de 10 quando ele é elevado ao quadrado?",
+      "en": "What happens to an error of 10 when it is squared?"
+     },
+     {
+      "pt": "Se um erro grande é muito pior que vários pequenos, use a métrica que pune erros grandes.",
+      "en": "If one big error is much worse than several small ones, use the metric that punishes big errors."
+     },
+     {
+      "pt": "Erros 3, 3, 3, 3 e 0, 0, 0, 12 têm MAE 3, mas RMSE 3 e 6.",
+      "en": "Errors 3, 3, 3, 3 and 0, 0, 0, 12 have MAE 3, but RMSE 3 and 6."
+     }
+    ],
+    "explicacao": {
+     "pt": "MAE trata todo centímetro igual. RMSE pune o erro grande. A escolha depende do que o erro grande causa.",
+     "en": "MAE treats every centimetre the same. RMSE punishes the big error. The choice depends on what the big error causes."
+    },
+    "id": "m11-1.3"
+   }
+  ],
+  "diario": {
+   "pt": "**MAE**: erro médio, na unidade do alvo, cada erro pesa igual. **RMSE**: eleva ao quadrado, então pune os erros grandes. Escolha pelo que o erro grande custa.",
+   "en": "**MAE**: mean error, in the target's unit, every error weighs the same. **RMSE**: squares first, so it punishes big errors. Choose by what a big error costs."
+  }
+ },
+ {
+  "id": "m11-2",
+  "mundo": "11",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Achou quantos? Errou quantos?",
+   "en": "Found how many? Missed how many?"
+  },
+  "minutos": 5,
+  "quem": "raccoon",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "A matriz de confusão",
+     "en": "The confusion matrix"
+    },
+    "texto": [
+     {
+      "pt": "Num classificador de caranguejos doentes, cada previsão cai numa de quatro caixas. **Verdadeiro positivo**: disse doente e estava. **Falso positivo**: disse doente e não estava. **Falso negativo**: disse saudável e estava doente. **Verdadeiro negativo**: disse saudável e estava.",
+      "en": "In a sick-crab classifier, each prediction lands in one of four boxes. **True positive**: said sick and it was. **False positive**: said sick and it was not. **False negative**: said healthy but it was sick. **True negative**: said healthy and it was."
+     },
+     {
+      "pt": "A acurácia junta tudo num número só. A matriz mostra **onde** o modelo erra.",
+      "en": "Accuracy squeezes everything into one number. The matrix shows **where** the model goes wrong."
+     }
+    ],
+    "termo": {
+     "termo": {
+      "pt": "Matriz de confusão",
+      "en": "Confusion matrix"
+     },
+     "def": {
+      "pt": "Tabela que cruza o real com o previsto. Em inglês, confusion matrix.",
+      "en": "A table that crosses actual with predicted classes."
+     }
+    },
+    "tabela": {
+     "colunas": [
+      "",
+      {
+       "pt": "previu doente",
+       "en": "predicted sick"
+      },
+      {
+       "pt": "previu saudável",
+       "en": "predicted healthy"
+      }
+     ],
+     "linhas": [
+      [
+       {
+        "pt": "é doente",
+        "en": "is sick"
+       },
+       {
+        "pt": "VP = 8",
+        "en": "TP = 8"
+       },
+       {
+        "pt": "FN = 12",
+        "en": "FN = 12"
+       }
+      ],
+      [
+       {
+        "pt": "é saudável",
+        "en": "is healthy"
+       },
+       {
+        "pt": "FP = 2",
+        "en": "FP = 2"
+       },
+       {
+        "pt": "VN = 178",
+        "en": "TN = 178"
+       }
+      ]
+     ],
+     "legenda": {
+      "pt": "200 caranguejos: as quatro caixas da matriz de confusão",
+      "en": "200 crabs: the four boxes of the confusion matrix"
+     }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "Precisão, recall e F1",
+     "en": "Precision, recall and F1"
+    },
+    "texto": [
+     {
+      "pt": "**Precisão**: dos que o modelo chamou de doentes, quantos eram? VP / (VP + FP). **Recall**: dos doentes que existiam, quantos ele achou? VP / (VP + FN).",
+      "en": "**Precision**: of those the model called sick, how many were? TP / (TP + FP). **Recall**: of the sick ones that existed, how many did it find? TP / (TP + FN)."
+     },
+     {
+      "pt": "Alarme falso caro pede precisão. Caso perdido caro pede recall. O **F1** junta os dois numa média harmônica, que só fica alta se os dois forem altos.",
+      "en": "Costly false alarms call for precision. Costly misses call for recall. **F1** combines both in a harmonic mean, which is only high if both are high."
+     }
+    ],
+    "quem": "nina",
+    "termo": {
+     "termo": {
+      "pt": "Recall (revocação, sensibilidade)",
+      "en": "Recall (sensitivity)"
+     },
+     "def": {
+      "pt": "Fração dos positivos reais que o modelo encontrou: VP / (VP + FN).",
+      "en": "The fraction of actual positives the model found: TP / (TP + FN)."
+     }
+    }
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "Coloque cada caso do detector de caranguejos doentes na caixa certa da matriz.",
+     "en": "Put each case from the sick-crab detector in the right box of the matrix."
+    },
+    "bancada": {
+     "tipo": "classificar",
+     "categorias": [
+      {
+       "id": "vp",
+       "texto": {
+        "pt": "Verdadeiro positivo",
+        "en": "True positive"
+       }
+      },
+      {
+       "id": "fp",
+       "texto": {
+        "pt": "Falso positivo",
+        "en": "False positive"
+       }
+      },
+      {
+       "id": "fn",
+       "texto": {
+        "pt": "Falso negativo",
+        "en": "False negative"
+       }
+      },
+      {
+       "id": "vn",
+       "texto": {
+        "pt": "Verdadeiro negativo",
+        "en": "True negative"
+       }
+      }
+     ],
+     "itens": [
+      {
+       "texto": {
+        "pt": "O modelo disse **doente**, e o exame confirmou a doença",
+        "en": "The model said **sick**, and the lab test confirmed it"
+       },
+       "certa": "vp",
+       "fb": {
+        "pt": "Previu positivo e era positivo: verdadeiro positivo.",
+        "en": "Predicted positive and it was positive: true positive."
+       }
+      },
+      {
+       "texto": {
+        "pt": "O modelo disse **doente**, mas o caranguejo estava saudável",
+        "en": "The model said **sick**, but the crab was healthy"
+       },
+       "certa": "fp",
+       "fb": {
+        "pt": "Alarme sem motivo: falso positivo.",
+        "en": "An alarm for nothing: false positive."
+       }
+      },
+      {
+       "texto": {
+        "pt": "O modelo disse **saudável**, e o caranguejo adoeceu a colônia toda",
+        "en": "The model said **healthy**, and the crab infected the whole colony"
+       },
+       "certa": "fn",
+       "fb": {
+        "pt": "Um doente que passou despercebido: falso negativo.",
+        "en": "A sick one that slipped through: false negative."
+       }
+      },
+      {
+       "texto": {
+        "pt": "O modelo disse **saudável**, e o caranguejo estava saudável",
+        "en": "The model said **healthy**, and the crab was healthy"
+       },
+       "certa": "vn",
+       "fb": {
+        "pt": "Previu negativo e era negativo: verdadeiro negativo.",
+        "en": "Predicted negative and it was negative: true negative."
+       }
+      },
+      {
+       "texto": {
+        "pt": "O modelo disse **doente** para um caranguejo que só tinha a carapaça suja de lama",
+        "en": "The model said **sick** for a crab whose shell was just muddy"
+       },
+       "certa": "fp",
+       "fb": {
+        "pt": "Parecia doente, não era: outro falso positivo.",
+        "en": "It looked sick, it was not: another false positive."
+       }
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Duas perguntas: o que o modelo disse? E o que era de verdade?",
+      "en": "Two questions: what did the model say? And what was true?"
+     },
+     {
+      "pt": "“Positivo/negativo” é o que o modelo disse; “verdadeiro/falso” é se ele acertou.",
+      "en": "“Positive/negative” is what the model said; “true/false” is whether it was right."
+     },
+     {
+      "pt": "Um teste de gravidez que dá positivo para quem não está grávida é um falso positivo.",
+      "en": "A pregnancy test that says positive for someone who is not pregnant is a false positive."
+     }
+    ],
+    "explicacao": {
+     "pt": "O nome tem duas partes: o que o modelo disse (positivo/negativo) e se acertou (verdadeiro/falso).",
+     "en": "The name has two parts: what the model said (positive/negative) and whether it was right (true/false)."
+    },
+    "id": "m11-2.1"
+   },
+   {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "Na matriz do cartão (VP = 8, FP = 2, FN = 12, VN = 178), qual é o **recall**, em %?",
+     "en": "In the card's matrix (TP = 8, FP = 2, FN = 12, TN = 178), what is the **recall**, in %?"
+    },
+    "valor": 40,
+    "tol": 0.5,
+    "erros": [
+     {
+      "valor": 80,
+      "fb": {
+       "pt": "Essa é a precisão, VP / (VP + FP). O recall divide pelos doentes reais: VP + FN.",
+       "en": "That is precision, TP / (TP + FP). Recall divides by the actual sick ones: TP + FN."
+      }
+     },
+     {
+      "valor": 93,
+      "fb": {
+       "pt": "Essa é a acurácia: (8 + 178) / 200. A pergunta é quantos doentes ele achou.",
+       "en": "That is accuracy: (8 + 178) / 200. The question is how many sick ones it found."
+      }
+     },
+     {
+      "valor": 0.4,
+      "fb": {
+       "pt": "Certo como fração. Escreva em porcentagem: 40.",
+       "en": "Right as a fraction. Write it as a percentage: 40."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Quantos doentes existiam ao todo?",
+      "en": "How many sick crabs were there in total?"
+     },
+     {
+      "pt": "Recall = VP / (VP + FN): os achados sobre todos os doentes reais.",
+      "en": "Recall = TP / (TP + FN): the ones found over all actual sick ones."
+     },
+     {
+      "pt": "Com VP = 3 e FN = 1, o recall é 3 / 4 = 75%.",
+      "en": "With TP = 3 and FN = 1, recall is 3 / 4 = 75%."
+     }
+    ],
+    "explicacao": {
+     "pt": "8 / (8 + 12) = 40%. A precisão é 80% e a acurácia é 93%, mas o modelo deixa passar 6 de cada 10 doentes.",
+     "en": "8 / (8 + 12) = 40%. Precision is 80% and accuracy is 93%, but the model lets 6 in 10 sick crabs slip by."
+    },
+    "unidade": {
+     "pt": "%",
+     "en": "%"
+    },
+    "id": "m11-2.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "O detector A tem precisão 0,95 e recall 0,10. A média simples dá 0,53, mas o **F1** dá só 0,18. Por quê?",
+     "en": "Detector A has precision 0.95 and recall 0.10. The plain average is 0.53, but **F1** is only 0.18. Why?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "A média harmônica é puxada pelo menor valor: F1 alto exige os dois altos",
+       "en": "The harmonic mean is pulled toward the smaller value: high F1 needs both high"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. O F1 não deixa uma precisão ótima esconder um recall péssimo.",
+       "en": "Yes. F1 does not let great precision hide terrible recall."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O F1 desconta a acurácia do modelo, que fica baixa quando a classe positiva é rara",
+       "en": "F1 subtracts the model's accuracy, which drops when the positive class is rare"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O F1 não usa a acurácia nem os verdadeiros negativos. Ele só combina precisão e recall.",
+       "en": "F1 does not use accuracy or true negatives. It only combines precision and recall."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O F1 dá mais peso à precisão, porque alarme falso custa mais que caso perdido",
+       "en": "F1 gives more weight to precision, because a false alarm costs more than a miss"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O F1 trata os dois igualmente. Se a precisão pesasse mais, o F1 de A seria alto.",
+       "en": "F1 treats both equally. If precision weighed more, A's F1 would be high."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Foi erro de conta: a média de 0,95 e 0,10 sempre vale 0,53, em qualquer métrica",
+       "en": "It is a calculation mistake: the mean of 0.95 and 0.10 is always 0.53, in any metric"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A conta está certa. O F1 é 2·P·R / (P + R), uma média diferente da simples.",
+       "en": "The calculation is right. F1 is 2·P·R / (P + R), a different mean from the plain one."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Faça a conta: 2 · 0,95 · 0,10 / (0,95 + 0,10).",
+      "en": "Do the maths: 2 · 0.95 · 0.10 / (0.95 + 0.10)."
+     },
+     {
+      "pt": "Na média harmônica, um valor pequeno derruba o resultado.",
+      "en": "In a harmonic mean, one small value drags the result down."
+     },
+     {
+      "pt": "Ir a 100 km/h na ida e 10 km/h na volta dá média de velocidade de 18 km/h, não 55.",
+      "en": "Going 100 km/h out and 10 km/h back averages 18 km/h overall, not 55."
+     }
+    ],
+    "explicacao": {
+     "pt": "O F1 é alto só quando precisão e recall são altos ao mesmo tempo.",
+     "en": "F1 is high only when precision and recall are both high."
+    },
+    "id": "m11-2.3"
+   }
+  ],
+  "diario": {
+   "pt": "**Precisão** = VP / (VP + FP): dos alarmes, quantos eram reais. **Recall** = VP / (VP + FN): dos casos reais, quantos achei. **F1** só sobe com os dois.",
+   "en": "**Precision** = TP / (TP + FP): of the alarms, how many were real. **Recall** = TP / (TP + FN): of the real cases, how many I found. **F1** only rises with both."
+  }
+ },
+ {
+  "id": "m11-3",
+  "mundo": "11",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Métricas em Python",
+   "en": "Metrics in Python"
+  },
+  "minutos": 6,
+  "quem": "raccoon",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Tudo em sklearn.metrics",
+     "en": "All in sklearn.metrics"
+    },
+    "texto": [
+     {
+      "pt": "Cada métrica é uma função que recebe o **real** e o **previsto**, nessa ordem.",
+      "en": "Each metric is a function that takes the **actual** and the **predicted** values, in that order."
+     },
+     {
+      "pt": "Regressão: `mean_absolute_error` e `root_mean_squared_error`. Classificação: `confusion_matrix`, `precision_score`, `recall_score` e `f1_score`.",
+      "en": "Regression: `mean_absolute_error` and `root_mean_squared_error`. Classification: `confusion_matrix`, `precision_score`, `recall_score` and `f1_score`."
+     }
+    ],
+    "trecho": {
+     "pt": "from sklearn.metrics import recall_score\n\nrecall = recall_score(y_real, y_previsto)",
+     "en": "from sklearn.metrics import recall_score\n\nrecall = recall_score(y_true, y_pred)"
+    }
+   },
+   {
+    "titulo": {
+     "pt": "A curva ROC e o AUC",
+     "en": "The ROC curve and AUC"
+    },
+    "texto": [
+     {
+      "pt": "Muitos modelos dão uma **nota** (probabilidade) antes de decidir. Com limiar 0,5 sai uma matriz; com 0,3 sai outra. A curva **ROC** desenha todas elas: recall contra taxa de falsos positivos.",
+      "en": "Many models give a **score** (probability) before deciding. A 0.5 threshold gives one matrix; 0.3 gives another. The **ROC** curve draws them all: recall against false positive rate."
+     },
+     {
+      "pt": "O **AUC** é a área sob essa curva: a chance de um doente sorteado ganhar nota maior que um saudável sorteado. 0,5 é moeda; 1 é perfeito. Ele **não depende do limiar**, por isso recebe as notas, não as previsões 0/1.",
+      "en": "**AUC** is the area under that curve: the chance that a random sick crab gets a higher score than a random healthy one. 0.5 is a coin flip; 1 is perfect. It **does not depend on the threshold**, so it takes the scores, not the 0/1 predictions."
+     }
+    ],
+    "quem": "tavares",
+    "termo": {
+     "termo": {
+      "pt": "AUC (área sob a curva ROC)",
+      "en": "AUC (area under the ROC curve)"
+     },
+     "def": {
+      "pt": "Mede o quanto as notas do modelo ordenam positivos acima de negativos, sem escolher limiar.",
+      "en": "Measures how well the model's scores rank positives above negatives, without picking a threshold."
+     }
+    }
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Dois modelos preveem a maré de 8 dias. O A já está calculado. Complete o MAE e o RMSE do B e compare na prancha.",
+     "en": "Two models forecast the tide for 8 days. A is already done. Fill in B's MAE and RMSE and compare them on the board."
+    },
+    "base": {
+     "pt": "from sklearn.metrics import mean_absolute_error, root_mean_squared_error\n\nmare_real = [120, 135, 150, 142, 128, 160, 155, 138]\nprevisao_a = [124, 131, 153, 139, 132, 156, 158, 135]\nprevisao_b = [120, 136, 149, 142, 129, 160, 154, 162]\n\nmae_a = mean_absolute_error(mare_real, previsao_a)\nrmse_a = root_mean_squared_error(mare_real, previsao_a)\nmae_b = ___(mare_real, previsao_b)\nrmse_b = ___(mare_real, previsao_b)\nprint(\"A: MAE\", round(mae_a, 2), \"| RMSE\", round(rmse_a, 2))\nprint(\"B: MAE\", round(mae_b, 2), \"| RMSE\", round(rmse_b, 2))\n\nplotar([\"MAE A\", \"MAE B\", \"RMSE A\", \"RMSE B\"], [mae_a, mae_b, rmse_a, rmse_b], tipo=\"barras\", tinta=\"indigo\")",
+     "en": "from sklearn.metrics import mean_absolute_error, root_mean_squared_error\n\ntide_real = [120, 135, 150, 142, 128, 160, 155, 138]\nprediction_a = [124, 131, 153, 139, 132, 156, 158, 135]\nprediction_b = [120, 136, 149, 142, 129, 160, 154, 162]\n\nmae_a = mean_absolute_error(tide_real, prediction_a)\nrmse_a = root_mean_squared_error(tide_real, prediction_a)\nmae_b = ___(tide_real, prediction_b)\nrmse_b = ___(tide_real, prediction_b)\nprint(\"A: MAE\", round(mae_a, 2), \"| RMSE\", round(rmse_a, 2))\nprint(\"B: MAE\", round(mae_b, 2), \"| RMSE\", round(rmse_b, 2))\n\nplot([\"MAE A\", \"MAE B\", \"RMSE A\", \"RMSE B\"], [mae_a, mae_b, rmse_a, rmse_b], kind=\"bars\", ink=\"indigo\")"
+    },
+    "solucao": {
+     "pt": "from sklearn.metrics import mean_absolute_error, root_mean_squared_error\n\nmare_real = [120, 135, 150, 142, 128, 160, 155, 138]\nprevisao_a = [124, 131, 153, 139, 132, 156, 158, 135]\nprevisao_b = [120, 136, 149, 142, 129, 160, 154, 162]\n\nmae_a = mean_absolute_error(mare_real, previsao_a)\nrmse_a = root_mean_squared_error(mare_real, previsao_a)\nmae_b = mean_absolute_error(mare_real, previsao_b)\nrmse_b = root_mean_squared_error(mare_real, previsao_b)\nprint(\"A: MAE\", round(mae_a, 2), \"| RMSE\", round(rmse_a, 2))\nprint(\"B: MAE\", round(mae_b, 2), \"| RMSE\", round(rmse_b, 2))\n\nplotar([\"MAE A\", \"MAE B\", \"RMSE A\", \"RMSE B\"], [mae_a, mae_b, rmse_a, rmse_b], tipo=\"barras\", tinta=\"indigo\")",
+     "en": "from sklearn.metrics import mean_absolute_error, root_mean_squared_error\n\ntide_real = [120, 135, 150, 142, 128, 160, 155, 138]\nprediction_a = [124, 131, 153, 139, 132, 156, 158, 135]\nprediction_b = [120, 136, 149, 142, 129, 160, 154, 162]\n\nmae_a = mean_absolute_error(tide_real, prediction_a)\nrmse_a = root_mean_squared_error(tide_real, prediction_a)\nmae_b = mean_absolute_error(tide_real, prediction_b)\nrmse_b = root_mean_squared_error(tide_real, prediction_b)\nprint(\"A: MAE\", round(mae_a, 2), \"| RMSE\", round(rmse_a, 2))\nprint(\"B: MAE\", round(mae_b, 2), \"| RMSE\", round(rmse_b, 2))\n\nplot([\"MAE A\", \"MAE B\", \"RMSE A\", \"RMSE B\"], [mae_a, mae_b, rmse_a, rmse_b], kind=\"bars\", ink=\"indigo\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "_perto(mae_b, 3.5)",
+       "fb": "O MAE do B deveria dar 3.5 cm. Use `mean_absolute_error` com o real primeiro."
+      },
+      {
+       "teste": "_perto(rmse_b, 8.5147)",
+       "fb": "O RMSE do B deveria dar cerca de 8.51 cm. Use `root_mean_squared_error`."
+      },
+      {
+       "teste": "len(_camadas) == 1",
+       "fb": "Não apague o `plotar` do fim: a prancha mostra as quatro barras."
+      }
+     ],
+     "en": [
+      {
+       "teste": "_perto(mae_b, 3.5)",
+       "fb": "B's MAE should be 3.5 cm. Use `mean_absolute_error` with the actual values first."
+      },
+      {
+       "teste": "_perto(rmse_b, 8.5147)",
+       "fb": "B's RMSE should be about 8.51 cm. Use `root_mean_squared_error`."
+      },
+      {
+       "teste": "len(_camadas) == 1",
+       "fb": "Do not delete the `plot` at the end: the board shows the four bars."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Qual das duas funções importadas mede o erro médio absoluto?",
+      "en": "Which of the two imported functions measures the mean absolute error?"
+     },
+     {
+      "pt": "É igual às linhas do A, trocando `previsao_a` por `previsao_b`.",
+      "en": "It is like A's lines, swapping `prediction_a` for `prediction_b`."
+     },
+     {
+      "pt": "`mean_absolute_error(real, previsto)` devolve o MAE; `root_mean_squared_error(real, previsto)` devolve o RMSE.",
+      "en": "`mean_absolute_error(actual, predicted)` returns the MAE; `root_mean_squared_error(actual, predicted)` returns the RMSE."
+     }
+    ],
+    "certo": {
+     "pt": "Mesmo MAE, 3,5 cm. Mas o RMSE do B é 8,5 cm contra 3,5 do A: aquele único erro de 24 cm no último dia pesa muito no quadrado.",
+     "en": "Same MAE, 3.5 cm. But B's RMSE is 8.5 cm against A's 3.5: that single 24 cm miss on the last day weighs a lot once squared."
+    },
+    "pecas": {
+     "pt": [
+      "mean_absolute_error",
+      "root_mean_squared_error",
+      "accuracy_score"
+     ],
+     "en": [
+      "mean_absolute_error",
+      "root_mean_squared_error",
+      "accuracy_score"
+     ]
+    },
+    "pacotes": [
+     "sklearn"
+    ],
+    "painel": {
+     "eixos": {
+      "x": {
+       "pt": "métrica",
+       "en": "metric"
+      },
+      "y": {
+       "pt": "erro (cm)",
+       "en": "error (cm)"
+      }
+     }
+    },
+    "id": "m11-3.1"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "O detector de caranguejos deu uma nota para 20 caranguejos. Complete o recall (com as previsões 0/1) e o AUC (com as notas).",
+     "en": "The crab detector scored 20 crabs. Fill in the recall (with the 0/1 predictions) and the AUC (with the scores)."
+    },
+    "base": {
+     "pt": "from sklearn.metrics import confusion_matrix, precision_score, recall_score, roc_auc_score\n\n# 1 = caranguejo doente\ndoente = [1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0]\nprob = [.9, .2, .1, .4, .3, .6, .1, .8, .2, .1, .35, .05, .2, .7, .1, .15, .55, .3, .1, .2]\nprevisto = [1 if p >= 0.5 else 0 for p in prob]\n\nprint(confusion_matrix(doente, previsto))\nprecisao = precision_score(doente, previsto)\nrecall = ___(doente, previsto)\nauc = roc_auc_score(doente, ___)\nprint(\"precisão:\", precisao, \"| recall:\", recall, \"| AUC:\", round(auc, 3))",
+     "en": "from sklearn.metrics import confusion_matrix, precision_score, recall_score, roc_auc_score\n\n# 1 = sick crab\nsick = [1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0]\nprob = [.9, .2, .1, .4, .3, .6, .1, .8, .2, .1, .35, .05, .2, .7, .1, .15, .55, .3, .1, .2]\npredicted = [1 if p >= 0.5 else 0 for p in prob]\n\nprint(confusion_matrix(sick, predicted))\nprecision = precision_score(sick, predicted)\nrecall = ___(sick, predicted)\nauc = roc_auc_score(sick, ___)\nprint(\"precision:\", precision, \"| recall:\", recall, \"| AUC:\", round(auc, 3))"
+    },
+    "solucao": {
+     "pt": "from sklearn.metrics import confusion_matrix, precision_score, recall_score, roc_auc_score\n\n# 1 = caranguejo doente\ndoente = [1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0]\nprob = [.9, .2, .1, .4, .3, .6, .1, .8, .2, .1, .35, .05, .2, .7, .1, .15, .55, .3, .1, .2]\nprevisto = [1 if p >= 0.5 else 0 for p in prob]\n\nprint(confusion_matrix(doente, previsto))\nprecisao = precision_score(doente, previsto)\nrecall = recall_score(doente, previsto)\nauc = roc_auc_score(doente, prob)\nprint(\"precisão:\", precisao, \"| recall:\", recall, \"| AUC:\", round(auc, 3))",
+     "en": "from sklearn.metrics import confusion_matrix, precision_score, recall_score, roc_auc_score\n\n# 1 = sick crab\nsick = [1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0]\nprob = [.9, .2, .1, .4, .3, .6, .1, .8, .2, .1, .35, .05, .2, .7, .1, .15, .55, .3, .1, .2]\npredicted = [1 if p >= 0.5 else 0 for p in prob]\n\nprint(confusion_matrix(sick, predicted))\nprecision = precision_score(sick, predicted)\nrecall = recall_score(sick, predicted)\nauc = roc_auc_score(sick, prob)\nprint(\"precision:\", precision, \"| recall:\", recall, \"| AUC:\", round(auc, 3))"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "_perto(recall, 0.6)",
+       "fb": "O recall deveria dar 0.6: 3 dos 5 doentes. Use `recall_score(doente, previsto)`."
+      },
+      {
+       "teste": "not _perto(auc, 0.7333)",
+       "fb": "Esse AUC usou as previsões 0/1. O AUC precisa das **notas** (`prob`), para olhar todos os limiares."
+      },
+      {
+       "teste": "_perto(auc, 0.92)",
+       "fb": "O AUC com as notas deveria dar 0.92. Passe `prob` como segundo argumento."
+      },
+      {
+       "teste": "\"AUC\" in _saida",
+       "fb": "Mantenha o `print` do fim."
+      }
+     ],
+     "en": [
+      {
+       "teste": "_perto(recall, 0.6)",
+       "fb": "Recall should be 0.6: 3 of the 5 sick crabs. Use `recall_score(sick, predicted)`."
+      },
+      {
+       "teste": "not _perto(auc, 0.7333)",
+       "fb": "That AUC used the 0/1 predictions. AUC needs the **scores** (`prob`), to look at every threshold."
+      },
+      {
+       "teste": "_perto(auc, 0.92)",
+       "fb": "The AUC with the scores should be 0.92. Pass `prob` as the second argument."
+      },
+      {
+       "teste": "\"AUC\" in _saida",
+       "fb": "Keep the `print` at the end."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Qual função importada mede quantos doentes foram achados?",
+      "en": "Which imported function measures how many sick crabs were found?"
+     },
+     {
+      "pt": "Recall usa as previsões 0/1. AUC usa as notas, porque varre todos os limiares.",
+      "en": "Recall uses the 0/1 predictions. AUC uses the scores, because it sweeps every threshold."
+     },
+     {
+      "pt": "Num detector de spam: `recall_score(spam, decidiu)` e `roc_auc_score(spam, nota_spam)`.",
+      "en": "In a spam detector: `recall_score(spam, decided)` and `roc_auc_score(spam, spam_score)`."
+     }
+    ],
+    "certo": {
+     "pt": "Precisão 0,6, recall 0,6, e AUC 0,92: as notas ordenam bem os doentes. Com outro limiar, o mesmo modelo acharia mais deles.",
+     "en": "Precision 0.6, recall 0.6, and AUC 0.92: the scores rank the sick crabs well. With a different threshold, the same model would find more of them."
+    },
+    "pecas": {
+     "pt": [
+      "recall_score",
+      "prob",
+      "previsto",
+      "precision_score"
+     ],
+     "en": [
+      "recall_score",
+      "prob",
+      "predicted",
+      "precision_score"
+     ]
+    },
+    "pacotes": [
+     "sklearn"
+    ],
+    "semPrancha": true,
+    "id": "m11-3.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "O modelo X tem AUC 0,90 e o Y tem AUC 0,62. O que dá para dizer **sem escolher limiar**?",
+     "en": "Model X has AUC 0.90 and Y has AUC 0.62. What can you say **without picking a threshold**?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "X acerta 90% dos caranguejos e Y acerta 62%, com o limiar padrão de 0,5",
+       "en": "X gets 90% of crabs right and Y gets 62%, with the default threshold of 0.5"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "AUC não é acurácia. A acurácia depende do limiar; o AUC não.",
+       "en": "AUC is not accuracy. Accuracy depends on the threshold; AUC does not."
+      }
+     },
+     {
+      "texto": {
+       "pt": "As notas de X separam melhor doentes e saudáveis do que as de Y",
+       "en": "X's scores separate sick and healthy crabs better than Y's"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. O AUC mede a ordem das notas, qualquer que seja o limiar escolhido depois.",
+       "en": "Yes. AUC measures how the scores are ordered, whatever threshold is picked later."
+      }
+     },
+     {
+      "texto": {
+       "pt": "X tem recall de 0,90 em qualquer limiar, e Y nunca passa de 0,62",
+       "en": "X has a recall of 0.90 at any threshold, and Y never goes above 0.62"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O recall muda com o limiar. Com limiar baixo, até Y chega a recall 1.",
+       "en": "Recall changes with the threshold. With a low threshold, even Y reaches recall 1."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Y é quase inútil, porque qualquer AUC abaixo de 0,70 é pior que jogar moeda",
+       "en": "Y is nearly useless, because any AUC below 0.70 is worse than a coin flip"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A moeda dá AUC 0,5. Y é fraco, mas ainda ordena um pouco melhor que o acaso.",
+       "en": "A coin gives AUC 0.5. Y is weak, but it still ranks a bit better than chance."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "O AUC olha uma matriz só ou todas?",
+      "en": "Does AUC look at one matrix or all of them?"
+     },
+     {
+      "pt": "AUC é a chance de um positivo sorteado ter nota maior que um negativo sorteado.",
+      "en": "AUC is the chance that a random positive scores higher than a random negative."
+     },
+     {
+      "pt": "Um AUC de 0,75 quer dizer: em 3 de 4 pares doente/saudável, o doente recebe a nota maior.",
+      "en": "An AUC of 0.75 means: in 3 of 4 sick/healthy pairs, the sick one gets the higher score."
+     }
+    ],
+    "explicacao": {
+     "pt": "O AUC compara a ordem das notas. Depois, para usar o modelo, ainda falta escolher o limiar.",
+     "en": "AUC compares how the scores are ordered. To actually use the model, you still have to pick a threshold."
+    },
+    "id": "m11-3.3"
+   }
+  ],
+  "diario": {
+   "pt": "As métricas recebem **(real, previsto)**. Recall, precisão e F1 usam as previsões 0/1; o **AUC** usa as notas e não depende do limiar.",
+   "en": "Metrics take **(actual, predicted)**. Recall, precision and F1 use the 0/1 predictions; **AUC** uses the scores and does not depend on the threshold."
+  }
+ },
+ {
+  "id": "m11-missao",
+  "mundo": "11",
+  "tipo": "desafio",
+  "titulo": {
+   "pt": "Os 97% do fornecedor",
+   "en": "The vendor's 97%"
+  },
+  "minutos": 8,
+  "quem": "raccoon",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Uma proposta brilhante demais",
+     "en": "A proposal that shines too much"
+    },
+    "texto": [
+     {
+      "pt": "Uma empresa quer vender à estação um sensor que avisa sobre **floração de algas tóxicas**. O folheto diz: “97% de acurácia”. Nos nossos testes, de 300 amostras de água, só 9 tinham floração.",
+      "en": "A company wants to sell the station a sensor that warns about **toxic algae blooms**. The brochure says: “97% accuracy”. In our trials, of 300 water samples, only 9 had a bloom."
+     },
+     {
+      "pt": "Antes de assinar qualquer coisa, quero a baseline, o recall e o AUC na mesa. E uma frase honesta sobre o que esse sensor vale. Os dados são inventados, mas o truque do folheto é bem real.",
+      "en": "Before signing anything, I want the baseline, the recall and the AUC on the table. And one honest sentence about what this sensor is worth. The data is made up, but the brochure's trick is very real."
+     }
+    ],
+    "quem": "tavares"
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Calcule a acurácia da baseline, o recall do sensor (com as previsões) e o AUC (com as notas de risco).",
+     "en": "Compute the baseline accuracy, the sensor's recall (with the predictions) and the AUC (with the risk scores)."
+    },
+    "base": {
+     "pt": "import numpy as np\nfrom sklearn.metrics import accuracy_score, recall_score, roc_auc_score\n\nrng = np.random.default_rng(11)\n# 300 amostras de água; 1 = floração de algas tóxicas (só 9)\nfloracao = np.zeros(300, dtype=int)\nfloracao[:9] = 1\nrng.shuffle(floracao)\n\n# o sensor dá uma nota de risco e alarma a partir de 0.5\nrisco = np.where(floracao == 1, rng.uniform(0.25, 0.48, 300), rng.uniform(0.0, 0.42, 300))\nprevisto = (risco >= 0.5).astype(int)\n\nacuracia = accuracy_score(floracao, previsto)\n# baseline: dizer 0 (sem floração) para todas\nacuracia_base = ___\nrecall = recall_score(floracao, ___)\nauc = roc_auc_score(floracao, ___)\nprint(\"acurácia:\", acuracia, \"| baseline:\", acuracia_base, \"| recall:\", recall, \"| AUC:\", round(auc, 3))\n\nplotar(list(range(300)), risco, classes=floracao, nome=\"amostras\")\nplotar([0, 299], [0.5, 0.5], tipo=\"linha\", tinta=\"vermelho\", nome=\"limiar 0,5\")",
+     "en": "import numpy as np\nfrom sklearn.metrics import accuracy_score, recall_score, roc_auc_score\n\nrng = np.random.default_rng(11)\n# 300 water samples; 1 = toxic algae bloom (only 9)\nbloom = np.zeros(300, dtype=int)\nbloom[:9] = 1\nrng.shuffle(bloom)\n\n# the sensor gives a risk score and alarms from 0.5 up\nrisk = np.where(bloom == 1, rng.uniform(0.25, 0.48, 300), rng.uniform(0.0, 0.42, 300))\npredicted = (risk >= 0.5).astype(int)\n\naccuracy = accuracy_score(bloom, predicted)\n# baseline: say 0 (no bloom) for all\naccuracy_baseline = ___\nrecall = recall_score(bloom, ___)\nauc = roc_auc_score(bloom, ___)\nprint(\"accuracy:\", accuracy, \"| baseline:\", accuracy_baseline, \"| recall:\", recall, \"| AUC:\", round(auc, 3))\n\nplot(list(range(300)), risk, classes=bloom, name=\"samples\")\nplot([0, 299], [0.5, 0.5], kind=\"line\", ink=\"red\", name=\"threshold 0.5\")"
+    },
+    "solucao": {
+     "pt": "import numpy as np\nfrom sklearn.metrics import accuracy_score, recall_score, roc_auc_score\n\nrng = np.random.default_rng(11)\n# 300 amostras de água; 1 = floração de algas tóxicas (só 9)\nfloracao = np.zeros(300, dtype=int)\nfloracao[:9] = 1\nrng.shuffle(floracao)\n\n# o sensor dá uma nota de risco e alarma a partir de 0.5\nrisco = np.where(floracao == 1, rng.uniform(0.25, 0.48, 300), rng.uniform(0.0, 0.42, 300))\nprevisto = (risco >= 0.5).astype(int)\n\nacuracia = accuracy_score(floracao, previsto)\n# baseline: dizer 0 (sem floração) para todas\nacuracia_base = (floracao == 0).mean()\nrecall = recall_score(floracao, previsto)\nauc = roc_auc_score(floracao, risco)\nprint(\"acurácia:\", acuracia, \"| baseline:\", acuracia_base, \"| recall:\", recall, \"| AUC:\", round(auc, 3))\n\nplotar(list(range(300)), risco, classes=floracao, nome=\"amostras\")\nplotar([0, 299], [0.5, 0.5], tipo=\"linha\", tinta=\"vermelho\", nome=\"limiar 0,5\")",
+     "en": "import numpy as np\nfrom sklearn.metrics import accuracy_score, recall_score, roc_auc_score\n\nrng = np.random.default_rng(11)\n# 300 water samples; 1 = toxic algae bloom (only 9)\nbloom = np.zeros(300, dtype=int)\nbloom[:9] = 1\nrng.shuffle(bloom)\n\n# the sensor gives a risk score and alarms from 0.5 up\nrisk = np.where(bloom == 1, rng.uniform(0.25, 0.48, 300), rng.uniform(0.0, 0.42, 300))\npredicted = (risk >= 0.5).astype(int)\n\naccuracy = accuracy_score(bloom, predicted)\n# baseline: say 0 (no bloom) for all\naccuracy_baseline = (bloom == 0).mean()\nrecall = recall_score(bloom, predicted)\nauc = roc_auc_score(bloom, risk)\nprint(\"accuracy:\", accuracy, \"| baseline:\", accuracy_baseline, \"| recall:\", recall, \"| AUC:\", round(auc, 3))\n\nplot(list(range(300)), risk, classes=bloom, name=\"samples\")\nplot([0, 299], [0.5, 0.5], kind=\"line\", ink=\"red\", name=\"threshold 0.5\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "_perto(acuracia_base, 0.97)",
+       "fb": "A baseline acerta todas as amostras sem floração: 291 de 300. Tente `(floracao == 0).mean()`."
+      },
+      {
+       "teste": "recall == 0",
+       "fb": "O recall usa as previsões 0/1 do sensor: `recall_score(floracao, previsto)`."
+      },
+      {
+       "teste": "_perto(auc, 0.8797)",
+       "fb": "O AUC usa as notas, não as previsões: `roc_auc_score(floracao, risco)`."
+      },
+      {
+       "teste": "len(_camadas) == 2",
+       "fb": "Mantenha os dois `plotar` do fim."
+      }
+     ],
+     "en": [
+      {
+       "teste": "_perto(accuracy_baseline, 0.97)",
+       "fb": "The baseline gets every no-bloom sample right: 291 of 300. Try `(bloom == 0).mean()`."
+      },
+      {
+       "teste": "recall == 0",
+       "fb": "Recall uses the sensor's 0/1 predictions: `recall_score(bloom, predicted)`."
+      },
+      {
+       "teste": "_perto(auc, 0.8797)",
+       "fb": "AUC uses the scores, not the predictions: `roc_auc_score(bloom, risk)`."
+      },
+      {
+       "teste": "len(_camadas) == 2",
+       "fb": "Keep both `plot` calls at the end."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Quantas amostras a baseline acerta dizendo sempre 0?",
+      "en": "How many samples does the baseline get right by always saying 0?"
+     },
+     {
+      "pt": "Baseline: fração de zeros. Recall: previsões. AUC: notas.",
+      "en": "Baseline: share of zeros. Recall: predictions. AUC: scores."
+     },
+     {
+      "pt": "Num caso com 5 positivos em 100, a baseline dá `(y == 0).mean()` = 0.95.",
+      "en": "In a case with 5 positives in 100, the baseline gives `(y == 0).mean()` = 0.95."
+     }
+    ],
+    "certo": {
+     "pt": "97% de acurácia, igual à baseline, e recall zero: o sensor nunca alarmou. Mas o AUC de 0,88 mostra que as notas sobem nas florações. O limiar 0,5 está alto demais, e todas ficam abaixo da linha vermelha.",
+     "en": "97% accuracy, the same as the baseline, and zero recall: the sensor never alarmed. But the AUC of 0.88 shows the scores do rise on blooms. The 0.5 threshold is too high, and every bloom sits below the red line."
+    },
+    "pecas": {
+     "pt": [
+      "(floracao == 0).mean()",
+      "previsto",
+      "risco",
+      "floracao.mean()"
+     ],
+     "en": [
+      "(bloom == 0).mean()",
+      "predicted",
+      "risk",
+      "bloom.mean()"
+     ]
+    },
+    "pacotes": [
+     "sklearn"
+    ],
+    "painel": {
+     "eixos": {
+      "x": {
+       "pt": "amostra",
+       "en": "sample"
+      },
+      "y": {
+       "pt": "nota de risco",
+       "en": "risk score"
+      }
+     }
+    },
+    "id": "m11-missao.1"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Qual frase o Dr. Tavares deve mandar ao fornecedor?",
+     "en": "Which sentence should Dr. Tavares send to the vendor?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Do jeito que está, não vale nada: empata com a baseline e não acha floração. O AUC de 0,88 sugere baixar o limiar.",
+       "en": "As it stands, it is worthless: it ties the baseline and finds no bloom. The 0.88 AUC suggests lowering the threshold."
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: diz por que os 97% não valem nada e onde há esperança, sem exagerar.",
+       "en": "Yes: it says why the 97% is worthless and where there is hope, without overselling."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Ótimo produto: 97% de acurácia e AUC de 0,88 mostram que o sensor está pronto para alarmar as florações na estação.",
+       "en": "Great product: 97% accuracy and a 0.88 AUC show the sensor is ready to alarm on blooms at the station."
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Pronto, não: com o limiar atual ele nunca alarmou. Os 97% são só a maioria sem floração.",
+       "en": "Not ready: with the current threshold it never alarmed. The 97% is just the no-bloom majority."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Inútil para sempre: um recall de zero prova que as notas de risco não têm informação alguma sobre florações.",
+       "en": "Useless forever: a recall of zero proves the risk scores carry no information at all about blooms."
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O AUC de 0,88 mostra o contrário: as notas ordenam bem. O problema está no limiar.",
+       "en": "The 0.88 AUC shows the opposite: the scores rank well. The problem is the threshold."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Aceitável: o RMSE das notas de risco é baixo, então os erros do sensor são pequenos e raramente graves.",
+       "en": "Acceptable: the RMSE of the risk scores is low, so the sensor's errors are small and rarely serious."
+      },
+      "ok": false,
+      "fb": {
+       "pt": "RMSE é para alvo numérico. Aqui o erro grave é perder uma floração, e ele perdeu todas.",
+       "en": "RMSE is for numeric targets. Here the serious error is missing a bloom, and it missed them all."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Quantas florações o sensor achou?",
+      "en": "How many blooms did the sensor find?"
+     },
+     {
+      "pt": "Junte as três pistas: acurácia contra baseline, recall e AUC.",
+      "en": "Put the three clues together: accuracy against baseline, recall and AUC."
+     },
+     {
+      "pt": "Um alarme de incêndio com sensor bom e volume no zero: o problema não é o sensor, é o ajuste.",
+      "en": "A fire alarm with a good sensor and the volume at zero: the problem is not the sensor, it is the setting."
+     }
+    ],
+    "explicacao": {
+     "pt": "Acurácia igual à baseline e recall zero: não vale nada assim. O AUC diz que vale a pena procurar outro limiar.",
+     "en": "Accuracy equal to the baseline and zero recall: worthless as it is. The AUC says another threshold is worth looking for."
+    },
+    "id": "m11-missao.2"
+   }
+  ],
+  "diario": {
+   "pt": "Numa classe rara, acurácia alta pode ser só a maioria. Mostre a **baseline**, o **recall** e o **AUC**: o AUC diz se as notas prestam, o limiar decide se o modelo alarma.",
+   "en": "With a rare class, high accuracy can be just the majority. Show the **baseline**, the **recall** and the **AUC**: AUC says whether the scores are any good, the threshold decides whether the model alarms."
+  },
+  "entrega": {
+   "pt": "O folheto dos 97% voltou com um parecer: igual à baseline, recall zero, AUC 0,88. A estação agora pede baseline, recall e AUC em todo relatório.",
+   "en": "The 97% brochure went back with a verdict: same as the baseline, zero recall, AUC 0.88. The station now asks for baseline, recall and AUC in every report."
+  }
+ }
+]

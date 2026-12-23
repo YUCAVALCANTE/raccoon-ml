@@ -1,0 +1,1266 @@
+[
+ {
+  "id": "m03-1",
+  "mundo": "03",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Escalas diferentes",
+   "en": "Different scales"
+  },
+  "minutos": 4,
+  "quem": "raccoon",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Gramas contra toneladas",
+     "en": "Grams against tonnes"
+    },
+    "texto": [
+     {
+      "pt": "A salinidade da água vai de 0 a uns 40. A turbidez (quanto a água está turva) vai de 0 a centenas. Para um modelo que mede **distâncias**, uma diferença de 100 em turbidez parece muito maior que 10 em salinidade, mesmo que a salinidade importe mais.",
+      "en": "Water salinity runs from 0 to about 40. Turbidity (how cloudy the water is) runs from 0 into the hundreds. For a model that measures **distances**, a difference of 100 in turbidity looks far bigger than 10 in salinity, even if salinity matters more."
+     },
+     {
+      "pt": "A saída é **padronizar**: de cada valor, tirar a média da coluna e dividir pelo desvio padrão. Toda coluna passa a ter média 0 e desvio 1.",
+      "en": "The fix is to **standardise**: from each value, subtract the column mean and divide by the standard deviation. Every column ends up with mean 0 and deviation 1."
+     }
+    ],
+    "termo": {
+     "termo": {
+      "pt": "Padronização",
+      "en": "Standardisation"
+     },
+     "def": {
+      "pt": "Transformar cada valor em z = (x − média) / desvio padrão. Em inglês, standardization (ou standard scaling).",
+      "en": "Turning each value into z = (x − mean) / standard deviation."
+     }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "Duas leituras, uma distância",
+     "en": "Two readings, one distance"
+    },
+    "texto": [
+     {
+      "pt": "Calculei a distância entre duas leituras: salinidade 20 e 30, turbidez 100 e 140. Deu uns 41, e quase tudo veio da turbidez!",
+      "en": "I computed the distance between two readings: salinity 20 and 30, turbidity 100 and 140. It came out around 41, and almost all of it came from turbidity!"
+     },
+     {
+      "pt": "Depois de padronizar, as duas colunas passam a contar na mesma moeda.",
+      "en": "After standardising, both columns count in the same currency."
+     }
+    ],
+    "quem": "nina",
+    "tabela": {
+     "colunas": [
+      {
+       "pt": "leitura",
+       "en": "reading"
+      },
+      {
+       "pt": "salinidade",
+       "en": "salinity"
+      },
+      {
+       "pt": "turbidez",
+       "en": "turbidity"
+      },
+      {
+       "pt": "salinidade padronizada",
+       "en": "standardised salinity"
+      },
+      {
+       "pt": "turbidez padronizada",
+       "en": "standardised turbidity"
+      }
+     ],
+     "linhas": [
+      [
+       "A",
+       20,
+       100,
+       -1.0,
+       -0.4
+      ],
+      [
+       "B",
+       30,
+       140,
+       1.0,
+       0.4
+      ]
+     ],
+     "legenda": {
+      "pt": "Antes da escala, a turbidez manda. Depois, as duas pesam parecido.",
+      "en": "Before scaling, turbidity rules. After, both weigh about the same."
+     }
+    }
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "A salinidade no treino tem média 30 e desvio padrão 5. Quanto vale uma leitura de salinidade **40** depois de padronizada?",
+     "en": "Training salinity has mean 30 and standard deviation 5. What is a salinity reading of **40** after standardising?"
+    },
+    "valor": 2,
+    "tol": 0.01,
+    "erros": [
+     {
+      "valor": 10,
+      "fb": {
+       "pt": "Você tirou a média, mas esqueceu de dividir pelo desvio.",
+       "en": "You subtracted the mean but forgot to divide by the deviation."
+      }
+     },
+     {
+      "valor": 8,
+      "fb": {
+       "pt": "Faltou tirar a média antes de dividir: (40 − 30) / 5.",
+       "en": "You need to subtract the mean before dividing: (40 − 30) / 5."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Quantos desvios padrão o 40 está acima da média?",
+      "en": "How many standard deviations above the mean is 40?"
+     },
+     {
+      "pt": "z = (x − média) / desvio.",
+      "en": "z = (x − mean) / deviation."
+     },
+     {
+      "pt": "Com média 10 e desvio 2, o valor 16 vira (16 − 10) / 2 = 3.",
+      "en": "With mean 10 and deviation 2, the value 16 becomes (16 − 10) / 2 = 3."
+     }
+    ],
+    "explicacao": {
+     "pt": "(40 − 30) / 5 = 2: dois desvios acima da média.",
+     "en": "(40 − 30) / 5 = 2: two deviations above the mean."
+    },
+    "id": "m03-1.1"
+   },
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "Para cada caso, a escala das colunas muda o resultado do modelo?",
+     "en": "For each case, does the scale of the columns change the model's result?"
+    },
+    "bancada": {
+     "tipo": "classificar",
+     "categorias": [
+      {
+       "id": "sim",
+       "texto": {
+        "pt": "Precisa padronizar",
+        "en": "Needs standardising"
+       }
+      },
+      {
+       "id": "nao",
+       "texto": {
+        "pt": "A escala não muda o resultado",
+        "en": "Scale does not change the result"
+       }
+      }
+     ],
+     "itens": [
+      {
+       "texto": {
+        "pt": "kNN com salinidade e turbidez",
+        "en": "kNN with salinity and turbidity"
+       },
+       "certa": "sim",
+       "fb": {
+        "pt": "O kNN mede distâncias: a coluna de números maiores domina.",
+        "en": "kNN measures distances: the column with bigger numbers dominates."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Árvore de decisão com as mesmas colunas",
+        "en": "A decision tree with the same columns"
+       },
+       "certa": "nao",
+       "fb": {
+        "pt": "A árvore corta uma coluna por vez num limiar. Mudar a escala só muda o número do limiar.",
+        "en": "A tree cuts one column at a time at a threshold. Rescaling only changes the threshold's number."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Regressão com regularização (Ridge), que pune coeficientes grandes",
+        "en": "Regression with regularisation (Ridge), which penalises large coefficients"
+       },
+       "certa": "sim",
+       "fb": {
+        "pt": "A punição compara coeficientes entre colunas, e o tamanho deles depende da escala.",
+        "en": "The penalty compares coefficients across columns, and their size depends on the scale."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Regressão linear comum, sem regularização",
+        "en": "Plain linear regression, without regularisation"
+       },
+       "certa": "nao",
+       "fb": {
+        "pt": "Os coeficientes mudam para compensar, mas as previsões ficam iguais.",
+        "en": "The coefficients change to compensate, but the predictions stay the same."
+       }
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "O modelo compara números de colunas diferentes entre si?",
+      "en": "Does the model compare numbers from different columns with each other?"
+     },
+     {
+      "pt": "Distância e punição de coeficientes misturam colunas; cortes de árvore olham uma coluna por vez.",
+      "en": "Distances and coefficient penalties mix columns; tree cuts look at one column at a time."
+     },
+     {
+      "pt": "Comparar alturas em metros e pesos em gramas numa mesma soma é injusto; ordenar só por altura não depende da unidade.",
+      "en": "Adding heights in metres and weights in grams in one sum is unfair; sorting by height alone does not depend on the unit."
+     }
+    ],
+    "explicacao": {
+     "pt": "Distâncias e regularização sentem a escala. Árvores e a regressão comum, não. Na dúvida, padronizar não atrapalha.",
+     "en": "Distances and regularisation feel the scale. Trees and plain regression do not. When in doubt, standardising does no harm."
+    },
+    "previsao": {
+     "pergunta": {
+      "pt": "Antes de separar: num kNN com salinidade (0 a 40) e turbidez (0 a 500), qual coluna manda na distância?",
+      "en": "Before sorting: in a kNN with salinity (0 to 40) and turbidity (0 to 500), which column rules the distance?"
+     },
+     "opcoes": [
+      {
+       "pt": "A turbidez",
+       "en": "Turbidity"
+      },
+      {
+       "pt": "A salinidade",
+       "en": "Salinity"
+      },
+      {
+       "pt": "As duas pesam igual",
+       "en": "Both weigh the same"
+      }
+     ],
+     "certa": 0,
+     "explica": {
+      "pt": "A turbidez: suas diferenças são de centenas, as da salinidade, de dezenas.",
+      "en": "Turbidity: its differences are in the hundreds, salinity's in the tens."
+     }
+    },
+    "id": "m03-1.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Sem padronizar, por que o kNN da Nina quase ignora a salinidade?",
+     "en": "Without standardising, why does Nina's kNN almost ignore salinity?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "A turbidez varia em centenas e domina a distância",
+       "en": "Turbidity varies by hundreds and dominates the distance"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Na conta da distância, diferenças grandes engolem as pequenas.",
+       "en": "Yes. In the distance sum, big differences swallow small ones."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A salinidade tem pouca relação com o alvo da estação",
+       "en": "Salinity has little to do with the station's target"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Pode até ter muita relação. O kNN a ignora por causa da escala, não da utilidade.",
+       "en": "It may be very related. kNN ignores it because of scale, not usefulness."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O kNN só usa a primeira coluna da tabela para medir",
+       "en": "kNN only uses the first column of the table to measure"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O kNN usa todas as colunas. O problema é o peso de cada uma.",
+       "en": "kNN uses every column. The problem is how much each one weighs."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Números pequenos são arredondados para zero na conta",
+       "en": "Small numbers get rounded to zero in the calculation"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Ninguém arredonda nada. Eles só contam pouco perto das diferenças grandes.",
+       "en": "Nothing gets rounded. They just count little next to the big differences."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Qual das duas colunas tem diferenças maiores entre leituras?",
+      "en": "Which of the two columns has bigger differences between readings?"
+     },
+     {
+      "pt": "A distância soma diferenças ao quadrado: a maior manda.",
+      "en": "Distance adds up squared differences: the biggest one rules."
+     },
+     {
+      "pt": "Comparando casas por “quartos” (1 a 5) e “preço” (em milhares), o preço decide quem é vizinho de quem.",
+      "en": "Comparing houses by “bedrooms” (1 to 5) and “price” (in thousands), price decides who neighbours whom."
+     }
+    ],
+    "explicacao": {
+     "pt": "Para modelos de distância, padronize: cada coluna passa a contar pelo que informa, não pelo tamanho dos números.",
+     "en": "For distance models, standardise: each column then counts for what it tells, not for the size of its numbers."
+    },
+    "id": "m03-1.3"
+   }
+  ],
+  "diario": {
+   "pt": "**Padronizar**: z = (x − média) / desvio. Modelos de distância (kNN) e com regularização precisam; árvores, não.",
+   "en": "**Standardise**: z = (x − mean) / deviation. Distance models (kNN) and regularised ones need it; trees do not."
+  }
+ },
+ {
+  "id": "m03-2",
+  "mundo": "03",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Categorias e buracos",
+   "en": "Categories and gaps"
+  },
+  "minutos": 4,
+  "quem": "raccoon",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Zona não é número",
+     "en": "Zone is not a number"
+    },
+    "texto": [
+     {
+      "pt": "As leituras vêm de três zonas: mangue, canal e barra. Trocar por 1, 2 e 3 inventa uma ordem (a barra seria “mais” que o mangue) e distâncias que não existem.",
+      "en": "The readings come from three zones: mangrove, channel and sandbar. Swapping them for 1, 2 and 3 invents an order (sandbar would be “more” than mangrove) and distances that do not exist."
+     },
+     {
+      "pt": "O **one-hot** cria uma coluna de 0 e 1 para cada categoria: `zona_mangue`, `zona_canal`, `zona_barra`. Cada leitura tem um 1 só, na sua zona.",
+      "en": "**One-hot** creates a column of 0s and 1s for each category: `zone_mangrove`, `zone_channel`, `zone_sandbar`. Each reading has a single 1, in its own zone."
+     }
+    ],
+    "termo": {
+     "termo": {
+      "pt": "One-hot encoding",
+      "en": "One-hot encoding"
+     },
+     "def": {
+      "pt": "Transformar uma coluna de categorias em várias colunas 0/1, uma por categoria.",
+      "en": "Turning a column of categories into several 0/1 columns, one per category."
+     }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "O sensor que falhou",
+     "en": "The sensor that failed"
+    },
+    "texto": [
+     {
+      "pt": "O sensor de turbidez falhou em 20 leituras. Vou apagar essas linhas e pronto!",
+      "en": "The turbidity sensor failed on 20 readings. I'll just delete those rows!"
+     },
+     {
+      "pt": "Apagar joga fora a salinidade e a zona, que estavam boas. Melhor **preencher** o buraco com a mediana da coluna, calculada **só no treino**.",
+      "en": "Deleting throws away the salinity and the zone, which were fine. Better to **fill** the gap with the column median, computed **on the training set only**."
+     }
+    ],
+    "quem": "nina",
+    "termo": {
+     "termo": {
+      "pt": "Imputação",
+      "en": "Imputation"
+     },
+     "def": {
+      "pt": "Preencher valores faltando com uma estimativa, como a média ou a mediana da coluna no treino.",
+      "en": "Filling in missing values with an estimate, such as the training column's mean or median."
+     }
+    }
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Por que não trocar as zonas mangue, canal e barra por 1, 2 e 3?",
+     "en": "Why not swap the zones mangrove, channel and sandbar for 1, 2 and 3?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Porque números inteiros ocupam memória demais na tabela",
+       "en": "Because whole numbers take up too much memory in the table"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Ocupam menos memória que o one-hot. O problema é o significado, não o espaço.",
+       "en": "They take less memory than one-hot. The problem is meaning, not space."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Porque o scikit-learn não aceita números inteiros nas colunas",
+       "en": "Because scikit-learn does not accept whole numbers in columns"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Aceita sem problema. Por isso o erro passa despercebido.",
+       "en": "It accepts them fine. That is why the mistake goes unnoticed."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Inventa uma ordem e distâncias que as zonas não têm",
+       "en": "It invents an order and distances the zones do not have"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Para o modelo, a barra ficaria “duas vezes mais longe” do mangue que o canal.",
+       "en": "Yes. To the model, sandbar would be “twice as far” from mangrove as channel is."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Porque o modelo passaria a ignorar a coluna de zona",
+       "en": "Because the model would start ignoring the zone column"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Ele não ignora: pior, usa uma ordem falsa como se fosse verdade.",
+       "en": "It does not ignore it: worse, it uses a false order as if it were true."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Faz sentido dizer que barra − mangue = 2?",
+      "en": "Does it make sense to say sandbar − mangrove = 2?"
+     },
+     {
+      "pt": "Categorias sem ordem natural viram colunas 0/1, uma por categoria.",
+      "en": "Categories with no natural order become 0/1 columns, one per category."
+     },
+     {
+      "pt": "Cores “vermelho, verde, azul” como 1, 2, 3 diriam que verde é a média de vermelho e azul. Não faz sentido.",
+      "en": "Colours “red, green, blue” as 1, 2, 3 would say green is the average of red and blue. That makes no sense."
+     }
+    ],
+    "explicacao": {
+     "pt": "Categoria sem ordem vira **one-hot**. Número inventado cria uma ordem falsa que o modelo leva a sério.",
+     "en": "A category without order becomes **one-hot**. An invented number creates a false order the model takes seriously."
+    },
+    "id": "m03-2.1"
+   },
+   {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "A coluna “maré” tem 4 valores: enchente, cheia, vazante e seca. Quantas colunas o `OneHotEncoder` cria para ela, no padrão?",
+     "en": "The “tide” column has 4 values: rising, high, falling and low. How many columns does `OneHotEncoder` create for it, by default?"
+    },
+    "valor": 4,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 1,
+      "fb": {
+       "pt": "Uma coluna só seria trocar por números, o que cria ordem falsa. O one-hot abre em várias.",
+       "en": "A single column would mean swapping for numbers, which creates a false order. One-hot opens it into several."
+      }
+     },
+     {
+      "valor": 3,
+      "fb": {
+       "pt": "Com `drop=\"first\"` seriam 3. No padrão, o `OneHotEncoder` cria uma por categoria.",
+       "en": "With `drop=\"first\"` it would be 3. By default, `OneHotEncoder` makes one per category."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Quantas categorias diferentes existem?",
+      "en": "How many different categories are there?"
+     },
+     {
+      "pt": "No padrão, o one-hot cria uma coluna por categoria.",
+      "en": "By default, one-hot creates one column per category."
+     },
+     {
+      "pt": "Uma coluna “tamanho” com P, M e G vira 3 colunas.",
+      "en": "A “size” column with S, M and L becomes 3 columns."
+     }
+    ],
+    "explicacao": {
+     "pt": "Quatro colunas, uma por fase da maré. Cada leitura tem 1 em uma delas e 0 nas outras.",
+     "en": "Four columns, one per tide phase. Each reading has a 1 in one of them and 0 in the others."
+    },
+    "unidade": {
+     "pt": "colunas",
+     "en": "columns"
+    },
+    "id": "m03-2.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "O sensor de turbidez falhou em 20 das 200 leituras. Qual é o melhor primeiro passo?",
+     "en": "The turbidity sensor failed on 20 of the 200 readings. What is the best first step?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Preencher com zero, porque zero é um valor neutro",
+       "en": "Fill in with zero, because zero is a neutral value"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Turbidez zero quer dizer água cristalina: é uma informação falsa, não neutra.",
+       "en": "Zero turbidity means crystal-clear water: that is false information, not neutral."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Preencher com a mediana de todas as leituras, teste incluso",
+       "en": "Fill in with the median of all readings, test set included"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Usar o teste para calcular a mediana vaza um pouco dele para o treino.",
+       "en": "Using the test set to compute the median leaks a bit of it into training."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Apagar a coluna de turbidez da tabela inteira",
+       "en": "Delete the turbidity column from the whole table"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Joga fora 180 leituras boas por causa de 20 buracos.",
+       "en": "It throws away 180 good readings because of 20 gaps."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Preencher com a mediana calculada só no treino",
+       "en": "Fill in with the median computed on training only"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Mantém as linhas e não usa nada do teste.",
+       "en": "Yes. It keeps the rows and uses nothing from the test set."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Qual opção não inventa informação falsa nem usa o teste?",
+      "en": "Which option neither invents false information nor uses the test set?"
+     },
+     {
+      "pt": "Preencha com uma estimativa típica (a mediana) aprendida só nos dados de treino.",
+      "en": "Fill in with a typical estimate (the median) learned from training data only."
+     },
+     {
+      "pt": "Se falta a idade de alguns alunos, use a mediana das idades da turma de treino, não zero anos.",
+      "en": "If some students' ages are missing, use the median age of the training class, not zero years."
+     }
+    ],
+    "explicacao": {
+     "pt": "Buraco se preenche com estatística do **treino**. Zero inventa dado; usar o teste vaza.",
+     "en": "Gaps are filled with a **training** statistic. Zero invents data; using the test set leaks."
+    },
+    "id": "m03-2.3"
+   }
+  ],
+  "diario": {
+   "pt": "Categoria sem ordem vira **one-hot**. Valor faltando se preenche (imputação) com a mediana **do treino**.",
+   "en": "A category without order becomes **one-hot**. A missing value is filled (imputation) with the **training** median."
+  }
+ },
+ {
+  "id": "m03-3",
+  "mundo": "03",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Transformar em Python",
+   "en": "Transforming in Python"
+  },
+  "minutos": 6,
+  "quem": "raccoon",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Fit no treino, transform nos dois",
+     "en": "Fit on train, transform on both"
+    },
+    "texto": [
+     {
+      "pt": "Todo transformador do scikit-learn segue o ritual dos modelos: `fit` aprende (a média, o desvio, as categorias) e `transform` aplica.",
+      "en": "Every scikit-learn transformer follows the models' ritual: `fit` learns (the mean, the deviation, the categories) and `transform` applies."
+     },
+     {
+      "pt": "A régua é aprendida **só no treino** e aplicada igual no teste. O teste nunca ensina nada.",
+      "en": "The ruler is learned **on the training set only** and applied the same way to the test set. The test teaches nothing."
+     }
+    ],
+    "trecho": {
+     "pt": "from sklearn.preprocessing import StandardScaler\n\nescala = StandardScaler()\nescala.fit(x_treino)\nx_teste_esc = escala.transform(x_teste)",
+     "en": "from sklearn.preprocessing import StandardScaler\n\nscaler = StandardScaler()\nscaler.fit(X_train)\nX_test_sc = scaler.transform(X_test)"
+    }
+   },
+   {
+    "titulo": {
+     "pt": "A categoria que ninguém viu",
+     "en": "The category nobody saw"
+    },
+    "texto": [
+     {
+      "pt": "Num dia de chuva, apareceu uma leitura da **foz**, zona que não existia no treino. Por padrão, o `OneHotEncoder` dá erro.",
+      "en": "On a rainy day, a reading came in from the **estuary**, a zone that did not exist in training. By default, `OneHotEncoder` raises an error."
+     },
+     {
+      "pt": "Com `handle_unknown=\"ignore\"`, a categoria nova vira zeros em todas as colunas: o modelo segue funcionando, sem fingir que sabe.",
+      "en": "With `handle_unknown=\"ignore\"`, the new category becomes zeros in every column: the model keeps working, without pretending to know."
+     }
+    ],
+    "quem": "tavares"
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Padronize salinidade e turbidez: aprenda a régua **só no treino** e aplique a mesma régua no teste.",
+     "en": "Standardise salinity and turbidity: learn the ruler **on the training set only** and apply the same ruler to the test set."
+    },
+    "base": {
+     "pt": "import numpy as np\nfrom sklearn.preprocessing import StandardScaler\n\n# colunas: salinidade, turbidez\nx_treino = np.array([[22.0, 120], [30.5, 340], [27.1, 80], [33.0, 410], [25.4, 150], [29.8, 260]])\nx_teste = np.array([[35.2, 500], [21.0, 90]])\n\nescala = StandardScaler()\nescala.___(x_treino)  # aprende média e desvio\nx_treino_esc = escala.transform(x_treino)\nx_teste_esc = escala.___(x_teste)  # aplica a mesma régua\n\nprint(\"médias aprendidas:\", escala.mean_.round(1))\nprint(\"teste padronizado:\", x_teste_esc.round(2))\nplotar(x_treino_esc, nome=\"treino\")\nplotar(x_teste_esc, tinta=\"vermelho\", nome=\"teste\")",
+     "en": "import numpy as np\nfrom sklearn.preprocessing import StandardScaler\n\n# columns: salinity, turbidity\nX_train = np.array([[22.0, 120], [30.5, 340], [27.1, 80], [33.0, 410], [25.4, 150], [29.8, 260]])\nX_test = np.array([[35.2, 500], [21.0, 90]])\n\nscaler = StandardScaler()\nscaler.___(X_train)  # learns mean and deviation\nX_train_sc = scaler.transform(X_train)\nX_test_sc = scaler.___(X_test)  # applies the same ruler\n\nprint(\"learned means:\", scaler.mean_.round(1))\nprint(\"standardised test:\", X_test_sc.round(2))\nplot(X_train_sc, name=\"train\")\nplot(X_test_sc, ink=\"red\", name=\"test\")"
+    },
+    "solucao": {
+     "pt": "import numpy as np\nfrom sklearn.preprocessing import StandardScaler\n\n# colunas: salinidade, turbidez\nx_treino = np.array([[22.0, 120], [30.5, 340], [27.1, 80], [33.0, 410], [25.4, 150], [29.8, 260]])\nx_teste = np.array([[35.2, 500], [21.0, 90]])\n\nescala = StandardScaler()\nescala.fit(x_treino)  # aprende média e desvio\nx_treino_esc = escala.transform(x_treino)\nx_teste_esc = escala.transform(x_teste)  # aplica a mesma régua\n\nprint(\"médias aprendidas:\", escala.mean_.round(1))\nprint(\"teste padronizado:\", x_teste_esc.round(2))\nplotar(x_treino_esc, nome=\"treino\")\nplotar(x_teste_esc, tinta=\"vermelho\", nome=\"teste\")",
+     "en": "import numpy as np\nfrom sklearn.preprocessing import StandardScaler\n\n# columns: salinity, turbidity\nX_train = np.array([[22.0, 120], [30.5, 340], [27.1, 80], [33.0, 410], [25.4, 150], [29.8, 260]])\nX_test = np.array([[35.2, 500], [21.0, 90]])\n\nscaler = StandardScaler()\nscaler.fit(X_train)  # learns mean and deviation\nX_train_sc = scaler.transform(X_train)\nX_test_sc = scaler.transform(X_test)  # applies the same ruler\n\nprint(\"learned means:\", scaler.mean_.round(1))\nprint(\"standardised test:\", X_test_sc.round(2))\nplot(X_train_sc, name=\"train\")\nplot(X_test_sc, ink=\"red\", name=\"test\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "_perto(escala.mean_[1], x_treino[:, 1].mean())",
+       "fb": "A régua deve vir do treino. Use `fit` no treino e, no teste, só `transform` (sem `fit` de novo)."
+      },
+      {
+       "teste": "abs(x_treino_esc.mean()) < 1e-6",
+       "fb": "Depois de padronizado, o treino deveria ter média 0."
+      },
+      {
+       "teste": "np.allclose(x_teste_esc, (x_teste - escala.mean_) / escala.scale_)",
+       "fb": "O teste deve usar a mesma régua do treino: `escala.transform(x_teste)`."
+      },
+      {
+       "teste": "len(_camadas) == 2",
+       "fb": "Deixe as duas camadas na prancha: treino e teste."
+      }
+     ],
+     "en": [
+      {
+       "teste": "_perto(scaler.mean_[1], X_train[:, 1].mean())",
+       "fb": "The ruler must come from the training set. Use `fit` on train and, on the test set, only `transform` (no new `fit`)."
+      },
+      {
+       "teste": "abs(X_train_sc.mean()) < 1e-6",
+       "fb": "After standardising, the training set should have mean 0."
+      },
+      {
+       "teste": "np.allclose(X_test_sc, (X_test - scaler.mean_) / scaler.scale_)",
+       "fb": "The test set must use the same ruler as training: `scaler.transform(X_test)`."
+      },
+      {
+       "teste": "len(_camadas) == 2",
+       "fb": "Keep both layers on the board: train and test."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Qual método aprende e qual só aplica?",
+      "en": "Which method learns and which only applies?"
+     },
+     {
+      "pt": "`fit` aprende a média e o desvio; `transform` usa o que foi aprendido. No teste, nada de aprender.",
+      "en": "`fit` learns the mean and deviation; `transform` uses what was learned. On the test set, no learning."
+     },
+     {
+      "pt": "Com um `OneHotEncoder`: `cod.fit(zonas_treino)` e depois `cod.transform(zonas_teste)`.",
+      "en": "With a `OneHotEncoder`: `enc.fit(train_zones)` and then `enc.transform(test_zones)`."
+     }
+    ],
+    "certo": {
+     "pt": "O treino ficou em volta do zero; o teste caiu fora porque tem uma leitura mais salgada e turva que todas do treino. É assim mesmo: o teste é medido com a régua do treino.",
+     "en": "Training sits around zero; the test points fall outside because one reading is saltier and cloudier than any in training. That is how it should be: the test is measured with the training ruler."
+    },
+    "pecas": {
+     "pt": [
+      "fit",
+      "transform",
+      "fit_transform",
+      "predict"
+     ],
+     "en": [
+      "fit",
+      "transform",
+      "fit_transform",
+      "predict"
+     ]
+    },
+    "pacotes": [
+     "sklearn"
+    ],
+    "painel": {
+     "eixos": {
+      "x": {
+       "pt": "salinidade padronizada",
+       "en": "standardised salinity"
+      },
+      "y": {
+       "pt": "turbidez padronizada",
+       "en": "standardised turbidity"
+      }
+     }
+    },
+    "id": "m03-3.1"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Codifique a zona com one-hot. No teste aparece a **foz**, que o treino nunca viu: faça o codificador ignorar categorias novas.",
+     "en": "One-hot encode the zone. The **estuary** shows up in the test set, and training never saw it: make the encoder ignore new categories."
+    },
+    "base": {
+     "pt": "from sklearn.preprocessing import OneHotEncoder\n\nzona_treino = [[\"mangue\"], [\"canal\"], [\"barra\"], [\"mangue\"], [\"canal\"]]\nzona_teste = [[\"barra\"], [\"foz\"]]  # foz nunca apareceu no treino\n\ncodificador = OneHotEncoder(handle_unknown=\"___\", sparse_output=False)\ncodificador.fit(zona_treino)\ncolunas_teste = codificador.transform(zona_teste)\n\nprint(\"categorias aprendidas:\", list(codificador.categories_[0]))\nprint(colunas_teste)",
+     "en": "from sklearn.preprocessing import OneHotEncoder\n\nzone_train = [[\"mangrove\"], [\"channel\"], [\"sandbar\"], [\"mangrove\"], [\"channel\"]]\nzone_test = [[\"sandbar\"], [\"estuary\"]]  # the estuary never showed up in training\n\nencoder = OneHotEncoder(handle_unknown=\"___\", sparse_output=False)\nencoder.fit(zone_train)\ntest_columns = encoder.transform(zone_test)\n\nprint(\"learned categories:\", list(encoder.categories_[0]))\nprint(test_columns)"
+    },
+    "solucao": {
+     "pt": "from sklearn.preprocessing import OneHotEncoder\n\nzona_treino = [[\"mangue\"], [\"canal\"], [\"barra\"], [\"mangue\"], [\"canal\"]]\nzona_teste = [[\"barra\"], [\"foz\"]]  # foz nunca apareceu no treino\n\ncodificador = OneHotEncoder(handle_unknown=\"ignore\", sparse_output=False)\ncodificador.fit(zona_treino)\ncolunas_teste = codificador.transform(zona_teste)\n\nprint(\"categorias aprendidas:\", list(codificador.categories_[0]))\nprint(colunas_teste)",
+     "en": "from sklearn.preprocessing import OneHotEncoder\n\nzone_train = [[\"mangrove\"], [\"channel\"], [\"sandbar\"], [\"mangrove\"], [\"channel\"]]\nzone_test = [[\"sandbar\"], [\"estuary\"]]  # the estuary never showed up in training\n\nencoder = OneHotEncoder(handle_unknown=\"ignore\", sparse_output=False)\nencoder.fit(zone_train)\ntest_columns = encoder.transform(zone_test)\n\nprint(\"learned categories:\", list(encoder.categories_[0]))\nprint(test_columns)"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "codificador.handle_unknown == \"ignore\"",
+       "fb": "Para não quebrar com categoria nova, use `handle_unknown=\"ignore\"`."
+      },
+      {
+       "teste": "\"foz\" not in list(codificador.categories_[0])",
+       "fb": "As categorias devem vir só do treino: o `fit` é com `zona_treino`."
+      },
+      {
+       "teste": "colunas_teste.shape == (2, 3)",
+       "fb": "Deveriam sair 3 colunas, uma por zona do treino."
+      },
+      {
+       "teste": "colunas_teste[1].sum() == 0",
+       "fb": "A foz deveria virar uma linha só de zeros."
+      }
+     ],
+     "en": [
+      {
+       "teste": "encoder.handle_unknown == \"ignore\"",
+       "fb": "To avoid breaking on a new category, use `handle_unknown=\"ignore\"`."
+      },
+      {
+       "teste": "\"estuary\" not in list(encoder.categories_[0])",
+       "fb": "The categories must come from training only: `fit` with `zone_train`."
+      },
+      {
+       "teste": "test_columns.shape == (2, 3)",
+       "fb": "There should be 3 columns, one per training zone."
+      },
+      {
+       "teste": "test_columns[1].sum() == 0",
+       "fb": "The estuary should become a row of zeros only."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "O que o codificador deve fazer quando encontra algo que nunca viu?",
+      "en": "What should the encoder do when it meets something it never saw?"
+     },
+     {
+      "pt": "As opções de `handle_unknown` incluem `\"error\"` (o padrão) e `\"ignore\"`.",
+      "en": "`handle_unknown` options include `\"error\"` (the default) and `\"ignore\"`."
+     },
+     {
+      "pt": "Com `OneHotEncoder(handle_unknown=\"ignore\")`, um tamanho “GG” que não estava no treino vira `[0, 0, 0]`.",
+      "en": "With `OneHotEncoder(handle_unknown=\"ignore\")`, a size “XXL” that was not in training becomes `[0, 0, 0]`."
+     }
+    ],
+    "certo": {
+     "pt": "A barra virou um 1 na coluna dela, e a foz virou zeros: o modelo não quebra e não finge que conhece a zona nova.",
+     "en": "The sandbar became a 1 in its column, and the estuary became zeros: the model does not break and does not pretend to know the new zone."
+    },
+    "pecas": {
+     "pt": [
+      "\"ignore\"",
+      "\"error\"",
+      "zona_treino",
+      "zona_teste"
+     ],
+     "en": [
+      "\"ignore\"",
+      "\"error\"",
+      "zone_train",
+      "zone_test"
+     ]
+    },
+    "pacotes": [
+     "sklearn"
+    ],
+    "semPrancha": true,
+    "id": "m03-3.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "A Nina rodou `StandardScaler().fit(X)` com **todas** as leituras e só depois dividiu treino e teste. Qual é o problema?",
+     "en": "Nina ran `StandardScaler().fit(X)` on **all** the readings and only then split train and test. What is the problem?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "A média e o desvio usaram o teste: um pouco dele vazou",
+       "en": "The mean and deviation used the test set: a bit of it leaked"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. O treino passou a carregar informação do teste, e a avaliação fica otimista.",
+       "en": "Yes. Training now carries information from the test set, and the evaluation becomes optimistic."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Nenhum, porque a média quase não muda com 20% a mais de leituras",
+       "en": "None, because the mean barely changes with 20% more readings"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Às vezes muda pouco, às vezes muito (dias de chuva!). E o hábito errado volta em casos piores.",
+       "en": "Sometimes it changes little, sometimes a lot (rainy days!). And the bad habit comes back in worse cases."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O StandardScaler deveria ter sido ajustado só nas leituras do teste",
+       "en": "The StandardScaler should have been fitted on the test readings only"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Ao contrário: a régua vem do treino. O teste só recebe a transformação.",
+       "en": "The opposite: the ruler comes from training. The test set only receives the transform."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Padronizar antes de dividir apaga a ordem dos dias de coleta",
+       "en": "Standardising before splitting erases the order of collection days"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A ordem das linhas continua igual. O problema é o que a régua aprendeu.",
+       "en": "The row order stays the same. The problem is what the ruler learned."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "De onde vieram a média e o desvio que a régua aprendeu?",
+      "en": "Where did the mean and deviation the ruler learned come from?"
+     },
+     {
+      "pt": "Qualquer `fit` que veja o teste vaza informação, mesmo um transformador.",
+      "en": "Any `fit` that sees the test set leaks information, even a transformer."
+     },
+     {
+      "pt": "Calcular a nota de corte de um concurso olhando as provas dos próprios candidatos que você vai avaliar já é espiar.",
+      "en": "Setting an exam's pass mark by looking at the papers of the very candidates you will grade is already peeking."
+     }
+    ],
+    "explicacao": {
+     "pt": "Divida primeiro; depois `fit` no treino e `transform` no resto. Vale para escala, imputação e encoding.",
+     "en": "Split first; then `fit` on train and `transform` on the rest. It holds for scaling, imputation and encoding."
+    },
+    "id": "m03-3.3"
+   }
+  ],
+  "diario": {
+   "pt": "`fit` no **treino**, `transform` no treino e no teste. `OneHotEncoder(handle_unknown=\"ignore\")` aguenta categorias novas.",
+   "en": "`fit` on **train**, `transform` on train and test. `OneHotEncoder(handle_unknown=\"ignore\")` copes with new categories."
+  }
+ },
+ {
+  "id": "m03-missao",
+  "mundo": "03",
+  "tipo": "desafio",
+  "titulo": {
+   "pt": "Sem espiar o teste",
+   "en": "No peeking at the test"
+  },
+  "minutos": 8,
+  "quem": "raccoon",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "A preparação completa",
+     "en": "The full preparation"
+    },
+    "texto": [
+     {
+      "pt": "As leituras da estação têm salinidade, turbidez com buracos do sensor e a zona de coleta. Os dias 11 e 12, de chuva, são o teste: água mais turva e uma zona nova, a foz.",
+      "en": "The station readings have salinity, turbidity with sensor gaps and the collection zone. Days 11 and 12, which were rainy, are the test set: cloudier water and a new zone, the estuary."
+     },
+     {
+      "pt": "Quero tudo num `ColumnTransformer`: preencher, padronizar e codificar, aprendendo **só com o treino**. Depois quero ver que a mediana usada veio do treino, não de tudo. Os dados são inventados.",
+      "en": "I want it all in a `ColumnTransformer`: fill, standardise and encode, learning **from training only**. Then I want to see that the median used came from training, not from everything. The data is made up."
+     }
+    ],
+    "quem": "tavares",
+    "termo": {
+     "termo": {
+      "pt": "ColumnTransformer",
+      "en": "ColumnTransformer"
+     },
+     "def": {
+      "pt": "Aplica uma transformação a cada grupo de colunas (números de um jeito, categorias de outro) e junta tudo, com um único fit.",
+      "en": "Applies one transformation to each group of columns (numbers one way, categories another) and joins it all, with a single fit."
+     }
+    }
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "Quais destes passos vazam informação do teste?",
+     "en": "Which of these steps leak information from the test set?"
+    },
+    "bancada": {
+     "tipo": "classificar",
+     "categorias": [
+      {
+       "id": "vaza",
+       "texto": {
+        "pt": "Vaza",
+        "en": "Leaks"
+       }
+      },
+      {
+       "id": "ok",
+       "texto": {
+        "pt": "Não vaza",
+        "en": "No leak"
+       }
+      }
+     ],
+     "itens": [
+      {
+       "texto": {
+        "pt": "Ajustar o StandardScaler em todas as leituras e só depois dividir",
+        "en": "Fit the StandardScaler on all readings and only then split"
+       },
+       "certa": "vaza",
+       "fb": {
+        "pt": "A média e o desvio carregam o teste para dentro do treino.",
+        "en": "The mean and deviation carry the test set into training."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Calcular a mediana para preencher buracos só com o treino",
+        "en": "Compute the median for filling gaps from training only"
+       },
+       "certa": "ok",
+       "fb": {
+        "pt": "A estatística vem do treino e é aplicada no teste.",
+        "en": "The statistic comes from training and is applied to the test set."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Preencher a turbidez que falta no teste com a média do próprio teste",
+        "en": "Fill missing test turbidity with the test set's own mean"
+       },
+       "certa": "vaza",
+       "fb": {
+        "pt": "O teste está ensinando algo a ele mesmo. A régua deveria vir do treino.",
+        "en": "The test set is teaching itself something. The ruler should come from training."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Aprender as zonas no treino e ignorar zona nova no teste",
+        "en": "Learn the zones on training and ignore a new zone in the test set"
+       },
+       "certa": "ok",
+       "fb": {
+        "pt": "Categorias do treino, e a novidade vira zeros. Nada do teste entra.",
+        "en": "Training categories, and the newcomer becomes zeros. Nothing from the test gets in."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Escolher as colunas olhando a correlação com o alvo no teste",
+        "en": "Pick the columns by looking at their correlation with the target in the test set"
+       },
+       "certa": "vaza",
+       "fb": {
+        "pt": "A escolha das colunas usou o teste. Ele deixou de ser prova.",
+        "en": "The column choice used the test set. It is no longer an exam."
+       }
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Em cada passo, quem está ensinando: o treino ou o teste?",
+      "en": "In each step, who is doing the teaching: the training set or the test set?"
+     },
+     {
+      "pt": "Qualquer número aprendido (média, mediana, categorias, escolha de colunas) deve vir só do treino.",
+      "en": "Any learned number (mean, median, categories, column choice) must come from training only."
+     },
+     {
+      "pt": "Um professor que prepara a aula olhando as questões da prova final já entregou a prova.",
+      "en": "A teacher who plans the lesson by looking at the final exam questions has already given the exam away."
+     }
+    ],
+    "explicacao": {
+     "pt": "Tudo o que é **aprendido** vem do treino. O teste só recebe o que já foi decidido.",
+     "en": "Everything that is **learned** comes from training. The test set only receives what was already decided."
+    },
+    "id": "m03-missao.1"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Monte o preparo: mediana e padronização nos números, one-hot na zona. Ajuste **só no treino** e transforme o teste.",
+     "en": "Build the preparation: median and standardisation for the numbers, one-hot for the zone. Fit **on training only** and transform the test set."
+    },
+    "base": {
+     "pt": "import pandas as pd\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler\n\ndados = pd.read_csv(\"leituras.csv\")\ntreino = dados[dados[\"dia\"] <= 8]\nteste = dados[dados[\"dia\"] >= 11]  # dias de chuva\n\nnumericas = [\"salinidade\", \"turbidez\"]\npreparo = ColumnTransformer([\n    (\"num\", make_pipeline(SimpleImputer(strategy=\"___\"), StandardScaler()), numericas),\n    (\"cat\", OneHotEncoder(handle_unknown=\"ignore\", sparse_output=False), [\"zona\"]),\n])\npreparo.fit(___)\nx_treino = preparo.transform(treino)\nx_teste = preparo.transform(teste)\n\nmediana_aprendida = preparo.named_transformers_[\"num\"][0].statistics_[1]\nprint(\"mediana de turbidez usada:\", mediana_aprendida)\nprint(\"mediana do treino:\", treino[\"turbidez\"].median(), \"| mediana de tudo:\", dados[\"turbidez\"].median())\nprint(\"colunas depois do preparo:\", x_treino.shape[1])\n\nplotar(x_treino[:, 0], x_treino[:, 1], nome=\"treino\")\nplotar(x_teste[:, 0], x_teste[:, 1], tinta=\"vermelho\", nome=\"teste\")",
+     "en": "import pandas as pd\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler\n\ndata = pd.read_csv(\"readings.csv\")\ntrain = data[data[\"day\"] <= 8]\ntest = data[data[\"day\"] >= 11]  # rainy days\n\nnumeric = [\"salinity\", \"turbidity\"]\nprep = ColumnTransformer([\n    (\"num\", make_pipeline(SimpleImputer(strategy=\"___\"), StandardScaler()), numeric),\n    (\"cat\", OneHotEncoder(handle_unknown=\"ignore\", sparse_output=False), [\"zone\"]),\n])\nprep.fit(___)\nX_train = prep.transform(train)\nX_test = prep.transform(test)\n\nlearned_median = prep.named_transformers_[\"num\"][0].statistics_[1]\nprint(\"turbidity median used:\", learned_median)\nprint(\"training median:\", train[\"turbidity\"].median(), \"| median of everything:\", data[\"turbidity\"].median())\nprint(\"columns after preparation:\", X_train.shape[1])\n\nplot(X_train[:, 0], X_train[:, 1], name=\"train\")\nplot(X_test[:, 0], X_test[:, 1], ink=\"red\", name=\"test\")"
+    },
+    "solucao": {
+     "pt": "import pandas as pd\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler\n\ndados = pd.read_csv(\"leituras.csv\")\ntreino = dados[dados[\"dia\"] <= 8]\nteste = dados[dados[\"dia\"] >= 11]  # dias de chuva\n\nnumericas = [\"salinidade\", \"turbidez\"]\npreparo = ColumnTransformer([\n    (\"num\", make_pipeline(SimpleImputer(strategy=\"median\"), StandardScaler()), numericas),\n    (\"cat\", OneHotEncoder(handle_unknown=\"ignore\", sparse_output=False), [\"zona\"]),\n])\npreparo.fit(treino)\nx_treino = preparo.transform(treino)\nx_teste = preparo.transform(teste)\n\nmediana_aprendida = preparo.named_transformers_[\"num\"][0].statistics_[1]\nprint(\"mediana de turbidez usada:\", mediana_aprendida)\nprint(\"mediana do treino:\", treino[\"turbidez\"].median(), \"| mediana de tudo:\", dados[\"turbidez\"].median())\nprint(\"colunas depois do preparo:\", x_treino.shape[1])\n\nplotar(x_treino[:, 0], x_treino[:, 1], nome=\"treino\")\nplotar(x_teste[:, 0], x_teste[:, 1], tinta=\"vermelho\", nome=\"teste\")",
+     "en": "import pandas as pd\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler\n\ndata = pd.read_csv(\"readings.csv\")\ntrain = data[data[\"day\"] <= 8]\ntest = data[data[\"day\"] >= 11]  # rainy days\n\nnumeric = [\"salinity\", \"turbidity\"]\nprep = ColumnTransformer([\n    (\"num\", make_pipeline(SimpleImputer(strategy=\"median\"), StandardScaler()), numeric),\n    (\"cat\", OneHotEncoder(handle_unknown=\"ignore\", sparse_output=False), [\"zone\"]),\n])\nprep.fit(train)\nX_train = prep.transform(train)\nX_test = prep.transform(test)\n\nlearned_median = prep.named_transformers_[\"num\"][0].statistics_[1]\nprint(\"turbidity median used:\", learned_median)\nprint(\"training median:\", train[\"turbidity\"].median(), \"| median of everything:\", data[\"turbidity\"].median())\nprint(\"columns after preparation:\", X_train.shape[1])\n\nplot(X_train[:, 0], X_train[:, 1], name=\"train\")\nplot(X_test[:, 0], X_test[:, 1], ink=\"red\", name=\"test\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "preparo.named_transformers_[\"num\"][0].strategy == \"median\"",
+       "fb": "Os buracos se preenchem com a mediana: `strategy=\"median\"`."
+      },
+      {
+       "teste": "_perto(mediana_aprendida, treino[\"turbidez\"].median())",
+       "fb": "A mediana usada não é a do treino. O `fit` deve receber só `treino`."
+      },
+      {
+       "teste": "x_teste.shape[1] == 5",
+       "fb": "Deveriam sair 5 colunas: 2 números e 3 zonas do treino."
+      },
+      {
+       "teste": "not pd.isna(x_teste).any()",
+       "fb": "Ainda há buracos no teste transformado."
+      },
+      {
+       "teste": "len(_camadas) == 2",
+       "fb": "Deixe as duas camadas na prancha: treino e teste."
+      }
+     ],
+     "en": [
+      {
+       "teste": "prep.named_transformers_[\"num\"][0].strategy == \"median\"",
+       "fb": "The gaps are filled with the median: `strategy=\"median\"`."
+      },
+      {
+       "teste": "_perto(learned_median, train[\"turbidity\"].median())",
+       "fb": "The median used is not the training one. `fit` must receive only `train`."
+      },
+      {
+       "teste": "X_test.shape[1] == 5",
+       "fb": "There should be 5 columns: 2 numbers and 3 training zones."
+      },
+      {
+       "teste": "not pd.isna(X_test).any()",
+       "fb": "There are still gaps in the transformed test set."
+      },
+      {
+       "teste": "len(_camadas) == 2",
+       "fb": "Keep both layers on the board: train and test."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Com qual pilha o preparo pode aprender?",
+      "en": "Which pile is the preparation allowed to learn from?"
+     },
+     {
+      "pt": "A estratégia da mediana no `SimpleImputer` chama `\"median\"`; o `fit` recebe só o treino.",
+      "en": "The median strategy in `SimpleImputer` is called `\"median\"`; `fit` receives training only."
+     },
+     {
+      "pt": "Para preencher com a média e aprender com as leituras de janeiro: `SimpleImputer(strategy=\"mean\").fit(janeiro)`.",
+      "en": "To fill with the mean and learn from January's readings: `SimpleImputer(strategy=\"mean\").fit(january)`."
+     }
+    ],
+    "certo": {
+     "pt": "A mediana usada é a do treino (80), não a de tudo (85), que os dias de chuva puxavam para cima. Na prancha, o teste aparece mais turvo e menos salgado: medido com a régua do treino, sem ter ensinado nada.",
+     "en": "The median used is the training one (80), not the median of everything (85), which the rainy days pulled up. On the board, the test set shows up cloudier and less salty: measured with the training ruler, having taught nothing."
+    },
+    "pecas": {
+     "pt": [
+      "\"median\"",
+      "\"mean\"",
+      "treino",
+      "dados",
+      "teste"
+     ],
+     "en": [
+      "\"median\"",
+      "\"mean\"",
+      "train",
+      "data",
+      "test"
+     ]
+    },
+    "pacotes": [
+     "sklearn"
+    ],
+    "arquivos": {
+     "pt": {
+      "leituras.csv": "dia,zona,salinidade,turbidez\n1,mangue,21.8,57\n1,canal,27.7,27\n1,barra,18.2,46\n1,mangue,21.7,67\n1,canal,31.4,84\n1,barra,20.4,107\n2,mangue,26.4,87\n2,canal,19.0,79\n2,barra,22.8,\n2,mangue,31.8,92\n2,canal,32.1,112\n2,barra,24.3,64\n3,mangue,33.0,30\n3,canal,20.2,117\n3,barra,25.0,50\n3,mangue,26.1,55\n3,canal,27.4,110\n3,barra,28.9,106\n4,mangue,33.9,36\n4,canal,31.8,110\n4,barra,27.1,41\n4,mangue,31.3,48\n4,canal,19.0,119\n4,barra,19.4,61\n5,mangue,20.4,97\n5,canal,32.0,\n5,barra,27.8,\n5,mangue,29.5,108\n5,canal,33.7,120\n5,barra,23.0,\n6,mangue,27.6,\n6,canal,21.2,81\n6,barra,20.5,\n6,mangue,31.9,116\n6,canal,32.3,66\n6,barra,26.3,80\n7,mangue,26.9,114\n7,canal,26.1,92\n7,barra,21.8,118\n7,mangue,26.3,21\n7,canal,24.6,22\n7,barra,27.9,26\n8,mangue,28.0,88\n8,canal,23.6,94\n8,barra,18.4,\n8,mangue,28.8,45\n8,canal,25.3,52\n8,barra,23.8,57\n9,mangue,27.5,58\n9,canal,30.4,\n9,barra,27.1,51\n9,mangue,21.6,44\n9,canal,21.0,90\n9,barra,19.6,53\n10,mangue,31.3,106\n10,canal,20.7,85\n10,barra,32.2,43\n10,mangue,19.9,39\n10,canal,30.9,38\n10,barra,22.5,84\n11,foz,24.9,213\n11,canal,16.7,227\n11,barra,17.5,242\n11,foz,18.6,216\n11,canal,12.1,288\n11,barra,27.8,295\n12,foz,26.8,275\n12,canal,25.4,252\n12,barra,16.6,223\n12,foz,13.1,229\n12,canal,25.0,\n12,barra,26.5,292\n"
+     },
+     "en": {
+      "readings.csv": "day,zone,salinity,turbidity\n1,mangue,21.8,57\n1,canal,27.7,27\n1,barra,18.2,46\n1,mangue,21.7,67\n1,canal,31.4,84\n1,barra,20.4,107\n2,mangue,26.4,87\n2,canal,19.0,79\n2,barra,22.8,\n2,mangue,31.8,92\n2,canal,32.1,112\n2,barra,24.3,64\n3,mangue,33.0,30\n3,canal,20.2,117\n3,barra,25.0,50\n3,mangue,26.1,55\n3,canal,27.4,110\n3,barra,28.9,106\n4,mangue,33.9,36\n4,canal,31.8,110\n4,barra,27.1,41\n4,mangue,31.3,48\n4,canal,19.0,119\n4,barra,19.4,61\n5,mangue,20.4,97\n5,canal,32.0,\n5,barra,27.8,\n5,mangue,29.5,108\n5,canal,33.7,120\n5,barra,23.0,\n6,mangue,27.6,\n6,canal,21.2,81\n6,barra,20.5,\n6,mangue,31.9,116\n6,canal,32.3,66\n6,barra,26.3,80\n7,mangue,26.9,114\n7,canal,26.1,92\n7,barra,21.8,118\n7,mangue,26.3,21\n7,canal,24.6,22\n7,barra,27.9,26\n8,mangue,28.0,88\n8,canal,23.6,94\n8,barra,18.4,\n8,mangue,28.8,45\n8,canal,25.3,52\n8,barra,23.8,57\n9,mangue,27.5,58\n9,canal,30.4,\n9,barra,27.1,51\n9,mangue,21.6,44\n9,canal,21.0,90\n9,barra,19.6,53\n10,mangue,31.3,106\n10,canal,20.7,85\n10,barra,32.2,43\n10,mangue,19.9,39\n10,canal,30.9,38\n10,barra,22.5,84\n11,foz,24.9,213\n11,canal,16.7,227\n11,barra,17.5,242\n11,foz,18.6,216\n11,canal,12.1,288\n11,barra,27.8,295\n12,foz,26.8,275\n12,canal,25.4,252\n12,barra,16.6,223\n12,foz,13.1,229\n12,canal,25.0,\n12,barra,26.5,292\n"
+     }
+    },
+    "painel": {
+     "eixos": {
+      "x": {
+       "pt": "salinidade padronizada",
+       "en": "standardised salinity"
+      },
+      "y": {
+       "pt": "turbidez padronizada",
+       "en": "standardised turbidity"
+      }
+     }
+    },
+    "id": "m03-missao.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Por que juntar as transformações num `ColumnTransformer` ajuda a não vazar?",
+     "en": "Why does putting the transformations in a `ColumnTransformer` help avoid leakage?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Ele padroniza o teste com a média calculada no próprio teste",
+       "en": "It standardises the test set with a mean computed on the test set itself"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Isso seria vazamento. Ele usa a régua aprendida no treino.",
+       "en": "That would be leakage. It uses the ruler learned on training."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Ele apaga do teste as linhas que têm algum valor faltando",
+       "en": "It deletes the test rows that have any missing value"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Ele preenche os buracos com a mediana do treino, não apaga linhas.",
+       "en": "It fills the gaps with the training median, it does not delete rows."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Ele dispensa separar treino e teste antes de fazer o ajuste",
+       "en": "It makes splitting train and test before fitting unnecessary"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Ao contrário: ele só protege se o `fit` receber apenas o treino.",
+       "en": "The opposite: it only protects you if `fit` receives training alone."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Cada `fit` aprende médias e categorias só dos dados que recebe",
+       "en": "Each `fit` learns means and categories only from the data it gets"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Um `fit` no treino, e o resto só recebe `transform`. Sem passo esquecido no caminho.",
+       "en": "Yes. One `fit` on training, and everything else only gets `transform`. No step forgotten along the way."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Quantos `fit` existem no código, e com que dados?",
+      "en": "How many `fit` calls are in the code, and on what data?"
+     },
+     {
+      "pt": "Juntar tudo num objeto só garante que tudo aprende do mesmo lugar, o treino.",
+      "en": "Putting it all in one object guarantees everything learns from the same place, training."
+     },
+     {
+      "pt": "Uma receita escrita num cartão só evita esquecer um ingrediente; mas quem escolhe os ingredientes ainda é você.",
+      "en": "A recipe written on a single card avoids forgetting an ingredient; but you still choose the ingredients."
+     }
+    ],
+    "explicacao": {
+     "pt": "Transformações num objeto só, `fit` no treino, `transform` no resto: é assim que nada do teste escapa para dentro do modelo.",
+     "en": "Transformations in one object, `fit` on training, `transform` on the rest: that is how nothing from the test set slips into the model."
+    },
+    "id": "m03-missao.3"
+   }
+  ],
+  "diario": {
+   "pt": "Imputação, escala e encoding são **aprendidos**: `fit` só no treino, dentro de um `ColumnTransformer`, e `transform` no teste.",
+   "en": "Imputation, scaling and encoding are **learned**: `fit` on training only, inside a `ColumnTransformer`, and `transform` on the test set."
+  },
+  "entrega": {
+   "pt": "As colunas da estação agora chegam ao modelo padronizadas, codificadas e sem buracos, com tudo aprendido no treino. Hora de prever números de verdade: o consumo de energia.",
+   "en": "The station's columns now reach the model standardised, encoded and gap-free, with everything learned on training. Time to predict real numbers: energy use."
+  }
+ }
+]
