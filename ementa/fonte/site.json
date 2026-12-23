@@ -6,7 +6,7 @@
  "slogan": "Learn patterns. Test predictions.",
  "num": 15,
  "linha": "Core Learning Games",
- "versao_css": "colagem1",
+ "versao_css": "colagem3",
  "esquema": "dark",
  "cores": {
   "fundo": "#1b2150"
@@ -528,7 +528,7 @@
   },
   {
    "nome": "Nina",
-   "arte": "nina",
+   "arte": "nina-prateleira",
    "cor": "#8fb8ff",
    "papel": {
     "pt": "Aprendiz · gambá, analista nova",
