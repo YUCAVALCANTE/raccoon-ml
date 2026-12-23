@@ -151,7 +151,7 @@ def gamba(k, prateleira=False):
         CAUDA = ("M78 128 C58 130 42 140 32 156 C22 172 18 192 16 210 C14 226 18 238 30 240 C40 240 44 232 40 226 "
                  "C38 232 32 234 28 230 C24 224 24 214 26 204 C28 188 34 176 42 166 C52 156 64 150 82 150Z")
     else:            # no chão: a cauda pousa e a ponta se enrola para cima
-        CAUDA = cauda_afinando([(82, 139), (60, 143), (42, 154), (30, 168), (21, 183), (14, 195), (7, 203), (1, 202), (-1, 196), (1, 191)],
+        CAUDA = cauda_afinando([(82, 139), (60, 143), (42, 154), (30, 168), (21, 184), (15, 198), (8, 207), (1, 206), (-2, 200), (0, 195)],
                                [22, 18, 14, 11, 8.5, 6.5, 5, 3.8, 3, 2.4])
     s = f'<clipPath id="cg{k}"><path d="{CAUDA}"/></clipPath>'
     # cauda: base peluda preta, resto pelado e branco com anéis de escamas
