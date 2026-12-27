@@ -18,8 +18,8 @@
    "en": "Free machine learning course, with Python · Raccoon.ml"
   },
   "desc": {
-   "pt": "Curso grátis de machine learning clássico, jogando: 18 mundos de regressão, classificação, árvores, SVM, clustering, PCA, métricas, validação cruzada, classes raras e interpretabilidade, com Python e scikit-learn. Em breve, em português e inglês.",
-   "en": "Free classic machine learning course, played as a game: 18 worlds of regression, classification, trees, SVM, clustering, PCA, metrics, cross-validation, rare classes and interpretability, with Python and scikit-learn. Coming soon, in Portuguese and English."
+   "pt": "Curso grátis de machine learning clássico, jogando: 18 mundos de regressão, classificação, árvores, SVM, clustering, PCA, métricas, validação cruzada, classes raras e interpretabilidade, com Python e scikit-learn. Em português e inglês.",
+   "en": "Free classic machine learning course, played as a game: 18 worlds of regression, classification, trees, SVM, clustering, PCA, metrics, cross-validation, rare classes and interpretability, with Python and scikit-learn. In Portuguese and English."
   },
   "ensina": [
    "machine learning",
