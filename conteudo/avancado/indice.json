@@ -223,6 +223,20 @@
    "mundo": "17",
    "minutos": 40,
    "exercicios": 5
+  },
+  {
+   "id": "a13",
+   "titulo": {
+    "pt": "Ponta da passarela: projeto aberto com boosting",
+    "en": "End of the boardwalk: open project with boosting"
+   },
+   "resumo": {
+    "pt": "O projeto de fechamento: avaliar com honestidade, escolher o modelo (HistGradientBoosting, Random Forest, o que você quiser), decidir o limiar do alarme e escrever o relatório. O jogo confere tudo em dados que você não vê.",
+    "en": "The closing project: evaluate honestly, choose the model (HistGradientBoosting, Random Forest, whatever you like), decide the alarm threshold and write the report. The game checks everything on data you do not see."
+   },
+   "mundo": "18",
+   "minutos": 90,
+   "exercicios": 5
   }
  ]
 }

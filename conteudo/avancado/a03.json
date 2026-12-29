@@ -323,8 +323,8 @@
     },
     {
      "texto": {
-      "pt": "Com mais folhas a categoria do ponto deixa de ser usada pelo modelo nos cortes",
-      "en": "With more leaves the point category stops being used by the model in splits"
+      "pt": "Com mais folhas a categoria do ponto deixa de ser usada pelo modelo nos cortes, e só os números contam",
+      "en": "With more leaves the point category stops being used by the model in splits, and only the numbers count"
      },
      "ok": false,
      "fb": {

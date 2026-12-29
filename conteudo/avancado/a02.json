@@ -99,8 +99,8 @@
     },
     {
      "texto": {
-      "pt": "Árvores rasas sempre decoram mais o treino, então a validação piora bastante",
-      "en": "Shallow trees always memorise training more, so validation gets much worse"
+      "pt": "Árvores rasas sempre decoram mais o treino que as fundas, então a validação piora bastante a cada rodada",
+      "en": "Shallow trees always memorise training more than deep ones, so validation gets much worse with every round"
      },
      "ok": false,
      "fb": {

@@ -319,8 +319,8 @@
     },
     {
      "texto": {
-      "pt": "Começar com w e b mais perto da resposta, copiando o valor do LinearRegression",
-      "en": "Start w and b closer to the answer, copying the value from LinearRegression"
+      "pt": "Começar com w e b mais perto da resposta, copiando o valor que o LinearRegression encontrou antes",
+      "en": "Start w and b closer to the answer, copying the values that LinearRegression found beforehand, then descending"
      },
      "ok": false,
      "fb": {

@@ -123,7 +123,7 @@
     {
      "texto": {
       "pt": "Os dados de treino, para treinar de novo toda vez que o alarme ligar",
-      "en": "The training data, to retrain every time the alarm starts"
+      "en": "The training data, so it can retrain every time the alarm starts"
      },
      "ok": false,
      "fb": {

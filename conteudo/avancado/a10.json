@@ -89,8 +89,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Empate: a diferença das médias, 0,02, é menor que o desvio de cada modelo, 0,04",
-      "en": "A tie: the difference in means, 0.02, is smaller than each model's spread, 0.04"
+      "pt": "Empate: a diferença das médias, 0,02, é menor que o desvio de cada modelo, 0,04, então não conta",
+      "en": "A tie: the difference in means, 0.02, is smaller than each model's spread, 0.04, so it does not count"
      },
      "ok": false,
      "fb": {

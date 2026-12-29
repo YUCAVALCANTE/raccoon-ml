@@ -100,8 +100,8 @@
     },
     {
      "texto": {
-      "pt": "Valores perto de zero são sempre cortados primeiro, por causa da escala das colunas",
-      "en": "Values near zero are always cut first, because of the scale of the columns"
+      "pt": "Valores perto de zero são sempre cortados primeiro pelas árvores, por causa da escala das colunas",
+      "en": "Values near zero are always cut first by the trees, because of the scale of the columns"
      },
      "ok": false,
      "fb": {

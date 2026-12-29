@@ -100,8 +100,8 @@
     },
     {
      "texto": {
-      "pt": "Com dias embaralhados o modelo erra mais, então a nota fica pessimista",
-      "en": "With shuffled days the model errs more, so the score turns out pessimistic"
+      "pt": "Com os dias embaralhados o modelo erra mais do que erraria no uso, então a nota fica pessimista demais",
+      "en": "With the days shuffled the model errs more than it would in real use, so the score turns out too pessimistic"
      },
      "ok": false,
      "fb": {

@@ -84,8 +84,8 @@
     },
     {
      "texto": {
-      "pt": "Deixar 999 como está: o modelo de árvore aprende sozinho que é um valor estranho",
-      "en": "Leave 999 as it is: a tree model learns on its own that it is an odd value"
+      "pt": "Deixar 999 como está: o modelo de árvore aprende sozinho que é um valor estranho e separa",
+      "en": "Leave 999 as it is: a tree model learns on its own that it is an odd value and keeps it apart from the rest"
      },
      "ok": false,
      "fb": {

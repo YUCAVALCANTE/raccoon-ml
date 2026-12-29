@@ -238,7 +238,7 @@
     {
      "texto": {
       "pt": "Baixar o corte de decisão de 0,5 para 0,3, que corrige as probabilidades",
-      "en": "Lower the decision cut from 0.5 to 0.3, which corrects the probabilities"
+      "en": "Lower the decision cut from 0.5 to 0.3, which corrects the probabilities themselves"
      },
      "ok": false,
      "fb": {

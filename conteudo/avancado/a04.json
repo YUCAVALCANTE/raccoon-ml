@@ -122,8 +122,8 @@
     },
     {
      "texto": {
-      "pt": "Pontos que ficaram exatamente na fronteira entre o grupo 0 e o grupo 1",
-      "en": "Points sitting exactly on the boundary between cluster 0 and cluster 1"
+      "pt": "Pontos que ficaram exatamente na fronteira entre o grupo 0 e o grupo 1, sem dono",
+      "en": "Points sitting exactly on the boundary between cluster 0 and cluster 1, with no owner"
      },
      "ok": false,
      "fb": {

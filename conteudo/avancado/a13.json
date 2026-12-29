@@ -1,0 +1,488 @@
+{
+ "id": "a13",
+ "tipo": "desafio",
+ "titulo": {
+  "pt": "Ponta da passarela: projeto aberto com boosting",
+  "en": "End of the boardwalk: open project with boosting"
+ },
+ "minutos": 90,
+ "mundo": "18",
+ "resumo": {
+  "pt": "O projeto de fechamento: avaliar com honestidade, escolher o modelo (HistGradientBoosting, Random Forest, o que você quiser), decidir o limiar do alarme e escrever o relatório. O jogo confere tudo em dados que você não vê.",
+  "en": "The closing project: evaluate honestly, choose the model (HistGradientBoosting, Random Forest, whatever you like), decide the alarm threshold and write the report. The game checks everything on data you do not see."
+ },
+ "quem": "raccoon",
+ "cartoes": [
+  {
+   "titulo": {
+    "pt": "A última plataforma",
+    "en": "The last platform"
+   },
+   "texto": [
+    {
+     "pt": "Na ponta da passarela fica a estação que mede a água do mangue toda semana: temperatura, oxigênio, salinidade, chuva e amônia. Às vezes os caranguejos-uçá morrem em massa. A pergunta é sua para responder: **quais semanas trazem risco de mortandade?**",
+     "en": "At the end of the boardwalk stands the station that measures the mangrove water every week: temperature, oxygen, salinity, rain and ammonia. Sometimes the mangrove crabs die in large numbers. The question is yours to answer: **which weeks bring a risk of die-off?**"
+    },
+    {
+     "pt": "São quatro etapas, e cada uma usa o código que você escreveu na anterior: a **avaliação**, o **modelo**, o **limiar** e o **relatório**. O jogo troca os dados por outros, do mesmo jeito de medir, e confere se o seu código continua certo.",
+     "en": "There are four steps, and each one uses the code you wrote in the one before: the **evaluation**, the **model**, the **threshold** and the **report**. The game swaps the data for other data, measured the same way, and checks that your code is still right."
+    }
+   ],
+   "quem": "tavares"
+  },
+  {
+   "titulo": {
+    "pt": "Comece pela linha de base",
+    "en": "Start with a baseline"
+   },
+   "texto": [
+    {
+     "pt": "Antes de qualquer boosting, veja quanto um modelo simples consegue. A regressão logística com imputação e escala chega perto de **0,84** de AUC aqui. O seu modelo precisa passar com folga de **0,88** nos dados escondidos.",
+     "en": "Before any boosting, see how far a simple model gets. Logistic regression with imputation and scaling gets close to **0.84** AUC here. Your model must clear **0.88** comfortably on the hidden data."
+    },
+    {
+     "pt": "O risco vem de **combinações** (pouco oxigênio **e** água quente), e a regressão logística só soma efeitos. Árvores e boosting enxergam a combinação, e o `HistGradientBoostingClassifier` ainda aceita as leituras faltando sem imputação.",
+     "en": "The risk comes from **combinations** (low oxygen **and** warm water), and logistic regression only adds effects up. Trees and boosting see the combination, and `HistGradientBoostingClassifier` even accepts the missing readings without imputation."
+    }
+   ],
+   "quem": "tavares",
+   "trecho": {
+    "pt": "from sklearn.pipeline import make_pipeline\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\n\nsimples = make_pipeline(SimpleImputer(), StandardScaler(), LogisticRegression())\nprint(avaliar(simples, tabela, mortandade))   # perto de 0,84",
+    "en": "from sklearn.pipeline import make_pipeline\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\n\nsimples = make_pipeline(SimpleImputer(), StandardScaler(), LogisticRegression())\nprint(evaluate(simples, table, die_off))   # close to 0.84"
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "**Avaliação.** Escreva `avaliar(modelo, X, y)`: a **média da AUC** numa validação cruzada **estratificada de 5 dobras**, embaralhada com `random_state=0`. O modelo que você recebe não pode sair treinado da função.",
+    "en": "**Evaluation.** Write `evaluate(model, X, y)`: the **mean AUC** over a **stratified 5-fold** cross-validation, shuffled with `random_state=0`. The model you receive must not leave the function trained."
+   },
+   "base": {
+    "pt": "from sklearn.model_selection import StratifiedKFold, cross_val_score\n\ndef avaliar(modelo, X, y):\n    pass\n\nimport numpy as np\nimport pandas as pd\ngerador = np.random.default_rng(18)\nn = 600\ntabela = pd.DataFrame({\"temperatura\": gerador.normal(28, 2, n), \"oxigenio\": gerador.normal(5.5, 1.3, n),\n                       \"salinidade\": gerador.uniform(5, 35, n), \"chuva\": gerador.exponential(20, n), \"amonia\": gerador.gamma(2, 0.15, n)})\nrisco = 2.2 * ((tabela.oxigenio < 4.5) & (tabela.temperatura > 28.5)) + 1.8 * (tabela.amonia > 0.55) + 0.02 * tabela.chuva + gerador.normal(0, 0.6, n)\nmortandade = (risco > 1.5).astype(int)\ntabela.loc[gerador.random(n) < 0.06, \"oxigenio\"] = np.nan\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\nprint(avaliar(make_pipeline(SimpleImputer(), StandardScaler(), LogisticRegression()), tabela, mortandade))",
+    "en": "from sklearn.model_selection import StratifiedKFold, cross_val_score\n\ndef evaluate(model, X, y):\n    pass\n\nimport numpy as np\nimport pandas as pd\nrng = np.random.default_rng(18)\nn = 600\ntable = pd.DataFrame({\"temperature\": rng.normal(28, 2, n), \"oxygen\": rng.normal(5.5, 1.3, n),\n                       \"salinity\": rng.uniform(5, 35, n), \"rain\": rng.exponential(20, n), \"ammonia\": rng.gamma(2, 0.15, n)})\nrisk = 2.2 * ((table.oxygen < 4.5) & (table.temperature > 28.5)) + 1.8 * (table.ammonia > 0.55) + 0.02 * table.rain + rng.normal(0, 0.6, n)\ndie_off = (risk > 1.5).astype(int)\ntable.loc[rng.random(n) < 0.06, \"oxygen\"] = np.nan\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\nprint(evaluate(make_pipeline(SimpleImputer(), StandardScaler(), LogisticRegression()), table, die_off))"
+   },
+   "solucao": {
+    "pt": "from sklearn.model_selection import StratifiedKFold, cross_val_score\n\ndef avaliar(modelo, X, y):\n    dobras = StratifiedKFold(n_splits=5, shuffle=True, random_state=0)\n    return float(cross_val_score(modelo, X, y, cv=dobras, scoring=\"roc_auc\").mean())\n\nimport numpy as np\nimport pandas as pd\ngerador = np.random.default_rng(18)\nn = 600\ntabela = pd.DataFrame({\"temperatura\": gerador.normal(28, 2, n), \"oxigenio\": gerador.normal(5.5, 1.3, n),\n                       \"salinidade\": gerador.uniform(5, 35, n), \"chuva\": gerador.exponential(20, n), \"amonia\": gerador.gamma(2, 0.15, n)})\nrisco = 2.2 * ((tabela.oxigenio < 4.5) & (tabela.temperatura > 28.5)) + 1.8 * (tabela.amonia > 0.55) + 0.02 * tabela.chuva + gerador.normal(0, 0.6, n)\nmortandade = (risco > 1.5).astype(int)\ntabela.loc[gerador.random(n) < 0.06, \"oxigenio\"] = np.nan\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\nprint(avaliar(make_pipeline(SimpleImputer(), StandardScaler(), LogisticRegression()), tabela, mortandade))",
+    "en": "from sklearn.model_selection import StratifiedKFold, cross_val_score\n\ndef evaluate(model, X, y):\n    folds = StratifiedKFold(n_splits=5, shuffle=True, random_state=0)\n    return float(cross_val_score(model, X, y, cv=folds, scoring=\"roc_auc\").mean())\n\nimport numpy as np\nimport pandas as pd\nrng = np.random.default_rng(18)\nn = 600\ntable = pd.DataFrame({\"temperature\": rng.normal(28, 2, n), \"oxygen\": rng.normal(5.5, 1.3, n),\n                       \"salinity\": rng.uniform(5, 35, n), \"rain\": rng.exponential(20, n), \"ammonia\": rng.gamma(2, 0.15, n)})\nrisk = 2.2 * ((table.oxygen < 4.5) & (table.temperature > 28.5)) + 1.8 * (table.ammonia > 0.55) + 0.02 * table.rain + rng.normal(0, 0.6, n)\ndie_off = (risk > 1.5).astype(int)\ntable.loc[rng.random(n) < 0.06, \"oxygen\"] = np.nan\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\nprint(evaluate(make_pipeline(SimpleImputer(), StandardScaler(), LogisticRegression()), table, die_off))"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"avaliar\"))",
+      "fb": "Falta a função `avaliar`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "_confere(lambda X, y: avaliar(_lr(), X, y), [(_X1, _y1)], lambda X, y: float(_cvs(_lr(), X, y, cv=_SKF(5, shuffle=True, random_state=0), scoring=\"roc_auc\").mean()), 1e-9)",
+      "fb": "Use `StratifiedKFold(n_splits=5, shuffle=True, random_state=0)` e `scoring=\"roc_auc\"`, e devolva a média."
+     },
+     {
+      "teste": "(avaliar(_m := _lr(), _X1, _y1) is not None) and not hasattr(_m[-1], \"coef_\")",
+      "fb": "O modelo recebido saiu treinado. Deixe o `cross_val_score` treinar cópias, sem chamar `fit` nele."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"evaluate\"))",
+      "fb": "The function `evaluate` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "_confere(lambda X, y: evaluate(_lr(), X, y), [(_X1, _y1)], lambda X, y: float(_cvs(_lr(), X, y, cv=_SKF(5, shuffle=True, random_state=0), scoring=\"roc_auc\").mean()), 1e-9)",
+      "fb": "Use `StratifiedKFold(n_splits=5, shuffle=True, random_state=0)` and `scoring=\"roc_auc\"`, and return the mean."
+     },
+     {
+      "teste": "(evaluate(_m := _lr(), _X1, _y1) is not None) and not hasattr(_m[-1], \"coef_\")",
+      "fb": "The model you received came out trained. Let `cross_val_score` train copies, without calling `fit` on it."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Que objeto escolhe as dobras, e que nome tem a métrica no `scoring`?",
+     "en": "Which object picks the folds, and what is the metric called in `scoring`?"
+    },
+    {
+     "pt": "`StratifiedKFold(n_splits=5, shuffle=True, random_state=0)` vai no `cv=`; a AUC é `\"roc_auc\"`.",
+     "en": "`StratifiedKFold(n_splits=5, shuffle=True, random_state=0)` goes in `cv=`; AUC is `\"roc_auc\"`."
+    },
+    {
+     "pt": "Estratificar mantém a mesma parte de semanas com mortandade em cada dobra.",
+     "en": "Stratifying keeps the same share of die-off weeks in every fold."
+    }
+   ],
+   "certo": {
+    "pt": "Essa função é a régua do projeto inteiro: todo modelo que você testar passa por ela, com as mesmas dobras.",
+    "en": "This function is the ruler for the whole project: every model you try goes through it, with the same folds."
+   },
+   "pacotes": [
+    "sklearn"
+   ],
+   "criterio": "avaliacao",
+   "semPrancha": true,
+   "provas": {
+    "pt": "import numpy as _np, pandas as _pd\ndef _dados(_s, _n):\n    _g = _np.random.default_rng(_s)\n    _t = _pd.DataFrame({\"temperatura\": _g.normal(28, 2, _n), \"oxigenio\": _g.normal(5.5, 1.3, _n), \"salinidade\": _g.uniform(5, 35, _n), \"chuva\": _g.exponential(20, _n), \"amonia\": _g.gamma(2, 0.15, _n)})\n    _r = 2.2 * ((_t.oxigenio < 4.5) & (_t.temperatura > 28.5)) + 1.8 * (_t.amonia > 0.55) + 0.02 * _t.chuva + _g.normal(0, 0.6, _n)\n    _t.loc[_g.random(_n) < 0.06, \"oxigenio\"] = _np.nan\n    return _t, (_r > 1.5).astype(int)\nfrom sklearn.model_selection import StratifiedKFold as _SKF, cross_val_score as _cvs, cross_val_predict as _cvp\nfrom sklearn.pipeline import make_pipeline as _mp\nfrom sklearn.impute import SimpleImputer as _SI\nfrom sklearn.preprocessing import StandardScaler as _SS\nfrom sklearn.linear_model import LogisticRegression as _LR\n_lr = lambda: _mp(_SI(), _SS(), _LR())\n_X1, _y1 = _dados(5, 300)",
+    "en": "import numpy as _np, pandas as _pd\ndef _dados(_s, _n):\n    _g = _np.random.default_rng(_s)\n    _t = _pd.DataFrame({\"temperature\": _g.normal(28, 2, _n), \"oxygen\": _g.normal(5.5, 1.3, _n), \"salinity\": _g.uniform(5, 35, _n), \"rain\": _g.exponential(20, _n), \"ammonia\": _g.gamma(2, 0.15, _n)})\n    _r = 2.2 * ((_t.oxygen < 4.5) & (_t.temperature > 28.5)) + 1.8 * (_t.ammonia > 0.55) + 0.02 * _t.rain + _g.normal(0, 0.6, _n)\n    _t.loc[_g.random(_n) < 0.06, \"oxygen\"] = _np.nan\n    return _t, (_r > 1.5).astype(int)\nfrom sklearn.model_selection import StratifiedKFold as _SKF, cross_val_score as _cvs, cross_val_predict as _cvp\nfrom sklearn.pipeline import make_pipeline as _mp\nfrom sklearn.impute import SimpleImputer as _SI\nfrom sklearn.preprocessing import StandardScaler as _SS\nfrom sklearn.linear_model import LogisticRegression as _LR\n_lr = lambda: _mp(_SI(), _SS(), _LR())\n_X1, _y1 = _dados(5, 300)"
+   },
+   "id": "a13.1"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "**Modelo.** Escreva `escolher()`: devolva o modelo que você quer usar, **sem treinar**. Pode ser boosting, floresta, um pipeline, o que quiser. O jogo avalia a sua escolha com a sua `avaliar`, em dados escondidos com leituras faltando: precisa passar de **0,88** de AUC.",
+    "en": "**Model.** Write `choose_model()`: return the model you want to use, **untrained**. It can be boosting, a forest, a pipeline, anything. The game evaluates your choice with your `evaluate`, on hidden data with missing readings: it must go past **0.88** AUC."
+   },
+   "base": {
+    "pt": "from sklearn.pipeline import make_pipeline\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\n\ndef escolher():\n    return make_pipeline(SimpleImputer(), StandardScaler(), LogisticRegression())\n\nimport numpy as np\nimport pandas as pd\ngerador = np.random.default_rng(18)\nn = 600\ntabela = pd.DataFrame({\"temperatura\": gerador.normal(28, 2, n), \"oxigenio\": gerador.normal(5.5, 1.3, n),\n                       \"salinidade\": gerador.uniform(5, 35, n), \"chuva\": gerador.exponential(20, n), \"amonia\": gerador.gamma(2, 0.15, n)})\nrisco = 2.2 * ((tabela.oxigenio < 4.5) & (tabela.temperatura > 28.5)) + 1.8 * (tabela.amonia > 0.55) + 0.02 * tabela.chuva + gerador.normal(0, 0.6, n)\nmortandade = (risco > 1.5).astype(int)\ntabela.loc[gerador.random(n) < 0.06, \"oxigenio\"] = np.nan\nprint(type(escolher()).__name__, avaliar(escolher(), tabela, mortandade))",
+    "en": "from sklearn.pipeline import make_pipeline\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\n\ndef choose_model():\n    return make_pipeline(SimpleImputer(), StandardScaler(), LogisticRegression())\n\nimport numpy as np\nimport pandas as pd\nrng = np.random.default_rng(18)\nn = 600\ntable = pd.DataFrame({\"temperature\": rng.normal(28, 2, n), \"oxygen\": rng.normal(5.5, 1.3, n),\n                       \"salinity\": rng.uniform(5, 35, n), \"rain\": rng.exponential(20, n), \"ammonia\": rng.gamma(2, 0.15, n)})\nrisk = 2.2 * ((table.oxygen < 4.5) & (table.temperature > 28.5)) + 1.8 * (table.ammonia > 0.55) + 0.02 * table.rain + rng.normal(0, 0.6, n)\ndie_off = (risk > 1.5).astype(int)\ntable.loc[rng.random(n) < 0.06, \"oxygen\"] = np.nan\nprint(type(choose_model()).__name__, evaluate(choose_model(), table, die_off))"
+   },
+   "solucao": {
+    "pt": "from sklearn.ensemble import HistGradientBoostingClassifier\n\ndef escolher():\n    return HistGradientBoostingClassifier(max_depth=3, max_iter=60)\n\nimport numpy as np\nimport pandas as pd\ngerador = np.random.default_rng(18)\nn = 600\ntabela = pd.DataFrame({\"temperatura\": gerador.normal(28, 2, n), \"oxigenio\": gerador.normal(5.5, 1.3, n),\n                       \"salinidade\": gerador.uniform(5, 35, n), \"chuva\": gerador.exponential(20, n), \"amonia\": gerador.gamma(2, 0.15, n)})\nrisco = 2.2 * ((tabela.oxigenio < 4.5) & (tabela.temperatura > 28.5)) + 1.8 * (tabela.amonia > 0.55) + 0.02 * tabela.chuva + gerador.normal(0, 0.6, n)\nmortandade = (risco > 1.5).astype(int)\ntabela.loc[gerador.random(n) < 0.06, \"oxigenio\"] = np.nan\nprint(type(escolher()).__name__, avaliar(escolher(), tabela, mortandade))",
+    "en": "from sklearn.ensemble import HistGradientBoostingClassifier\n\ndef choose_model():\n    return HistGradientBoostingClassifier(max_depth=3, max_iter=60)\n\nimport numpy as np\nimport pandas as pd\nrng = np.random.default_rng(18)\nn = 600\ntable = pd.DataFrame({\"temperature\": rng.normal(28, 2, n), \"oxygen\": rng.normal(5.5, 1.3, n),\n                       \"salinity\": rng.uniform(5, 35, n), \"rain\": rng.exponential(20, n), \"ammonia\": rng.gamma(2, 0.15, n)})\nrisk = 2.2 * ((table.oxygen < 4.5) & (table.temperature > 28.5)) + 1.8 * (table.ammonia > 0.55) + 0.02 * table.rain + rng.normal(0, 0.6, n)\ndie_off = (risk > 1.5).astype(int)\ntable.loc[rng.random(n) < 0.06, \"oxygen\"] = np.nan\nprint(type(choose_model()).__name__, evaluate(choose_model(), table, die_off))"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"escolher\"))",
+      "fb": "Falta a função `escolher`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "hasattr(_e := escolher(), \"fit\") and hasattr(_e, \"predict_proba\") and not hasattr(_e, \"classes_\")",
+      "fb": "Devolva um modelo **sem treinar** que tenha `fit` e `predict_proba`."
+     },
+     {
+      "teste": "avaliar(escolher(), _X2, _y2) > 0.88",
+      "fb": "Nos dados escondidos, a AUC ficou abaixo de 0,88. O risco vem de combinações: experimente árvores ou boosting."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"choose_model\"))",
+      "fb": "The function `choose_model` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "hasattr(_e := choose_model(), \"fit\") and hasattr(_e, \"predict_proba\") and not hasattr(_e, \"classes_\")",
+      "fb": "Return an **untrained** model that has `fit` and `predict_proba`."
+     },
+     {
+      "teste": "evaluate(choose_model(), _X2, _y2) > 0.88",
+      "fb": "On the hidden data, AUC stayed below 0.88. The risk comes from combinations: try trees or boosting."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "A regressão logística soma efeitos. Que modelos enxergam “pouco oxigênio **e** água quente” juntos?",
+     "en": "Logistic regression adds effects up. Which models see “low oxygen **and** warm water” together?"
+    },
+    {
+     "pt": "`HistGradientBoostingClassifier()` aceita `NaN` sem imputação; uma `RandomForestClassifier` precisa de um `SimpleImputer` na frente.",
+     "en": "`HistGradientBoostingClassifier()` accepts `NaN` without imputation; a `RandomForestClassifier` needs a `SimpleImputer` in front."
+    },
+    {
+     "pt": "Profundidade menor e taxa mais baixa costumam ajudar com poucas centenas de semanas.",
+     "en": "Smaller depth and a lower rate tend to help with a few hundred weeks."
+    }
+   ],
+   "certo": {
+    "pt": "Escolha feita com a régua honesta da etapa anterior, e conferida em dados que você não viu.",
+    "en": "A choice made with the honest ruler from the previous step, and checked on data you did not see."
+   },
+   "pacotes": [
+    "sklearn"
+   ],
+   "criterio": "modelo",
+   "junta": [
+    "a13.1"
+   ],
+   "semPrancha": true,
+   "provas": {
+    "pt": "import numpy as _np, pandas as _pd\ndef _dados(_s, _n):\n    _g = _np.random.default_rng(_s)\n    _t = _pd.DataFrame({\"temperatura\": _g.normal(28, 2, _n), \"oxigenio\": _g.normal(5.5, 1.3, _n), \"salinidade\": _g.uniform(5, 35, _n), \"chuva\": _g.exponential(20, _n), \"amonia\": _g.gamma(2, 0.15, _n)})\n    _r = 2.2 * ((_t.oxigenio < 4.5) & (_t.temperatura > 28.5)) + 1.8 * (_t.amonia > 0.55) + 0.02 * _t.chuva + _g.normal(0, 0.6, _n)\n    _t.loc[_g.random(_n) < 0.06, \"oxigenio\"] = _np.nan\n    return _t, (_r > 1.5).astype(int)\nfrom sklearn.model_selection import StratifiedKFold as _SKF, cross_val_score as _cvs, cross_val_predict as _cvp\nfrom sklearn.pipeline import make_pipeline as _mp\nfrom sklearn.impute import SimpleImputer as _SI\nfrom sklearn.preprocessing import StandardScaler as _SS\nfrom sklearn.linear_model import LogisticRegression as _LR\n_lr = lambda: _mp(_SI(), _SS(), _LR())\n_X2, _y2 = _dados(7, 500)",
+    "en": "import numpy as _np, pandas as _pd\ndef _dados(_s, _n):\n    _g = _np.random.default_rng(_s)\n    _t = _pd.DataFrame({\"temperature\": _g.normal(28, 2, _n), \"oxygen\": _g.normal(5.5, 1.3, _n), \"salinity\": _g.uniform(5, 35, _n), \"rain\": _g.exponential(20, _n), \"ammonia\": _g.gamma(2, 0.15, _n)})\n    _r = 2.2 * ((_t.oxygen < 4.5) & (_t.temperature > 28.5)) + 1.8 * (_t.ammonia > 0.55) + 0.02 * _t.rain + _g.normal(0, 0.6, _n)\n    _t.loc[_g.random(_n) < 0.06, \"oxygen\"] = _np.nan\n    return _t, (_r > 1.5).astype(int)\nfrom sklearn.model_selection import StratifiedKFold as _SKF, cross_val_score as _cvs, cross_val_predict as _cvp\nfrom sklearn.pipeline import make_pipeline as _mp\nfrom sklearn.impute import SimpleImputer as _SI\nfrom sklearn.preprocessing import StandardScaler as _SS\nfrom sklearn.linear_model import LogisticRegression as _LR\n_lr = lambda: _mp(_SI(), _SS(), _LR())\n_X2, _y2 = _dados(7, 500)"
+   },
+   "id": "a13.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "A estação vai mandar um aviso para a equipe sair de barco e coletar água. Perder uma mortandade de verdade é bem pior que uma saída à toa. O que deve guiar o limiar?",
+    "en": "The station will send a notice for the team to go out by boat and sample the water. Missing a real die-off is much worse than a wasted trip. What should guide the threshold?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Usar 0,5, que é o limiar que o `predict` já usa",
+      "en": "Use 0.5, the threshold `predict` already uses"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "0,5 não sabe nada do custo da estação. Com poucas semanas de mortandade, ele perde muitas.",
+      "en": "0.5 knows nothing about the station's costs. With few die-off weeks, it misses many."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Garantir um recall mínimo e, entre os limiares que garantem, ficar com a maior precisão",
+      "en": "Guarantee a minimum recall and, among the thresholds that do, keep the highest precision"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "O custo diz qual erro dói mais: primeiro o piso de recall, depois o menor número de saídas à toa.",
+      "en": "The cost says which error hurts more: the recall floor first, then the fewest wasted trips."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Escolher o limiar com a maior acurácia nos dados de treino",
+      "en": "Choose the threshold with the highest accuracy on the training data"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Acurácia trata os dois erros como iguais, e no treino o modelo parece melhor do que é.",
+      "en": "Accuracy treats both errors as equal, and on training data the model looks better than it is."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Escolher o limiar com a maior precisão de todas, seja qual for o recall que ele deixar para trás",
+      "en": "Choose the threshold with the highest precision of all, whatever recall it leaves behind on the way"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A maior precisão costuma vir com o recall lá embaixo: quase nenhum aviso, quase nenhuma mortandade pega.",
+      "en": "The highest precision usually comes with recall far down: hardly any notices, hardly any die-off caught."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Qual erro custa mais caro para a estação?",
+     "en": "Which error costs the station more?"
+    },
+    {
+     "pt": "Se perder mortandade é pior, o recall vira uma exigência, e a precisão o desempate.",
+     "en": "If missing a die-off is worse, recall becomes a requirement, and precision the tie-breaker."
+    },
+    {
+     "pt": "Primeiro a regra que não pode quebrar, depois a melhor dentro dela.",
+     "en": "First the rule that cannot break, then the best within it."
+    }
+   ],
+   "explicacao": {
+    "pt": "Piso de recall e, dentro dele, a maior precisão: a próxima etapa escreve exatamente essa regra.",
+    "en": "A recall floor and, within it, the highest precision: the next step writes exactly that rule."
+   },
+   "id": "a13.3"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "**Limiar.** Escreva `decidir_limiar(modelo, X, y, recall_min)`. Pegue as probabilidades **fora da dobra** (`cross_val_predict` com as mesmas 5 dobras da `avaliar`), percorra os limiares de `precision_recall_curve` e, entre os que têm recall ≥ `recall_min`, fique com o de **maior precisão** (empate: o limiar mais alto). Devolva `(limiar, precisao, recall)`.",
+    "en": "**Threshold.** Write `pick_threshold(model, X, y, min_recall)`. Get the **out-of-fold** probabilities (`cross_val_predict` with the same 5 folds as `evaluate`), go through the thresholds from `precision_recall_curve` and, among those with recall ≥ `min_recall`, keep the one with the **highest precision** (tie: the higher threshold). Return `(threshold, precision, recall)`."
+   },
+   "base": {
+    "pt": "from sklearn.model_selection import StratifiedKFold, cross_val_predict\nfrom sklearn.metrics import precision_recall_curve\n\ndef decidir_limiar(modelo, X, y, recall_min):\n    pass\n\nimport numpy as np\nimport pandas as pd\ngerador = np.random.default_rng(18)\nn = 600\ntabela = pd.DataFrame({\"temperatura\": gerador.normal(28, 2, n), \"oxigenio\": gerador.normal(5.5, 1.3, n),\n                       \"salinidade\": gerador.uniform(5, 35, n), \"chuva\": gerador.exponential(20, n), \"amonia\": gerador.gamma(2, 0.15, n)})\nrisco = 2.2 * ((tabela.oxigenio < 4.5) & (tabela.temperatura > 28.5)) + 1.8 * (tabela.amonia > 0.55) + 0.02 * tabela.chuva + gerador.normal(0, 0.6, n)\nmortandade = (risco > 1.5).astype(int)\ntabela.loc[gerador.random(n) < 0.06, \"oxigenio\"] = np.nan\nresposta = decidir_limiar(escolher(), tabela, mortandade, 0.8)\nif resposta is not None:\n    print(\"limiar %.2f, precisão %.2f, recall %.2f\" % resposta)",
+    "en": "from sklearn.model_selection import StratifiedKFold, cross_val_predict\nfrom sklearn.metrics import precision_recall_curve\n\ndef pick_threshold(model, X, y, min_recall):\n    pass\n\nimport numpy as np\nimport pandas as pd\nrng = np.random.default_rng(18)\nn = 600\ntable = pd.DataFrame({\"temperature\": rng.normal(28, 2, n), \"oxygen\": rng.normal(5.5, 1.3, n),\n                       \"salinity\": rng.uniform(5, 35, n), \"rain\": rng.exponential(20, n), \"ammonia\": rng.gamma(2, 0.15, n)})\nrisk = 2.2 * ((table.oxygen < 4.5) & (table.temperature > 28.5)) + 1.8 * (table.ammonia > 0.55) + 0.02 * table.rain + rng.normal(0, 0.6, n)\ndie_off = (risk > 1.5).astype(int)\ntable.loc[rng.random(n) < 0.06, \"oxygen\"] = np.nan\nanswer = pick_threshold(choose_model(), table, die_off, 0.8)\nif answer is not None:\n    print(\"threshold %.2f, precision %.2f, recall %.2f\" % answer)"
+   },
+   "solucao": {
+    "pt": "from sklearn.model_selection import cross_val_predict\nfrom sklearn.metrics import precision_recall_curve\n\ndef decidir_limiar(modelo, X, y, recall_min):\n    dobras = StratifiedKFold(n_splits=5, shuffle=True, random_state=0)\n    prob = cross_val_predict(modelo, X, y, cv=dobras, method=\"predict_proba\")[:, 1]\n    precisoes, recalls, limiares = precision_recall_curve(y, prob)\n    validos = [(p, c, r) for p, r, c in zip(precisoes[:-1], recalls[:-1], limiares) if r >= recall_min]\n    p, c, r = max(validos)\n    return float(c), float(p), float(r)\n\nimport numpy as np\nimport pandas as pd\ngerador = np.random.default_rng(18)\nn = 600\ntabela = pd.DataFrame({\"temperatura\": gerador.normal(28, 2, n), \"oxigenio\": gerador.normal(5.5, 1.3, n),\n                       \"salinidade\": gerador.uniform(5, 35, n), \"chuva\": gerador.exponential(20, n), \"amonia\": gerador.gamma(2, 0.15, n)})\nrisco = 2.2 * ((tabela.oxigenio < 4.5) & (tabela.temperatura > 28.5)) + 1.8 * (tabela.amonia > 0.55) + 0.02 * tabela.chuva + gerador.normal(0, 0.6, n)\nmortandade = (risco > 1.5).astype(int)\ntabela.loc[gerador.random(n) < 0.06, \"oxigenio\"] = np.nan\nresposta = decidir_limiar(escolher(), tabela, mortandade, 0.8)\nif resposta is not None:\n    print(\"limiar %.2f, precisão %.2f, recall %.2f\" % resposta)",
+    "en": "from sklearn.model_selection import cross_val_predict\nfrom sklearn.metrics import precision_recall_curve\n\ndef pick_threshold(model, X, y, min_recall):\n    folds = StratifiedKFold(n_splits=5, shuffle=True, random_state=0)\n    prob = cross_val_predict(model, X, y, cv=folds, method=\"predict_proba\")[:, 1]\n    precisions, recalls, thresholds = precision_recall_curve(y, prob)\n    valid = [(p, c, r) for p, r, c in zip(precisions[:-1], recalls[:-1], thresholds) if r >= min_recall]\n    p, c, r = max(valid)\n    return float(c), float(p), float(r)\n\nimport numpy as np\nimport pandas as pd\nrng = np.random.default_rng(18)\nn = 600\ntable = pd.DataFrame({\"temperature\": rng.normal(28, 2, n), \"oxygen\": rng.normal(5.5, 1.3, n),\n                       \"salinity\": rng.uniform(5, 35, n), \"rain\": rng.exponential(20, n), \"ammonia\": rng.gamma(2, 0.15, n)})\nrisk = 2.2 * ((table.oxygen < 4.5) & (table.temperature > 28.5)) + 1.8 * (table.ammonia > 0.55) + 0.02 * table.rain + rng.normal(0, 0.6, n)\ndie_off = (risk > 1.5).astype(int)\ntable.loc[rng.random(n) < 0.06, \"oxygen\"] = np.nan\nanswer = pick_threshold(choose_model(), table, die_off, 0.8)\nif answer is not None:\n    print(\"threshold %.2f, precision %.2f, recall %.2f\" % answer)"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"decidir_limiar\"))",
+      "fb": "Falta a função `decidir_limiar`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "_confere(lambda r: decidir_limiar(_lr(), _X3, _y3, r), [(0.8,)], _ref, 1e-9)",
+      "fb": "Probabilidades de `cross_val_predict(..., method=\"predict_proba\")[:, 1]` com `StratifiedKFold(5, shuffle=True, random_state=0)`; entre os limiares com recall ≥ `recall_min`, a maior precisão."
+     },
+     {
+      "teste": "_confere(lambda r: decidir_limiar(_lr(), _X3, _y3, r), [(0.5,), (0.95,)], _ref, 1e-9)",
+      "fb": "Empate de precisão fica com o limiar **mais alto**. E respeite o `recall_min` recebido."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"pick_threshold\"))",
+      "fb": "The function `pick_threshold` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "_confere(lambda r: pick_threshold(_lr(), _X3, _y3, r), [(0.8,)], _ref, 1e-9)",
+      "fb": "Probabilities from `cross_val_predict(..., method=\"predict_proba\")[:, 1]` with `StratifiedKFold(5, shuffle=True, random_state=0)`; among thresholds with recall ≥ `min_recall`, the highest precision."
+     },
+     {
+      "teste": "_confere(lambda r: pick_threshold(_lr(), _X3, _y3, r), [(0.5,), (0.95,)], _ref, 1e-9)",
+      "fb": "A precision tie goes to the **higher** threshold. And respect the `min_recall` you received."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Quais limiares passam no piso de recall? Entre eles, qual tem a maior precisão?",
+     "en": "Which thresholds pass the recall floor? Among them, which has the highest precision?"
+    },
+    {
+     "pt": "`precision_recall_curve` devolve uma precisão e um recall a mais que limiares: use `precisoes[:-1]` e `recalls[:-1]`.",
+     "en": "`precision_recall_curve` returns one more precision and recall than thresholds: use `precisions[:-1]` and `recalls[:-1]`."
+    },
+    {
+     "pt": "`max` em tuplas `(precisao, limiar, recall)` resolve o empate pelo limiar mais alto.",
+     "en": "`max` over `(precision, threshold, recall)` tuples breaks ties by the higher threshold."
+    }
+   ],
+   "certo": {
+    "pt": "O limiar saiu de probabilidades que o modelo nunca viu no treino. Por isso a precisão que ele promete é a que a equipe vai encontrar no barco.",
+    "en": "The threshold came from probabilities the model never saw in training. That is why the precision it promises is the one the team will find on the boat."
+   },
+   "pacotes": [
+    "sklearn"
+   ],
+   "criterio": "limiar",
+   "junta": [
+    "a13.1",
+    "a13.2"
+   ],
+   "semPrancha": true,
+   "provas": {
+    "pt": "import numpy as _np, pandas as _pd\ndef _dados(_s, _n):\n    _g = _np.random.default_rng(_s)\n    _t = _pd.DataFrame({\"temperatura\": _g.normal(28, 2, _n), \"oxigenio\": _g.normal(5.5, 1.3, _n), \"salinidade\": _g.uniform(5, 35, _n), \"chuva\": _g.exponential(20, _n), \"amonia\": _g.gamma(2, 0.15, _n)})\n    _r = 2.2 * ((_t.oxigenio < 4.5) & (_t.temperatura > 28.5)) + 1.8 * (_t.amonia > 0.55) + 0.02 * _t.chuva + _g.normal(0, 0.6, _n)\n    _t.loc[_g.random(_n) < 0.06, \"oxigenio\"] = _np.nan\n    return _t, (_r > 1.5).astype(int)\nfrom sklearn.model_selection import StratifiedKFold as _SKF, cross_val_score as _cvs, cross_val_predict as _cvp\nfrom sklearn.pipeline import make_pipeline as _mp\nfrom sklearn.impute import SimpleImputer as _SI\nfrom sklearn.preprocessing import StandardScaler as _SS\nfrom sklearn.linear_model import LogisticRegression as _LR\n_lr = lambda: _mp(_SI(), _SS(), _LR())\nfrom sklearn.metrics import precision_recall_curve as _prc\n_X3, _y3 = _dados(6, 300)\n_p3 = _cvp(_lr(), _X3, _y3, cv=_SKF(5, shuffle=True, random_state=0), method=\"predict_proba\")[:, 1]\ndef _ref(r):\n    _pp, _rr, _cc = _prc(_y3, _p3)\n    _p, _c, _r = max((p, c, q) for p, q, c in zip(_pp[:-1], _rr[:-1], _cc) if q >= r)\n    return float(_c), float(_p), float(_r)",
+    "en": "import numpy as _np, pandas as _pd\ndef _dados(_s, _n):\n    _g = _np.random.default_rng(_s)\n    _t = _pd.DataFrame({\"temperature\": _g.normal(28, 2, _n), \"oxygen\": _g.normal(5.5, 1.3, _n), \"salinity\": _g.uniform(5, 35, _n), \"rain\": _g.exponential(20, _n), \"ammonia\": _g.gamma(2, 0.15, _n)})\n    _r = 2.2 * ((_t.oxygen < 4.5) & (_t.temperature > 28.5)) + 1.8 * (_t.ammonia > 0.55) + 0.02 * _t.rain + _g.normal(0, 0.6, _n)\n    _t.loc[_g.random(_n) < 0.06, \"oxygen\"] = _np.nan\n    return _t, (_r > 1.5).astype(int)\nfrom sklearn.model_selection import StratifiedKFold as _SKF, cross_val_score as _cvs, cross_val_predict as _cvp\nfrom sklearn.pipeline import make_pipeline as _mp\nfrom sklearn.impute import SimpleImputer as _SI\nfrom sklearn.preprocessing import StandardScaler as _SS\nfrom sklearn.linear_model import LogisticRegression as _LR\n_lr = lambda: _mp(_SI(), _SS(), _LR())\nfrom sklearn.metrics import precision_recall_curve as _prc\n_X3, _y3 = _dados(6, 300)\n_p3 = _cvp(_lr(), _X3, _y3, cv=_SKF(5, shuffle=True, random_state=0), method=\"predict_proba\")[:, 1]\ndef _ref(r):\n    _pp, _rr, _cc = _prc(_y3, _p3)\n    _p, _c, _r = max((p, c, q) for p, q, c in zip(_pp[:-1], _rr[:-1], _cc) if q >= r)\n    return float(_c), float(_p), float(_r)"
+   },
+   "id": "a13.4"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "**Relatório.** Escreva `relatorio_final(X, y)`: um texto com as seções `## Pergunta`, `## Dados`, `## Modelo`, `## Resultado` e `## Limites`, nessa ordem. Diga quantas semanas havia, a AUC (duas casas) e o limiar para recall de 0,8 (duas casas). Os números saem **das suas funções**, rodando nos dados recebidos.",
+    "en": "**Report.** Write `final_report(X, y)`: a text with the sections `## Question`, `## Data`, `## Model`, `## Result` and `## Limits`, in that order. Say how many weeks there were, the AUC (two decimals) and the threshold for a recall of 0.8 (two decimals). The numbers come **from your functions**, running on the data you receive."
+   },
+   "base": {
+    "pt": "def relatorio_final(X, y):\n    return \"\"\n\nimport numpy as np\nimport pandas as pd\ngerador = np.random.default_rng(18)\nn = 600\ntabela = pd.DataFrame({\"temperatura\": gerador.normal(28, 2, n), \"oxigenio\": gerador.normal(5.5, 1.3, n),\n                       \"salinidade\": gerador.uniform(5, 35, n), \"chuva\": gerador.exponential(20, n), \"amonia\": gerador.gamma(2, 0.15, n)})\nrisco = 2.2 * ((tabela.oxigenio < 4.5) & (tabela.temperatura > 28.5)) + 1.8 * (tabela.amonia > 0.55) + 0.02 * tabela.chuva + gerador.normal(0, 0.6, n)\nmortandade = (risco > 1.5).astype(int)\ntabela.loc[gerador.random(n) < 0.06, \"oxigenio\"] = np.nan\nprint(relatorio_final(tabela, mortandade))",
+    "en": "def final_report(X, y):\n    return \"\"\n\nimport numpy as np\nimport pandas as pd\nrng = np.random.default_rng(18)\nn = 600\ntable = pd.DataFrame({\"temperature\": rng.normal(28, 2, n), \"oxygen\": rng.normal(5.5, 1.3, n),\n                       \"salinity\": rng.uniform(5, 35, n), \"rain\": rng.exponential(20, n), \"ammonia\": rng.gamma(2, 0.15, n)})\nrisk = 2.2 * ((table.oxygen < 4.5) & (table.temperature > 28.5)) + 1.8 * (table.ammonia > 0.55) + 0.02 * table.rain + rng.normal(0, 0.6, n)\ndie_off = (risk > 1.5).astype(int)\ntable.loc[rng.random(n) < 0.06, \"oxygen\"] = np.nan\nprint(final_report(table, die_off))"
+   },
+   "solucao": {
+    "pt": "def relatorio_final(X, y):\n    modelo = escolher()\n    auc = avaliar(modelo, X, y)\n    corte, p, r = decidir_limiar(modelo, X, y, 0.8)\n    return \"\\n\".join([\n        \"## Pergunta\", \"Quais semanas trazem risco de mortandade de caranguejo-uçá?\", \"\",\n        \"## Dados\", f\"{len(X)} semanas, {y.mean():.0%} com mortandade, {X.isna().sum().sum()} leituras faltando.\", \"\",\n        \"## Modelo\", type(modelo).__name__, \"\",\n        \"## Resultado\", f\"AUC {auc:.2f} na validação cruzada estratificada de 5 dobras.\",\n        f\"Limiar {corte:.2f}: precisão {p:.2f}, recall {r:.2f}.\", \"\",\n        \"## Limites\", \"Dados simulados de uma estação; conferir com coletas reais antes de usar.\"])\n\nimport numpy as np\nimport pandas as pd\ngerador = np.random.default_rng(18)\nn = 600\ntabela = pd.DataFrame({\"temperatura\": gerador.normal(28, 2, n), \"oxigenio\": gerador.normal(5.5, 1.3, n),\n                       \"salinidade\": gerador.uniform(5, 35, n), \"chuva\": gerador.exponential(20, n), \"amonia\": gerador.gamma(2, 0.15, n)})\nrisco = 2.2 * ((tabela.oxigenio < 4.5) & (tabela.temperatura > 28.5)) + 1.8 * (tabela.amonia > 0.55) + 0.02 * tabela.chuva + gerador.normal(0, 0.6, n)\nmortandade = (risco > 1.5).astype(int)\ntabela.loc[gerador.random(n) < 0.06, \"oxigenio\"] = np.nan\nprint(relatorio_final(tabela, mortandade))",
+    "en": "def final_report(X, y):\n    model = choose_model()\n    auc = evaluate(model, X, y)\n    cut, p, r = pick_threshold(model, X, y, 0.8)\n    return \"\\n\".join([\n        \"## Question\", \"Which weeks bring a risk of mangrove crab die-off?\", \"\",\n        \"## Data\", f\"{len(X)} weeks, {y.mean():.0%} with die-off, {X.isna().sum().sum()} missing readings.\", \"\",\n        \"## Model\", type(model).__name__, \"\",\n        \"## Result\", f\"AUC {auc:.2f} in stratified 5-fold cross-validation.\",\n        f\"Threshold {cut:.2f}: precision {p:.2f}, recall {r:.2f}.\", \"\",\n        \"## Limits\", \"Simulated data from one station; check against real samples before use.\"])\n\nimport numpy as np\nimport pandas as pd\nrng = np.random.default_rng(18)\nn = 600\ntable = pd.DataFrame({\"temperature\": rng.normal(28, 2, n), \"oxygen\": rng.normal(5.5, 1.3, n),\n                       \"salinity\": rng.uniform(5, 35, n), \"rain\": rng.exponential(20, n), \"ammonia\": rng.gamma(2, 0.15, n)})\nrisk = 2.2 * ((table.oxygen < 4.5) & (table.temperature > 28.5)) + 1.8 * (table.ammonia > 0.55) + 0.02 * table.rain + rng.normal(0, 0.6, n)\ndie_off = (risk > 1.5).astype(int)\ntable.loc[rng.random(n) < 0.06, \"oxygen\"] = np.nan\nprint(final_report(table, die_off))"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"relatorio_final\"))",
+      "fb": "Falta a função `relatorio_final`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "[_t.find(s) for s in _S] == sorted(_t.find(s) for s in _S) and min(_t.find(s) for s in _S) >= 0",
+      "fb": "Faltam seções, ou estão fora de ordem: `## Pergunta`, `## Dados`, `## Modelo`, `## Resultado`, `## Limites`."
+     },
+     {
+      "teste": "str(len(_X4)) in _t",
+      "fb": "O número de semanas precisa sair de `len(X)`, dos dados recebidos."
+     },
+     {
+      "teste": "_tem(avaliar(escolher(), _X4, _y4))",
+      "fb": "A AUC, com duas casas, precisa sair da sua `avaliar` com o modelo da `escolher`, nos dados recebidos."
+     },
+     {
+      "teste": "_tem(decidir_limiar(escolher(), _X4, _y4, 0.8)[0])",
+      "fb": "O limiar, com duas casas, precisa sair da sua `decidir_limiar` com recall mínimo de 0,8."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"final_report\"))",
+      "fb": "The function `final_report` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "[_t.find(s) for s in _S] == sorted(_t.find(s) for s in _S) and min(_t.find(s) for s in _S) >= 0",
+      "fb": "Sections are missing or out of order: `## Question`, `## Data`, `## Model`, `## Result`, `## Limits`."
+     },
+     {
+      "teste": "str(len(_X4)) in _t",
+      "fb": "The number of weeks must come from `len(X)`, from the data you received."
+     },
+     {
+      "teste": "_tem(evaluate(choose_model(), _X4, _y4))",
+      "fb": "The AUC, with two decimals, must come from your `evaluate` with the model from `choose_model`, on the data you received."
+     },
+     {
+      "teste": "_tem(pick_threshold(choose_model(), _X4, _y4, 0.8)[0])",
+      "fb": "The threshold, with two decimals, must come from your `pick_threshold` with a minimum recall of 0.8."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Que funções você já tem, e qual número sai de cada uma?",
+     "en": "Which functions do you already have, and which number comes out of each?"
+    },
+    {
+     "pt": "`f\"{auc:.2f}\"` escreve duas casas; junte as linhas com `\"\\n\".join(...)`.",
+     "en": "`f\"{auc:.2f}\"` writes two decimals; join the lines with `\"\\n\".join(...)`."
+    },
+    {
+     "pt": "Na seção de limites, diga o que você não sabe: dados de uma estação só, simulados.",
+     "en": "In the limits section, say what you do not know: data from a single station, simulated."
+    }
+   ],
+   "certo": {
+    "pt": "O relatório se escreve sozinho com os números do seu próprio código. Troque os dados e ele continua verdadeiro.",
+    "en": "The report writes itself with the numbers from your own code. Swap the data and it stays true."
+   },
+   "pacotes": [
+    "sklearn"
+   ],
+   "criterio": "relatorio",
+   "junta": [
+    "a13.1",
+    "a13.2",
+    "a13.4"
+   ],
+   "semPrancha": true,
+   "provas": {
+    "pt": "import numpy as _np, pandas as _pd\ndef _dados(_s, _n):\n    _g = _np.random.default_rng(_s)\n    _t = _pd.DataFrame({\"temperatura\": _g.normal(28, 2, _n), \"oxigenio\": _g.normal(5.5, 1.3, _n), \"salinidade\": _g.uniform(5, 35, _n), \"chuva\": _g.exponential(20, _n), \"amonia\": _g.gamma(2, 0.15, _n)})\n    _r = 2.2 * ((_t.oxigenio < 4.5) & (_t.temperatura > 28.5)) + 1.8 * (_t.amonia > 0.55) + 0.02 * _t.chuva + _g.normal(0, 0.6, _n)\n    _t.loc[_g.random(_n) < 0.06, \"oxigenio\"] = _np.nan\n    return _t, (_r > 1.5).astype(int)\nfrom sklearn.model_selection import StratifiedKFold as _SKF, cross_val_score as _cvs, cross_val_predict as _cvp\nfrom sklearn.pipeline import make_pipeline as _mp\nfrom sklearn.impute import SimpleImputer as _SI\nfrom sklearn.preprocessing import StandardScaler as _SS\nfrom sklearn.linear_model import LogisticRegression as _LR\n_lr = lambda: _mp(_SI(), _SS(), _LR())\n_X4, _y4 = _dados(9, 200)\n_t = relatorio_final(_X4, _y4) or \"\"\n_S = [\"## Pergunta\", \"## Dados\", \"## Modelo\", \"## Resultado\", \"## Limites\"]\n_tem = lambda v: f\"{v:.2f}\" in _t or f\"{v:.2f}\".replace(\".\", \",\") in _t",
+    "en": "import numpy as _np, pandas as _pd\ndef _dados(_s, _n):\n    _g = _np.random.default_rng(_s)\n    _t = _pd.DataFrame({\"temperature\": _g.normal(28, 2, _n), \"oxygen\": _g.normal(5.5, 1.3, _n), \"salinity\": _g.uniform(5, 35, _n), \"rain\": _g.exponential(20, _n), \"ammonia\": _g.gamma(2, 0.15, _n)})\n    _r = 2.2 * ((_t.oxygen < 4.5) & (_t.temperature > 28.5)) + 1.8 * (_t.ammonia > 0.55) + 0.02 * _t.rain + _g.normal(0, 0.6, _n)\n    _t.loc[_g.random(_n) < 0.06, \"oxygen\"] = _np.nan\n    return _t, (_r > 1.5).astype(int)\nfrom sklearn.model_selection import StratifiedKFold as _SKF, cross_val_score as _cvs, cross_val_predict as _cvp\nfrom sklearn.pipeline import make_pipeline as _mp\nfrom sklearn.impute import SimpleImputer as _SI\nfrom sklearn.preprocessing import StandardScaler as _SS\nfrom sklearn.linear_model import LogisticRegression as _LR\n_lr = lambda: _mp(_SI(), _SS(), _LR())\n_X4, _y4 = _dados(9, 200)\n_t = final_report(_X4, _y4) or \"\"\n_S = [\"## Question\", \"## Data\", \"## Model\", \"## Result\", \"## Limits\"]\n_tem = lambda v: f\"{v:.2f}\" in _t or f\"{v:.2f}\".replace(\".\", \",\") in _t"
+   },
+   "id": "a13.5"
+  }
+ ],
+ "diario": {
+  "pt": "Projeto fechado: uma **avaliação honesta** que serve de régua, um **modelo escolhido** por ela e conferido em dados escondidos, um **limiar** decidido pelo custo com probabilidades fora da dobra e um **relatório** que se escreve com os seus números.",
+  "en": "Project closed: an **honest evaluation** that works as the ruler, a **model chosen** by it and checked on hidden data, a **threshold** decided by cost with out-of-fold probabilities and a **report** that writes itself with your numbers."
+ },
+ "projeto": true,
+ "rubrica": [
+  {
+   "id": "avaliacao",
+   "peso": 25,
+   "nome": {
+    "pt": "Avaliação honesta",
+    "en": "Honest evaluation"
+   }
+  },
+  {
+   "id": "modelo",
+   "peso": 30,
+   "nome": {
+    "pt": "Modelo escolhido",
+    "en": "Chosen model"
+   }
+  },
+  {
+   "id": "limiar",
+   "peso": 20,
+   "nome": {
+    "pt": "Limiar pelo custo",
+    "en": "Threshold by cost"
+   }
+  },
+  {
+   "id": "relatorio",
+   "peso": 25,
+   "nome": {
+    "pt": "Relatório",
+    "en": "Report"
+   }
+  }
+ ]
+}
