@@ -41,7 +41,7 @@ def agrupar(X):
 
 ''' + _DADOS + '''
 rotulos = agrupar(X)
-print("grupos:", len(set(rotulos) - {-1}), "ruído:", (rotulos == -1).sum())
+print("grupos:", len(set(rotulos) - {-1}), "«ruído:|noise:»", (rotulos == -1).sum())
 plotar(X[:, 0], X[:, 1], classes=rotulos, nome="DBSCAN")'''
 
 _PROVA = '''import numpy as _np
@@ -147,7 +147,7 @@ def agrupar(X):
 ''' + _DADOS + '''
 rotulos = agrupar(X)
 if rotulos is not None:
-    print("grupos:", len(set(rotulos) - {-1}), "ruído:", (rotulos == -1).sum())
+    print("grupos:", len(set(rotulos) - {-1}), "«ruído:|noise:»", (rotulos == -1).sum())
     plotar(X[:, 0], X[:, 1], classes=rotulos, nome="DBSCAN")''', _S3,
         [('all(len(r) == len(x) for r, x in _rs)', "Devolva um rótulo por ponto (o resultado do `fit_predict`).", "Return one label per point (the result of `fit_predict`)."),
          ('all(len(set(_np.asarray(r).tolist()) - {-1}) == 2 for r, _ in _rs)', "Não saíram exatamente 2 grupos. Padronize as colunas antes (o `eps` é uma distância) e escolha o `eps` pelo cotovelo da curva.", "It did not come out as exactly 2 clusters. Standardise the columns first (`eps` is a distance) and choose `eps` from the elbow of the curve."),

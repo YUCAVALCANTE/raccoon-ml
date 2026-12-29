@@ -20,7 +20,7 @@ def cv_honesta(X, y):
     return cross_val_score(funil, X, y, cv=5).mean()
 
 ''' + _RUIDO + '''
-print("acurácia honesta no ruído:", round(cv_honesta(X, y), 2))'''
+print("«acurácia honesta no ruído:|honest accuracy on noise:»", round(cv_honesta(X, y), 2))'''
 
 _S2 = '''from sklearn.model_selection import GroupKFold, cross_val_score
 
@@ -34,7 +34,7 @@ doente = (gerador.random(40) < 0.5).astype(int)[concha_id]
 X = gerador.normal(size=(40, 6))[concha_id] + gerador.normal(0, 0.05, (200, 6))
 modelo = DecisionTreeClassifier(random_state=0)
 print("misturando fotos:", round(cross_val_score(modelo, X, doente, cv=5).mean(), 2))
-print("por concha:", round(cv_por_grupo(modelo, X, doente, concha_id), 2))'''
+print("«por concha:|by shell:»", round(cv_por_grupo(modelo, X, doente, concha_id), 2))'''
 
 _S3 = '''from sklearn.tree import DecisionTreeClassifier
 from sklearn.model_selection import cross_val_score
@@ -99,7 +99,7 @@ def cv_honesta(X, y):
 ''' + _RUIDO + '''
 resultado = cv_honesta(X, y)
 if resultado is not None:
-    print("acurácia honesta no ruído:", round(resultado, 2))''', _S1,
+    print("«acurácia honesta no ruído:|honest accuracy on noise:»", round(resultado, 2))''', _S1,
         [('isinstance(cv_honesta(_X1, _y1), float)', "Devolva um número: a média das notas das 5 dobras.", "Return a number: the mean of the 5 folds' scores."),
          ('cv_honesta(_X1, _y1) < 0.7', "No ruído puro ainda deu acima de 70%: a escolha de colunas está vendo as dobras de teste. Ponha o `SelectKBest` dentro do `make_pipeline`.", "On pure noise it still came out above 70%: column selection is seeing the test folds. Put `SelectKBest` inside `make_pipeline`."),
          ('_confere(cv_honesta, [(_X1, _y1), (_X2, _y2)], _ref)', "Está honesto, mas não bate com o pedido: 5 dobras, `k=20` e `LogisticRegression(max_iter=1000)`, nessa ordem no pipeline.", "It is honest, but does not match the task: 5 folds, `k=20` and `LogisticRegression(max_iter=1000)`, in that order in the pipeline.")],
@@ -140,7 +140,7 @@ modelo = DecisionTreeClassifier(random_state=0)
 print("misturando fotos:", round(cross_val_score(modelo, X, doente, cv=5).mean(), 2))
 resultado = cv_por_grupo(modelo, X, doente, concha_id)
 if resultado is not None:
-    print("por concha:", round(resultado, 2))''', "import numpy as np\n" + _S2,
+    print("«por concha:|by shell:»", round(resultado, 2))''', "import numpy as np\n" + _S2,
         [('_np.ndim(cv_por_grupo(_m, _X, _y, _gr)) == 0', "Devolva um número: a média das 5 dobras.", "Return a number: the mean of the 5 folds."),
          ('cv_por_grupo(_m, _X, _y, _gr) < 0.75', "Ainda deu alto demais em dados sem sinal: as fotos da mesma concha estão caindo no treino e no teste. Use `GroupKFold` e passe `groups=grupos`.", "Still too high on data with no signal: photos of the same shell are landing in both training and test. Use `GroupKFold` and pass `groups=groups`."),
          ('_confere(lambda *a: cv_por_grupo(*a), [(_m, _X, _y, _gr), (_m2, _X2, _y2, _gr2)], _ref)', "Separou por concha, mas a conta não bate: 5 dobras, o `modelo` que você recebeu e a média das notas.", "It split by shell, but the sum does not match: 5 folds, the `model` you were given and the mean of the scores.")],

@@ -26,7 +26,7 @@ def marcar(X, proporcao):
 
 ''' + _DADOS + '''
 suspeitas = marcar(X, 0.02)
-print("marcadas:", suspeitas.sum(), "· falhas achadas:", suspeitas[falha].sum(), "de 30")'''
+print("«marcadas:|flagged:»", suspeitas.sum(), "«· falhas achadas:|· failures found:»", suspeitas[falha].sum(), "«de 30|of 30»")'''
 
 _S2 = '''from sklearn.ensemble import IsolationForest
 
@@ -37,7 +37,7 @@ def mais_estranhos(X, k):
 
 ''' + _DADOS + '''
 indices = mais_estranhos(X, 30)
-print("das 30 mais estranhas,", np.isin(indices, falha).sum(), "são falhas")'''
+print("«das 30 mais estranhas,|of the 30 oddest,»", np.isin(indices, falha).sum(), "«são falhas|are failures»")'''
 
 _S3 = '''def melhor_corte(pontuacao, conhecidos):
     melhor, melhor_f1 = None, -1
@@ -107,7 +107,7 @@ def marcar(X, proporcao):
 ''' + _DADOS + '''
 suspeitas = marcar(X, 0.02)
 if suspeitas is not None:
-    print("marcadas:", suspeitas.sum(), "· falhas achadas:", suspeitas[falha].sum(), "de 30")''', _S1,
+    print("«marcadas:|flagged:»", suspeitas.sum(), "«· falhas achadas:|· failures found:»", suspeitas[falha].sum(), "«de 30|of 30»")''', _S1,
         [('len(_m1) == len(_X1) and _np.asarray(_m1).dtype == bool', "Devolva um array de `True`/`False`, um por leitura: compare o `predict` com `-1`.", "Return an array of `True`/`False`, one per reading: compare `predict` with `-1`."),
          ('abs(int(_np.sum(_m1)) - 30) <= 1 and abs(int(_np.sum(marcar(_X1, 0.05))) - 75) <= 1', "A quantidade marcada não bate com a proporção. Passe `contamination=proporcao`.", "The number flagged does not match the ratio. Pass `contamination=ratio`."),
          ('_np.asarray(_m1)[_y1].mean() >= 0.4', "Marcou a quantidade certa, mas quase nenhuma falha. O estranho é o `-1`, não o `1`.", "It flagged the right number, but almost no failures. The odd one is `-1`, not `1`.")],
@@ -130,7 +130,7 @@ def mais_estranhos(X, k):
 ''' + _DADOS + '''
 indices = mais_estranhos(X, 30)
 if indices is not None:
-    print("das 30 mais estranhas,", np.isin(indices, falha).sum(), "são falhas")''', _S2,
+    print("«das 30 mais estranhas,|of the 30 oddest,»", np.isin(indices, falha).sum(), "«são falhas|are failures»")''', _S2,
         [('len(_r) == 30 and len(set(_np.asarray(_r).tolist())) == 30', "Devolva exatamente `k` índices diferentes.", "Return exactly `k` distinct indices."),
          ('_y1[_np.asarray(_r)].mean() >= 0.45', "Os índices não são das leituras mais estranhas. Lembre: `score_samples` é **menor** para as estranhas, então ordene do menor para o maior, ou troque o sinal.", "The indices are not the strangest readings. Remember: `score_samples` is **lower** for odd ones, so sort from low to high, or flip the sign."),
          ('list(_np.asarray(mais_estranhos(_Z, 3))) == [200, 201, 202]', "Estão as certas, mas fora de ordem: a mais estranha vem primeiro.", "They are the right ones, but out of order: the strangest comes first.")],

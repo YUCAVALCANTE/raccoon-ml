@@ -1,7 +1,7 @@
 """a01 · Boosting do zero e HistGradientBoosting: árvores pequenas que corrigem o erro das anteriores."""
 from .pecas import SK, P, escolha, escreva, ex, glossario, ideia, missao, numero, op
 
-glossario({"gerador": "rng", "rodadas": "rounds", "taxa": "rate", "toco": "stump", "residuo": "residual", "residuos": "residuals", "boosting": "boosting",
+glossario({"rodada": "round_no", "gerador": "rng", "rodadas": "rounds", "taxa": "rate", "toco": "stump", "residuo": "residual", "residuos": "residuals", "boosting": "boosting",
            "curva_rodadas": "rounds_curve", "treinar_hgb": "train_hgb", "maes": "maes", "soma": "running", "inicio": "start", "arvores": "trees", "prever_agora": "predict_now", "melhor": "best"})
 
 _DADOS = '''import numpy as np
@@ -42,7 +42,7 @@ def curva_rodadas(x_treino, y_treino, x_val, y_val, rodadas, taxa):
 ''' + _DADOS + '''
 maes = curva_rodadas(X[:200], salinidade[:200], X[200:], salinidade[200:], 300, 0.3)
 melhor = int(np.argmin(maes)) + 1
-print("melhor rodada:", melhor, "MAE", round(min(maes), 2))
+print("«melhor rodada:|best round:»", melhor, "MAE", round(min(maes), 2))
 plotar(range(1, 301), maes, tipo="linha", nome="MAE")'''
 
 _S3 = '''from sklearn.ensemble import HistGradientBoostingRegressor
@@ -144,7 +144,7 @@ def curva_rodadas(x_treino, y_treino, x_val, y_val, rodadas, taxa):
 maes = curva_rodadas(X[:200], salinidade[:200], X[200:], salinidade[200:], 300, 0.3)
 if maes:
     melhor = int(np.argmin(maes)) + 1
-    print("melhor rodada:", melhor, "MAE", round(min(maes), 2))
+    print("«melhor rodada:|best round:»", melhor, "MAE", round(min(maes), 2))
     plotar(range(1, 301), maes, tipo="linha", nome="MAE")''', _S2,
         [('isinstance(curva_rodadas(*_c(1, 5)), list) and len(curva_rodadas(*_c(1, 5))) == 5', "Devolva uma lista com um MAE por rodada: 5 rodadas, 5 números.", "Return a list with one MAE per round: 5 rounds, 5 numbers."),
          ('_confere(curva_rodadas, [_c(2, 3)], _ref, 1e-4)', "A validação começa da média do **treino** (a validação não pode ensinar nada) e recebe `taxa × toco.predict(x_val)` dos mesmos tocos.", "Validation starts from the **training** mean (validation cannot teach anything) and receives `rate × stump.predict(X_val)` from the same stumps."),

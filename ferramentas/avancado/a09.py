@@ -37,7 +37,7 @@ def precisao_com_recall(y, prob, recall_min):
 from sklearn.linear_model import LogisticRegression
 ''' + _DADOS + '''
 prob = LogisticRegression().fit(X[:2000], doente[:2000]).predict_proba(X[2000:])[:, 1]
-print("precisão pegando 90% das doentes:", round(precisao_com_recall(doente[2000:], prob, 0.9), 2))'''
+print("«precisão pegando 90% das doentes:|precision catching 90% of the sick ones:»", round(precisao_com_recall(doente[2000:], prob, 0.9), 2))'''
 
 _S3 = '''from sklearn.calibration import CalibratedClassifierCV
 
@@ -134,7 +134,7 @@ from sklearn.linear_model import LogisticRegression
 prob = LogisticRegression().fit(X[:2000], doente[:2000]).predict_proba(X[2000:])[:, 1]
 resultado = precisao_com_recall(doente[2000:], prob, 0.9)
 if resultado is not None:
-    print("precisão pegando 90% das doentes:", round(resultado, 2))''', "import numpy as np\n" + _S2,
+    print("«precisão pegando 90% das doentes:|precision catching 90% of the sick ones:»", round(resultado, 2))''', "import numpy as np\n" + _S2,
         [('_confere(precisao_com_recall, [([0, 0, 1, 1], [0.1, 0.4, 0.35, 0.8], 0.5)], _ref)', "Exemplo pequeno: pegar metade das doentes, só com o 0,8, dá precisão 1. `precision_recall_curve` devolve precisões e recalls de todos os cortes.", "Small example: catching half the sick ones, with just the 0.8, gives a precision of 1. `precision_recall_curve` returns the precisions and recalls of every cut."),
          ('_confere(precisao_com_recall, [([0, 0, 1, 1], [0.1, 0.4, 0.35, 0.8], 1.0), (_y, _p, 0.9), (_y, _p, 0.3)], _ref)', "Fique só com os cortes cujo recall é **maior ou igual** ao pedido e pegue a maior precisão entre eles.", "Keep only the cuts whose recall is **greater than or equal to** the target and take the highest precision among them.")],
         [("Que função dá a curva precisão × recall?", "Which function gives the precision × recall curve?"), ("`precisoes, recalls, _ = precision_recall_curve(y, prob)` e `precisoes[recalls >= recall_min].max()`.", "`precisions, recalls, _ = precision_recall_curve(y, prob)` and `precisions[recalls >= min_recall].max()`."), ("Pegar 90% das doentes custa mandar muitas saudáveis junto: a precisão diz quantas.", "Catching 90% of the sick ones costs sending many healthy ones along: precision says how many.")],

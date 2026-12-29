@@ -1,7 +1,7 @@
 """a02 · XGBoost: profundidade, taxa, parada antecipada e a classe rara."""
 from .pecas import XGB, P, escolha, escreva, ex, glossario, ideia, missao, numero, op
 
-glossario({"treinar_xgb": "train_xgb", "treinar_raro": "train_rare", "proporcao": "ratio", "negativos": "negatives", "positivos": "positives", "parada": "stopping"})
+glossario({"corte": "cut", "treinar_xgb": "train_xgb", "treinar_raro": "train_rare", "proporcao": "ratio", "negativos": "negatives", "positivos": "positives", "parada": "stopping"})
 
 _DADOS = '''import numpy as np
 gerador = np.random.default_rng(3)
@@ -24,7 +24,7 @@ def treinar_xgb(x_treino, y_treino, x_val, y_val):
 ''' + _DADOS + '''
 floracao = (risco > 1.2).astype(int)
 modelo = treinar_xgb(X[:700], floracao[:700], X[700:950], floracao[700:950])
-print("melhor rodada:", getattr(modelo, "best_iteration", "«nenhuma, sem parada|none, no early stopping»"))
+print("«melhor rodada:|best round:»", getattr(modelo, "best_iteration", "«nenhuma, sem parada|none, no early stopping»"))
 print("AUC no teste:", round(roc_auc_score(floracao[950:], modelo.predict_proba(X[950:])[:, 1]), 3))'''
 
 _S2 = '''from xgboost import XGBClassifier
@@ -40,7 +40,7 @@ def treinar_raro(X, y):
 
 ''' + _DADOS + '''
 floracao = (risco > 2.45).astype(int)
-print("florações:", floracao.mean().round(3))
+print("«florações:|blooms:»", floracao.mean().round(3))
 modelo = treinar_raro(X[:900], floracao[:900])
 print("recall no teste:", round(recall_score(floracao[900:], modelo.predict(X[900:])), 2))'''
 
@@ -92,7 +92,7 @@ def treinar_xgb(x_treino, y_treino, x_val, y_val):
 floracao = (risco > 1.2).astype(int)
 modelo = treinar_xgb(X[:700], floracao[:700], X[700:950], floracao[700:950])
 if modelo is not None:
-    print("melhor rodada:", getattr(modelo, "best_iteration", "«nenhuma, sem parada|none, no early stopping»"))
+    print("«melhor rodada:|best round:»", getattr(modelo, "best_iteration", "«nenhuma, sem parada|none, no early stopping»"))
     print("AUC no teste:", round(roc_auc_score(floracao[950:], modelo.predict_proba(X[950:])[:, 1]), 3))''', _S1,
         [('type(_m).__name__ == "XGBClassifier"', "Devolva o `XGBClassifier` já treinado, e não as previsões.", "Return the already trained `XGBClassifier`, not the predictions."),
          ('_parou', "O modelo não parou sozinho. Dê `early_stopping_rounds` no construtor, `n_estimators` folgado e passe `eval_set=[(x_val, y_val)]` no `fit`.", "The model did not stop on its own. Give `early_stopping_rounds` in the constructor, a generous `n_estimators` and pass `eval_set=[(X_val, y_val)]` to `fit`."),
@@ -121,7 +121,7 @@ def treinar_raro(X, y):
 
 ''' + _DADOS + '''
 floracao = (risco > 2.45).astype(int)
-print("florações:", floracao.mean().round(3))
+print("«florações:|blooms:»", floracao.mean().round(3))
 modelo = treinar_raro(X[:900], floracao[:900])
 if modelo is not None:
     print("recall no teste:", round(recall_score(floracao[900:], modelo.predict(X[900:])), 2))''', _S2,

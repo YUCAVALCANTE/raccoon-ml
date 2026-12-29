@@ -51,7 +51,7 @@ def escolher_folhas(X, y, opcoes):
 
 ''' + _DADOS + '''
 dados["ponto"] = dados["ponto"].astype("category")
-print("com 500 linhas:", escolher_folhas(dados[:500], tocas[:500], [4, 15, 63]))'''
+print("«com 500 linhas:|with 500 rows:»", escolher_folhas(dados[:500], tocas[:500], [4, 15, 63]))'''
 
 _PROVA = '''import numpy as _np, pandas as _pd
 def _dados(s, n):
@@ -156,7 +156,7 @@ def escolher_folhas(X, y, opcoes):
 
 ''' + _DADOS + '''
 dados["ponto"] = dados["ponto"].astype("category")
-print("com 500 linhas:", escolher_folhas(dados[:500], tocas[:500], [4, 15, 63]))''', _S3,
+print("«com 500 linhas:|with 500 rows:»", escolher_folhas(dados[:500], tocas[:500], [4, 15, 63]))''', _S3,
         [('escolher_folhas(_a, _b, [7]) == 7', "Com uma opção só, a resposta é ela mesma. Devolva o número de folhas, e não o erro.", "With a single option, the answer is that option. Return the number of leaves, not the error."),
          ('_confere(escolher_folhas, [(_a, _b, [4, 15, 63])], _ref)', "Escolheu o número errado. `cross_val_score` devolve o MAE **negativo** (`neg_mean_absolute_error`): o menor erro é o maior valor, ou troque o sinal.", "It chose the wrong number. `cross_val_score` returns the MAE as **negative** (`neg_mean_absolute_error`): the lowest error is the highest value, or flip the sign."),
          ('_confere(escolher_folhas, [(_c, _e, [15, 31, 63])], _ref)', "Com outras opções e outras linhas, a resposta errou. Confira se a função usa o `X`, o `y` e as `opcoes` que recebeu, e não os da tela.", "With other options and other rows, the answer was wrong. Check that the function uses the `X`, `y` and `options` it was given, not the ones on screen.")],

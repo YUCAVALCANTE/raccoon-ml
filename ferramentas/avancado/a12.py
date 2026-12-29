@@ -1,7 +1,7 @@
 """a12 · Modelo em produção: joblib, prever() que recusa entrada ruim e o PSI dos sensores."""
 from .pecas import NP, SK, P, escolha, escreva, ex, glossario, ideia, missao, numero, op
 
-glossario({"treinar_e_salvar": "train_and_save", "prever": "predict_rows", "psi": "psi", "caminho": "path", "carregado": "loaded", "faixas_ok": "valid_ranges",
+glossario({"COLUNAS": "COLUMNS", "FAIXAS": "RANGES", "treinar_e_salvar": "train_and_save", "prever": "predict_rows", "psi": "psi", "caminho": "path", "carregado": "loaded", "faixas_ok": "valid_ranges",
            "motivo": "reason", "ok": "ok", "referencia": "reference", "atual": "current", "bordas": "edges", "esperado": "expected", "visto": "seen",
            "pedidos": "requests", "respostas": "responses", "funil": "pipe", "oxigenio": "oxygen"})
 
@@ -69,8 +69,8 @@ _S3 = '''def psi(referencia, atual, faixas=10):
 
 gerador = np.random.default_rng(3)
 referencia = gerador.normal(28, 1.5, 2000)
-print("mesma sonda:     ", round(psi(referencia, gerador.normal(28, 1.5, 500)), 3))
-print("sonda nova, +1 °C:", round(psi(referencia, gerador.normal(29, 1.5, 500)), 3))'''
+print("«mesma sonda:     |same probe:      »", round(psi(referencia, gerador.normal(28, 1.5, 500)), 3))
+print("«sonda nova, +1 °C:|new probe, +1 °C: »", round(psi(referencia, gerador.normal(29, 1.5, 500)), 3))'''
 
 MISSAO = missao(("Modelo em produção: joblib, prever() e PSI", "A model in production: joblib, predict() and PSI"), 40, "17",
     ("Levar o alarme de floração para fora do caderno: salvar o pipeline inteiro com joblib, escrever um prever() que recusa entrada ruim com o motivo e medir com o PSI quando os sensores mudaram.", "Take the bloom alarm out of the notebook: save the whole pipeline with joblib, write a predict() that refuses bad input with a reason and measure with PSI when the sensors changed."), [
@@ -136,7 +136,7 @@ def treinar_e_salvar(X, y, caminho):
     with open(caminho, "wb") as f:
         joblib.dump(p, f)
     return p'''], pacotes=SK),
-    escreva("prever", ("Escreva `prever(modelo, linhas)`. Cada linha é um dicionário. Para cada uma, confira `temperatura`, `salinidade` e `oxigenio`, **nessa ordem**: a coluna precisa existir, ser número (`int` ou `float`, não texto nem `NaN`) e estar na faixa de `FAIXAS` (pontas valem). Na primeira que falhar, responda **`{\"ok\": False, \"motivo\": coluna}`**; se todas passarem, **`{\"ok\": True, \"previsao\": probabilidade}`**.", "Write `predict_rows(model, rows)`. Each row is a dictionary. For each one, check `temperature`, `salinity` and `oxygen`, **in that order**: the column must exist, be a number (`int` or `float`, not text or `NaN`) and be within `FAIXAS` (ends included). At the first one that fails, answer **`{\"ok\": False, \"reason\": column}`**; if all pass, **`{\"ok\": True, \"prediction\": probability}`**."),
+    escreva("prever", ("Escreva `prever(modelo, linhas)`. Cada linha é um dicionário. Para cada uma, confira `temperatura`, `salinidade` e `oxigenio`, **nessa ordem**: a coluna precisa existir, ser número (`int` ou `float`, não texto nem `NaN`) e estar na faixa de `FAIXAS` (pontas valem). Na primeira que falhar, responda **`{\"ok\": False, \"motivo\": coluna}`**; se todas passarem, **`{\"ok\": True, \"previsao\": probabilidade}`**.", "Write `predict_rows(model, rows)`. Each row is a dictionary. For each one, check `temperature`, `salinity` and `oxygen`, **in that order**: the column must exist, be a number (`int` or `float`, not text or `NaN`) and be within `RANGES` (ends included). At the first one that fails, answer **`{\"ok\": False, \"reason\": column}`**; if all pass, **`{\"ok\": True, \"prediction\": probability}`**."),
         '''COLUNAS = ["temperatura", "salinidade", "oxigenio"]
 FAIXAS = {"temperatura": (10, 40), "salinidade": (0, 45), "oxigenio": (0, 15)}
 
@@ -153,7 +153,7 @@ pedidos = [{"temperatura": 31.0, "salinidade": 20, "oxigenio": 4.5},
            {"temperatura": 27.5, "oxigenio": 6.2}]
 for r in prever(modelo, pedidos):
     print(r)''', _S2,
-        [('_confere(lambda l: prever(_m, l), [([_boa],)], lambda l: _ref(_m, l))', "Linha boa: `{'ok': True, 'previsao': ...}`, com a probabilidade da classe 1 (`predict_proba(...)[0, 1]`), as colunas na ordem de `COLUNAS`.", "A good row: `{'ok': True, 'prediction': ...}`, with the class-1 probability (`predict_proba(...)[0, 1]`), the columns in `COLUNAS` order."),
+        [('_confere(lambda l: prever(_m, l), [([_boa],)], lambda l: _ref(_m, l))', "Linha boa: `{'ok': True, 'previsao': ...}`, com a probabilidade da classe 1 (`predict_proba(...)[0, 1]`), as colunas na ordem de `COLUNAS`.", "A good row: `{'ok': True, 'prediction': ...}`, with the class-1 probability (`predict_proba(...)[0, 1]`), the columns in `COLUMNS` order."),
          ('_confere(lambda l: prever(_m, l), [([{"temperatura": 28.0, "oxigenio": 6.0}, {"temperatura": 28.0, "salinidade": 20}],)], lambda l: _ref(_m, l))', "Coluna faltando: responda `ok` falso com o nome dela em `motivo`, sem parar com erro.", "A missing column: answer `ok` false with its name in `reason`, without stopping with an error."),
          ('_confere(lambda l: prever(_m, l), [([{"temperatura": "31", "salinidade": 20, "oxigenio": 5}, {"temperatura": 28.0, "salinidade": float("nan"), "oxigenio": 5}, {"temperatura": 28.0, "salinidade": 20, "oxigenio": True}],)], lambda l: _ref(_m, l))', "Texto, `NaN` e `True` não são números para o alarme. `NaN` é o único valor diferente de si mesmo (`v != v`).", "Text, `NaN` and `True` are not numbers to the alarm. `NaN` is the only value not equal to itself (`v != v`)."),
          ('_confere(lambda l: prever(_m, l), [([{"temperatura": 40, "salinidade": 0, "oxigenio": 15}, {"temperatura": 9.9, "salinidade": 999, "oxigenio": 5}, {"temperatura": 25.0, "salinidade": 46, "oxigenio": -1}],)], lambda l: _ref(_m, l))', "Fora da faixa também é motivo, e o motivo é a **primeira** coluna que falha. As pontas da faixa valem.", "Out of range is a reason too, and the reason is the **first** column that fails. The ends of the range count.")],

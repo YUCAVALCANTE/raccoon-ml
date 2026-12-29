@@ -16,7 +16,7 @@ _S1 = '''def comparar_pareado(notas_a, notas_b):
     return float(diferencas.mean()), int((diferencas > 0).sum())
 
 ''' + _NOTAS + '''
-print("desvio de cada um:", notas_a.std().round(3), notas_b.std().round(3))
+print("«desvio de cada um:|spread of each:»", notas_a.std().round(3), notas_b.std().round(3))
 print(comparar_pareado(notas_a, notas_b))'''
 
 _S2 = '''def intervalo_bootstrap(notas_a, notas_b, repeticoes, semente):
@@ -50,8 +50,8 @@ def cv_aninhada(X, y):
 
 ''' + _DADOS + '''
 interna = GridSearchCV(DecisionTreeClassifier(random_state=0), {"max_depth": [1, 2, 3, 4, 6, 8]}, cv=5).fit(X, y)
-print("nota da própria busca:", round(interna.best_score_, 3))
-print("validação aninhada:   ", round(cv_aninhada(X, y), 3))'''
+print("«nota da própria busca:|the search's own score:»", round(interna.best_score_, 3))
+print("«validação aninhada:   |nested validation:    »", round(cv_aninhada(X, y), 3))'''
 
 MISSAO = missao(("Comparação pareada, RandomizedSearchCV e validação aninhada", "Paired comparison, RandomizedSearchCV and nested cross-validation"), 40, "12",
     ("Comparar dois modelos dobra a dobra, pôr um intervalo de bootstrap na diferença, buscar hiperparâmetros com RandomizedSearchCV e medir a escolha inteira com validação aninhada.", "Compare two models fold by fold, put a bootstrap interval on the difference, search hyperparameters with RandomizedSearchCV and measure the whole choice with nested cross-validation."), [
@@ -84,7 +84,7 @@ def comparar_pareado(notas_a, notas_b):
     return 0.0, 0
 
 ''' + _NOTAS + '''
-print("desvio de cada um:", notas_a.std().round(3), notas_b.std().round(3))
+print("«desvio de cada um:|spread of each:»", notas_a.std().round(3), notas_b.std().round(3))
 print(comparar_pareado(notas_a, notas_b))''', "import numpy as np\n\n" + _S1,
         [('_confere(comparar_pareado, [([0.8, 0.9], [0.85, 0.95])], _ref)', "Diferença de cada dobra: b menos a. Aqui as duas são 0,05, e b ganha nas duas.", "Each fold's difference: b minus a. Here both are 0.05, and b wins both."),
          ('_confere(comparar_pareado, [([0.7, 0.8, 0.9], [0.75, 0.78, 0.9]), ([0.5, 0.6], [0.4, 0.5])], _ref)', "Conte só as dobras em que b é **maior**; empate não é vitória, e a média pode ser negativa.", "Count only the folds where b is **greater**; a tie is not a win, and the mean can be negative."),
@@ -165,10 +165,10 @@ def cv_aninhada(X, y):
 
 ''' + _DADOS + '''
 interna = GridSearchCV(DecisionTreeClassifier(random_state=0), {"max_depth": [1, 2, 3, 4, 6, 8]}, cv=5).fit(X, y)
-print("nota da própria busca:", round(interna.best_score_, 3))
+print("«nota da própria busca:|the search's own score:»", round(interna.best_score_, 3))
 resultado = cv_aninhada(X, y)
 if resultado is not None:
-    print("validação aninhada:   ", round(resultado, 3))''', _S4,
+    print("«validação aninhada:   |nested validation:    »", round(resultado, 3))''', _S4,
         [('_np.ndim(cv_aninhada(_X, _y)) == 0', "Devolva um número: a média das notas de fora.", "Return a number: the mean of the outer scores."),
          ('_confere(cv_aninhada, [(_X, _y)], _ref)', "Ponha o `GridSearchCV` (com `cv=3`) como modelo dentro de um `cross_val_score` com `cv=5`. Não treine a busca antes nos dados todos.", "Put the `GridSearchCV` (with `cv=3`) as the model inside a `cross_val_score` with `cv=5`. Do not train the search on all the data first."),
          ('_confere(cv_aninhada, [(_X2, _y2)], _ref)', "Em outros dados a conta errou. Use o `X` e o `y` recebidos.", "On other data the sum went wrong. Use the `X` and `y` you received.")],
