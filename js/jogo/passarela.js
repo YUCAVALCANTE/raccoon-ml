@@ -33,7 +33,7 @@ const falta = (C, m) => {
 };
 const primeira = C => C.avancado.missoes.map(m => m.mundo).sort()[0];
 const situacao = (C, c) => c.feitas === c.total ? L(`As ${c.total} etiquetas catalogadas`, `All ${c.total} tags catalogued`)
-  : c.feitas ? L(`${c.feitas} de ${c.total} etiquetas catalogadas · ${c.abertas} abertas`, `${c.feitas} of ${c.total} tags catalogued · ${c.abertas} open`)
+  : c.feitas ? h('span', {}, h('b', {}, L(`${c.feitas} de ${c.total} catalogadas`, `${c.feitas} of ${c.total} catalogued`)), ' · ', h('b', {}, L(`${c.abertas} abertas`, `${c.abertas} open`)))
     : c.abertas ? L(`${c.abertas} de ${c.total} etiquetas abertas`, `${c.abertas} of ${c.total} tags open`)
       : L(`${c.total} etiquetas. A primeira abre no Mundo ${primeira(C)}.`, `${c.total} tags. The first opens with World ${primeira(C)}.`);
 
@@ -62,7 +62,7 @@ function etiqueta(C, m, k) {
   const ok = feita(m.id), livre = aberta(C, m), meio = !ok && (E.estado().avancado[m.id]?.passo || 0) > 0;
   const f = falta(C, m);
   const estado = ok ? [h('span', { class: 'visualmente-oculto' }, L('Catalogada', 'Catalogued'))] : meio ? [L('Continue de onde parou', 'Pick up where you left off')] : livre ? [L(`Aberta · ${m.minutos} min`, `Open · ${m.minutos} min`)]
-    : [L(`Fechada · Mundo ${f.numero}: ${f.n}/${f.total}`, `Locked · World ${f.numero}: ${f.n}/${f.total}`)];
+    : [L('Fechada · ', 'Locked · '), h('b', {}, L(`Mundo ${f.numero}: ${f.n}/${f.total}`, `World ${f.numero}: ${f.n}/${f.total}`))];
   const corpo = [
     h('span', { class: 'pm-cordao', 'aria-hidden': 'true' }),
     h('span', { class: 'pm-tag' },

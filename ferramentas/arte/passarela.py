@@ -117,11 +117,12 @@ def caranguejo(k, x, y, e=1.0):
             s += f'<path d="M{f(a0)} {f(y + i*2.5*e)} L{f(jx)} {f(jy)} L{f(px)} {f(py)}" stroke="{UCAE}" stroke-width="{f(3.6*e)}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
     corpo = f'<path d="M{f(x-24*e)} {f(y)} C{f(x-26*e)} {f(y-16*e)} {f(x+26*e)} {f(y-16*e)} {f(x+24*e)} {f(y)} C{f(x+20*e)} {f(y+11*e)} {f(x-20*e)} {f(y+11*e)} {f(x-24*e)} {f(y)}Z" fill="{UCA}"/>'
     quelas = ""
-    for l in (-1, 1):  # quelas baixas, na frente da carapaça, apontando para a frente e para dentro
-        bx = x + l * 18 * e
-        quelas += f'<path d="M{f(bx)} {f(y+4*e)} Q{f(x + l*26*e)} {f(y+12*e)} {f(x + l*14*e)} {f(y+14*e)}" stroke="{UCA}" stroke-width="{f(5*e)}" fill="none" stroke-linecap="round"/>'
-        quelas += f'<path d="M{f(x + l*16*e)} {f(y+10*e)} C{f(x + l*4*e)} {f(y+8*e)} {f(x + l*2*e)} {f(y+18*e)} {f(x + l*10*e)} {f(y+20*e)} C{f(x + l*18*e)} {f(y+21*e)} {f(x + l*22*e)} {f(y+14*e)} {f(x + l*16*e)} {f(y+10*e)}Z" fill="#b9a3d6"/>'
-    olhos = "".join(f'<path d="M{f(x + l*9*e)} {f(y+6*e)} L{f(x + l*11*e)} {f(y+2*e)}" stroke="{UCAE}" stroke-width="{f(2*e)}"/><circle cx="{f(x + l*11.5*e)}" cy="{f(y+1.5*e)}" r="{f(2*e)}" fill="{TINTA}"/>' for l in (-1, 1))
+    for l in (-1, 1):  # quelas pequenas, abertas para os lados, com dois dedos e o vão entre eles
+        bx, by = x + l * 22 * e, y - 2 * e
+        cx, cy = x + l * 34 * e, y - 12 * e
+        quelas += f'<path d="M{f(bx)} {f(by)} L{f(cx)} {f(cy + 4*e)}" stroke="{UCAE}" stroke-width="{f(4*e)}" stroke-linecap="round"/>'
+        quelas += (f'<path d="M{f(cx - l*3*e)} {f(cy + 6*e)} L{f(cx + l*8*e)} {f(cy - 6*e)} L{f(cx + l*2*e)} {f(cy)} L{f(cx + l*10*e)} {f(cy - 1*e)} L{f(cx + l*2*e)} {f(cy + 7*e)}Z" fill="#7c6ab0"/>')
+    olhos = "".join(f'<path d="M{f(x + l*6*e)} {f(y-12*e)} L{f(x + l*8*e)} {f(y-22*e)}" stroke="{UCAE}" stroke-width="{f(2.2*e)}"/><circle cx="{f(x + l*8*e)}" cy="{f(y-23*e)}" r="{f(2.2*e)}" fill="{TINTA}"/>' for l in (-1, 1))
     return s + grupo(k, corpo) + olhos + quelas + hachura(k, f"M{f(x-20*e)} {f(y+2*e)} C{f(x-10*e)} {f(y+9*e)} {f(x+10*e)} {f(y+9*e)} {f(x+20*e)} {f(y+2*e)}Z")
 
 
