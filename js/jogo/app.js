@@ -304,7 +304,7 @@ async function abrirAvancada(m) {
   try { def = await carregarMissao(m.id); }
   catch { if (location.hash === aqui) limpar(raiz).append(h('div', { class: 'envelope vazio' }, h('p', {}, t('erroCarregar')), h('button', { class: 'btn primario', type: 'button', onclick: rota }, L('Tentar de novo', 'Try again')))); return; }
   if (location.hash !== aqui) return;
-  encerrarTela = abrirLicao(def, raiz, { C, refazer: rota, mundo: tx(def.titulo), lugar: C.mundos.find(x => x.numero === m.mundo)?.lugar, avancado: { rascunhos }, aoSair: () => { montarTopo(); location.hash = '#/passarela'; } });
+  encerrarTela = abrirLicao(def, raiz, { C, refazer: rota, mundo: `${L('Passarela', 'Boardwalk')} · Nº ${m.id.slice(1)} · ${tx(def.titulo)}`, lugar: `../passarela/${m.id}`, avancado: { rascunhos }, aoSair: () => { montarTopo(); location.hash = '#/passarela'; } });
   raiz.querySelector('h1')?.focus({ preventScroll: true });
   scrollTo(0, 0);
 }

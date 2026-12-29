@@ -56,23 +56,26 @@ export function entrada(C) {
 }
 
 // ---------- o lugar ----------
-function etiqueta(C, m, atual, k) {
+const miniatura = id => h('div', { class: 'cena', 'aria-hidden': 'true' }, h('img', { src: `img/passarela/${id}.svg`, alt: '', width: 560, height: 420, decoding: 'async', loading: 'lazy' }));
+
+function etiqueta(C, m, k) {
   const ok = feita(m.id), livre = aberta(C, m), meio = !ok && (E.estado().avancado[m.id]?.passo || 0) > 0;
-  const f = falta(C, m), w = mundoDe(C, m);
-  const estado = ok ? L('Catalogada', 'Catalogued') : meio ? L('Continue de onde parou', 'Pick up where you left off') : livre ? L(`Aberta · ${m.minutos} min`, `Open · ${m.minutos} min`)
-    : L(`Abre com o Mundo ${f.numero} (${f.n} de ${f.total})`, `Opens with World ${f.numero} (${f.n} of ${f.total})`);
+  const f = falta(C, m);
+  const estado = ok ? [L('Catalogada', 'Catalogued')] : meio ? [L('Continue de onde parou', 'Pick up where you left off')] : livre ? [L(`Aberta · ${m.minutos} min`, `Open · ${m.minutos} min`)]
+    : [L(`Abre com o Mundo ${f.numero} `, `Opens with World ${f.numero} `), h('span', { class: 'sem-quebra' }, L(`(${f.n} de ${f.total})`, `(${f.n} of ${f.total})`))];
   const corpo = [
     h('span', { class: 'pm-cordao', 'aria-hidden': 'true' }),
     h('span', { class: 'pm-tag' },
       h('span', { class: 'pm-furo', 'aria-hidden': 'true' }),
       h('span', { class: 'pm-n', 'aria-hidden': 'true' }, `Nº ${m.id.slice(1)}`),
-      h('span', { class: 'pm-cena' }, cena(w.lugar), ok ? h('span', { class: 'pm-pino', 'aria-hidden': 'true' }, icone('certo')) : null),
-      h('b', { class: 'pm-titulo' }, tx(m.titulo)),
-      h('span', { class: 'pm-estado' }, livre ? null : icone('cadeado'), estado)),
-    atual ? bicho('raccoon', 'pm-raccoon') : null];
-  return h('li', { class: `pm-item g${k % 3} ${ok ? 'feita' : ''} ${livre ? 'livre' : 'trancada'} ${atual ? 'atual' : ''}` },
-    livre ? h('a', { href: `#/passarela/${m.id}`, 'aria-describedby': `pr-${m.id}`, 'aria-current': atual ? 'step' : null }, ...corpo) : h('div', { class: 'pm-corpo' }, ...corpo),
-    h('p', { class: 'pm-resumo', id: `pr-${m.id}` }, tx(m.resumo)));
+      meio ? h('span', { class: 'pm-fita', 'aria-hidden': 'true' }) : null,
+      h('span', { class: 'pm-cena' }, miniatura(m.id), ok ? h('span', { class: 'pm-carimbo', 'aria-hidden': 'true' }, L('catalogado', 'catalogued')) : null),
+      h('span', { class: 'pm-texto' },
+        h('b', { class: 'pm-titulo' }, tx(m.titulo)),
+        h('span', { class: 'pm-estado' }, livre ? null : icone('cadeado'), ...estado),
+        h('span', { class: 'pm-resumo', id: `pr-${m.id}` }, tx(m.resumo))))];
+  return h('li', { class: `pm-item g${k % 3} ${ok ? 'feita' : ''} ${meio ? 'meio' : ''} ${livre ? 'livre' : 'trancada'}` },
+    livre ? h('a', { href: `#/passarela/${m.id}`, 'aria-describedby': `pr-${m.id}` }, ...corpo) : h('div', { class: 'pm-corpo' }, ...corpo));
 }
 
 export function telaPassarela(C, raiz, rodape) {
@@ -85,13 +88,16 @@ export function telaPassarela(C, raiz, rodape) {
         h('p', { class: 'pm-selo' }, SELO()),
         h('h1', { tabindex: '-1' }, NOME()),
         h('p', { class: 'pm-lead' }, L('Aqui não tem ordem. Cada etiqueta é um caso inteiro, e você escreve as funções que o resolvem; o jogo confere em dados que você não vê.', 'There is no order here. Each tag is a whole case, and you write the functions that solve it; the game checks them on data you do not see.')),
-        h('p', { class: 'pm-sit' }, situacao(C, c)))),
+        h('p', { class: 'pm-sit' }, situacao(C, c)),
+        h('nav', { class: 'pm-atalhos', 'aria-label': L('Trechos da passarela', 'Boardwalk stretches') }, av.trechos.map((tr, k) => h('button', { type: 'button', class: 'pm-atalho', onclick: () => { const alvo = document.getElementById(`pt-${k}`); alvo?.scrollIntoView({ behavior: 'smooth', block: 'start' }); alvo?.focus({ preventScroll: true }); } }, tx(tr.nome)))))),
     h('p', { class: 'pm-regra' }, L('Uma etiqueta abre quando você termina o mundo de que ela depende. Dá XP na primeira vez. O certificado e os carimbos continuam só com os 18 mundos.', 'A tag opens when you finish the world it depends on. It gives XP the first time. The certificate and the stamps still rest on the 18 worlds alone.')),
     h('div', { class: 'pm-tabuas' },
       av.trechos.map((tr, k) => h('section', { class: `pm-trecho t${k + 1}`, 'aria-labelledby': `pt-${k}` },
-        h('h2', { class: 'pm-placa', id: `pt-${k}` }, tx(tr.nome)),
+        h('h2', { class: 'pm-placa', id: `pt-${k}`, tabindex: '-1' }, tx(tr.nome)),
         h('div', { class: 'pm-corrimao', 'aria-hidden': 'true' }),
-        h('ol', { class: 'pm-lista' }, tr.missoes.map((id, i) => etiqueta(C, por[id], prox?.id === id, i))))))), rodape);
+        h('ol', { class: 'pm-lista' }, tr.missoes.map((id, i) => etiqueta(C, por[id], i))))))), rodape);
+  // o mão-pelada fica no corrimão, em cima da próxima etiqueta
+  if (prox) { const li = raiz.querySelector(`a[href="#/passarela/${prox.id}"]`)?.closest('li'); li?.classList.add('atual'); li?.querySelector('a')?.setAttribute('aria-current', 'step'); li?.prepend(bicho('raccoon', 'pm-raccoon')); }
   rodape.classList.add('rodape-noite');
 }
 
@@ -119,7 +125,7 @@ export function secaoCaderno(C) {
     limpar(corpo).append(termos.length ? h('dl', { class: 'termos' }, termos.flatMap(x => [h('dt', {}, tx(x.termo)), h('dd', {}, tx(x.def))])) : '',
       h('ul', { class: 'regras' }, ds.map(d => rico(d.diario, 'li'))));
   }).catch(() => limpar(corpo).append(h('p', {}, t('erroCarregar'))));
-  return h('section', { class: 'caderno-mundo caderno-noite' }, cena(mundoDe(C, feitas.at(-1)).lugar), h('h2', {}, `${SELO()} · ${NOME()}`), corpo);
+  return h('section', { class: 'caderno-mundo caderno-noite' }, miniatura(feitas.at(-1).id), h('h2', {}, `${SELO()} · ${NOME()}`), corpo);
 }
 
 // ---------- rascunhos: o código da pessoa fica só neste aparelho, separado do progresso ----------
