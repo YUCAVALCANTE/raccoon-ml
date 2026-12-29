@@ -111,6 +111,20 @@
    "mundo": "09",
    "minutos": 35,
    "exercicios": 5
+  },
+  {
+   "id": "a05",
+   "titulo": {
+    "pt": "Isolation Forest: o estranho sem rótulo",
+    "en": "Isolation Forest: the odd one out without labels"
+   },
+   "resumo": {
+    "pt": "Achar leituras de sensor quebrado no meio de 1.500 leituras com o Isolation Forest, entender a contaminação e usar poucos rótulos para escolher o corte.",
+    "en": "Find broken-sensor readings among 1,500 with Isolation Forest, understand contamination and use a few labels to choose the cut."
+   },
+   "mundo": "14",
+   "minutos": 35,
+   "exercicios": 5
   }
  ]
 }
