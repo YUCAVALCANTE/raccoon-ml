@@ -17,6 +17,8 @@ for (const id of ids.length ? ids : todas) {
   const m = JSON.parse(readFileSync(new URL(`${id}.json`, pasta2), 'utf8'));
   for (const ex of m.exercicios.filter(e => e.tipo === 'codigo')) {
     await py.loadPackage([...new Set((ex.pacotes || []).flatMap(p => CONJ[p]))], { messageCallback: () => {} });
+    // como o trabalhador do jogo: estes imports acontecem na preparação, antes do relógio de 15 s começar
+    for (const p of ex.pacotes || []) { if (['sklearn', 'xgboost', 'lightgbm'].includes(p)) py.runPython('import sklearn.linear_model, sklearn.tree, sklearn.model_selection'); if (p === 'xgboost' || p === 'lightgbm') py.runPython(`import ${p}`); }
     const junta = (ex.junta || []).map(j => m.exercicios.find(x => x.id === j).solucao.pt + '\n\n').join('');
     const t = Date.now();
     py.runPython('import os, tempfile; os.chdir(tempfile.mkdtemp())');

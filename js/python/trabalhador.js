@@ -31,7 +31,9 @@ async function preparar(pacotes) {
     if (carregados.has(p)) continue;
     const c = CONJUNTOS[p];
     await py.loadPackage([...c.nomes, ...(c.rodas || []).map(r => BASE + r)], { messageCallback: () => {} });
-    if (p === 'sklearn') py.runPython('import sklearn.linear_model, sklearn.tree, sklearn.model_selection');
+    if (p === 'sklearn' || p === 'xgboost' || p === 'lightgbm') py.runPython('import sklearn.linear_model, sklearn.tree, sklearn.model_selection');
+    if (p === 'xgboost') py.runPython('import xgboost');
+    if (p === 'lightgbm') py.runPython('import lightgbm');
     carregados.add(p);
   }
 }
