@@ -1,0 +1,74 @@
+{
+ "versao": 1,
+ "trechos": [
+  {
+   "nome": {
+    "pt": "Trecho do boosting",
+    "en": "The boosting stretch"
+   },
+   "missoes": [
+    "a01",
+    "a02",
+    "a03"
+   ]
+  },
+  {
+   "nome": {
+    "pt": "Trecho dos estranhos",
+    "en": "The odd-ones stretch"
+   },
+   "missoes": [
+    "a04",
+    "a05"
+   ]
+  },
+  {
+   "nome": {
+    "pt": "Trecho da oficina",
+    "en": "The workshop stretch"
+   },
+   "missoes": [
+    "a06",
+    "a07"
+   ]
+  },
+  {
+   "nome": {
+    "pt": "Trecho da prova honesta",
+    "en": "The honest-test stretch"
+   },
+   "missoes": [
+    "a08",
+    "a09",
+    "a10"
+   ]
+  },
+  {
+   "nome": {
+    "pt": "Ponta da passarela",
+    "en": "End of the boardwalk"
+   },
+   "missoes": [
+    "a11",
+    "a12",
+    "a13"
+   ]
+  }
+ ],
+ "missoes": [
+  {
+   "id": "a01",
+   "titulo": {
+    "pt": "Boosting do zero e HistGradientBoosting",
+    "en": "Boosting from scratch and HistGradientBoosting"
+   },
+   "resumo": {
+    "pt": "Montar o gradient boosting com árvores de um corte só, achar a rodada certa de parar e passar para o HistGradientBoosting do scikit-learn.",
+    "en": "Build gradient boosting from one-split trees, find the right round to stop and move on to scikit-learn's HistGradientBoosting."
+   },
+   "mundo": "06",
+   "minutos": 40,
+   "exercicios": 5
+  }
+ ]
+}
