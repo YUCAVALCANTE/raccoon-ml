@@ -1,0 +1,444 @@
+{
+ "id": "a08",
+ "tipo": "desafio",
+ "titulo": {
+  "pt": "O pipeline que vaza: seleção, grupos e a coluna que sabe a resposta",
+  "en": "The leaking pipeline: selection, groups and the column that knows the answer"
+ },
+ "minutos": 40,
+ "mundo": "12",
+ "resumo": {
+  "pt": "Achar três vazamentos que fazem um modelo parecer ótimo e falhar no campo: escolher colunas antes da validação, fotos da mesma concha em dobras diferentes e uma coluna que só existe depois da resposta.",
+  "en": "Find three leaks that make a model look great and fail in the field: picking columns before validation, photos of the same shell in different folds and a column that only exists after the answer."
+ },
+ "quem": "raccoon",
+ "cartoes": [
+  {
+   "titulo": {
+    "pt": "99% no relatório, 50% no campo",
+    "en": "99% in the report, 50% in the field"
+   },
+   "texto": [
+    {
+     "pt": "Um estagiário trouxe um modelo de concha doente com **99% de acurácia** na validação cruzada. No campo ele acerta metade. Ninguém mexeu no teste de propósito: a resposta **vazou** para dentro do treino por um caminho escondido.",
+     "en": "An intern brought a sick-shell model with **99% accuracy** in cross-validation. In the field it gets half right. Nobody touched the test set on purpose: the answer **leaked** into training through a hidden path."
+    },
+    {
+     "pt": "No Mundo 12 você viu a regra: tudo o que aprende com os dados (escala, imputação, **escolha de colunas**) fica **dentro** do pipeline, para ser refeito em cada dobra. Aqui são três vazamentos que passam nessa regra sem ninguém ver.",
+     "en": "In World 12 you saw the rule: everything that learns from the data (scaling, imputation, **column selection**) stays **inside** the pipeline, to be redone in each fold. Here are three leaks that slip past that rule unnoticed."
+    }
+   ],
+   "quem": "tavares"
+  },
+  {
+   "titulo": {
+    "pt": "Ruído puro com 90% de acerto",
+    "en": "Pure noise scoring 90%"
+   },
+   "texto": [
+    {
+     "pt": "Com 2.000 colunas de **ruído** e 60 conchas, escolha as 20 colunas mais ligadas à resposta **olhando todas as conchas**, e só depois faça a validação cruzada. A acurácia passa de 90%. Em ruído, o honesto é 50%.",
+     "en": "With 2,000 columns of **noise** and 60 shells, pick the 20 columns most tied to the answer **looking at every shell**, and only then cross-validate. Accuracy goes past 90%. On noise, the honest figure is 50%."
+    },
+    {
+     "pt": "A escolha viu as conchas das dobras de teste. Dentro do pipeline, cada dobra escolhe as suas colunas só com o próprio treino.",
+     "en": "The selection saw the shells in the test folds. Inside the pipeline, each fold picks its own columns from its own training data only."
+    }
+   ],
+   "quem": "tavares",
+   "termo": {
+    "termo": {
+     "pt": "Vazamento (leakage)",
+     "en": "Leakage"
+    },
+    "def": {
+     "pt": "Quando informação que não estaria disponível na hora de prever entra no treino ou na escolha do modelo. Deixa a validação otimista e o modelo inútil no campo.",
+     "en": "When information that would not be available at prediction time gets into training or into choosing the model. It makes validation optimistic and the model useless in the field."
+    }
+   },
+   "trecho": {
+    "pt": "from sklearn.feature_selection import SelectKBest\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import cross_val_score\n\nx_escolhido = SelectKBest(k=20).fit_transform(X, y)   # viu todas as conchas\nnota_vazada = cross_val_score(LogisticRegression(max_iter=1000), x_escolhido, y, cv=5).mean()\nprint(round(nota_vazada, 2))   # 0.93 em ruído puro",
+    "en": "from sklearn.feature_selection import SelectKBest\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import cross_val_score\n\nx_chosen = SelectKBest(k=20).fit_transform(X, y)   # saw every shell\nleaky_score = cross_val_score(LogisticRegression(max_iter=1000), x_chosen, y, cv=5).mean()\nprint(round(leaky_score, 2))   # 0.93 on pure noise"
+   }
+  },
+  {
+   "titulo": {
+    "pt": "Mais dois caminhos",
+    "en": "Two more paths"
+   },
+   "texto": [
+    {
+     "pt": "**Grupos**: cada concha tem 5 fotos. Se as fotos da mesma concha caem no treino e no teste, o modelo só precisa **reconhecer a concha**, não a doença. O `GroupKFold` põe todas as fotos de uma concha na mesma dobra.",
+     "en": "**Groups**: each shell has 5 photos. If photos of the same shell fall into both training and test, the model only needs to **recognise the shell**, not the disease. `GroupKFold` puts every photo of a shell in the same fold."
+    },
+    {
+     "pt": "**O futuro na tabela**: `dias_tratamento` só é preenchida **depois** do diagnóstico. Ela prevê a doença quase perfeitamente porque é consequência dela. Uma coluna sozinha que acerta quase tudo é a primeira suspeita.",
+     "en": "**The future in the table**: `treatment_days` is only filled in **after** diagnosis. It predicts the disease almost perfectly because it is a consequence of it. A single column that gets almost everything right is the first suspect."
+    }
+   ],
+   "quem": "tavares"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual destas linhas, rodada **antes** do `cross_val_score`, vaza informação das dobras de teste?",
+    "en": "Which of these lines, run **before** `cross_val_score`, leaks information from the test folds?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "x = SelectKBest(k=20).fit_transform(X, y)",
+      "en": "x = SelectKBest(k=20).fit_transform(X, y)"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Ela usa o `y` de todas as conchas para escolher as colunas, inclusive o das que vão ser teste.",
+      "en": "It uses `y` from every shell to choose columns, including the ones that will be test."
+     }
+    },
+    {
+     "texto": {
+      "pt": "x = X[:, :20]  # as 20 primeiras colunas",
+      "en": "x = X[:, :20]  # the first 20 columns"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Escolher colunas por posição não olha a resposta: não vaza.",
+      "en": "Picking columns by position does not look at the answer: no leak."
+     }
+    },
+    {
+     "texto": {
+      "pt": "x = np.log1p(np.abs(X))  # conta linha a linha",
+      "en": "x = np.log1p(np.abs(X))  # row-by-row sum"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Uma conta feita em cada valor, sem aprender nada dos dados, não vaza.",
+      "en": "A sum done on each value, without learning anything from the data, does not leak."
+     }
+    },
+    {
+     "texto": {
+      "pt": "modelo = LogisticRegression(max_iter=1000, C=0.1)",
+      "en": "model = LogisticRegression(max_iter=1000, C=0.1)"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Criar o modelo não toca nos dados.",
+      "en": "Creating the model does not touch the data."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Quais linhas aprendem alguma coisa dos dados?",
+     "en": "Which lines learn something from the data?"
+    },
+    {
+     "pt": "Procure a que usa o `y`.",
+     "en": "Look for the one that uses `y`."
+    },
+    {
+     "pt": "Escolher as perguntas da prova depois de ver as respostas dos alunos não mede nada.",
+     "en": "Choosing exam questions after seeing the students' answers measures nothing."
+    }
+   ],
+   "explicacao": {
+    "pt": "Tudo o que usa `fit` nos dados (e principalmente no `y`) vai para dentro do pipeline.",
+    "en": "Anything that calls `fit` on the data (especially on `y`) goes inside the pipeline."
+   },
+   "id": "a08.1"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Os dados são **ruído puro**, com metade das conchas doentes e metade saudáveis. Que acurácia (de 0 a 1) uma validação **honesta** deve mostrar, mais ou menos?",
+    "en": "The data is **pure noise**, with half the shells sick and half healthy. Roughly what accuracy (from 0 to 1) should an **honest** validation show?"
+   },
+   "valor": 0.5,
+   "tol": 0.08,
+   "erros": [
+    {
+     "valor": 0.93,
+     "fb": {
+      "pt": "Esse é o número do pipeline que vaza.",
+      "en": "That is the leaking pipeline's number."
+     }
+    },
+    {
+     "valor": 1,
+     "fb": {
+      "pt": "Em ruído, ninguém acerta tudo de forma honesta.",
+      "en": "On noise, nobody gets everything right honestly."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que dá para aprender de ruído?",
+     "en": "What can be learned from noise?"
+    },
+    {
+     "pt": "Sem sinal, o modelo acerta como quem chuta, e as classes estão meio a meio.",
+     "en": "With no signal, the model scores like someone guessing, and the classes are half and half."
+    },
+    {
+     "pt": "Uma moeda honesta acerta cara ou coroa metade das vezes.",
+     "en": "A fair coin gets heads or tails right half the time."
+    }
+   ],
+   "explicacao": {
+    "pt": "0,5, com alguma folga para mais ou para menos. Qualquer coisa muito acima disso em ruído é sinal de vazamento.",
+    "en": "0.5, give or take. Anything far above that on noise is a sign of leakage."
+   },
+   "id": "a08.2"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Escreva `cv_honesta(X, y)`, que devolve a **acurácia média de uma validação cruzada de 5 dobras** de um pipeline que escolhe as 20 melhores colunas (`SelectKBest(k=20)`) e depois treina uma `LogisticRegression(max_iter=1000)`, com a escolha refeita **dentro de cada dobra**.",
+    "en": "Write `honest_cv(X, y)`, which returns the **mean accuracy of a 5-fold cross-validation** of a pipeline that picks the 20 best columns (`SelectKBest(k=20)`) and then trains a `LogisticRegression(max_iter=1000)`, with the selection redone **inside each fold**."
+   },
+   "base": {
+    "pt": "from sklearn.pipeline import make_pipeline\nfrom sklearn.feature_selection import SelectKBest\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import cross_val_score\n\ndef cv_honesta(X, y):\n    pass\n\nimport numpy as np\ngerador = np.random.default_rng(0)\nX = gerador.normal(size=(60, 2000))     # 2.000 colunas de ruído puro\ny = np.array([0, 1] * 30)\nresultado = cv_honesta(X, y)\nif resultado is not None:\n    print(\"acurácia honesta no ruído:\", round(resultado, 2))",
+    "en": "from sklearn.pipeline import make_pipeline\nfrom sklearn.feature_selection import SelectKBest\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import cross_val_score\n\ndef honest_cv(X, y):\n    pass\n\nimport numpy as np\nrng = np.random.default_rng(0)\nX = rng.normal(size=(60, 2000))     # 2,000 columns of pure noise\ny = np.array([0, 1] * 30)\nresult = honest_cv(X, y)\nif result is not None:\n    print(\"acurácia honesta no ruído:\", round(result, 2))"
+   },
+   "solucao": {
+    "pt": "from sklearn.pipeline import make_pipeline\nfrom sklearn.feature_selection import SelectKBest\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import cross_val_score\n\ndef cv_honesta(X, y):\n    funil = make_pipeline(SelectKBest(k=20), LogisticRegression(max_iter=1000))\n    return cross_val_score(funil, X, y, cv=5).mean()\n\nimport numpy as np\ngerador = np.random.default_rng(0)\nX = gerador.normal(size=(60, 2000))     # 2.000 colunas de ruído puro\ny = np.array([0, 1] * 30)\nprint(\"acurácia honesta no ruído:\", round(cv_honesta(X, y), 2))",
+    "en": "from sklearn.pipeline import make_pipeline\nfrom sklearn.feature_selection import SelectKBest\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import cross_val_score\n\ndef honest_cv(X, y):\n    pipe = make_pipeline(SelectKBest(k=20), LogisticRegression(max_iter=1000))\n    return cross_val_score(pipe, X, y, cv=5).mean()\n\nimport numpy as np\nrng = np.random.default_rng(0)\nX = rng.normal(size=(60, 2000))     # 2,000 columns of pure noise\ny = np.array([0, 1] * 30)\nprint(\"acurácia honesta no ruído:\", round(honest_cv(X, y), 2))"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"cv_honesta\"))",
+      "fb": "Falta a função `cv_honesta`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "isinstance(cv_honesta(_X1, _y1), float)",
+      "fb": "Devolva um número: a média das notas das 5 dobras."
+     },
+     {
+      "teste": "cv_honesta(_X1, _y1) < 0.7",
+      "fb": "No ruído puro ainda deu acima de 70%: a escolha de colunas está vendo as dobras de teste. Ponha o `SelectKBest` dentro do `make_pipeline`."
+     },
+     {
+      "teste": "_confere(cv_honesta, [(_X1, _y1), (_X2, _y2)], _ref)",
+      "fb": "Está honesto, mas não bate com o pedido: 5 dobras, `k=20` e `LogisticRegression(max_iter=1000)`, nessa ordem no pipeline."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"honest_cv\"))",
+      "fb": "The function `honest_cv` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "isinstance(honest_cv(_X1, _y1), float)",
+      "fb": "Return a number: the mean of the 5 folds' scores."
+     },
+     {
+      "teste": "honest_cv(_X1, _y1) < 0.7",
+      "fb": "On pure noise it still came out above 70%: column selection is seeing the test folds. Put `SelectKBest` inside `make_pipeline`."
+     },
+     {
+      "teste": "_confere(honest_cv, [(_X1, _y1), (_X2, _y2)], _ref)",
+      "fb": "It is honest, but does not match the task: 5 folds, `k=20` and `LogisticRegression(max_iter=1000)`, in that order in the pipeline."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Onde o `SelectKBest` precisa morar para ser refeito em cada dobra?",
+     "en": "Where must `SelectKBest` live to be redone in each fold?"
+    },
+    {
+     "pt": "`funil = make_pipeline(SelectKBest(k=20), LogisticRegression(max_iter=1000))` e `cross_val_score(funil, X, y, cv=5).mean()`.",
+     "en": "`pipe = make_pipeline(SelectKBest(k=20), LogisticRegression(max_iter=1000))` and `cross_val_score(pipe, X, y, cv=5).mean()`."
+    },
+    {
+     "pt": "É a mesma regra da escala do Mundo 12, agora para a escolha de colunas.",
+     "en": "It is the same rule as World 12's scaling, now for column selection."
+    }
+   ],
+   "certo": {
+    "pt": "De 0,93 para perto de 0,5: o número honesto. Em dados de verdade, a diferença entre os dois é quanto do seu resultado era ilusão.",
+    "en": "From 0.93 to about 0.5: the honest number. On real data, the gap between the two is how much of your result was an illusion."
+   },
+   "pacotes": [
+    "sklearn"
+   ],
+   "semPrancha": true,
+   "provas": {
+    "pt": "import numpy as _np\nfrom sklearn.pipeline import make_pipeline as _mp\nfrom sklearn.feature_selection import SelectKBest as _K\nfrom sklearn.linear_model import LogisticRegression as _LR\nfrom sklearn.model_selection import cross_val_score as _cv\ndef _ref(X, y):\n    return float(_cv(_mp(_K(k=20), _LR(max_iter=1000)), X, y, cv=5).mean())\n_g = _np.random.default_rng(7)\n_X1, _y1 = _g.normal(size=(60, 1500)), _np.array([0, 1] * 30)\n_X2 = _g.normal(size=(80, 40))\n_y2 = (_X2[:, 0] + _X2[:, 1] + _g.normal(0, 1, 80) > 0).astype(int)",
+    "en": "import numpy as _np\nfrom sklearn.pipeline import make_pipeline as _mp\nfrom sklearn.feature_selection import SelectKBest as _K\nfrom sklearn.linear_model import LogisticRegression as _LR\nfrom sklearn.model_selection import cross_val_score as _cv\ndef _ref(X, y):\n    return float(_cv(_mp(_K(k=20), _LR(max_iter=1000)), X, y, cv=5).mean())\n_g = _np.random.default_rng(7)\n_X1, _y1 = _g.normal(size=(60, 1500)), _np.array([0, 1] * 30)\n_X2 = _g.normal(size=(80, 40))\n_y2 = (_X2[:, 0] + _X2[:, 1] + _g.normal(0, 1, 80) > 0).astype(int)"
+   },
+   "id": "a08.3"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Cada concha aparece em várias fotos. Escreva `cv_por_grupo(modelo, X, y, grupos)`, que devolve a **nota média de uma validação cruzada de 5 dobras em que as fotos de uma mesma concha nunca se separam** (`grupos` diz de que concha é cada foto).",
+    "en": "Each shell appears in several photos. Write `grouped_cv(model, X, y, groups)`, which returns the **mean score of a 5-fold cross-validation in which photos of the same shell never get separated** (`groups` says which shell each photo belongs to)."
+   },
+   "base": {
+    "pt": "import numpy as np\nfrom sklearn.model_selection import GroupKFold, cross_val_score\n\ndef cv_por_grupo(modelo, X, y, grupos):\n    pass\n\nfrom sklearn.tree import DecisionTreeClassifier\ngerador = np.random.default_rng(1)\nconcha_id = gerador.permutation(np.repeat(np.arange(40), 5))                 # 40 conchas, 5 fotos de cada\ndoente = (gerador.random(40) < 0.5).astype(int)[concha_id]\nX = gerador.normal(size=(40, 6))[concha_id] + gerador.normal(0, 0.05, (200, 6))\nmodelo = DecisionTreeClassifier(random_state=0)\nprint(\"misturando fotos:\", round(cross_val_score(modelo, X, doente, cv=5).mean(), 2))\nresultado = cv_por_grupo(modelo, X, doente, concha_id)\nif resultado is not None:\n    print(\"por concha:\", round(resultado, 2))",
+    "en": "import numpy as np\nfrom sklearn.model_selection import GroupKFold, cross_val_score\n\ndef grouped_cv(model, X, y, groups):\n    pass\n\nfrom sklearn.tree import DecisionTreeClassifier\nrng = np.random.default_rng(1)\nshell_id = rng.permutation(np.repeat(np.arange(40), 5))                 # 40 shells, 5 photos each\nsick = (rng.random(40) < 0.5).astype(int)[shell_id]\nX = rng.normal(size=(40, 6))[shell_id] + rng.normal(0, 0.05, (200, 6))\nmodel = DecisionTreeClassifier(random_state=0)\nprint(\"misturando fotos:\", round(cross_val_score(model, X, sick, cv=5).mean(), 2))\nresult = grouped_cv(model, X, sick, shell_id)\nif result is not None:\n    print(\"por shell:\", round(result, 2))"
+   },
+   "solucao": {
+    "pt": "import numpy as np\nfrom sklearn.model_selection import GroupKFold, cross_val_score\n\ndef cv_por_grupo(modelo, X, y, grupos):\n    return cross_val_score(modelo, X, y, groups=grupos, cv=GroupKFold(n_splits=5)).mean()\n\nfrom sklearn.tree import DecisionTreeClassifier\ngerador = np.random.default_rng(1)\nconcha_id = gerador.permutation(np.repeat(np.arange(40), 5))                 # 40 conchas, 5 fotos de cada\ndoente = (gerador.random(40) < 0.5).astype(int)[concha_id]\nX = gerador.normal(size=(40, 6))[concha_id] + gerador.normal(0, 0.05, (200, 6))\nmodelo = DecisionTreeClassifier(random_state=0)\nprint(\"misturando fotos:\", round(cross_val_score(modelo, X, doente, cv=5).mean(), 2))\nprint(\"por concha:\", round(cv_por_grupo(modelo, X, doente, concha_id), 2))",
+    "en": "import numpy as np\nfrom sklearn.model_selection import GroupKFold, cross_val_score\n\ndef grouped_cv(model, X, y, groups):\n    return cross_val_score(model, X, y, groups=groups, cv=GroupKFold(n_splits=5)).mean()\n\nfrom sklearn.tree import DecisionTreeClassifier\nrng = np.random.default_rng(1)\nshell_id = rng.permutation(np.repeat(np.arange(40), 5))                 # 40 shells, 5 photos each\nsick = (rng.random(40) < 0.5).astype(int)[shell_id]\nX = rng.normal(size=(40, 6))[shell_id] + rng.normal(0, 0.05, (200, 6))\nmodel = DecisionTreeClassifier(random_state=0)\nprint(\"misturando fotos:\", round(cross_val_score(model, X, sick, cv=5).mean(), 2))\nprint(\"por shell:\", round(grouped_cv(model, X, sick, shell_id), 2))"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"cv_por_grupo\"))",
+      "fb": "Falta a função `cv_por_grupo`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "_np.ndim(cv_por_grupo(_m, _X, _y, _gr)) == 0",
+      "fb": "Devolva um número: a média das 5 dobras."
+     },
+     {
+      "teste": "cv_por_grupo(_m, _X, _y, _gr) < 0.75",
+      "fb": "Ainda deu alto demais em dados sem sinal: as fotos da mesma concha estão caindo no treino e no teste. Use `GroupKFold` e passe `groups=grupos`."
+     },
+     {
+      "teste": "_confere(lambda *a: cv_por_grupo(*a), [(_m, _X, _y, _gr), (_m2, _X2, _y2, _gr2)], _ref)",
+      "fb": "Separou por concha, mas a conta não bate: 5 dobras, o `modelo` que você recebeu e a média das notas."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"grouped_cv\"))",
+      "fb": "The function `grouped_cv` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "_np.ndim(grouped_cv(_m, _X, _y, _gr)) == 0",
+      "fb": "Return a number: the mean of the 5 folds."
+     },
+     {
+      "teste": "grouped_cv(_m, _X, _y, _gr) < 0.75",
+      "fb": "Still too high on data with no signal: photos of the same shell are landing in both training and test. Use `GroupKFold` and pass `groups=groups`."
+     },
+     {
+      "teste": "_confere(lambda *a: grouped_cv(*a), [(_m, _X, _y, _gr), (_m2, _X2, _y2, _gr2)], _ref)",
+      "fb": "It split by shell, but the sum does not match: 5 folds, the `model` you were given and the mean of the scores."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Que divisor de dobras conhece grupos?",
+     "en": "Which fold splitter knows about groups?"
+    },
+    {
+     "pt": "`cross_val_score(modelo, X, y, groups=grupos, cv=GroupKFold(n_splits=5)).mean()`.",
+     "en": "`cross_val_score(model, X, y, groups=groups, cv=GroupKFold(n_splits=5)).mean()`."
+    },
+    {
+     "pt": "Provas de gêmeos: se um irmão está na turma da manhã e o outro na da tarde, a cola fica fácil.",
+     "en": "Twins' exams: if one twin sits the morning paper and the other the afternoon one, copying gets easy."
+    }
+   ],
+   "certo": {
+    "pt": "Misturando fotos, a árvore acerta perto de 100% em dados sem sinal nenhum; por concha, cai para perto de 50%. A pergunta certa é: o modelo vai ver conchas novas?",
+    "en": "Mixing photos, the tree scores near 100% on data with no signal at all; by shell, it drops to about 50%. The right question is: will the model see new shells?"
+   },
+   "pacotes": [
+    "sklearn"
+   ],
+   "semPrancha": true,
+   "provas": {
+    "pt": "import numpy as _np\nfrom sklearn.model_selection import GroupKFold as _GK, cross_val_score as _cv\nfrom sklearn.tree import DecisionTreeClassifier as _DT\nfrom sklearn.linear_model import LogisticRegression as _LR\ndef _ref(m, X, y, g):\n    return float(_cv(m, X, y, groups=g, cv=_GK(n_splits=5)).mean())\n_g = _np.random.default_rng(3)\n_gr = _g.permutation(_np.repeat(_np.arange(30), 4))\n_y = (_g.random(30) < 0.5).astype(int)[_gr]\n_X = _g.normal(size=(30, 5))[_gr] + _g.normal(0, 0.05, (120, 5))\n_m = _DT(random_state=0)\n_gr2 = _g.permutation(_np.repeat(_np.arange(25), 3))\n_X2 = _g.normal(size=(25, 3))[_gr2]\n_y2 = (_X2[:, 0] > 0).astype(int)\n_m2 = _LR()",
+    "en": "import numpy as _np\nfrom sklearn.model_selection import GroupKFold as _GK, cross_val_score as _cv\nfrom sklearn.tree import DecisionTreeClassifier as _DT\nfrom sklearn.linear_model import LogisticRegression as _LR\ndef _ref(m, X, y, g):\n    return float(_cv(m, X, y, groups=g, cv=_GK(n_splits=5)).mean())\n_g = _np.random.default_rng(3)\n_gr = _g.permutation(_np.repeat(_np.arange(30), 4))\n_y = (_g.random(30) < 0.5).astype(int)[_gr]\n_X = _g.normal(size=(30, 5))[_gr] + _g.normal(0, 0.05, (120, 5))\n_m = _DT(random_state=0)\n_gr2 = _g.permutation(_np.repeat(_np.arange(25), 3))\n_X2 = _g.normal(size=(25, 3))[_gr2]\n_y2 = (_X2[:, 0] > 0).astype(int)\n_m2 = _LR()"
+   },
+   "id": "a08.4"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Sem ajuda. Escreva `achar_vazamento(df, alvo)`: para cada coluna, sozinha, meça a **AUC média de 5 dobras** de uma `DecisionTreeClassifier(max_depth=3, random_state=0)` e devolva a **lista das colunas com AUC de 0,95 ou mais**, na ordem da tabela. São elas que você vai investigar primeiro.",
+    "en": "No help this time. Write `find_leaks(df, target)`: for each column, on its own, measure the **mean 5-fold AUC** of a `DecisionTreeClassifier(max_depth=3, random_state=0)` and return the **list of columns with an AUC of 0.95 or more**, in table order. Those are the ones you will investigate first."
+   },
+   "base": {
+    "pt": "import numpy as np\nfrom sklearn.tree import DecisionTreeClassifier\nfrom sklearn.model_selection import cross_val_score\n\ndef achar_vazamento(df, alvo):\n    pass\n\nimport pandas as pd\ngerador = np.random.default_rng(2)\nn = 300\ndoente = (gerador.random(n) < 0.3).astype(int)\ndados = pd.DataFrame({\"tamanho\": gerador.normal(40, 5, n) - 2 * doente, \"manchas\": gerador.poisson(2 + 2 * doente),\n                      \"dias_tratamento\": doente * gerador.integers(3, 15, n), \"temperatura\": gerador.normal(28, 1, n)})\nprint(achar_vazamento(dados, doente))",
+    "en": "import numpy as np\nfrom sklearn.tree import DecisionTreeClassifier\nfrom sklearn.model_selection import cross_val_score\n\ndef find_leaks(df, target):\n    pass\n\nimport pandas as pd\nrng = np.random.default_rng(2)\nn = 300\nsick = (rng.random(n) < 0.3).astype(int)\ndata = pd.DataFrame({\"size\": rng.normal(40, 5, n) - 2 * sick, \"manchas\": rng.poisson(2 + 2 * sick),\n                      \"treatment_days\": sick * rng.integers(3, 15, n), \"temperature\": rng.normal(28, 1, n)})\nprint(find_leaks(data, sick))"
+   },
+   "solucao": {
+    "pt": "import numpy as np\nfrom sklearn.tree import DecisionTreeClassifier\nfrom sklearn.model_selection import cross_val_score\n\ndef achar_vazamento(df, alvo):\n    suspeitas = []\n    for coluna in df.columns:\n        arvore = DecisionTreeClassifier(max_depth=3, random_state=0)\n        nota = cross_val_score(arvore, df[[coluna]], alvo, cv=5, scoring=\"roc_auc\").mean()\n        if nota >= 0.95:\n            suspeitas.append(coluna)\n    return suspeitas\n\nimport pandas as pd\ngerador = np.random.default_rng(2)\nn = 300\ndoente = (gerador.random(n) < 0.3).astype(int)\ndados = pd.DataFrame({\"tamanho\": gerador.normal(40, 5, n) - 2 * doente, \"manchas\": gerador.poisson(2 + 2 * doente),\n                      \"dias_tratamento\": doente * gerador.integers(3, 15, n), \"temperatura\": gerador.normal(28, 1, n)})\nprint(achar_vazamento(dados, doente))",
+    "en": "import numpy as np\nfrom sklearn.tree import DecisionTreeClassifier\nfrom sklearn.model_selection import cross_val_score\n\ndef find_leaks(df, target):\n    suspects = []\n    for column in df.columns:\n        tree = DecisionTreeClassifier(max_depth=3, random_state=0)\n        score = cross_val_score(tree, df[[column]], target, cv=5, scoring=\"roc_auc\").mean()\n        if score >= 0.95:\n            suspects.append(column)\n    return suspects\n\nimport pandas as pd\nrng = np.random.default_rng(2)\nn = 300\nsick = (rng.random(n) < 0.3).astype(int)\ndata = pd.DataFrame({\"size\": rng.normal(40, 5, n) - 2 * sick, \"manchas\": rng.poisson(2 + 2 * sick),\n                      \"treatment_days\": sick * rng.integers(3, 15, n), \"temperature\": rng.normal(28, 1, n)})\nprint(find_leaks(data, sick))"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"achar_vazamento\"))",
+      "fb": "Falta a função `achar_vazamento`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "isinstance(achar_vazamento(_d1, _y1), list)",
+      "fb": "Devolva uma lista com os nomes das colunas suspeitas (pode ser vazia)."
+     },
+     {
+      "teste": "_confere(achar_vazamento, [(_d1, _y1)], _ref)",
+      "fb": "Uma coluna por vez (`df[[coluna]]`, com dois colchetes), `scoring='roc_auc'` e o corte em 0,95."
+     },
+     {
+      "teste": "_confere(achar_vazamento, [(_d2, _y2), (_d3, _y3)], _ref)",
+      "fb": "Em outras tabelas a lista errou. Mantenha a ordem das colunas e não deixe nome de coluna fixo no código."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"find_leaks\"))",
+      "fb": "The function `find_leaks` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "isinstance(find_leaks(_d1, _y1), list)",
+      "fb": "Return a list with the names of the suspect columns (it can be empty)."
+     },
+     {
+      "teste": "_confere(find_leaks, [(_d1, _y1)], _ref)",
+      "fb": "One column at a time (`df[[column]]`, with double brackets), `scoring='roc_auc'` and the cut at 0.95."
+     },
+     {
+      "teste": "_confere(find_leaks, [(_d2, _y2), (_d3, _y3)], _ref)",
+      "fb": "On other tables the list was wrong. Keep the column order and do not hard-code column names."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Uma coluna sozinha: quanto ela acerta?",
+     "en": "One column on its own: how much does it get right?"
+    },
+    {
+     "pt": "Laço em `df.columns`, `cross_val_score(arvore, df[[coluna]], alvo, cv=5, scoring='roc_auc').mean()` e `append` quando passar de 0,95.",
+     "en": "Loop over `df.columns`, `cross_val_score(tree, df[[column]], target, cv=5, scoring='roc_auc').mean()` and `append` when it reaches 0.95."
+    },
+    {
+     "pt": "Uma coluna que sozinha acerta 99% não é sorte: ou é vazamento, ou é o problema mais fácil do mundo. Nos dois casos, vale a pergunta: quando ela é preenchida?",
+     "en": "A column that alone gets 99% right is not luck: it is either a leak or the easiest problem in the world. Either way, ask: when does it get filled in?"
+    }
+   ],
+   "certo": {
+    "pt": "`dias_tratamento` aparece sozinha. A ferramenta só levanta a suspeita; quem decide é a pergunta “essa coluna existe na hora de prever?”.",
+    "en": "`treatment_days` shows up alone. The tool only raises the suspicion; what decides is the question “does this column exist at prediction time?”."
+   },
+   "pacotes": [
+    "sklearn"
+   ],
+   "semPrancha": true,
+   "provas": {
+    "pt": "import numpy as _np, pandas as _pd\nfrom sklearn.tree import DecisionTreeClassifier as _DT\nfrom sklearn.model_selection import cross_val_score as _cv\ndef _ref(df, y):\n    return [c for c in df.columns if _cv(_DT(max_depth=3, random_state=0), df[[c]], y, cv=5, scoring=\"roc_auc\").mean() >= 0.95]\ndef _tab(s, n, vaza):\n    g = _np.random.default_rng(s)\n    y = (g.random(n) < 0.35).astype(int)\n    d = {\"a\": g.normal(0, 1, n) + y, \"b\": g.normal(5, 2, n)}\n    if vaza:\n        d[\"laudo\"] = y * 3 + g.normal(0, 0.1, n)\n        d[\"c\"] = g.poisson(3, n) + 4 * y\n    return _pd.DataFrame(d), y\n_d1, _y1 = _tab(1, 200, True)\n_d2, _y2 = _tab(2, 150, False)\n_d3, _y3 = _tab(3, 250, True)\n_d3 = _d3[[\"laudo\", \"b\", \"c\", \"a\"]]",
+    "en": "import numpy as _np, pandas as _pd\nfrom sklearn.tree import DecisionTreeClassifier as _DT\nfrom sklearn.model_selection import cross_val_score as _cv\ndef _ref(df, y):\n    return [c for c in df.columns if _cv(_DT(max_depth=3, random_state=0), df[[c]], y, cv=5, scoring=\"roc_auc\").mean() >= 0.95]\ndef _tab(s, n, vaza):\n    g = _np.random.default_rng(s)\n    y = (g.random(n) < 0.35).astype(int)\n    d = {\"a\": g.normal(0, 1, n) + y, \"b\": g.normal(5, 2, n)}\n    if vaza:\n        d[\"laudo\"] = y * 3 + g.normal(0, 0.1, n)\n        d[\"c\"] = g.poisson(3, n) + 4 * y\n    return _pd.DataFrame(d), y\n_d1, _y1 = _tab(1, 200, True)\n_d2, _y2 = _tab(2, 150, False)\n_d3, _y3 = _tab(3, 250, True)\n_d3 = _d3[[\"laudo\", \"b\", \"c\", \"a\"]]"
+   },
+   "id": "a08.5"
+  }
+ ],
+ "diario": {
+  "pt": "Três vazamentos: **escolher colunas** (ou escalar, ou imputar) antes da validação; fotos ou medições do **mesmo indivíduo** em dobras diferentes (use `GroupKFold`); e a **coluna do futuro**, preenchida depois da resposta. Em ruído puro, o honesto é o acaso.",
+  "en": "Three leaks: **picking columns** (or scaling, or imputing) before validation; photos or measurements of the **same individual** in different folds (use `GroupKFold`); and the **column from the future**, filled in after the answer. On pure noise, the honest score is chance."
+ }
+}

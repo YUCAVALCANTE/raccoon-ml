@@ -153,6 +153,20 @@
    "mundo": "04",
    "minutos": 35,
    "exercicios": 5
+  },
+  {
+   "id": "a08",
+   "titulo": {
+    "pt": "O pipeline que vaza: seleção, grupos e a coluna que sabe a resposta",
+    "en": "The leaking pipeline: selection, groups and the column that knows the answer"
+   },
+   "resumo": {
+    "pt": "Achar três vazamentos que fazem um modelo parecer ótimo e falhar no campo: escolher colunas antes da validação, fotos da mesma concha em dobras diferentes e uma coluna que só existe depois da resposta.",
+    "en": "Find three leaks that make a model look great and fail in the field: picking columns before validation, photos of the same shell in different folds and a column that only exists after the answer."
+   },
+   "mundo": "12",
+   "minutos": 40,
+   "exercicios": 5
   }
  ]
 }
