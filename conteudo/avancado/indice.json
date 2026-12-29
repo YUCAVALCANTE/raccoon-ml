@@ -167,6 +167,20 @@
    "mundo": "12",
    "minutos": 40,
    "exercicios": 5
+  },
+  {
+   "id": "a09",
+   "titulo": {
+    "pt": "Calibração, curva PR e Brier",
+    "en": "Calibration, PR curve and Brier"
+   },
+   "resumo": {
+    "pt": "Conferir se as probabilidades do modelo dizem a verdade: tabela de calibração, Brier, precisão num recall mínimo e CalibratedClassifierCV.",
+    "en": "Check whether the model's probabilities tell the truth: calibration table, Brier, precision at a minimum recall and CalibratedClassifierCV."
+   },
+   "mundo": "14",
+   "minutos": 35,
+   "exercicios": 5
   }
  ]
 }

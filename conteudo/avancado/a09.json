@@ -1,0 +1,438 @@
+{
+ "id": "a09",
+ "tipo": "desafio",
+ "titulo": {
+  "pt": "Calibração, curva PR e Brier",
+  "en": "Calibration, PR curve and Brier"
+ },
+ "minutos": 35,
+ "mundo": "14",
+ "resumo": {
+  "pt": "Conferir se as probabilidades do modelo dizem a verdade: tabela de calibração, Brier, precisão num recall mínimo e CalibratedClassifierCV.",
+  "en": "Check whether the model's probabilities tell the truth: calibration table, Brier, precision at a minimum recall and CalibratedClassifierCV."
+ },
+ "quem": "raccoon",
+ "cartoes": [
+  {
+   "titulo": {
+    "pt": "“90% de chance” quer dizer o quê?",
+    "en": "What does “90% chance” mean?"
+   },
+   "texto": [
+    {
+     "pt": "O laboratório vai usar a probabilidade do modelo para decidir quais conchas mandar para o exame caro. Se o modelo diz **0,9**, das conchas que recebem 0,9, umas **9 em 10** deveriam estar doentes. Quando isso vale, o modelo é **calibrado**.",
+     "en": "The lab will use the model's probability to decide which shells to send for the costly exam. If the model says **0.9**, then of the shells that get 0.9, about **9 in 10** should be sick. When that holds, the model is **calibrated**."
+    },
+    {
+     "pt": "A AUC do Mundo 14 só olha a **ordem**: quem está acima de quem. Um modelo pode ordenar muito bem e mesmo assim dizer 0,95 para um grupo em que só 70% estão doentes. O Naive Bayes faz isso quando as colunas repetem a mesma informação: ele conta a mesma pista cinco vezes.",
+     "en": "World 14's AUC only looks at **order**: who is above whom. A model can rank very well and still say 0.95 for a group where only 70% are sick. Naive Bayes does that when columns repeat the same information: it counts the same clue five times."
+    }
+   ],
+   "quem": "tavares"
+  },
+  {
+   "titulo": {
+    "pt": "A tabela que denuncia",
+    "en": "The telltale table"
+   },
+   "texto": [
+    {
+     "pt": "Separe as probabilidades em faixas (0 a 0,2, 0,2 a 0,4...). Em cada faixa, compare a **média do que o modelo disse** com a **fração que aconteceu**. Calibrado: os dois números andam juntos.",
+     "en": "Split the probabilities into bins (0 to 0.2, 0.2 to 0.4...). In each bin, compare the **mean of what the model said** with the **fraction that happened**. Calibrated: the two numbers move together."
+    },
+    {
+     "pt": "O **Brier** resume tudo num número: a média de `(probabilidade − resultado)²`. Zero é perfeito; dizer sempre 0,3 (a fração de doentes) dá 0,21.",
+     "en": "**Brier** sums it all up in one number: the mean of `(probability − outcome)²`. Zero is perfect; always saying 0.3 (the share of sick shells) gives 0.21."
+    }
+   ],
+   "quem": "tavares",
+   "termo": {
+    "termo": {
+     "pt": "Calibração",
+     "en": "Calibration"
+    },
+    "def": {
+     "pt": "Quanto as probabilidades do modelo batem com a frequência real: das vezes em que ele diz 0,7, acontece perto de 70%? Medida pela tabela de calibração e pelo Brier.",
+     "en": "How well the model's probabilities match real frequencies: of the times it says 0.7, does it happen about 70% of the time? Measured with the calibration table and Brier."
+    }
+   },
+   "trecho": {
+    "pt": "from sklearn.naive_bayes import GaussianNB\nfrom sklearn.metrics import brier_score_loss\n\nprob = GaussianNB().fit(X[:2000], doente[:2000]).predict_proba(X[2000:])[:, 1]\nalta = prob > 0.9\nprint(alta.sum(), doente[2000:][alta].mean())   # 222 conchas com mais de 0,9; só 70% doentes\nprint(brier_score_loss(doente[2000:], prob))    # 0.205",
+    "en": "from sklearn.naive_bayes import GaussianNB\nfrom sklearn.metrics import brier_score_loss\n\nprob = GaussianNB().fit(X[:2000], sick[:2000]).predict_proba(X[2000:])[:, 1]\nalta = prob > 0.9\nprint(alta.sum(), sick[2000:][alta].mean())   # 222 shells above 0.9; only 70% sick\nprint(brier_score_loss(sick[2000:], prob))    # 0.205"
+   }
+  },
+  {
+   "titulo": {
+    "pt": "Consertar sem retreinar do zero",
+    "en": "Fixing without retraining from scratch"
+   },
+   "texto": [
+    {
+     "pt": "O `CalibratedClassifierCV` treina o modelo em parte dos dados e aprende, na parte que sobrou, uma curva que traduz “o que ele diz” em “o que acontece”. `method=\"sigmoid\"` é uma curva em S, boa com poucos dados; `\"isotonic\"` é uma escada que só sobe, melhor com milhares de exemplos.",
+     "en": "`CalibratedClassifierCV` trains the model on part of the data and learns, on the remaining part, a curve that translates “what it says” into “what happens”. `method=\"sigmoid\"` is an S-curve, good with little data; `\"isotonic\"` is a staircase that only goes up, better with thousands of examples."
+    },
+    {
+     "pt": "Para decidir quem vai para o exame, olhe também a **curva precisão × recall**: se o laboratório exige pegar 90% das doentes, qual é a melhor precisão possível? Com classe rara, ela conta mais que a AUC.",
+     "en": "To decide who goes to the exam, also look at the **precision × recall curve**: if the lab demands catching 90% of the sick shells, what is the best precision possible? With a rare class, it tells more than AUC."
+    }
+   ],
+   "quem": "tavares"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Três conchas. O modelo disse **0,9**, **0,2** e **0,6**; a primeira estava doente (1) e as outras duas não (0). Quanto vale o **Brier**?",
+    "en": "Three shells. The model said **0.9**, **0.2** and **0.6**; the first was sick (1) and the other two were not (0). What is the **Brier** score?"
+   },
+   "valor": 0.1367,
+   "tol": 0.002,
+   "erros": [
+    {
+     "valor": 0.3,
+     "fb": {
+      "pt": "Essa é a média das diferenças sem elevar ao quadrado.",
+      "en": "That is the mean of the differences without squaring."
+     },
+     "tol": 0.002
+    },
+    {
+     "valor": 0.41,
+     "fb": {
+      "pt": "Faltou dividir pelo número de conchas.",
+      "en": "You forgot to divide by the number of shells."
+     },
+     "tol": 0.002
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Para cada concha, quanto a probabilidade errou?",
+     "en": "For each shell, how far off was the probability?"
+    },
+    {
+     "pt": "Diferenças: 0,1, 0,2 e 0,6. Eleve cada uma ao quadrado e tire a média.",
+     "en": "Differences: 0.1, 0.2 and 0.6. Square each one and take the mean."
+    },
+    {
+     "pt": "(0,01 + 0,04 + 0,36) / 3.",
+     "en": "(0.01 + 0.04 + 0.36) / 3."
+    }
+   ],
+   "explicacao": {
+    "pt": "(0,01 + 0,04 + 0,36) / 3 ≈ 0,137. A terceira concha, com 0,6 sem estar doente, pesa quase tudo: o quadrado castiga a confiança errada.",
+    "en": "(0.01 + 0.04 + 0.36) / 3 ≈ 0.137. The third shell, at 0.6 while healthy, weighs almost everything: squaring punishes misplaced confidence."
+   },
+   "id": "a09.1"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Escreva `tabela_calibracao(prob, y, faixas)`: divida o intervalo de 0 a 1 em `faixas` faixas de mesma largura (a probabilidade 1 entra na última). Para cada faixa **com pelo menos uma concha**, em ordem, devolva a tupla **`(média das probabilidades, fração de y = 1, quantidade)`**.",
+    "en": "Write `calibration_table(prob, y, bins)`: split 0 to 1 into `bins` bins of equal width (a probability of 1 goes into the last one). For each bin **with at least one shell**, in order, return the tuple **`(mean of the probabilities, fraction with y = 1, count)`**."
+   },
+   "base": {
+    "pt": "def tabela_calibracao(prob, y, faixas):\n    linhas = []\n    return linhas\n\nfrom sklearn.naive_bayes import GaussianNB\nimport numpy as np\ngerador = np.random.default_rng(1)\nn = 3000\ndoente = (gerador.random(n) < 0.3).astype(int)\nbase_ = gerador.normal(0, 1, (n, 2)) + doente[:, None] * 0.9\nX = np.hstack([base_ + gerador.normal(0, 0.3, (n, 2)) for _ in range(5)])   # 5 medições parecidas de 2 sinais\nprob = GaussianNB().fit(X[:2000], doente[:2000]).predict_proba(X[2000:])[:, 1]\nfor prevista, real, n in tabela_calibracao(prob, doente[2000:], 5):\n    print(f\"disse {prevista:.2f} · aconteceu {real:.2f} · {n} conchas\")",
+    "en": "def calibration_table(prob, y, ranges):\n    rows = []\n    return rows\n\nfrom sklearn.naive_bayes import GaussianNB\nimport numpy as np\nrng = np.random.default_rng(1)\nn = 3000\nsick = (rng.random(n) < 0.3).astype(int)\nbaseline_ = rng.normal(0, 1, (n, 2)) + sick[:, None] * 0.9\nX = np.hstack([baseline_ + rng.normal(0, 0.3, (n, 2)) for _ in range(5)])   # 5 similar readings of 2 signals\nprob = GaussianNB().fit(X[:2000], sick[:2000]).predict_proba(X[2000:])[:, 1]\nfor predicted_mean, observed, n in calibration_table(prob, sick[2000:], 5):\n    print(f\"disse {predicted_mean:.2f} · aconteceu {observed:.2f} · {n} shells\")"
+   },
+   "solucao": {
+    "pt": "import numpy as np\n\ndef tabela_calibracao(prob, y, faixas):\n    prob, y = np.asarray(prob, dtype=float), np.asarray(y)\n    faixa = np.minimum((prob * faixas).astype(int), faixas - 1)\n    linhas = []\n    for k in range(faixas):\n        dentro = faixa == k\n        if dentro.any():\n            linhas.append((float(prob[dentro].mean()), float(y[dentro].mean()), int(dentro.sum())))\n    return linhas\n\nfrom sklearn.naive_bayes import GaussianNB\nimport numpy as np\ngerador = np.random.default_rng(1)\nn = 3000\ndoente = (gerador.random(n) < 0.3).astype(int)\nbase_ = gerador.normal(0, 1, (n, 2)) + doente[:, None] * 0.9\nX = np.hstack([base_ + gerador.normal(0, 0.3, (n, 2)) for _ in range(5)])   # 5 medições parecidas de 2 sinais\nprob = GaussianNB().fit(X[:2000], doente[:2000]).predict_proba(X[2000:])[:, 1]\nfor prevista, real, n in tabela_calibracao(prob, doente[2000:], 5):\n    print(f\"disse {prevista:.2f} · aconteceu {real:.2f} · {n} conchas\")",
+    "en": "import numpy as np\n\ndef calibration_table(prob, y, ranges):\n    prob, y = np.asarray(prob, dtype=float), np.asarray(y)\n    bin = np.minimum((prob * ranges).astype(int), ranges - 1)\n    rows = []\n    for k in range(ranges):\n        dentro = bin == k\n        if dentro.any():\n            rows.append((float(prob[dentro].mean()), float(y[dentro].mean()), int(dentro.sum())))\n    return rows\n\nfrom sklearn.naive_bayes import GaussianNB\nimport numpy as np\nrng = np.random.default_rng(1)\nn = 3000\nsick = (rng.random(n) < 0.3).astype(int)\nbaseline_ = rng.normal(0, 1, (n, 2)) + sick[:, None] * 0.9\nX = np.hstack([baseline_ + rng.normal(0, 0.3, (n, 2)) for _ in range(5)])   # 5 similar readings of 2 signals\nprob = GaussianNB().fit(X[:2000], sick[:2000]).predict_proba(X[2000:])[:, 1]\nfor predicted_mean, observed, n in calibration_table(prob, sick[2000:], 5):\n    print(f\"disse {predicted_mean:.2f} · aconteceu {observed:.2f} · {n} shells\")"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"tabela_calibracao\"))",
+      "fb": "Falta a função `tabela_calibracao`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "_confere(tabela_calibracao, [([0.1, 0.15, 0.7, 0.8], [0, 0, 1, 0], 2)], _ref)",
+      "fb": "Com 2 faixas: [0,1; 0,15] na primeira e [0,7; 0,8] na segunda. Cada linha é (média prevista, fração real, quantidade)."
+     },
+     {
+      "teste": "_confere(tabela_calibracao, [([0.05, 0.95, 0.9], [0, 1, 1], 10), ([0.31, 0.39, 0.35], [1, 0, 0], 5)], _ref)",
+      "fb": "Faixa vazia não entra na lista."
+     },
+     {
+      "teste": "_confere(tabela_calibracao, [([0.0, 1.0, 0.5, 0.2], [0, 1, 1, 0], 4), (_p, _y, 5)], _ref)",
+      "fb": "A probabilidade 1,0 entra na última faixa, e não numa faixa a mais. Confira também as bordas: 0,5 com 4 faixas fica na terceira."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"calibration_table\"))",
+      "fb": "The function `calibration_table` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "_confere(calibration_table, [([0.1, 0.15, 0.7, 0.8], [0, 0, 1, 0], 2)], _ref)",
+      "fb": "With 2 bins: [0.1; 0.15] in the first and [0.7; 0.8] in the second. Each row is (predicted mean, observed fraction, count)."
+     },
+     {
+      "teste": "_confere(calibration_table, [([0.05, 0.95, 0.9], [0, 1, 1], 10), ([0.31, 0.39, 0.35], [1, 0, 0], 5)], _ref)",
+      "fb": "An empty bin does not go into the list."
+     },
+     {
+      "teste": "_confere(calibration_table, [([0.0, 1.0, 0.5, 0.2], [0, 1, 1, 0], 4), (_p, _y, 5)], _ref)",
+      "fb": "A probability of 1.0 goes into the last bin, not an extra one. Also check the edges: 0.5 with 4 bins sits in the third."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Como achar a faixa de cada probabilidade?",
+     "en": "How do you find each probability's bin?"
+    },
+    {
+     "pt": "`faixa = np.minimum((prob * faixas).astype(int), faixas - 1)`; depois, para cada `k`, a máscara `faixa == k`.",
+     "en": "`bin = np.minimum((prob * bins).astype(int), bins - 1)`; then, for each `k`, the mask `bin == k`."
+    },
+    {
+     "pt": "Com 5 faixas, 0,37 vira 1,85, e o inteiro dá a faixa 1, a segunda.",
+     "en": "With 5 bins, 0.37 becomes 1.85, and the integer part gives bin 1, the second."
+    }
+   ],
+   "certo": {
+    "pt": "Na tela, a faixa de cima diz 0,96 e acontece perto de 0,7. É o `calibration_curve` do scikit-learn, escrito por você.",
+    "en": "On screen, the top bin says 0.96 and happens about 0.7 of the time. It is scikit-learn's `calibration_curve`, written by you."
+   },
+   "pacotes": [
+    "sklearn"
+   ],
+   "semPrancha": true,
+   "provas": {
+    "pt": "import numpy as _np\ndef _dados(s, n):\n    g = _np.random.default_rng(s)\n    y = (g.random(n) < 0.3).astype(int)\n    b = g.normal(0, 1, (n, 2)) + y[:, None] * 0.9\n    return _np.hstack([b + g.normal(0, .3, (n, 2)) for _ in range(5)]), y\ndef _ref(p, y, f):\n    p, y = _np.asarray(p, dtype=float), _np.asarray(y)\n    k = _np.minimum((p * f).astype(int), f - 1)\n    return [(float(p[k == i].mean()), float(y[k == i].mean()), int((k == i).sum())) for i in range(f) if (k == i).any()]\n_p = _np.random.default_rng(5).random(200)\n_y = (_np.random.default_rng(6).random(200) < _p).astype(int)",
+    "en": "import numpy as _np\ndef _dados(s, n):\n    g = _np.random.default_rng(s)\n    y = (g.random(n) < 0.3).astype(int)\n    b = g.normal(0, 1, (n, 2)) + y[:, None] * 0.9\n    return _np.hstack([b + g.normal(0, .3, (n, 2)) for _ in range(5)]), y\ndef _ref(p, y, f):\n    p, y = _np.asarray(p, dtype=float), _np.asarray(y)\n    k = _np.minimum((p * f).astype(int), f - 1)\n    return [(float(p[k == i].mean()), float(y[k == i].mean()), int((k == i).sum())) for i in range(f) if (k == i).any()]\n_p = _np.random.default_rng(5).random(200)\n_y = (_np.random.default_rng(6).random(200) < _p).astype(int)"
+   },
+   "id": "a09.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Na tabela, a faixa de cima diz **0,96** e só **70%** dessas conchas estão doentes. A AUC do modelo é ótima. O que fazer antes de usar a probabilidade para decidir o exame?",
+    "en": "In the table, the top bin says **0.96** and only **70%** of those shells are sick. The model's AUC is great. What should you do before using the probability to decide on the exam?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Trocar de modelo, porque um modelo com AUC alta nunca pode estar descalibrado",
+      "en": "Swap models, because a model with high AUC can never be badly calibrated"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Pode, sim: a AUC só vê a ordem. É justamente o caso aqui.",
+      "en": "It can: AUC only sees order. That is exactly the case here."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Calibrar com CalibratedClassifierCV e conferir de novo a tabela e o Brier",
+      "en": "Calibrate with CalibratedClassifierCV and check the table and the Brier score again"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "A ordem já é boa; falta corrigir o tamanho dos números.",
+      "en": "The order is already good; what is left is fixing the size of the numbers."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Baixar o corte de decisão de 0,5 para 0,3, que corrige as probabilidades",
+      "en": "Lower the decision cut from 0.5 to 0.3, which corrects the probabilities"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Mudar o corte muda quem é marcado, mas o 0,96 continua mentindo.",
+      "en": "Changing the cut changes who gets flagged, but the 0.96 keeps lying."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Nada: o que importa é a acurácia, e ela não muda com a calibração",
+      "en": "Nothing: what matters is accuracy, and calibration does not change it"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Quem decide pelo número (custo, fila do exame) precisa que ele diga a verdade.",
+      "en": "Whoever decides by the number (cost, exam queue) needs it to tell the truth."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O modelo erra a ordem ou o tamanho da probabilidade?",
+     "en": "Is the model wrong about the order or about the size of the probability?"
+    },
+    {
+     "pt": "Calibrar mexe no tamanho dos números e quase não mexe na ordem.",
+     "en": "Calibrating changes the size of the numbers and barely touches the order."
+    },
+    {
+     "pt": "Um termômetro que marca sempre 3 graus a mais ainda diz qual dia foi mais quente; só não serve para decidir o casaco.",
+     "en": "A thermometer that always reads 3 degrees high still says which day was hotter; it just cannot decide your coat."
+    }
+   ],
+   "explicacao": {
+    "pt": "Boa ordem e números honestos são duas coisas. A AUC mede a primeira; a tabela e o Brier, a segunda.",
+    "en": "Good order and honest numbers are two different things. AUC measures the first; the table and Brier, the second."
+   },
+   "id": "a09.3"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "O laboratório exige pegar pelo menos uma fração `recall_min` das doentes. Escreva `precisao_com_recall(y, prob, recall_min)`, que devolve a **maior precisão possível entre os cortes que alcançam esse recall**.",
+    "en": "The lab demands catching at least a fraction `min_recall` of the sick shells. Write `precision_at_recall(y, prob, min_recall)`, which returns the **highest precision possible among the cuts that reach that recall**."
+   },
+   "base": {
+    "pt": "from sklearn.metrics import precision_recall_curve\n\ndef precisao_com_recall(y, prob, recall_min):\n    pass\n\nfrom sklearn.linear_model import LogisticRegression\nimport numpy as np\ngerador = np.random.default_rng(1)\nn = 3000\ndoente = (gerador.random(n) < 0.3).astype(int)\nbase_ = gerador.normal(0, 1, (n, 2)) + doente[:, None] * 0.9\nX = np.hstack([base_ + gerador.normal(0, 0.3, (n, 2)) for _ in range(5)])   # 5 medições parecidas de 2 sinais\nprob = LogisticRegression().fit(X[:2000], doente[:2000]).predict_proba(X[2000:])[:, 1]\nresultado = precisao_com_recall(doente[2000:], prob, 0.9)\nif resultado is not None:\n    print(\"precisão pegando 90% das doentes:\", round(resultado, 2))",
+    "en": "from sklearn.metrics import precision_recall_curve\n\ndef precision_at_recall(y, prob, min_recall):\n    pass\n\nfrom sklearn.linear_model import LogisticRegression\nimport numpy as np\nrng = np.random.default_rng(1)\nn = 3000\nsick = (rng.random(n) < 0.3).astype(int)\nbaseline_ = rng.normal(0, 1, (n, 2)) + sick[:, None] * 0.9\nX = np.hstack([baseline_ + rng.normal(0, 0.3, (n, 2)) for _ in range(5)])   # 5 similar readings of 2 signals\nprob = LogisticRegression().fit(X[:2000], sick[:2000]).predict_proba(X[2000:])[:, 1]\nresult = precision_at_recall(sick[2000:], prob, 0.9)\nif result is not None:\n    print(\"precisão pegando 90% das sick_ones:\", round(result, 2))"
+   },
+   "solucao": {
+    "pt": "import numpy as np\nfrom sklearn.metrics import precision_recall_curve\n\ndef precisao_com_recall(y, prob, recall_min):\n    precisoes, recalls, _ = precision_recall_curve(y, prob)\n    return float(precisoes[recalls >= recall_min].max())\n\nfrom sklearn.linear_model import LogisticRegression\nimport numpy as np\ngerador = np.random.default_rng(1)\nn = 3000\ndoente = (gerador.random(n) < 0.3).astype(int)\nbase_ = gerador.normal(0, 1, (n, 2)) + doente[:, None] * 0.9\nX = np.hstack([base_ + gerador.normal(0, 0.3, (n, 2)) for _ in range(5)])   # 5 medições parecidas de 2 sinais\nprob = LogisticRegression().fit(X[:2000], doente[:2000]).predict_proba(X[2000:])[:, 1]\nprint(\"precisão pegando 90% das doentes:\", round(precisao_com_recall(doente[2000:], prob, 0.9), 2))",
+    "en": "import numpy as np\nfrom sklearn.metrics import precision_recall_curve\n\ndef precision_at_recall(y, prob, min_recall):\n    precisions, recalls, _ = precision_recall_curve(y, prob)\n    return float(precisions[recalls >= min_recall].max())\n\nfrom sklearn.linear_model import LogisticRegression\nimport numpy as np\nrng = np.random.default_rng(1)\nn = 3000\nsick = (rng.random(n) < 0.3).astype(int)\nbaseline_ = rng.normal(0, 1, (n, 2)) + sick[:, None] * 0.9\nX = np.hstack([baseline_ + rng.normal(0, 0.3, (n, 2)) for _ in range(5)])   # 5 similar readings of 2 signals\nprob = LogisticRegression().fit(X[:2000], sick[:2000]).predict_proba(X[2000:])[:, 1]\nprint(\"precisão pegando 90% das sick_ones:\", round(precision_at_recall(sick[2000:], prob, 0.9), 2))"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"precisao_com_recall\"))",
+      "fb": "Falta a função `precisao_com_recall`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "_confere(precisao_com_recall, [([0, 0, 1, 1], [0.1, 0.4, 0.35, 0.8], 0.5)], _ref)",
+      "fb": "Exemplo pequeno: pegar metade das doentes, só com o 0,8, dá precisão 1. `precision_recall_curve` devolve precisões e recalls de todos os cortes."
+     },
+     {
+      "teste": "_confere(precisao_com_recall, [([0, 0, 1, 1], [0.1, 0.4, 0.35, 0.8], 1.0), (_y, _p, 0.9), (_y, _p, 0.3)], _ref)",
+      "fb": "Fique só com os cortes cujo recall é **maior ou igual** ao pedido e pegue a maior precisão entre eles."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"precision_at_recall\"))",
+      "fb": "The function `precision_at_recall` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "_confere(precision_at_recall, [([0, 0, 1, 1], [0.1, 0.4, 0.35, 0.8], 0.5)], _ref)",
+      "fb": "Small example: catching half the sick ones, with just the 0.8, gives a precision of 1. `precision_recall_curve` returns the precisions and recalls of every cut."
+     },
+     {
+      "teste": "_confere(precision_at_recall, [([0, 0, 1, 1], [0.1, 0.4, 0.35, 0.8], 1.0), (_y, _p, 0.9), (_y, _p, 0.3)], _ref)",
+      "fb": "Keep only the cuts whose recall is **greater than or equal to** the target and take the highest precision among them."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Que função dá a curva precisão × recall?",
+     "en": "Which function gives the precision × recall curve?"
+    },
+    {
+     "pt": "`precisoes, recalls, _ = precision_recall_curve(y, prob)` e `precisoes[recalls >= recall_min].max()`.",
+     "en": "`precisions, recalls, _ = precision_recall_curve(y, prob)` and `precisions[recalls >= min_recall].max()`."
+    },
+    {
+     "pt": "Pegar 90% das doentes custa mandar muitas saudáveis junto: a precisão diz quantas.",
+     "en": "Catching 90% of the sick ones costs sending many healthy ones along: precision says how many."
+    }
+   ],
+   "certo": {
+    "pt": "Uma pergunta de negócio (“pegar 90%”) virou um número (a precisão). É ele que diz quantos exames caros vão para conchas saudáveis.",
+    "en": "A business question (“catch 90%”) became a number (precision). It tells how many costly exams go to healthy shells."
+   },
+   "pacotes": [
+    "sklearn"
+   ],
+   "semPrancha": true,
+   "provas": {
+    "pt": "import numpy as _np\ndef _dados(s, n):\n    g = _np.random.default_rng(s)\n    y = (g.random(n) < 0.3).astype(int)\n    b = g.normal(0, 1, (n, 2)) + y[:, None] * 0.9\n    return _np.hstack([b + g.normal(0, .3, (n, 2)) for _ in range(5)]), y\nfrom sklearn.metrics import precision_recall_curve as _prc\ndef _ref(y, p, r):\n    a, b, _ = _prc(y, p)\n    return float(a[b >= r].max())\n_p = _np.random.default_rng(5).random(300)\n_y = (_np.random.default_rng(6).random(300) < _p).astype(int)",
+    "en": "import numpy as _np\ndef _dados(s, n):\n    g = _np.random.default_rng(s)\n    y = (g.random(n) < 0.3).astype(int)\n    b = g.normal(0, 1, (n, 2)) + y[:, None] * 0.9\n    return _np.hstack([b + g.normal(0, .3, (n, 2)) for _ in range(5)]), y\nfrom sklearn.metrics import precision_recall_curve as _prc\ndef _ref(y, p, r):\n    a, b, _ = _prc(y, p)\n    return float(a[b >= r].max())\n_p = _np.random.default_rng(5).random(300)\n_y = (_np.random.default_rng(6).random(300) < _p).astype(int)"
+   },
+   "id": "a09.4"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Sem ajuda. Escreva `calibrar(modelo, X, y)`, que devolve uma **versão calibrada e já treinada** do `modelo` recebido, com `predict_proba`. Nos testes escondidos, o Naive Bayes calibrado precisa ter **Brier menor que o cru e no máximo 0,18** em dados novos.",
+    "en": "No help this time. Write `calibrate(model, X, y)`, which returns a **calibrated, already trained version** of the `model` it receives, with `predict_proba`. In the hidden tests, the calibrated Naive Bayes must have a **lower Brier than the raw one and at most 0.18** on new data."
+   },
+   "base": {
+    "pt": "from sklearn.calibration import CalibratedClassifierCV\n\ndef calibrar(modelo, X, y):\n    pass\n\nfrom sklearn.naive_bayes import GaussianNB\nfrom sklearn.metrics import brier_score_loss\nimport numpy as np\ngerador = np.random.default_rng(1)\nn = 3000\ndoente = (gerador.random(n) < 0.3).astype(int)\nbase_ = gerador.normal(0, 1, (n, 2)) + doente[:, None] * 0.9\nX = np.hstack([base_ + gerador.normal(0, 0.3, (n, 2)) for _ in range(5)])   # 5 medições parecidas de 2 sinais\ncru = GaussianNB().fit(X[:2000], doente[:2000])\ncalibrado = calibrar(GaussianNB(), X[:2000], doente[:2000])\nif calibrado is not None:\n    for nome, m in ((\"cru\", cru), (\"calibrado\", calibrado)):\n        print(nome, round(brier_score_loss(doente[2000:], m.predict_proba(X[2000:])[:, 1]), 3))",
+    "en": "from sklearn.calibration import CalibratedClassifierCV\n\ndef calibrate(model, X, y):\n    pass\n\nfrom sklearn.naive_bayes import GaussianNB\nfrom sklearn.metrics import brier_score_loss\nimport numpy as np\nrng = np.random.default_rng(1)\nn = 3000\nsick = (rng.random(n) < 0.3).astype(int)\nbaseline_ = rng.normal(0, 1, (n, 2)) + sick[:, None] * 0.9\nX = np.hstack([baseline_ + rng.normal(0, 0.3, (n, 2)) for _ in range(5)])   # 5 similar readings of 2 signals\nraw = GaussianNB().fit(X[:2000], sick[:2000])\ncalibrated = calibrate(GaussianNB(), X[:2000], sick[:2000])\nif calibrated is not None:\n    for name, m in ((\"raw\", raw), (\"calibrated\", calibrated)):\n        print(name, round(brier_score_loss(sick[2000:], m.predict_proba(X[2000:])[:, 1]), 3))"
+   },
+   "solucao": {
+    "pt": "from sklearn.calibration import CalibratedClassifierCV\n\ndef calibrar(modelo, X, y):\n    return CalibratedClassifierCV(modelo, method=\"isotonic\", cv=5).fit(X, y)\n\nfrom sklearn.naive_bayes import GaussianNB\nfrom sklearn.metrics import brier_score_loss\nimport numpy as np\ngerador = np.random.default_rng(1)\nn = 3000\ndoente = (gerador.random(n) < 0.3).astype(int)\nbase_ = gerador.normal(0, 1, (n, 2)) + doente[:, None] * 0.9\nX = np.hstack([base_ + gerador.normal(0, 0.3, (n, 2)) for _ in range(5)])   # 5 medições parecidas de 2 sinais\ncru = GaussianNB().fit(X[:2000], doente[:2000])\ncalibrado = calibrar(GaussianNB(), X[:2000], doente[:2000])\nfor nome, m in ((\"cru\", cru), (\"calibrado\", calibrado)):\n    print(nome, round(brier_score_loss(doente[2000:], m.predict_proba(X[2000:])[:, 1]), 3))",
+    "en": "from sklearn.calibration import CalibratedClassifierCV\n\ndef calibrate(model, X, y):\n    return CalibratedClassifierCV(model, method=\"isotonic\", cv=5).fit(X, y)\n\nfrom sklearn.naive_bayes import GaussianNB\nfrom sklearn.metrics import brier_score_loss\nimport numpy as np\nrng = np.random.default_rng(1)\nn = 3000\nsick = (rng.random(n) < 0.3).astype(int)\nbaseline_ = rng.normal(0, 1, (n, 2)) + sick[:, None] * 0.9\nX = np.hstack([baseline_ + rng.normal(0, 0.3, (n, 2)) for _ in range(5)])   # 5 similar readings of 2 signals\nraw = GaussianNB().fit(X[:2000], sick[:2000])\ncalibrated = calibrate(GaussianNB(), X[:2000], sick[:2000])\nfor name, m in ((\"raw\", raw), (\"calibrated\", calibrated)):\n    print(name, round(brier_score_loss(sick[2000:], m.predict_proba(X[2000:])[:, 1]), 3))"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"calibrar\"))",
+      "fb": "Falta a função `calibrar`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "hasattr(_c, \"predict_proba\")",
+      "fb": "Devolva o modelo calibrado e treinado (com `.fit(X, y)`), que tem `predict_proba`."
+     },
+     {
+      "teste": "_b_cal < _b_cru",
+      "fb": "O Brier não melhorou: a calibração precisa aprender a curva em dados que o modelo não viu (`cv=5`)."
+     },
+     {
+      "teste": "_b_cal <= 0.18",
+      "fb": "Melhorou, mas pouco. Com 2.000 exemplos, `method='isotonic'` costuma corrigir mais que a curva em S."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"calibrate\"))",
+      "fb": "The function `calibrate` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "hasattr(_c, \"predict_proba\")",
+      "fb": "Return the calibrated, trained model (with `.fit(X, y)`), which has `predict_proba`."
+     },
+     {
+      "teste": "_b_cal < _b_cru",
+      "fb": "Brier did not improve: calibration must learn the curve on data the model did not see (`cv=5`)."
+     },
+     {
+      "teste": "_b_cal <= 0.18",
+      "fb": "It improved, but only a little. With 2,000 examples, `method='isotonic'` usually corrects more than the S-curve."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Quem treina o modelo e quem aprende a curva de tradução?",
+     "en": "Who trains the model and who learns the translation curve?"
+    },
+    {
+     "pt": "`CalibratedClassifierCV(modelo, method='isotonic', cv=5).fit(X, y)`.",
+     "en": "`CalibratedClassifierCV(model, method='isotonic', cv=5).fit(X, y)`."
+    },
+    {
+     "pt": "Calibrar com os mesmos dados que treinaram o modelo só confirma a confiança exagerada.",
+     "en": "Calibrating on the same data that trained the model only confirms the overconfidence."
+    }
+   ],
+   "certo": {
+    "pt": "De 0,205 para perto de 0,165. A AUC quase não muda; o que mudou é que agora “0,9” quer dizer 9 em 10.",
+    "en": "From 0.205 to about 0.165. AUC barely changes; what changed is that “0.9” now means 9 in 10."
+   },
+   "pacotes": [
+    "sklearn"
+   ],
+   "semPrancha": true,
+   "provas": {
+    "pt": "import numpy as _np\ndef _dados(s, n):\n    g = _np.random.default_rng(s)\n    y = (g.random(n) < 0.3).astype(int)\n    b = g.normal(0, 1, (n, 2)) + y[:, None] * 0.9\n    return _np.hstack([b + g.normal(0, .3, (n, 2)) for _ in range(5)]), y\nfrom sklearn.naive_bayes import GaussianNB as _NB\nfrom sklearn.metrics import brier_score_loss as _bs\n_X, _y = _dados(8, 3000)\n_c = calibrar(_NB(), _X[:2000], _y[:2000])\n_b_cal = _bs(_y[2000:], _c.predict_proba(_X[2000:])[:, 1])\n_b_cru = _bs(_y[2000:], _NB().fit(_X[:2000], _y[:2000]).predict_proba(_X[2000:])[:, 1])",
+    "en": "import numpy as _np\ndef _dados(s, n):\n    g = _np.random.default_rng(s)\n    y = (g.random(n) < 0.3).astype(int)\n    b = g.normal(0, 1, (n, 2)) + y[:, None] * 0.9\n    return _np.hstack([b + g.normal(0, .3, (n, 2)) for _ in range(5)]), y\nfrom sklearn.naive_bayes import GaussianNB as _NB\nfrom sklearn.metrics import brier_score_loss as _bs\n_X, _y = _dados(8, 3000)\n_c = calibrate(_NB(), _X[:2000], _y[:2000])\n_b_cal = _bs(_y[2000:], _c.predict_proba(_X[2000:])[:, 1])\n_b_cru = _bs(_y[2000:], _NB().fit(_X[:2000], _y[:2000]).predict_proba(_X[2000:])[:, 1])"
+   },
+   "id": "a09.5"
+  }
+ ],
+ "diario": {
+  "pt": "**Calibrado** = quando diz 0,9, acontece 9 em 10. Confira com a **tabela de calibração** e o **Brier** (média de (p − y)²). A AUC só vê a ordem. `CalibratedClassifierCV` conserta o tamanho dos números; a **curva PR** diz a precisão que um recall exigido custa.",
+  "en": "**Calibrated** = when it says 0.9, it happens 9 in 10. Check with the **calibration table** and **Brier** (mean of (p − y)²). AUC only sees order. `CalibratedClassifierCV` fixes the size of the numbers; the **PR curve** tells what precision a required recall costs."
+ }
+}
