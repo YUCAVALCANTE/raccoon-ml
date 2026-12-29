@@ -117,12 +117,12 @@ def caranguejo(k, x, y, e=1.0):
             s += f'<path d="M{f(a0)} {f(y + i*2.5*e)} L{f(jx)} {f(jy)} L{f(px)} {f(py)}" stroke="{UCAE}" stroke-width="{f(3.6*e)}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
     corpo = f'<path d="M{f(x-24*e)} {f(y)} C{f(x-26*e)} {f(y-16*e)} {f(x+26*e)} {f(y-16*e)} {f(x+24*e)} {f(y)} C{f(x+20*e)} {f(y+11*e)} {f(x-20*e)} {f(y+11*e)} {f(x-24*e)} {f(y)}Z" fill="{UCA}"/>'
     quelas = ""
-    for l in (-1, 1):
-        bx = x + l * 16 * e
-        quelas += f'<path d="M{f(bx)} {f(y-6*e)} Q{f(bx + l*8*e)} {f(y-16*e)} {f(x + l*9*e)} {f(y-22*e)}" stroke="{UCA}" stroke-width="{f(5*e)}" fill="none" stroke-linecap="round"/>'
-        quelas += f'<path d="M{f(x + l*14*e)} {f(y-26*e)} C{f(x + l*2*e)} {f(y-30*e)} {f(x + l*2*e)} {f(y-18*e)} {f(x + l*12*e)} {f(y-18*e)} C{f(x + l*18*e)} {f(y-18*e)} {f(x + l*18*e)} {f(y-26*e)} {f(x + l*14*e)} {f(y-26*e)}Z" fill="#b9a3d6"/>'
-    olhos = "".join(f'<path d="M{f(x + l*7*e)} {f(y-12*e)} V{f(y-17*e)}" stroke="{UCAE}" stroke-width="{f(2.2*e)}"/><circle cx="{f(x + l*7*e)}" cy="{f(y-18*e)}" r="{f(2.3*e)}" fill="{TINTA}"/>' for l in (-1, 1))
-    return s + grupo(k, corpo) + quelas + olhos + hachura(k, f"M{f(x-20*e)} {f(y+2*e)} C{f(x-10*e)} {f(y+9*e)} {f(x+10*e)} {f(y+9*e)} {f(x+20*e)} {f(y+2*e)}Z")
+    for l in (-1, 1):  # quelas baixas, na frente da carapaça, apontando para a frente e para dentro
+        bx = x + l * 18 * e
+        quelas += f'<path d="M{f(bx)} {f(y+4*e)} Q{f(x + l*26*e)} {f(y+12*e)} {f(x + l*14*e)} {f(y+14*e)}" stroke="{UCA}" stroke-width="{f(5*e)}" fill="none" stroke-linecap="round"/>'
+        quelas += f'<path d="M{f(x + l*16*e)} {f(y+10*e)} C{f(x + l*4*e)} {f(y+8*e)} {f(x + l*2*e)} {f(y+18*e)} {f(x + l*10*e)} {f(y+20*e)} C{f(x + l*18*e)} {f(y+21*e)} {f(x + l*22*e)} {f(y+14*e)} {f(x + l*16*e)} {f(y+10*e)}Z" fill="#b9a3d6"/>'
+    olhos = "".join(f'<path d="M{f(x + l*9*e)} {f(y+6*e)} L{f(x + l*11*e)} {f(y+2*e)}" stroke="{UCAE}" stroke-width="{f(2*e)}"/><circle cx="{f(x + l*11.5*e)}" cy="{f(y+1.5*e)}" r="{f(2*e)}" fill="{TINTA}"/>' for l in (-1, 1))
+    return s + grupo(k, corpo) + olhos + quelas + hachura(k, f"M{f(x-20*e)} {f(y+2*e)} C{f(x-10*e)} {f(y+9*e)} {f(x+10*e)} {f(y+9*e)} {f(x+20*e)} {f(y+2*e)}Z")
 
 
 def banco(k, x0, x1, y, R):
@@ -132,6 +132,15 @@ def banco(k, x0, x1, y, R):
     for i in range(9):
         x = x0 + 20 + i * (x1 - x0 - 40) / 8 + R.uniform(-6, 6)
         s += f'<path d="M{x:.0f} {y - 6} l{R.uniform(-2, 2):.1f} -{R.uniform(10, 18):.0f}" stroke="{MATAE}" stroke-width="3" stroke-linecap="round"/>'
+    return s
+
+
+def raizes(k, xs, topo, base):
+    """Escoras de mangue de perto, entre as estacas da passarela, entrando na água."""
+    s = ""
+    for x in xs:
+        for dx in (-50, -24, 26, 52):
+            s += f'<path d="M{x} {topo} Q{x + dx*.3:.0f} {topo + 20} {x + dx} {base}" stroke="{MATAE}" stroke-width="4" fill="none" stroke-linecap="round"/>'
     return s
 
 
@@ -147,6 +156,7 @@ def desktop():
     s += mangue(k, -20, W + 20, 360, 150, R, MATAE)
     s += mangue(k, 560, W + 20, 380, 120, random.Random(3), MATA)
     s += agua(k, W, 372, H, R, [(846, 80), (1106, 80), (1366, 80)], 430)
+    s += raizes(k, [760, 1000, 1250], 372, 470)
     s += passarela(k, 540, W + 20, 420, R, [560, 690, 820, 950, 1080, 1210, 1340], [(560 + 66 * i, (6, -5, 3, -6, 5, -3)[i % 6]) for i in range(1, 14)], [820, 1080, 1340])
     s += banco(k, 500, 700, 470, R)
     s += caranguejo(k, 610, 458, 1.15)
@@ -162,6 +172,7 @@ def celular():
     s += mangue(k, -20, W + 20, 500, 140, R, MATAE)
     s += mangue(k, 260, W + 20, 516, 110, random.Random(5), MATA)
     s += agua(k, W, 508, H, R, [(466, 64), (686, 64)], 570)
+    s += raizes(k, [400, 610], 508, 600)
     s += passarela(k, 190, W + 20, 560, R, [220, 330, 440, 550, 660], [(275, 6), (385, -5), (495, 4), (605, -6)], [440, 660])
     s += banco(k, 40, 210, 530, R)
     s += caranguejo(k, 120, 516, 1.0)
@@ -169,11 +180,20 @@ def celular():
     return s + '</svg>'
 
 
+def lampiao_solto():
+    """Poste com lampião para a tela da missão, sem filtros (fica no fundo da página)."""
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46 120" width="46" height="120">'
+            f'<path d="M10 120 V30 H32" stroke="{TINTA}" stroke-width="3.4" fill="none"/><path d="M10 56 L28 32" stroke="{TINTA}" stroke-width="2.2"/>'
+            f'<path d="M28 30 v8" stroke="{TINTA}" stroke-width="2"/><path d="M17 38 H39 L43 46 H13Z" fill="#3b2c2a"/><path d="M16 46 H40 V74 H16Z" fill="#3b2c2a"/>'
+            f'<path d="M20 49 H36 V71 H20Z" fill="{AMB}"/><path d="M28 53 C33 60 32 67 28 68 C24 67 23 60 28 53Z" fill="#fff3c4"/><path d="M14 74 H42 L39 79 H17Z" fill="#3b2c2a"/></svg>')
+
+
 if __name__ == "__main__":
     pasta = Path(__file__).resolve().parent.parent.parent / "img" / "passarela"
     pasta.mkdir(parents=True, exist_ok=True)
     (pasta / "noite-d.svg").write_text(desktop() + "\n", encoding="utf-8")
     (pasta / "noite-m.svg").write_text(celular() + "\n", encoding="utf-8")
+    (pasta / "lampiao.svg").write_text(lampiao_solto() + "\n", encoding="utf-8")
     from passarela_etiquetas import svg
     for n in range(1, 14):
         (pasta / f"a{n:02d}.svg").write_text(svg(n) + "\n", encoding="utf-8")

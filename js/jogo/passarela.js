@@ -56,23 +56,24 @@ export function entrada(C) {
 }
 
 // ---------- o lugar ----------
-const miniatura = id => h('div', { class: 'cena', 'aria-hidden': 'true' }, h('img', { src: `img/passarela/${id}.svg`, alt: '', width: 560, height: 420, decoding: 'async', loading: 'lazy' }));
+const miniatura = id => h('div', { class: 'cena', 'aria-hidden': 'true' }, h('img', { src: `img/passarela/${id}.svg`, alt: '', width: 560, height: 420, decoding: 'async' }));
 
 function etiqueta(C, m, k) {
   const ok = feita(m.id), livre = aberta(C, m), meio = !ok && (E.estado().avancado[m.id]?.passo || 0) > 0;
   const f = falta(C, m);
-  const estado = ok ? [L('Catalogada', 'Catalogued')] : meio ? [L('Continue de onde parou', 'Pick up where you left off')] : livre ? [L(`Aberta · ${m.minutos} min`, `Open · ${m.minutos} min`)]
-    : [L(`Abre com o Mundo ${f.numero} `, `Opens with World ${f.numero} `), h('span', { class: 'sem-quebra' }, L(`(${f.n} de ${f.total})`, `(${f.n} of ${f.total})`))];
+  const estado = ok ? [h('span', { class: 'visualmente-oculto' }, L('Catalogada', 'Catalogued'))] : meio ? [L('Continue de onde parou', 'Pick up where you left off')] : livre ? [L(`Aberta · ${m.minutos} min`, `Open · ${m.minutos} min`)]
+    : [L(`Fechada · Mundo ${f.numero}: ${f.n}/${f.total}`, `Locked · World ${f.numero}: ${f.n}/${f.total}`)];
   const corpo = [
     h('span', { class: 'pm-cordao', 'aria-hidden': 'true' }),
     h('span', { class: 'pm-tag' },
       h('span', { class: 'pm-furo', 'aria-hidden': 'true' }),
       h('span', { class: 'pm-n', 'aria-hidden': 'true' }, `Nº ${m.id.slice(1)}`),
       meio ? h('span', { class: 'pm-fita', 'aria-hidden': 'true' }) : null,
-      h('span', { class: 'pm-cena' }, miniatura(m.id), ok ? h('span', { class: 'pm-carimbo', 'aria-hidden': 'true' }, L('catalogado', 'catalogued')) : null),
+      h('span', { class: 'pm-cena' }, miniatura(m.id), livre ? null : h('span', { class: 'pm-cadeado', 'aria-hidden': 'true' }, icone('cadeado'))),
+      ok ? h('span', { class: 'pm-carimbo', 'aria-hidden': 'true' }, L('catalogado', 'catalogued')) : null,
       h('span', { class: 'pm-texto' },
         h('b', { class: 'pm-titulo' }, tx(m.titulo)),
-        h('span', { class: 'pm-estado' }, livre ? null : icone('cadeado'), ...estado),
+        h('span', { class: 'pm-estado' }, ...estado),
         h('span', { class: 'pm-resumo', id: `pr-${m.id}` }, tx(m.resumo))))];
   return h('li', { class: `pm-item g${k % 3} ${ok ? 'feita' : ''} ${meio ? 'meio' : ''} ${livre ? 'livre' : 'trancada'}` },
     livre ? h('a', { href: `#/passarela/${m.id}`, 'aria-describedby': `pr-${m.id}` }, ...corpo) : h('div', { class: 'pm-corpo' }, ...corpo));

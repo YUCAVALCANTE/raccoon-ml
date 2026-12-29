@@ -20,12 +20,16 @@ def fundo(k, R):
     s += grupo(k, f'<path d="M-10 336 L570 330 L570 430 L-10 430Z" fill="{MAD}"/>')
     s += "".join(f'<path d="M{x} 334 L{x + (x - 280) * .18:.0f} 430" stroke="{MADE}" stroke-width="1.6" opacity=".55"/>' for x in range(20, 560, 56))
     s += f'<path d="M-10 336 L570 330" stroke="{MADC}" stroke-width="2"/>'
+    for x, l in ((-6, 1), (566, -1)):  # escoras do mangue nas pontas, subindo da água por trás da tábua
+        s += "".join(f'<path d="M{x + l*(18 + i*16)} 336 Q{x + l*(8 + i*10)} {270 - i*14} {x + l*(30 + i*22)} {236 - i*20}" stroke="#0d1233" stroke-width="5" fill="none" stroke-linecap="round"/>' for i in range(3))
     return s
 
 
 def placa(k, x, y, w, h, ang=0, cor=CREME):
     c = (x + w / 2, y + h / 2)
-    return (f'<g transform="rotate({ang} {c[0]} {c[1]})">' + grupo(k, f'<path d="M{x} {y+2} L{x+w} {y} L{x+w+2} {y+h} L{x+1} {y+h+2}Z" fill="{cor}"/>')
+    quadro = grupo(k, f'<path d="M{x+30} {y+h-10} L{x+44} {y+h-10} L{x+46} 340 L{x+30} 340Z M{x+w-44} {y+h-10} L{x+w-30} {y+h-10} L{x+w-30} 340 L{x+w-46} 340Z" fill="{MADE}"/>'
+                         f'<path d="M{x-12} {y-10} L{x+w+12} {y-14} L{x+w+14} {y+h+12} L{x-10} {y+h+14}Z" fill="#7a5233"/>')
+    return quadro + (f'<g transform="rotate({ang} {c[0]} {c[1]})">' + grupo(k, f'<path d="M{x} {y+2} L{x+w} {y} L{x+w+2} {y+h} L{x+1} {y+h+2}Z" fill="{cor}"/>')
             + alfinete(x + 10, y + 10, AMB, 10) + alfinete(x + w - 10, y + 8, AMB, 10) + '</g>')
 
 
