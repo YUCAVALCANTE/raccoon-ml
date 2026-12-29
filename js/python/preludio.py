@@ -145,6 +145,8 @@ _NOTA = {}
 def _curto(v):
     if hasattr(v, "shape") and len(getattr(v, "shape", ())) and v.shape[0] > 6:
         return f"<{type(v).__name__} {tuple(v.shape)}>"
+    if isinstance(v, (tuple, list)):  # (np.float64(1.5), 2) aparece como (1.5, 2)
+        v = type(v)(x.tolist() if hasattr(x, "tolist") and not hasattr(x, "shape") or getattr(x, "shape", None) == () else x for x in v)
     t = " ".join(repr(v.tolist() if hasattr(v, "tolist") else v).split())
     return t if len(t) <= 150 else t[:147] + "..."
 

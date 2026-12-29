@@ -139,6 +139,20 @@
    "mundo": "02",
    "minutos": 35,
    "exercicios": 4
+  },
+  {
+   "id": "a07",
+   "titulo": {
+    "pt": "Descida do gradiente sem biblioteca",
+    "en": "Gradient descent without a library"
+   },
+   "resumo": {
+    "pt": "Escrever, só com numpy, o que o LinearRegression faz por dentro: o gradiente do erro, os passos da descida, a taxa e a padronização.",
+    "en": "Write, with numpy alone, what LinearRegression does inside: the gradient of the error, the descent steps, the rate and standardisation."
+   },
+   "mundo": "04",
+   "minutos": 35,
+   "exercicios": 5
   }
  ]
 }
