@@ -97,6 +97,20 @@
    "mundo": "13",
    "minutos": 40,
    "exercicios": 5
+  },
+  {
+   "id": "a04",
+   "titulo": {
+    "pt": "DBSCAN: grupos de qualquer forma e o ruído",
+    "en": "DBSCAN: clusters of any shape and the noise"
+   },
+   "resumo": {
+    "pt": "Achar os dois bancos de lama do canal, que têm forma de meia-lua, com o DBSCAN: entender o -1, medir a curva das distâncias e escolher o eps.",
+    "en": "Find the channel's two crescent-shaped mud banks with DBSCAN: understand the -1, measure the distance curve and choose eps."
+   },
+   "mundo": "09",
+   "minutos": 35,
+   "exercicios": 5
   }
  ]
 }

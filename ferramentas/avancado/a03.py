@@ -45,7 +45,7 @@ from sklearn.model_selection import cross_val_score
 def escolher_folhas(X, y, opcoes):
     erros = {}
     for k in opcoes:
-        modelo = LGBMRegressor(num_leaves=k, n_estimators=200, learning_rate=0.05, verbose=-1)
+        modelo = LGBMRegressor(num_leaves=k, n_estimators=100, learning_rate=0.1, verbose=-1)
         erros[k] = -cross_val_score(modelo, X, y, cv=5, scoring="neg_mean_absolute_error").mean()
     return min(erros, key=erros.get)
 
@@ -147,7 +147,7 @@ def treinar_lgbm(df, y):
         op("Quatro folhas por árvore sempre ganham, em qualquer conjunto de dados", "Four leaves per tree always win, on any dataset at all", "Com 50 mil linhas e interações fortes, mais folhas costumam ganhar.", "With 50 thousand rows and strong interactions, more leaves usually win.")],
         [("Quantos exemplos sobram em cada folha?", "How many examples are left in each leaf?"), ("Folha com 5 exemplos dá uma média muito instável. `min_child_samples` (padrão 20) limita isso.", "A leaf with 5 examples gives a very unstable mean. `min_child_samples` (default 20) limits that."), ("Uma pesquisa com 3 pessoas por bairro diz mais sobre as 3 pessoas que sobre o bairro.", "A survey of 3 people per neighbourhood says more about those 3 people than about the neighbourhood.")],
         ("Folhas demais para poucos dados é decorar. Quem decide é a validação, não o padrão da biblioteca.", "Too many leaves for little data is memorising. Validation decides, not the library default.")),
-    escreva("escolher_folhas", ("Sem ajuda. Escreva `escolher_folhas(X, y, opcoes)`: para cada `num_leaves` da lista, meça o **MAE médio numa validação cruzada de 5 dobras** de um `LGBMRegressor(num_leaves=k, n_estimators=200, learning_rate=0.05, verbose=-1)` e devolva o **`num_leaves` de menor erro**.", "No help this time. Write `choose_leaves(X, y, options)`: for each `num_leaves` in the list, measure the **mean MAE over a 5-fold cross-validation** of an `LGBMRegressor(num_leaves=k, n_estimators=200, learning_rate=0.05, verbose=-1)` and return the **`num_leaves` with the lowest error**."),
+    escreva("escolher_folhas", ("Sem ajuda. Escreva `escolher_folhas(X, y, opcoes)`: para cada `num_leaves` da lista, meça o **MAE médio numa validação cruzada de 5 dobras** de um `LGBMRegressor(num_leaves=k, n_estimators=100, learning_rate=0.1, verbose=-1)` e devolva o **`num_leaves` de menor erro**.", "No help this time. Write `choose_leaves(X, y, options)`: for each `num_leaves` in the list, measure the **mean MAE over a 5-fold cross-validation** of an `LGBMRegressor(num_leaves=k, n_estimators=100, learning_rate=0.1, verbose=-1)` and return the **`num_leaves` with the lowest error**."),
         '''from lightgbm import LGBMRegressor
 from sklearn.model_selection import cross_val_score
 
@@ -159,22 +159,22 @@ dados["ponto"] = dados["ponto"].astype("category")
 print("com 500 linhas:", escolher_folhas(dados[:500], tocas[:500], [4, 15, 63]))''', _S3,
         [('escolher_folhas(_a, _b, [7]) == 7', "Com uma opção só, a resposta é ela mesma. Devolva o número de folhas, e não o erro.", "With a single option, the answer is that option. Return the number of leaves, not the error."),
          ('_confere(escolher_folhas, [(_a, _b, [4, 15, 63])], _ref)', "Escolheu o número errado. `cross_val_score` devolve o MAE **negativo** (`neg_mean_absolute_error`): o menor erro é o maior valor, ou troque o sinal.", "It chose the wrong number. `cross_val_score` returns the MAE as **negative** (`neg_mean_absolute_error`): the lowest error is the highest value, or flip the sign."),
-         ('_confere(escolher_folhas, [(_c, _e, [4, 31])], _ref)', "Com 1.400 linhas a resposta muda. Confira se a função usa o `X` e o `y` que recebeu, e não os da tela.", "With 1,400 rows the answer changes. Check that the function uses the `X` and `y` it was given, not the ones on screen.")],
+         ('_confere(escolher_folhas, [(_c, _e, [15, 31, 63])], _ref)', "Com outras opções e outras linhas, a resposta errou. Confira se a função usa o `X`, o `y` e as `opcoes` que recebeu, e não os da tela.", "With other options and other rows, the answer was wrong. Check that the function uses the `X`, `y` and `options` it was given, not the ones on screen.")],
         [("Que pontuação do `cross_val_score` mede o MAE?", "Which `cross_val_score` scoring measures MAE?"), ("Guarde `{k: erro}` num dicionário e devolva `min(erros, key=erros.get)`.", "Store `{k: error}` in a dictionary and return `min(errors, key=errors.get)`."), ("É a mesma busca do Mundo 13, com o LightGBM no lugar da árvore.", "It is the same search as World 13, with LightGBM instead of the tree.")],
-        ("Com 500 linhas ganha 4 folhas; com mais dados, mais folhas passam a valer a pena. O padrão 31 não é uma resposta, é um ponto de partida.", "With 500 rows, 4 leaves win; with more data, more leaves become worth it. The default 31 is not an answer, it is a starting point."),
+        ("Ganham 4 folhas: aqui cada coluna age quase sozinha, e árvores pequenas bastam. Com interações fortes e muitos dados, mais folhas passam a valer a pena. O padrão 31 não é uma resposta, é um ponto de partida.", "4 leaves win: here each column acts almost on its own, and small trees are enough. With strong interactions and lots of data, more leaves become worth it. The default 31 is not an answer, it is a starting point."),
         provas=_PROVA + '''from lightgbm import LGBMRegressor as _L
 from sklearn.model_selection import cross_val_score as _cv
 def _ref(X, y, opcoes):
-    e = {k: -_cv(_L(num_leaves=k, n_estimators=200, learning_rate=0.05, verbose=-1), X, y, cv=5, scoring="neg_mean_absolute_error").mean() for k in opcoes}
+    e = {k: -_cv(_L(num_leaves=k, n_estimators=100, learning_rate=0.1, verbose=-1), X, y, cv=5, scoring="neg_mean_absolute_error").mean() for k in opcoes}
     return min(e, key=e.get)
 _d, _y = _dados(4, 1400)
 _d["ponto"] = _d["ponto"].astype("category")
-_a, _b, _c, _e = _d[:500], _y[:500], _d, _y''',
+_a, _b, _c, _e = _d[:500], _y[:500], _d[500:1400], _y[500:1400]''',
         erradas=[([("return min(erros, key=erros.get)", "return max(erros, key=erros.get)")], 2), ([("-cross_val_score", "cross_val_score")], 2), ([("return min(erros, key=erros.get)", "return min(erros.values())")], 1)],
         outras=['''import numpy as np
 from lightgbm import LGBMRegressor
 from sklearn.model_selection import cross_val_score
 def escolher_folhas(X, y, opcoes):
-    notas = [cross_val_score(LGBMRegressor(num_leaves=k, n_estimators=200, learning_rate=0.05, verbose=-1), X, y, cv=5, scoring="neg_mean_absolute_error").mean() for k in opcoes]
+    notas = [cross_val_score(LGBMRegressor(num_leaves=k, n_estimators=100, learning_rate=0.1, verbose=-1), X, y, cv=5, scoring="neg_mean_absolute_error").mean() for k in opcoes]
     return opcoes[int(np.argmax(notas))]'''], pacotes=LGB),
 ], ("**LightGBM** cresce cada árvore folha por folha: o botão é **`num_leaves`**, com `min_child_samples` de freio. Coluna `category` do pandas vira categoria nativa, sem one-hot. Folhas certas saem da validação cruzada.", "**LightGBM** grows each tree leaf by leaf: the knob is **`num_leaves`**, with `min_child_samples` as a brake. A pandas `category` column becomes a native category, no one-hot. The right leaves come from cross-validation."), quem="nina")

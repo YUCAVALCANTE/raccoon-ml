@@ -367,16 +367,16 @@
   {
    "tipo": "codigo",
    "pergunta": {
-    "pt": "Sem ajuda. Escreva `escolher_folhas(X, y, opcoes)`: para cada `num_leaves` da lista, meça o **MAE médio numa validação cruzada de 5 dobras** de um `LGBMRegressor(num_leaves=k, n_estimators=200, learning_rate=0.05, verbose=-1)` e devolva o **`num_leaves` de menor erro**.",
-    "en": "No help this time. Write `choose_leaves(X, y, options)`: for each `num_leaves` in the list, measure the **mean MAE over a 5-fold cross-validation** of an `LGBMRegressor(num_leaves=k, n_estimators=200, learning_rate=0.05, verbose=-1)` and return the **`num_leaves` with the lowest error**."
+    "pt": "Sem ajuda. Escreva `escolher_folhas(X, y, opcoes)`: para cada `num_leaves` da lista, meça o **MAE médio numa validação cruzada de 5 dobras** de um `LGBMRegressor(num_leaves=k, n_estimators=100, learning_rate=0.1, verbose=-1)` e devolva o **`num_leaves` de menor erro**.",
+    "en": "No help this time. Write `choose_leaves(X, y, options)`: for each `num_leaves` in the list, measure the **mean MAE over a 5-fold cross-validation** of an `LGBMRegressor(num_leaves=k, n_estimators=100, learning_rate=0.1, verbose=-1)` and return the **`num_leaves` with the lowest error**."
    },
    "base": {
     "pt": "from lightgbm import LGBMRegressor\nfrom sklearn.model_selection import cross_val_score\n\ndef escolher_folhas(X, y, opcoes):\n    pass\n\nimport numpy as np\nimport pandas as pd\ngerador = np.random.default_rng(1)\nefeito = np.random.default_rng(99).normal(0, 6, 40)\nn = 1400\nponto = gerador.integers(0, 40, n)\ntemperatura = gerador.uniform(22, 34, n)\nsalinidade = gerador.uniform(5, 35, n)\ntocas = 30 + efeito[ponto] + 1.5 * (temperatura - 28) - 0.4 * np.abs(salinidade - 20) + gerador.normal(0, 3, n)\ndados = pd.DataFrame({\"ponto\": [f\"P{p:02d}\" for p in ponto], \"temperatura\": temperatura, \"salinidade\": salinidade})\ndados[\"ponto\"] = dados[\"ponto\"].astype(\"category\")\nprint(\"com 500 linhas:\", escolher_folhas(dados[:500], tocas[:500], [4, 15, 63]))",
     "en": "from lightgbm import LGBMRegressor\nfrom sklearn.model_selection import cross_val_score\n\ndef choose_leaves(X, y, options):\n    pass\n\nimport numpy as np\nimport pandas as pd\nrng = np.random.default_rng(1)\neffect = np.random.default_rng(99).normal(0, 6, 40)\nn = 1400\npoint = rng.integers(0, 40, n)\ntemperature = rng.uniform(22, 34, n)\nsalinity = rng.uniform(5, 35, n)\nburrows = 30 + effect[point] + 1.5 * (temperature - 28) - 0.4 * np.abs(salinity - 20) + rng.normal(0, 3, n)\ndata = pd.DataFrame({\"point\": [f\"P{p:02d}\" for p in point], \"temperature\": temperature, \"salinity\": salinity})\ndata[\"point\"] = data[\"point\"].astype(\"category\")\nprint(\"com 500 rows:\", choose_leaves(data[:500], burrows[:500], [4, 15, 63]))"
    },
    "solucao": {
-    "pt": "from lightgbm import LGBMRegressor\nfrom sklearn.model_selection import cross_val_score\n\ndef escolher_folhas(X, y, opcoes):\n    erros = {}\n    for k in opcoes:\n        modelo = LGBMRegressor(num_leaves=k, n_estimators=200, learning_rate=0.05, verbose=-1)\n        erros[k] = -cross_val_score(modelo, X, y, cv=5, scoring=\"neg_mean_absolute_error\").mean()\n    return min(erros, key=erros.get)\n\nimport numpy as np\nimport pandas as pd\ngerador = np.random.default_rng(1)\nefeito = np.random.default_rng(99).normal(0, 6, 40)\nn = 1400\nponto = gerador.integers(0, 40, n)\ntemperatura = gerador.uniform(22, 34, n)\nsalinidade = gerador.uniform(5, 35, n)\ntocas = 30 + efeito[ponto] + 1.5 * (temperatura - 28) - 0.4 * np.abs(salinidade - 20) + gerador.normal(0, 3, n)\ndados = pd.DataFrame({\"ponto\": [f\"P{p:02d}\" for p in ponto], \"temperatura\": temperatura, \"salinidade\": salinidade})\ndados[\"ponto\"] = dados[\"ponto\"].astype(\"category\")\nprint(\"com 500 linhas:\", escolher_folhas(dados[:500], tocas[:500], [4, 15, 63]))",
-    "en": "from lightgbm import LGBMRegressor\nfrom sklearn.model_selection import cross_val_score\n\ndef choose_leaves(X, y, options):\n    errors = {}\n    for k in options:\n        model = LGBMRegressor(num_leaves=k, n_estimators=200, learning_rate=0.05, verbose=-1)\n        errors[k] = -cross_val_score(model, X, y, cv=5, scoring=\"neg_mean_absolute_error\").mean()\n    return min(errors, key=errors.get)\n\nimport numpy as np\nimport pandas as pd\nrng = np.random.default_rng(1)\neffect = np.random.default_rng(99).normal(0, 6, 40)\nn = 1400\npoint = rng.integers(0, 40, n)\ntemperature = rng.uniform(22, 34, n)\nsalinity = rng.uniform(5, 35, n)\nburrows = 30 + effect[point] + 1.5 * (temperature - 28) - 0.4 * np.abs(salinity - 20) + rng.normal(0, 3, n)\ndata = pd.DataFrame({\"point\": [f\"P{p:02d}\" for p in point], \"temperature\": temperature, \"salinity\": salinity})\ndata[\"point\"] = data[\"point\"].astype(\"category\")\nprint(\"com 500 rows:\", choose_leaves(data[:500], burrows[:500], [4, 15, 63]))"
+    "pt": "from lightgbm import LGBMRegressor\nfrom sklearn.model_selection import cross_val_score\n\ndef escolher_folhas(X, y, opcoes):\n    erros = {}\n    for k in opcoes:\n        modelo = LGBMRegressor(num_leaves=k, n_estimators=100, learning_rate=0.1, verbose=-1)\n        erros[k] = -cross_val_score(modelo, X, y, cv=5, scoring=\"neg_mean_absolute_error\").mean()\n    return min(erros, key=erros.get)\n\nimport numpy as np\nimport pandas as pd\ngerador = np.random.default_rng(1)\nefeito = np.random.default_rng(99).normal(0, 6, 40)\nn = 1400\nponto = gerador.integers(0, 40, n)\ntemperatura = gerador.uniform(22, 34, n)\nsalinidade = gerador.uniform(5, 35, n)\ntocas = 30 + efeito[ponto] + 1.5 * (temperatura - 28) - 0.4 * np.abs(salinidade - 20) + gerador.normal(0, 3, n)\ndados = pd.DataFrame({\"ponto\": [f\"P{p:02d}\" for p in ponto], \"temperatura\": temperatura, \"salinidade\": salinidade})\ndados[\"ponto\"] = dados[\"ponto\"].astype(\"category\")\nprint(\"com 500 linhas:\", escolher_folhas(dados[:500], tocas[:500], [4, 15, 63]))",
+    "en": "from lightgbm import LGBMRegressor\nfrom sklearn.model_selection import cross_val_score\n\ndef choose_leaves(X, y, options):\n    errors = {}\n    for k in options:\n        model = LGBMRegressor(num_leaves=k, n_estimators=100, learning_rate=0.1, verbose=-1)\n        errors[k] = -cross_val_score(model, X, y, cv=5, scoring=\"neg_mean_absolute_error\").mean()\n    return min(errors, key=errors.get)\n\nimport numpy as np\nimport pandas as pd\nrng = np.random.default_rng(1)\neffect = np.random.default_rng(99).normal(0, 6, 40)\nn = 1400\npoint = rng.integers(0, 40, n)\ntemperature = rng.uniform(22, 34, n)\nsalinity = rng.uniform(5, 35, n)\nburrows = 30 + effect[point] + 1.5 * (temperature - 28) - 0.4 * np.abs(salinity - 20) + rng.normal(0, 3, n)\ndata = pd.DataFrame({\"point\": [f\"P{p:02d}\" for p in point], \"temperature\": temperature, \"salinity\": salinity})\ndata[\"point\"] = data[\"point\"].astype(\"category\")\nprint(\"com 500 rows:\", choose_leaves(data[:500], burrows[:500], [4, 15, 63]))"
    },
    "verifica": {
     "pt": [
@@ -393,8 +393,8 @@
       "fb": "Escolheu o número errado. `cross_val_score` devolve o MAE **negativo** (`neg_mean_absolute_error`): o menor erro é o maior valor, ou troque o sinal."
      },
      {
-      "teste": "_confere(escolher_folhas, [(_c, _e, [4, 31])], _ref)",
-      "fb": "Com 1.400 linhas a resposta muda. Confira se a função usa o `X` e o `y` que recebeu, e não os da tela."
+      "teste": "_confere(escolher_folhas, [(_c, _e, [15, 31, 63])], _ref)",
+      "fb": "Com outras opções e outras linhas, a resposta errou. Confira se a função usa o `X`, o `y` e as `opcoes` que recebeu, e não os da tela."
      }
     ],
     "en": [
@@ -411,8 +411,8 @@
       "fb": "It chose the wrong number. `cross_val_score` returns the MAE as **negative** (`neg_mean_absolute_error`): the lowest error is the highest value, or flip the sign."
      },
      {
-      "teste": "_confere(choose_leaves, [(_c, _e, [4, 31])], _ref)",
-      "fb": "With 1,400 rows the answer changes. Check that the function uses the `X` and `y` it was given, not the ones on screen."
+      "teste": "_confere(choose_leaves, [(_c, _e, [15, 31, 63])], _ref)",
+      "fb": "With other options and other rows, the answer was wrong. Check that the function uses the `X`, `y` and `options` it was given, not the ones on screen."
      }
     ]
    },
@@ -431,16 +431,16 @@
     }
    ],
    "certo": {
-    "pt": "Com 500 linhas ganha 4 folhas; com mais dados, mais folhas passam a valer a pena. O padrão 31 não é uma resposta, é um ponto de partida.",
-    "en": "With 500 rows, 4 leaves win; with more data, more leaves become worth it. The default 31 is not an answer, it is a starting point."
+    "pt": "Ganham 4 folhas: aqui cada coluna age quase sozinha, e árvores pequenas bastam. Com interações fortes e muitos dados, mais folhas passam a valer a pena. O padrão 31 não é uma resposta, é um ponto de partida.",
+    "en": "4 leaves win: here each column acts almost on its own, and small trees are enough. With strong interactions and lots of data, more leaves become worth it. The default 31 is not an answer, it is a starting point."
    },
    "pacotes": [
     "lightgbm"
    ],
    "semPrancha": true,
    "provas": {
-    "pt": "import numpy as _np, pandas as _pd\ndef _dados(s, n):\n    g = _np.random.default_rng(s)\n    ef = _np.random.default_rng(99).normal(0, 6, 40)\n    p, t, sa = g.integers(0, 40, n), g.uniform(22, 34, n), g.uniform(5, 35, n)\n    y = 30 + ef[p] + 1.5 * (t - 28) - 0.4 * _np.abs(sa - 20) + g.normal(0, 3, n)\n    return _pd.DataFrame({\"ponto\": [f\"P{v:02d}\" for v in p], \"temperatura\": t, \"salinidade\": sa}), y\nfrom lightgbm import LGBMRegressor as _L\nfrom sklearn.model_selection import cross_val_score as _cv\ndef _ref(X, y, opcoes):\n    e = {k: -_cv(_L(num_leaves=k, n_estimators=200, learning_rate=0.05, verbose=-1), X, y, cv=5, scoring=\"neg_mean_absolute_error\").mean() for k in opcoes}\n    return min(e, key=e.get)\n_d, _y = _dados(4, 1400)\n_d[\"ponto\"] = _d[\"ponto\"].astype(\"category\")\n_a, _b, _c, _e = _d[:500], _y[:500], _d, _y",
-    "en": "import numpy as _np, pandas as _pd\ndef _dados(s, n):\n    g = _np.random.default_rng(s)\n    ef = _np.random.default_rng(99).normal(0, 6, 40)\n    p, t, sa = g.integers(0, 40, n), g.uniform(22, 34, n), g.uniform(5, 35, n)\n    y = 30 + ef[p] + 1.5 * (t - 28) - 0.4 * _np.abs(sa - 20) + g.normal(0, 3, n)\n    return _pd.DataFrame({\"point\": [f\"P{v:02d}\" for v in p], \"temperature\": t, \"salinity\": sa}), y\nfrom lightgbm import LGBMRegressor as _L\nfrom sklearn.model_selection import cross_val_score as _cv\ndef _ref(X, y, options):\n    e = {k: -_cv(_L(num_leaves=k, n_estimators=200, learning_rate=0.05, verbose=-1), X, y, cv=5, scoring=\"neg_mean_absolute_error\").mean() for k in options}\n    return min(e, key=e.get)\n_d, _y = _dados(4, 1400)\n_d[\"point\"] = _d[\"point\"].astype(\"category\")\n_a, _b, _c, _e = _d[:500], _y[:500], _d, _y"
+    "pt": "import numpy as _np, pandas as _pd\ndef _dados(s, n):\n    g = _np.random.default_rng(s)\n    ef = _np.random.default_rng(99).normal(0, 6, 40)\n    p, t, sa = g.integers(0, 40, n), g.uniform(22, 34, n), g.uniform(5, 35, n)\n    y = 30 + ef[p] + 1.5 * (t - 28) - 0.4 * _np.abs(sa - 20) + g.normal(0, 3, n)\n    return _pd.DataFrame({\"ponto\": [f\"P{v:02d}\" for v in p], \"temperatura\": t, \"salinidade\": sa}), y\nfrom lightgbm import LGBMRegressor as _L\nfrom sklearn.model_selection import cross_val_score as _cv\ndef _ref(X, y, opcoes):\n    e = {k: -_cv(_L(num_leaves=k, n_estimators=100, learning_rate=0.1, verbose=-1), X, y, cv=5, scoring=\"neg_mean_absolute_error\").mean() for k in opcoes}\n    return min(e, key=e.get)\n_d, _y = _dados(4, 1400)\n_d[\"ponto\"] = _d[\"ponto\"].astype(\"category\")\n_a, _b, _c, _e = _d[:500], _y[:500], _d[500:1400], _y[500:1400]",
+    "en": "import numpy as _np, pandas as _pd\ndef _dados(s, n):\n    g = _np.random.default_rng(s)\n    ef = _np.random.default_rng(99).normal(0, 6, 40)\n    p, t, sa = g.integers(0, 40, n), g.uniform(22, 34, n), g.uniform(5, 35, n)\n    y = 30 + ef[p] + 1.5 * (t - 28) - 0.4 * _np.abs(sa - 20) + g.normal(0, 3, n)\n    return _pd.DataFrame({\"point\": [f\"P{v:02d}\" for v in p], \"temperature\": t, \"salinity\": sa}), y\nfrom lightgbm import LGBMRegressor as _L\nfrom sklearn.model_selection import cross_val_score as _cv\ndef _ref(X, y, options):\n    e = {k: -_cv(_L(num_leaves=k, n_estimators=100, learning_rate=0.1, verbose=-1), X, y, cv=5, scoring=\"neg_mean_absolute_error\").mean() for k in options}\n    return min(e, key=e.get)\n_d, _y = _dados(4, 1400)\n_d[\"point\"] = _d[\"point\"].astype(\"category\")\n_a, _b, _c, _e = _d[:500], _y[:500], _d[500:1400], _y[500:1400]"
    },
    "id": "a03.5"
   }

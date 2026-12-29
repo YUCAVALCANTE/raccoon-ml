@@ -1,0 +1,500 @@
+{
+ "id": "a04",
+ "tipo": "desafio",
+ "titulo": {
+  "pt": "DBSCAN: grupos de qualquer forma e o ruído",
+  "en": "DBSCAN: clusters of any shape and the noise"
+ },
+ "minutos": 35,
+ "mundo": "09",
+ "resumo": {
+  "pt": "Achar os dois bancos de lama do canal, que têm forma de meia-lua, com o DBSCAN: entender o -1, medir a curva das distâncias e escolher o eps.",
+  "en": "Find the channel's two crescent-shaped mud banks with DBSCAN: understand the -1, measure the distance curve and choose eps."
+ },
+ "quem": "nina",
+ "cartoes": [
+  {
+   "titulo": {
+    "pt": "Meias-luas no canal",
+    "en": "Crescents in the channel"
+   },
+   "texto": [
+    {
+     "pt": "As amostras de lama do canal formam **dois bancos curvos**, como duas meias-luas encaixadas, e alguns pontos soltos que a correnteza espalhou. No Mundo 09 o k-means pedia o número de grupos e desenhava grupos **redondos**: aqui ele corta cada meia-lua ao meio.",
+     "en": "The channel's mud samples form **two curved banks**, like two interlocking crescents, plus a few loose points scattered by the current. In World 09, k-means asked for the number of groups and drew **round** groups: here it cuts each crescent in half."
+    },
+    {
+     "pt": "O **DBSCAN** pensa em **densidade**: um grupo é uma região cheia de pontos, de qualquer forma. Ele não pede quantos grupos são, e o ponto que não pertence a lugar nenhum recebe o rótulo **-1**, de **ruído**.",
+     "en": "**DBSCAN** thinks in terms of **density**: a cluster is a region full of points, of any shape. It does not ask how many clusters there are, and a point that belongs nowhere gets the label **-1**, for **noise**."
+    }
+   ],
+   "quem": "nina"
+  },
+  {
+   "titulo": {
+    "pt": "Dois botões: eps e min_samples",
+    "en": "Two knobs: eps and min_samples"
+   },
+   "texto": [
+    {
+     "pt": "Um ponto é **central** quando tem pelo menos `min_samples` pontos (contando ele mesmo) a até `eps` de distância. Pontos centrais vizinhos formam um grupo; quem está perto de um central entra na borda; o resto é ruído.",
+     "en": "A point is a **core** point when it has at least `min_samples` points (itself included) within `eps`. Neighbouring core points form a cluster; whoever is near a core point joins the edge; the rest is noise."
+    },
+    {
+     "pt": "Como `eps` é uma distância, as colunas precisam estar na **mesma escala**: metros vão de 180 a 540, salinidade de 17 a 26. Sem padronizar, só os metros contam.",
+     "en": "Since `eps` is a distance, the columns must be on the **same scale**: metres run from 180 to 540, salinity from 17 to 26. Without standardising, only the metres count."
+    }
+   ],
+   "quem": "tavares",
+   "termo": {
+    "termo": {
+     "pt": "Ruído (no DBSCAN)",
+     "en": "Noise (in DBSCAN)"
+    },
+    "def": {
+     "pt": "Ponto que não tem vizinhos suficientes por perto nem está colado a um ponto central. O DBSCAN dá a ele o rótulo -1 em vez de forçá-lo num grupo.",
+     "en": "A point without enough neighbours nearby that is not attached to a core point either. DBSCAN gives it the label -1 instead of forcing it into a cluster."
+    }
+   },
+   "trecho": {
+    "pt": "from sklearn.cluster import DBSCAN\nfrom sklearn.preprocessing import StandardScaler\n\nz = StandardScaler().fit_transform(X)\nrotulos = DBSCAN(eps=0.25, min_samples=5).fit_predict(z)\nprint(sorted(set(rotulos)))      # [-1, 0, 1]\nprint((rotulos == -1).sum())     # 15 pontos soltos",
+    "en": "from sklearn.cluster import DBSCAN\nfrom sklearn.preprocessing import StandardScaler\n\nz = StandardScaler().fit_transform(X)\nlabels = DBSCAN(eps=0.25, min_samples=5).fit_predict(z)\nprint(sorted(set(labels)))      # [-1, 0, 1]\nprint((labels == -1).sum())     # 15 loose points"
+   }
+  },
+  {
+   "titulo": {
+    "pt": "A curva que mostra o eps",
+    "en": "The curve that shows eps"
+   },
+   "texto": [
+    {
+     "pt": "Para cada ponto, meça a distância até o seu `min_samples`-ésimo vizinho e ordene. Dentro dos bancos essas distâncias são pequenas e parecidas: a curva fica baixa e plana. Nos pontos soltos ela **dispara**. O `eps` bom fica no **cotovelo**, logo antes da subida.",
+     "en": "For each point, measure the distance to its `min_samples`-th neighbour and sort them. Inside the banks those distances are small and alike: the curve stays low and flat. At the loose points it **shoots up**. A good `eps` sits at the **elbow**, just before the climb."
+    },
+    {
+     "pt": "Um `eps` pequeno demais quebra cada meia-lua em pedaços e chama metade dos pontos de ruído. Grande demais junta as duas meias-luas num grupo só.",
+     "en": "An `eps` that is too small breaks each crescent into pieces and calls half the points noise. Too big, and it merges both crescents into a single cluster."
+    }
+   ],
+   "quem": "tavares"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "O DBSCAN devolveu `[0, 0, 1, -1, 1, 1, -1, 0]`. O que os dois `-1` querem dizer?",
+    "en": "DBSCAN returned `[0, 0, 1, -1, 1, 1, -1, 0]`. What do the two `-1`s mean?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Dois pontos sem vizinhos suficientes por perto: ruído, fora de qualquer grupo",
+      "en": "Two points without enough neighbours nearby: noise, outside every cluster"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso. O DBSCAN prefere dizer “não sei” a forçar o ponto num grupo.",
+      "en": "Yes. DBSCAN prefers to say “I don't know” rather than force the point into a cluster."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Um terceiro grupo, numerado de trás para frente porque é o menor",
+      "en": "A third cluster, numbered backwards because it is the smallest one"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Os grupos são 0, 1, 2...; o -1 é reservado para o ruído.",
+      "en": "Clusters are 0, 1, 2...; -1 is reserved for noise."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Dois pontos com valor faltando, que o DBSCAN não conseguiu medir",
+      "en": "Two points with a missing value, which DBSCAN could not measure"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Com valor faltando o DBSCAN para com erro; ele não marca -1.",
+      "en": "With a missing value DBSCAN stops with an error; it does not mark -1."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Pontos que ficaram exatamente na fronteira entre o grupo 0 e o grupo 1",
+      "en": "Points sitting exactly on the boundary between cluster 0 and cluster 1"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Ponto de borda entra num dos grupos. O -1 está longe de todos.",
+      "en": "An edge point joins one of the clusters. A -1 is far from all of them."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O DBSCAN é obrigado a pôr todo ponto num grupo?",
+     "en": "Is DBSCAN forced to put every point in a cluster?"
+    },
+    {
+     "pt": "Grupos começam em 0. Existe um número especial para quem fica de fora.",
+     "en": "Clusters start at 0. There is a special number for whoever is left out."
+    },
+    {
+     "pt": "Numa foto de grupo, quem passou longe no fundo não faz parte da turma.",
+     "en": "In a group photo, whoever walked by far in the background is not part of the class."
+    }
+   ],
+   "explicacao": {
+    "pt": "-1 é ruído: o ponto não tem densidade suficiente em volta. Na contagem de grupos ele não entra.",
+    "en": "-1 is noise: the point does not have enough density around it. It does not count as a cluster."
+   },
+   "id": "a04.1"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Escreva `resumo_dbscan(rotulos)`, que devolve uma tupla **`(número de grupos, número de pontos de ruído)`**. O ruído (`-1`) não conta como grupo.",
+    "en": "Write `dbscan_summary(labels)`, which returns a tuple **`(number of clusters, number of noise points)`**. Noise (`-1`) does not count as a cluster."
+   },
+   "base": {
+    "pt": "def resumo_dbscan(rotulos):\n    return 0, 0\n\nprint(resumo_dbscan([0, 0, 1, -1, 1, 2, -1]))",
+    "en": "def dbscan_summary(labels):\n    return 0, 0\n\nprint(dbscan_summary([0, 0, 1, -1, 1, 2, -1]))"
+   },
+   "solucao": {
+    "pt": "def resumo_dbscan(rotulos):\n    grupos = set(rotulos) - {-1}\n    ruido = sum(1 for r in rotulos if r == -1)\n    return len(grupos), ruido\n\nprint(resumo_dbscan([0, 0, 1, -1, 1, 2, -1]))",
+    "en": "def dbscan_summary(labels):\n    groups = set(labels) - {-1}\n    noise = sum(1 for r in labels if r == -1)\n    return len(groups), noise\n\nprint(dbscan_summary([0, 0, 1, -1, 1, 2, -1]))"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"resumo_dbscan\"))",
+      "fb": "Falta a função `resumo_dbscan`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "_confere(resumo_dbscan, [([0, 0, 1, 1],), ([0, 1, 2, 2, 1],)], _ref)",
+      "fb": "Sem ruído, o número de grupos é o número de rótulos diferentes."
+     },
+     {
+      "teste": "_confere(resumo_dbscan, [([0, -1, 1, -1],), ([-1, -1, 3, 0, 1, 2],)], _ref)",
+      "fb": "O `-1` não é um grupo: tire ele da contagem e conte quantas vezes aparece."
+     },
+     {
+      "teste": "_confere(resumo_dbscan, [([-1, -1, -1],), (_np.array([1, 1, 0, -1]),), ([],)], _ref)",
+      "fb": "Tudo ruído dá zero grupos. A função também precisa aceitar um array do numpy e uma lista vazia."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"dbscan_summary\"))",
+      "fb": "The function `dbscan_summary` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "_confere(dbscan_summary, [([0, 0, 1, 1],), ([0, 1, 2, 2, 1],)], _ref)",
+      "fb": "With no noise, the number of clusters is the number of distinct labels."
+     },
+     {
+      "teste": "_confere(dbscan_summary, [([0, -1, 1, -1],), ([-1, -1, 3, 0, 1, 2],)], _ref)",
+      "fb": "`-1` is not a cluster: leave it out of the count and count how often it appears."
+     },
+     {
+      "teste": "_confere(dbscan_summary, [([-1, -1, -1],), (_np.array([1, 1, 0, -1]),), ([],)], _ref)",
+      "fb": "All noise gives zero clusters. The function must also accept a numpy array and an empty list."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Que rótulos são grupos de verdade?",
+     "en": "Which labels are real clusters?"
+    },
+    {
+     "pt": "`set(rotulos) - {-1}` dá os grupos; conte os `-1` à parte.",
+     "en": "`set(labels) - {-1}` gives the clusters; count the `-1`s separately."
+    },
+    {
+     "pt": "Na chamada da turma, “ausente” não é uma turma nova.",
+     "en": "At roll call, “absent” is not a new class."
+    }
+   ],
+   "certo": {
+    "pt": "A primeira coisa que se imprime depois de um DBSCAN, e a que mais se erra: contar o -1 como grupo.",
+    "en": "The first thing to print after DBSCAN, and the one most often got wrong: counting -1 as a cluster."
+   },
+   "pacotes": [
+    "numpy"
+   ],
+   "semPrancha": true,
+   "provas": {
+    "pt": "import numpy as _np\ndef _ref(r):\n    r = [int(v) for v in r]\n    return (len(set(r) - {-1}), r.count(-1))",
+    "en": "import numpy as _np\ndef _ref(r):\n    r = [int(v) for v in r]\n    return (len(set(r) - {-1}), r.count(-1))"
+   },
+   "id": "a04.2"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Escreva `distancias_k(X, k)`: para cada ponto, a distância até o seu **k-ésimo vizinho mais próximo**, contando **o próprio ponto como o primeiro** (é a conta do DBSCAN com `min_samples=k`). Devolva essas distâncias **em ordem crescente**.",
+    "en": "Write `k_distances(X, k)`: for each point, the distance to its **k-th nearest neighbour**, counting **the point itself as the first** (DBSCAN's own rule with `min_samples=k`). Return those distances **in increasing order**."
+   },
+   "base": {
+    "pt": "from sklearn.neighbors import NearestNeighbors\n\ndef distancias_k(X, k):\n    # NearestNeighbors(n_neighbors=k) já conta o próprio ponto como vizinho\n    pass\n\nimport numpy as np\nfrom sklearn.datasets import make_moons\nlama, _ = make_moons(300, noise=0.06, random_state=0)\nsoltos = np.random.default_rng(0).uniform([-1.5, -1], [2.5, 1.5], (20, 2))\nlama = np.vstack([lama, soltos])\nX = np.column_stack([lama[:, 0] * 120 + 300, lama[:, 1] * 6 + 20])   # metros ao longo do canal, salinidade\nfrom sklearn.preprocessing import StandardScaler\nz = StandardScaler().fit_transform(X)\nd = distancias_k(z, 5)\nif d is not None:\n    print(d[::40].round(2))\n    plotar(range(len(d)), d, tipo=\"linha\", nome=\"distância ao 5º vizinho\")",
+    "en": "from sklearn.neighbors import NearestNeighbors\n\ndef k_distances(X, k):\n    # NearestNeighbors(n_neighbors=k) already counts the point itself as a neighbour\n    pass\n\nimport numpy as np\nfrom sklearn.datasets import make_moons\nmud, _ = make_moons(300, noise=0.06, random_state=0)\nsoltos = np.random.default_rng(0).uniform([-1.5, -1], [2.5, 1.5], (20, 2))\nmud = np.vstack([mud, soltos])\nX = np.column_stack([mud[:, 0] * 120 + 300, mud[:, 1] * 6 + 20])   # metres along the channel, salinity\nfrom sklearn.preprocessing import StandardScaler\nz = StandardScaler().fit_transform(X)\nd = k_distances(z, 5)\nif d is not None:\n    print(d[::40].round(2))\n    plot(range(len(d)), d, kind=\"line\", name=\"distance to 5th neighbour\")"
+   },
+   "solucao": {
+    "pt": "from sklearn.neighbors import NearestNeighbors\n\ndef distancias_k(X, k):\n    vizinhos = NearestNeighbors(n_neighbors=k).fit(X)\n    distancias, _ = vizinhos.kneighbors(X)\n    return np.sort(distancias[:, -1])\n\nimport numpy as np\nfrom sklearn.datasets import make_moons\nlama, _ = make_moons(300, noise=0.06, random_state=0)\nsoltos = np.random.default_rng(0).uniform([-1.5, -1], [2.5, 1.5], (20, 2))\nlama = np.vstack([lama, soltos])\nX = np.column_stack([lama[:, 0] * 120 + 300, lama[:, 1] * 6 + 20])   # metros ao longo do canal, salinidade\nfrom sklearn.preprocessing import StandardScaler\nz = StandardScaler().fit_transform(X)\nd = distancias_k(z, 5)\nprint(d[::40].round(2))\nplotar(range(len(d)), d, tipo=\"linha\", nome=\"distância ao 5º vizinho\")",
+    "en": "from sklearn.neighbors import NearestNeighbors\n\ndef k_distances(X, k):\n    neighbours = NearestNeighbors(n_neighbors=k).fit(X)\n    distancias, _ = neighbours.kneighbors(X)\n    return np.sort(distancias[:, -1])\n\nimport numpy as np\nfrom sklearn.datasets import make_moons\nmud, _ = make_moons(300, noise=0.06, random_state=0)\nsoltos = np.random.default_rng(0).uniform([-1.5, -1], [2.5, 1.5], (20, 2))\nmud = np.vstack([mud, soltos])\nX = np.column_stack([mud[:, 0] * 120 + 300, mud[:, 1] * 6 + 20])   # metres along the channel, salinity\nfrom sklearn.preprocessing import StandardScaler\nz = StandardScaler().fit_transform(X)\nd = k_distances(z, 5)\nprint(d[::40].round(2))\nplot(range(len(d)), d, kind=\"line\", name=\"distance to 5th neighbour\")"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"distancias_k\"))",
+      "fb": "Falta a função `distancias_k`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "len(distancias_k(_a, 3)) == len(_a)",
+      "fb": "Devolva uma distância por ponto: tantas quantas linhas tem `X`."
+     },
+     {
+      "teste": "_confere(distancias_k, [(_b, 2)], _ref)",
+      "fb": "Com `k=2`, cada ponto mede até o vizinho mais próximo que não é ele. Use a **última** coluna de `kneighbors`."
+     },
+     {
+      "teste": "_confere(distancias_k, [(_a, 5), (_c, 4)], _ref)",
+      "fb": "Os valores estão certos? Então falta pôr em **ordem crescente** (`np.sort`)."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"k_distances\"))",
+      "fb": "The function `k_distances` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "len(k_distances(_a, 3)) == len(_a)",
+      "fb": "Return one distance per point: as many as `X` has rows."
+     },
+     {
+      "teste": "_confere(k_distances, [(_b, 2)], _ref)",
+      "fb": "With `k=2`, each point measures up to its nearest neighbour other than itself. Use the **last** column of `kneighbors`."
+     },
+     {
+      "teste": "_confere(k_distances, [(_a, 5), (_c, 4)], _ref)",
+      "fb": "Are the values right? Then they still need to go in **increasing order** (`np.sort`)."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Qual coluna do `kneighbors` é a do k-ésimo vizinho?",
+     "en": "Which column of `kneighbors` is the k-th neighbour's?"
+    },
+    {
+     "pt": "`distancias, _ = NearestNeighbors(n_neighbors=k).fit(X).kneighbors(X)` e depois `np.sort(distancias[:, -1])`.",
+     "en": "`distances, _ = NearestNeighbors(n_neighbors=k).fit(X).kneighbors(X)` and then `np.sort(distances[:, -1])`."
+    },
+    {
+     "pt": "Sem biblioteca: a matriz de distâncias de todos com todos, ordenada por linha, coluna `k - 1`.",
+     "en": "Without a library: the all-to-all distance matrix, sorted by row, column `k - 1`."
+    }
+   ],
+   "certo": {
+    "pt": "Na tela, a curva fica plana até uns 0,2 e dispara depois de uns 0,3: o eps de 0,25 mora no cotovelo.",
+    "en": "On screen, the curve stays flat up to about 0.2 and shoots up after about 0.3: the 0.25 eps lives at the elbow."
+   },
+   "pacotes": [
+    "sklearn"
+   ],
+   "painel": {
+    "eixo_x": {
+     "pt": "pontos, em ordem",
+     "en": "points, in order"
+    },
+    "eixo_y": {
+     "pt": "distância",
+     "en": "distance"
+    }
+   },
+   "semPrancha": false,
+   "provas": {
+    "pt": "import numpy as _np\nfrom sklearn.datasets import make_moons as _mm\ndef _dados(s, n=300, ruido=20):\n    X, g = _mm(n, noise=0.06, random_state=s)\n    r = _np.random.default_rng(s)\n    X = _np.vstack([X, _np.column_stack([r.uniform(-1.5, 2.5, ruido), r.uniform(-1, 1.5, ruido)])])\n    return _np.column_stack([X[:, 0] * 120 + 300, X[:, 1] * 6 + 20]), _np.r_[g, -_np.ones(ruido, int)]\nfrom sklearn.neighbors import NearestNeighbors as _N\ndef _ref(X, k):\n    return _np.sort(_N(n_neighbors=k).fit(X).kneighbors(X)[0][:, -1])\n_a = _dados(1)[0] / [120, 6]\n_b = _np.array([[0.0, 0], [1, 0], [3, 0], [3, 2], [10, 10]])\n_c = _dados(2, 120, 6)[0] / [120, 6]",
+    "en": "import numpy as _np\nfrom sklearn.datasets import make_moons as _mm\ndef _dados(s, n=300, noise=20):\n    X, g = _mm(n, noise=0.06, random_state=s)\n    r = _np.random.default_rng(s)\n    X = _np.vstack([X, _np.column_stack([r.uniform(-1.5, 2.5, noise), r.uniform(-1, 1.5, noise)])])\n    return _np.column_stack([X[:, 0] * 120 + 300, X[:, 1] * 6 + 20]), _np.r_[g, -_np.ones(noise, int)]\nfrom sklearn.neighbors import NearestNeighbors as _N\ndef _ref(X, k):\n    return _np.sort(_N(n_neighbors=k).fit(X).kneighbors(X)[0][:, -1])\n_a = _dados(1)[0] / [120, 6]\n_b = _np.array([[0.0, 0], [1, 0], [3, 0], [3, 2], [10, 10]])\n_c = _dados(2, 120, 6)[0] / [120, 6]"
+   },
+   "id": "a04.3"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Na curva das distâncias ao 5º vizinho, os valores ficam entre 0,05 e 0,2 para 300 pontos e passam de 0,4 nos últimos 15. Que `eps` você testa primeiro?",
+    "en": "On the 5th-neighbour distance curve, values stay between 0.05 and 0.2 for 300 points and go past 0.4 for the last 15. Which `eps` do you try first?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Uns 0,05: o menor valor da curva, para os grupos ficarem bem justos",
+      "en": "About 0.05: the smallest value on the curve, so the clusters stay tight"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Com 0,05 quase ninguém tem 5 vizinhos: tudo vira ruído.",
+      "en": "At 0.05 almost no one has 5 neighbours: everything becomes noise."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Uns 0,25: logo depois da parte plana, antes da subida dos pontos soltos",
+      "en": "About 0.25: just after the flat part, before the loose points climb"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "No cotovelo, quase todo ponto dos bancos é central e os soltos ficam de fora.",
+      "en": "At the elbow, nearly every bank point is a core point and the loose ones stay out."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Uns 0,6: o maior valor da curva, para nenhum ponto ficar de fora",
+      "en": "About 0.6: the largest value on the curve, so no point is left out"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Com 0,6 os pontos soltos viram pontes e as duas meias-luas se juntam.",
+      "en": "At 0.6 the loose points become bridges and both crescents merge."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A média de todas as distâncias, que dá um valor no meio do caminho",
+      "en": "The mean of all the distances, which gives a value halfway along"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A média mistura os bancos com os pontos soltos. O lugar certo é o cotovelo.",
+      "en": "The mean mixes the banks with the loose points. The right place is the elbow."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Onde a curva muda de jeito?",
+     "en": "Where does the curve change shape?"
+    },
+    {
+     "pt": "A parte plana são os pontos de dentro dos bancos; a subida são os soltos.",
+     "en": "The flat part is the points inside the banks; the climb is the loose ones."
+    },
+    {
+     "pt": "Na fila do ônibus, quem está a um passo do outro é da fila; quem está a dez metros, não.",
+     "en": "In a bus queue, people one step apart are in the queue; someone ten metres away is not."
+    }
+   ],
+   "explicacao": {
+    "pt": "O cotovelo é um ponto de partida. Confira depois quantos grupos e quanto ruído saíram, e se fazem sentido no mapa.",
+    "en": "The elbow is a starting point. Then check how many clusters and how much noise came out, and whether they make sense on the map."
+   },
+   "id": "a04.4"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Sem ajuda. Escreva `agrupar(X)`, que devolve os **rótulos** de cada ponto. Nos dados escondidos (outros sorteios dos dois bancos, metros e salinidade), ela precisa achar **exatamente os 2 bancos**, sem misturá-los, e marcar **pelo menos metade dos pontos soltos** como `-1`.",
+    "en": "No help this time. Write `cluster(X)`, which returns the **labels** for each point. On the hidden data (other draws of the two banks, metres and salinity), it must find **exactly the 2 banks**, without mixing them up, and mark **at least half the loose points** as `-1`."
+   },
+   "base": {
+    "pt": "from sklearn.cluster import DBSCAN\nfrom sklearn.preprocessing import StandardScaler\n\ndef agrupar(X):\n    pass\n\nimport numpy as np\nfrom sklearn.datasets import make_moons\nlama, _ = make_moons(300, noise=0.06, random_state=0)\nsoltos = np.random.default_rng(0).uniform([-1.5, -1], [2.5, 1.5], (20, 2))\nlama = np.vstack([lama, soltos])\nX = np.column_stack([lama[:, 0] * 120 + 300, lama[:, 1] * 6 + 20])   # metros ao longo do canal, salinidade\nrotulos = agrupar(X)\nif rotulos is not None:\n    print(\"grupos:\", len(set(rotulos) - {-1}), \"ruído:\", (rotulos == -1).sum())\n    plotar(X[:, 0], X[:, 1], classes=rotulos, nome=\"DBSCAN\")",
+    "en": "from sklearn.cluster import DBSCAN\nfrom sklearn.preprocessing import StandardScaler\n\ndef cluster(X):\n    pass\n\nimport numpy as np\nfrom sklearn.datasets import make_moons\nmud, _ = make_moons(300, noise=0.06, random_state=0)\nsoltos = np.random.default_rng(0).uniform([-1.5, -1], [2.5, 1.5], (20, 2))\nmud = np.vstack([mud, soltos])\nX = np.column_stack([mud[:, 0] * 120 + 300, mud[:, 1] * 6 + 20])   # metres along the channel, salinity\nlabels = cluster(X)\nif labels is not None:\n    print(\"groups:\", len(set(labels) - {-1}), \"ruído:\", (labels == -1).sum())\n    plot(X[:, 0], X[:, 1], classes=labels, name=\"DBSCAN\")"
+   },
+   "solucao": {
+    "pt": "from sklearn.cluster import DBSCAN\nfrom sklearn.preprocessing import StandardScaler\n\ndef agrupar(X):\n    z = StandardScaler().fit_transform(X)\n    return DBSCAN(eps=0.25, min_samples=5).fit_predict(z)\n\nimport numpy as np\nfrom sklearn.datasets import make_moons\nlama, _ = make_moons(300, noise=0.06, random_state=0)\nsoltos = np.random.default_rng(0).uniform([-1.5, -1], [2.5, 1.5], (20, 2))\nlama = np.vstack([lama, soltos])\nX = np.column_stack([lama[:, 0] * 120 + 300, lama[:, 1] * 6 + 20])   # metros ao longo do canal, salinidade\nrotulos = agrupar(X)\nprint(\"grupos:\", len(set(rotulos) - {-1}), \"ruído:\", (rotulos == -1).sum())\nplotar(X[:, 0], X[:, 1], classes=rotulos, nome=\"DBSCAN\")",
+    "en": "from sklearn.cluster import DBSCAN\nfrom sklearn.preprocessing import StandardScaler\n\ndef cluster(X):\n    z = StandardScaler().fit_transform(X)\n    return DBSCAN(eps=0.25, min_samples=5).fit_predict(z)\n\nimport numpy as np\nfrom sklearn.datasets import make_moons\nmud, _ = make_moons(300, noise=0.06, random_state=0)\nsoltos = np.random.default_rng(0).uniform([-1.5, -1], [2.5, 1.5], (20, 2))\nmud = np.vstack([mud, soltos])\nX = np.column_stack([mud[:, 0] * 120 + 300, mud[:, 1] * 6 + 20])   # metres along the channel, salinity\nlabels = cluster(X)\nprint(\"groups:\", len(set(labels) - {-1}), \"ruído:\", (labels == -1).sum())\nplot(X[:, 0], X[:, 1], classes=labels, name=\"DBSCAN\")"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"agrupar\"))",
+      "fb": "Falta a função `agrupar`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "all(len(r) == len(x) for r, x in _rs)",
+      "fb": "Devolva um rótulo por ponto (o resultado do `fit_predict`)."
+     },
+     {
+      "teste": "all(len(set(_np.asarray(r).tolist()) - {-1}) == 2 for r, _ in _rs)",
+      "fb": "Não saíram exatamente 2 grupos. Padronize as colunas antes (o `eps` é uma distância) e escolha o `eps` pelo cotovelo da curva."
+     },
+     {
+      "teste": "all(_ari(g[g >= 0], _np.asarray(r)[g >= 0]) > 0.95 for (r, _), g in zip(_rs, _gs))",
+      "fb": "Saíram 2 grupos, mas não são as duas meias-luas: cada banco precisa ficar inteiro, num grupo só."
+     },
+     {
+      "teste": "all((_np.asarray(r)[g < 0] == -1).mean() >= 0.5 for (r, _), g in zip(_rs, _gs))",
+      "fb": "Os bancos estão certos, mas os pontos soltos entraram nos grupos. Um `eps` menor deixa mais deles de fora."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"cluster\"))",
+      "fb": "The function `cluster` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "all(len(r) == len(x) for r, x in _rs)",
+      "fb": "Return one label per point (the result of `fit_predict`)."
+     },
+     {
+      "teste": "all(len(set(_np.asarray(r).tolist()) - {-1}) == 2 for r, _ in _rs)",
+      "fb": "It did not come out as exactly 2 clusters. Standardise the columns first (`eps` is a distance) and choose `eps` from the elbow of the curve."
+     },
+     {
+      "teste": "all(_ari(g[g >= 0], _np.asarray(r)[g >= 0]) > 0.95 for (r, _), g in zip(_rs, _gs))",
+      "fb": "Two clusters came out, but they are not the two crescents: each bank must stay whole, in a single cluster."
+     },
+     {
+      "teste": "all((_np.asarray(r)[g < 0] == -1).mean() >= 0.5 for (r, _), g in zip(_rs, _gs))",
+      "fb": "The banks are right, but the loose points joined the clusters. A smaller `eps` leaves more of them out."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Antes de qualquer `eps`: as duas colunas estão na mesma escala?",
+     "en": "Before any `eps`: are both columns on the same scale?"
+    },
+    {
+     "pt": "`StandardScaler().fit_transform(X)` e depois `DBSCAN(eps=..., min_samples=5).fit_predict(...)`.",
+     "en": "`StandardScaler().fit_transform(X)` and then `DBSCAN(eps=..., min_samples=5).fit_predict(...)`."
+    },
+    {
+     "pt": "A sua `distancias_k` mostra onde fica o cotovelo nos dados padronizados.",
+     "en": "Your `k_distances` shows where the elbow is in the standardised data."
+    }
+   ],
+   "certo": {
+    "pt": "Dois bancos curvos achados sem dizer quantos eram, e os pontos soltos separados. O k-means, nos mesmos dados, acerta só uns 47% da divisão.",
+    "en": "Two curved banks found without saying how many there were, and the loose points set apart. k-means, on the same data, gets only about 47% of the split right."
+   },
+   "pacotes": [
+    "sklearn"
+   ],
+   "painel": {
+    "eixo_x": {
+     "pt": "metros ao longo do canal",
+     "en": "metres along the channel"
+    },
+    "eixo_y": {
+     "pt": "salinidade",
+     "en": "salinity"
+    }
+   },
+   "semPrancha": false,
+   "provas": {
+    "pt": "import numpy as _np\nfrom sklearn.datasets import make_moons as _mm\ndef _dados(s, n=300, ruido=20):\n    X, g = _mm(n, noise=0.06, random_state=s)\n    r = _np.random.default_rng(s)\n    X = _np.vstack([X, _np.column_stack([r.uniform(-1.5, 2.5, ruido), r.uniform(-1, 1.5, ruido)])])\n    return _np.column_stack([X[:, 0] * 120 + 300, X[:, 1] * 6 + 20]), _np.r_[g, -_np.ones(ruido, int)]\nfrom sklearn.metrics import adjusted_rand_score as _ari\n_ds = [_dados(s) for s in (1, 2, 3)]\n_gs = [g for _, g in _ds]\n_rs = [(agrupar(x.copy()), x) for x, _ in _ds]",
+    "en": "import numpy as _np\nfrom sklearn.datasets import make_moons as _mm\ndef _dados(s, n=300, noise=20):\n    X, g = _mm(n, noise=0.06, random_state=s)\n    r = _np.random.default_rng(s)\n    X = _np.vstack([X, _np.column_stack([r.uniform(-1.5, 2.5, noise), r.uniform(-1, 1.5, noise)])])\n    return _np.column_stack([X[:, 0] * 120 + 300, X[:, 1] * 6 + 20]), _np.r_[g, -_np.ones(noise, int)]\nfrom sklearn.metrics import adjusted_rand_score as _ari\n_ds = [_dados(s) for s in (1, 2, 3)]\n_gs = [g for _, g in _ds]\n_rs = [(cluster(x.copy()), x) for x, _ in _ds]"
+   },
+   "id": "a04.5"
+  }
+ ],
+ "diario": {
+  "pt": "**DBSCAN** acha grupos pela **densidade**, de qualquer forma, sem pedir quantos são; quem fica sozinho vira **-1** (ruído). Padronize antes, porque `eps` é distância, e escolha o `eps` no **cotovelo** da curva das distâncias ao k-ésimo vizinho.",
+  "en": "**DBSCAN** finds clusters by **density**, of any shape, without asking how many; whoever is alone becomes **-1** (noise). Standardise first, because `eps` is a distance, and choose `eps` at the **elbow** of the k-th neighbour distance curve."
+ }
+}
