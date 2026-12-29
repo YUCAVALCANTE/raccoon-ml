@@ -54,15 +54,17 @@ export function abrirLicao(def, raiz, opts = {}) {
   const xpAntes = st.xp || 0;
   // a fila de passos: cartões, depois exercícios
   const fila = [...(def.cartoes || []).map((c, k) => ({ tipo: 'cartao', c, k })), ...(def.exercicios || []).map(ex => ({ tipo: 'ex', ex }))];
-  let pos = revisao || def.projeto ? 0 : Math.min(E.licao(def.id).passo || 0, Math.max(0, fila.length - 1));
+  const av = opts.avancado || null; // Passarela do Mangue: { rascunhos }
+  let pos = revisao || (def.projeto && !av) ? 0 : Math.min(E.licao(def.id).passo || 0, Math.max(0, fila.length - 1));
+  const ultimo = Math.max(0, fila.length - 1);
   let erros = 0, pistasUsadas = 0, acertosDePrimeira = 0, perguntas = 0, fim = false;
-  const notas = {}; let atlas = null; // projeto final: parte de cada critério (0 a 1) e o que a pessoa produziu
+  const notas = av && pos > 0 ? { ...E.licao(def.id).notas } : {}; let atlas = null; // projeto final: parte de cada critério (0 a 1) e o que a pessoa produziu
   if (!revisao) ev('licao_inicio', { licao: def.id });
 
   // topo da tela focada
   const barra = h('div', { class: 'foco-barra', role: 'progressbar', 'aria-label': L('Progresso da lição', 'Lesson progress'), 'aria-valuemin': '0', 'aria-valuemax': '100' }, h('i'), bicho('raccoon', 'foco-nada'));
   const contador = h('span', { class: 'foco-cont' });
-  const sair = () => { if (!revisao && !fim) E.salvarPasso(def.id, pos); opts.aoSair?.(); };
+  const sair = () => { if (!revisao && !fim) E.salvarPasso(def.id, Math.min(pos, ultimo), av && notas); opts.aoSair?.(); };
   const topo = h('header', { class: 'foco-topo' },
     h('div', { class: 'envelope foco-topo-linha' },
       h('button', { class: 'botao-icone foco-x', type: 'button', 'aria-label': revisao ? L('Sair da revisão', 'Leave the review') : L('Sair da lição (o progresso fica salvo)', 'Leave the lesson (progress is saved)'), onclick: sair }, icone('errado')),
@@ -76,7 +78,7 @@ export function abrirLicao(def, raiz, opts = {}) {
   const principal = h('button', { class: 'btn primario foco-btn', type: 'button' });
   const rodape = h('footer', { class: 'foco-rodape' }, h('div', { class: 'envelope foco-rodape-linha' }, retornoEl, h('div', { class: 'foco-acoes' }, aux, principal)));
   const lugar = opts.lugar || 'm01', figura = def.figura || lugar;
-  const tela = h('div', { class: `foco ${def.tipo === 'desafio' ? 'foco-desafio' : ''}` }, topo, h('div', { class: 'foco-mesa' }, lado, palco), rodape);
+  const tela = h('div', { class: `foco ${def.tipo === 'desafio' ? 'foco-desafio' : ''} ${av ? 'foco-noite' : ''}` }, topo, h('div', { class: 'foco-mesa' }, lado, palco), rodape);
   // quem fala aparece grande ao lado da ficha, na bancada do laboratório; o Dr. Tavares pendurado na viga
   let quemLado = null;
   function porLado(quem) {
@@ -118,7 +120,7 @@ export function abrirLicao(def, raiz, opts = {}) {
   }
   function avancar() {
     pos++;
-    if (!revisao) E.salvarPasso(def.id, Math.min(pos, (def.cartoes || []).length + (def.exercicios || []).length - 1));
+    if (!revisao) E.salvarPasso(def.id, Math.min(pos, (def.cartoes || []).length + (def.exercicios || []).length - 1), av && notas);
     if (pos >= fila.length) concluir(); else mostrar();
   }
 
@@ -268,7 +270,7 @@ export function abrirLicao(def, raiz, opts = {}) {
       setTimeout(() => inp.focus(), 50);
     } else if (ex.tipo === 'codigo') {
       tela.classList.add('com-codigo');
-      exercicioCodigo({ ilustra: () => cena(figura, 'foco-cena'), aoVerSolucao: () => { viuSolucao = true; }, aoExportar: a => { atlas = a; }, ex, corpo, lado, botao, principal, mostrarRetorno, limparRetorno, acertou, errou, verPista: () => btnPista.click(), feito: () => feito, desistir: () => { feito = true; btnPista.hidden = true; repetirDepois(passo); botao(L('Continuar', 'Continue'), () => avancar()); principal.focus({ preventScroll: true }); }, pistasVistas: () => nPista });
+      exercicioCodigo({ ilustra: () => cena(figura, 'foco-cena'), aoVerSolucao: () => { viuSolucao = true; }, av, def, aoExportar: a => { atlas = a; }, ex, corpo, lado, botao, principal, mostrarRetorno, limparRetorno, acertou, errou, verPista: () => btnPista.click(), feito: () => feito, desistir: () => { feito = true; btnPista.hidden = true; repetirDepois(passo); botao(L('Continuar', 'Continue'), () => avancar()); principal.focus({ preventScroll: true }); }, pistasVistas: () => nPista });
     } else if (ex.tipo === 'bancada') {
       tela.classList.add('com-bancada');
       const montarBancada = () => {
@@ -327,7 +329,7 @@ export function abrirLicao(def, raiz, opts = {}) {
     atualizarBarra();
     limparRetorno(); limpar(aux);
     if (revisao) { opts.revisao.aoFim?.({ acertosDePrimeira, perguntas, palco, botao, aux }); return; }
-    if (def.projeto && pontos(notas) < MINIMO) { projetoAbaixo(); return; }
+    if (def.projeto && pontos(notas, def.rubrica) < MINIMO) { projetoAbaixo(); return; }
     const semErro = erros === 0;
     const primeira = E.concluirLicao(def.id, { semErro, pistas: pistasUsadas });
     const ganho = primeira ? (def.tipo === 'desafio' ? XP.desafio : XP.licao) + (semErro ? XP.semErro : 0) : XP.revisao;
@@ -342,35 +344,36 @@ export function abrirLicao(def, raiz, opts = {}) {
     lado.querySelector('.cena')?.classList.add('festa');
     tela.classList.remove('com-codigo', 'com-bancada'); tela.classList.add('foco-fim');
     limpar(palco).append(h('section', { class: `fim-licao ${pagina ? 'fim-pagina' : ''}` },
-      h('p', { class: 'kicker' }, pagina ? L(`Missão do mundo ${def.mundo} arquivada na estação`, `World ${def.mundo} mission filed at the station`) : L('Lição concluída', 'Lesson complete')),
+      h('p', { class: 'kicker' }, av ? L('Nível avançado · Missão da passarela concluída', 'Advanced level · Boardwalk mission complete') : pagina ? L(`Missão do mundo ${def.mundo} arquivada na estação`, `World ${def.mundo} mission filed at the station`) : L('Lição concluída', 'Lesson complete')),
       h('h2', { tabindex: '-1' }, tx(def.titulo)),
       h('ul', { class: 'fim-placar' },
         h('li', {}, h('b', {}, `+${ganho}`), h('span', {}, 'XP')),
         h('li', {}, h('b', {}, `${acertosDePrimeira}/${perguntas}`), h('span', {}, L('de primeira', 'first try'))),
         h('li', {}, h('b', {}, String(E.sequencia())), h('span', {}, E.sequencia() === 1 ? L('dia seguido', 'day streak') : L('dias seguidos', 'day streak')))),
-      pagina && def.entrega && !def.projeto ? rico(def.entrega, 'p', { class: 'fim-entrega' }) : null,
-      def.projeto ? h('div', { class: 'fim-projeto' }, tabelaRubrica(notas), atlas ? botoesProjeto(atlas, notas, def.exercicios.find(x => x.exporta)) : null) : null,
+      pagina && def.entrega && (av || !def.projeto) ? rico(def.entrega, 'p', { class: 'fim-entrega' }) : null,
+      def.projeto ? h('div', { class: 'fim-projeto' }, tabelaRubrica(notas, def.rubrica), atlas && !av ? botoesProjeto(atlas, notas, def.exercicios.find(x => x.exporta)) : null) : null,
       semErro && primeira ? h('p', { class: 'fim-bonus' }, L(`Sem nenhum erro: +${XP.semErro} XP de bônus.`, `Not a single mistake: +${XP.semErro} bonus XP.`)) : null,
       nDepois > nAntes ? h('p', { class: 'fim-nivel', role: 'status' }, L(`Subiu para o nível ${nDepois}: ${nomeNivel(nDepois)}!`, `Up to level ${nDepois}: ${nomeNivel(nDepois)}!`)) : null,
       def.diario ? h('aside', { class: 'fim-diario' }, h('p', { class: 'termo-rot' }, L('Para o caderno', 'For your notebook')), rico(def.diario)) : null,
       avisoNovas(novas)));
     setTimeout(() => { som(nDepois > nAntes ? 'nivel' : novas.length ? 'conquista' : 'fim'); som('prensa'); reagir(guia, 'festa'); }, 120);
-    anunciar(L('Lição concluída.', 'Lesson complete.'));
+    anunciar(av ? L('Missão concluída.', 'Mission complete.') : L('Lição concluída.', 'Lesson complete.'));
     palco.querySelector('h2').focus({ preventScroll: true });
-    if (opts.proxima || opts.certificado) aux.append(h('button', { class: 'btn alt mini', type: 'button', onclick: () => opts.aoSair?.() }, t('voltarMapa')));
+    if (opts.proxima || opts.certificado) aux.append(h('button', { class: 'btn alt mini', type: 'button', onclick: () => opts.aoSair?.() }, av ? L('Voltar à passarela', 'Back to the boardwalk') : t('voltarMapa')));
     if (opts.proxima) botao(L('Próxima lição', 'Next lesson'), () => opts.proxima());
     else if (opts.certificado?.()) botao(L('Ver o certificado', 'See the certificate'), () => { location.hash = '#/certificado'; });
-    else botao(L('Voltar à estação', 'Back to the station'), () => opts.aoSair?.());
+    else botao(av ? L('Voltar à passarela', 'Back to the boardwalk') : L('Voltar à estação', 'Back to the station'), () => opts.aoSair?.());
   }
 
   // projeto com menos de 75: nada é perdido, ele volta para a bancada
   function projetoAbaixo() {
+    if (av) E.salvarPasso(def.id, 0, {});
     porLado('tavares');
     tela.classList.remove('com-codigo', 'com-bancada'); tela.classList.add('foco-fim');
     limpar(palco).append(h('section', { class: 'fim-licao' }, h('p', { class: 'kicker' }, L('O projeto voltou para a bancada', 'The project went back to the bench')), h('h2', { tabindex: '-1' }, L('Falta pouco para o projeto', 'The project is nearly there')),
-      h('div', { class: 'fim-projeto' }, tabelaRubrica(notas)), rico({ pt: 'Quem resolve sem abrir a resposta leva o critério inteiro, não importa quantas vezes tente. Refaça quando quiser.', en: 'Solving without opening the answer earns the whole criterion, however many tries it takes. Redo it whenever you like.' })));
+      h('div', { class: 'fim-projeto' }, tabelaRubrica(notas, def.rubrica)), rico({ pt: 'Quem resolve sem abrir a resposta leva o critério inteiro, não importa quantas vezes tente. Refaça quando quiser.', en: 'Solving without opening the answer earns the whole criterion, however many tries it takes. Redo it whenever you like.' })));
     palco.querySelector('h2').focus({ preventScroll: true });
-    aux.append(h('button', { class: 'btn alt mini', type: 'button', onclick: () => opts.aoSair?.() }, t('voltarMapa')));
+    aux.append(h('button', { class: 'btn alt mini', type: 'button', onclick: () => opts.aoSair?.() }, av ? L('Voltar à passarela', 'Back to the boardwalk') : t('voltarMapa')));
     botao(L('Refazer o projeto', 'Redo the project'), () => { opts.refazer ? opts.refazer() : opts.aoSair?.(); });
   }
 

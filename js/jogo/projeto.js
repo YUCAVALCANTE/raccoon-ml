@@ -13,12 +13,14 @@ const NOMES = {
   avaliacao: ['Comparação, métrica e teste usado uma vez', 'Comparison, metric and test used once'],
   relatorio: ['Relatório de limites', 'Limitations report'],
 };
-export const pontos = notas => Object.entries(RUBRICA).reduce((s, [k, p]) => s + Math.round(p * (notas[k] ?? 0)), 0);
+// rubrica própria (o projeto da Passarela do Mangue): [{ id, peso, nome }]
+const criterios = r => r ? r.map(c => [c.id, c.peso, tx(c.nome)]) : Object.entries(RUBRICA).map(([k, p]) => [k, p, L(...NOMES[k])]);
+export const pontos = (notas, r) => criterios(r).reduce((s, [k, p]) => s + Math.round(p * (notas[k] ?? 0)), 0);
 
-export function tabelaRubrica(notas) {
-  const n = pontos(notas);
+export function tabelaRubrica(notas, r) {
+  const n = pontos(notas, r);
   return h('table', { class: 'rubrica' }, h('caption', {}, n >= MINIMO ? L(`Seu projeto: ${n} de 100`, `Your project: ${n} out of 100`) : L(`Seu projeto: ${n} de 100. O mínimo é ${MINIMO}.`, `Your project: ${n} out of 100. The minimum is ${MINIMO}.`)),
-    h('tbody', {}, Object.entries(RUBRICA).map(([k, p]) => h('tr', {}, h('th', { scope: 'row' }, L(...NOMES[k])), h('td', {}, `${Math.round(p * (notas[k] ?? 0))}/${p}`)))));
+    h('tbody', {}, criterios(r).map(([k, p, nome]) => h('tr', {}, h('th', { scope: 'row' }, nome), h('td', {}, `${Math.round(p * (notas[k] ?? 0))}/${p}`)))));
 }
 
 // O SVG do jogo depende do CSS da página; para abrir fora daqui, cada peça leva o próprio estilo.

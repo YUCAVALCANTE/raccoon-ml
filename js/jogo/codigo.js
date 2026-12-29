@@ -28,7 +28,9 @@ function traduzErro(e) {
 export function exercicioCodigo(c) {
   const { ex, corpo, lado, botao, principal } = c;
   const sol = tx(ex.solucao);
-  const ed = criarEditor({ codigo: tx(ex.base), pecas: ex.pecas ? tx(ex.pecas) : [], aoMudar: () => { if (!c.feito()) principal.disabled = false; } });
+  // na Passarela o código é longo: o rascunho fica guardado neste aparelho
+  const av = c.av, rasc = av?.rascunhos, guardado = rasc?.ler(ex.id);
+  const ed = criarEditor({ codigo: guardado ?? tx(ex.base), pecas: ex.pecas ? tx(ex.pecas) : [], aoMudar: v => { rasc?.guardar(ex.id, v === tx(ex.base) ? null : v); if (!c.feito()) principal.disabled = false; } });
   const saida = h('div', { class: 'saida', role: 'region', 'aria-label': L('Resultado do código', 'Code output'), tabindex: '0' }, h('p', { class: 'saida-vazia' }, L('Rode o código para ver a saída aqui.', 'Run the code to see its output here.')));
   const mapa = ex.semPrancha ? null : pranchaDados({ classe: 'prancha-missao', ...ex.painel, camadas: [] });
   const progresso = h('p', { class: 'py-estado', role: 'status' });
@@ -44,17 +46,28 @@ export function exercicioCodigo(c) {
       h('li', {}, 'CRS: ', j.crs?.properties?.name || 'EPSG:4326'), Object.entries(p).map(([k, v]) => h('li', {}, h('code', {}, k), L(', por exemplo ', ', for example '), String(v))));
   }
 
+  // projeto avançado: as etapas anteriores entram antes, com o código que a pessoa escreveu (ou a solução, se ela viu a resposta)
+  const junta = () => (ex.junta || []).map(id => rasc?.aceito(id) ?? tx(c.def.exercicios.find(x => x.id === id).solucao)).map(x => `${x.trimEnd()}\n\n\n`).join('');
+  // o caso escondido que falhou fica junto da saída: com o que a função devolveu e o que se esperava
+  const teste = h('div', { class: 'teste-falho' });
   const ilus = c.ilustra();
   if (mapa) mapa.el.hidden = true;
-  limpar(lado).append(ilus, h('div', { class: 'bancada-mapa' }, mapa?.el, h('div', { class: 'saida-bloco' }, h('p', { class: 'saida-rot' }, L('Saída', 'Output')), saida)));
-  const refazer = h('button', { class: 'btn alt mini', type: 'button', onclick: () => { ed.valor = tx(ex.base); som('virar'); ed.area.focus(); } }, icone('volta'), L('Recomeçar', 'Reset'));
+  limpar(lado).append(ilus, h('div', { class: 'bancada-mapa' }, mapa?.el, h('div', { class: 'saida-bloco' }, h('p', { class: 'saida-rot' }, L('Saída', 'Output')), saida, teste)));
+  const refazer = h('button', { class: 'btn alt mini', type: 'button', onclick: () => { ed.valor = tx(ex.base); rasc?.guardar(ex.id, null); som('virar'); ed.area.focus(); } }, icone('volta'), L('Recomeçar', 'Reset'));
   corpo.append(h('div', { class: 'cod' }, dados, ed.el, progresso));
   ed.el.querySelector('.ed-simbolos').append(refazer);
   principal.title = L('Ctrl + Enter também roda', 'Ctrl + Enter also runs');
   ed.area.addEventListener('focus', () => corpo.closest('.foco')?.classList.remove('rodou'));
   ed.area.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); if (!principal.disabled) principal.click(); } });
 
+  function prova(r) {
+    if (!av || !r.ok || r.verifica === -1) return null;
+    if (r.nota?.veio) return h('dl', { class: 'prova' }, [[L('Teste que falhou', 'Failed test'), r.nota.chamada], [L('Devolveu', 'Returned'), r.nota.veio], [L('Esperado', 'Expected'), r.nota.quer]].map(([a, b]) => h('div', {}, h('dt', {}, a), h('dd', {}, h('code', {}, b)))));
+    if (r.quebra) return h('dl', { class: 'prova' }, h('div', {}, h('dt', {}, L('No teste, o Python parou', 'In the test, Python stopped')), h('dd', {}, h('code', {}, r.nota?.chamada ? `${r.nota.chamada}\n${r.quebra}` : r.quebra))));
+    return null;
+  }
   function mostrarSaida(r) {
+    limpar(teste).append(prova(r) || '');
     limpar(saida).append(r.saida ? h('pre', {}, r.saida.replace(/\n$/, '')) : r.erro ? null : h('p', { class: 'saida-vazia' }, L('O código rodou e não escreveu nada.', 'The code ran and printed nothing.')),
       r.erro ? h('div', { class: 'saida-erro' }, rico(traduzErro(r.erro)), r.erro.msg ? h('pre', {}, `${r.erro.linha ? `${L('linha', 'line')} ${r.erro.linha} · ` : ''}${r.erro.tipo}: ${r.erro.msg}`) : null) : null);
     if (mapa && r.camadas?.length) { mapa.el.hidden = false; ilus.hidden = true; mapa.desenhar(r.camadas, { anima: true }); }
@@ -75,15 +88,15 @@ export function exercicioCodigo(c) {
   async function executar() {
     if (ocupado || c.feito()) return;
     ocupado = true; principal.disabled = true; c.limparRetorno();
-    progresso.textContent = L('Preparando o Python… na primeira vez, demora um pouco.', 'Getting Python ready… the first time takes a moment.');
-    const r = await rodar({ pacotes: ex.pacotes || [], arquivos, antes: ex.antes ? tx(ex.antes) : '', codigo: ed.valor, verifica: tx(ex.verifica).map(v => v.teste) }, () => { progresso.textContent = L('Rodando…', 'Running…'); });
+    progresso.textContent = (ex.pacotes || []).some(p => p === 'xgboost' || p === 'lightgbm') ? L(`Preparando o Python e o ${ex.pacotes.includes('xgboost') ? 'XGBoost' : 'LightGBM'}… na primeira vez, demora um pouco.`, `Getting Python and ${ex.pacotes.includes('xgboost') ? 'XGBoost' : 'LightGBM'} ready… the first time takes a moment.`) : L('Preparando o Python… na primeira vez, demora um pouco.', 'Getting Python ready… the first time takes a moment.');
+    const r = await rodar({ pacotes: ex.pacotes || [], arquivos, junta: junta(), antes: ex.antes ? tx(ex.antes) : '', codigo: ed.valor, provas: ex.provas ? tx(ex.provas) : '', verifica: tx(ex.verifica).map(v => v.teste) }, () => { progresso.textContent = L('Rodando…', 'Running…'); });
     ocupado = false;
     if (!corpo.isConnected) return;
     progresso.textContent = '';
     principal.disabled = false;
     if (r.falha) { semPython(); return; }
     mostrarSaida(r);
-    if (r.ok && r.verifica === -1) { som('ok'); if (ex.exporta) c.aoExportar?.({ codigo: ed.valor, saida: r.saida }); c.acertou(ex.certo); ed.area.readOnly = true; return; }
+    if (r.ok && r.verifica === -1) { som('ok'); rasc?.aceitar(ex.id, ed.valor); if (ex.exporta) c.aoExportar?.({ codigo: ed.valor, saida: r.saida }); c.acertou(ex.certo); ed.area.readOnly = true; return; }
     tentativas++;
     const v = r.ok ? tx(ex.verifica)[r.verifica] : null;
     const fb = v ? v.fb : traduzErro(r.erro);
