@@ -1,0 +1,364 @@
+{
+ "id": "a02",
+ "tipo": "desafio",
+ "titulo": {
+  "pt": "XGBoost: profundidade, taxa e parada antecipada",
+  "en": "XGBoost: depth, rate and early stopping"
+ },
+ "minutos": 40,
+ "mundo": "13",
+ "resumo": {
+  "pt": "Prever a floração de algas com o XGBoost: escolher a profundidade, parar na rodada certa com eval_set e não deixar a classe rara sumir.",
+  "en": "Predict algal blooms with XGBoost: choose the depth, stop at the right round with eval_set and keep the rare class from vanishing."
+ },
+ "quem": "raccoon",
+ "cartoes": [
+  {
+   "titulo": {
+    "pt": "Floração na baía",
+    "en": "A bloom in the bay"
+   },
+   "texto": [
+    {
+     "pt": "Quando a água esquenta e o nitrato sobe **ao mesmo tempo**, as algas explodem e o oxigênio some. A estação quer um alarme de véspera. Os dados têm temperatura, nitrato, salinidade e luz.",
+     "en": "When the water warms up and nitrate rises **at the same time**, algae explode and oxygen vanishes. The station wants a day-ahead alarm. The data has temperature, nitrate, salinity and light."
+    },
+    {
+     "pt": "O **XGBoost** é o boosting da missão anterior com três reforços: freia cada árvore com **regularização** (`reg_lambda`, `gamma`), usa a curvatura do erro para escolher os cortes e sorteia linhas e colunas (`subsample`, `colsample_bytree`). Ele é uma biblioteca à parte, mas fala a língua do scikit-learn: `fit`, `predict`, `predict_proba`.",
+     "en": "**XGBoost** is the previous mission's boosting with three reinforcements: it brakes each tree with **regularisation** (`reg_lambda`, `gamma`), uses the curvature of the error to choose splits and samples rows and columns (`subsample`, `colsample_bytree`). It is a separate library, but it speaks scikit-learn's language: `fit`, `predict`, `predict_proba`."
+    }
+   ]
+  },
+  {
+   "titulo": {
+    "pt": "Parar na rodada certa",
+    "en": "Stopping at the right round"
+   },
+   "texto": [
+    {
+     "pt": "Em vez de escrever a curva de validação à mão, passe a validação em `eval_set` e diga quantas rodadas sem melhora bastam em `early_stopping_rounds`. Depois do `fit`, `best_iteration` diz onde estava o fundo, e o `predict` já usa só as árvores até ali.",
+     "en": "Instead of writing the validation curve by hand, pass the validation set in `eval_set` and say how many rounds without improvement are enough in `early_stopping_rounds`. After `fit`, `best_iteration` tells where the bottom was, and `predict` already uses only the trees up to there."
+    },
+    {
+     "pt": "O XGBoost baixa uns 6 MB na primeira vez que roda aqui: só nas missões que usam ele.",
+     "en": "XGBoost downloads about 6 MB the first time it runs here: only in the missions that use it."
+    }
+   ],
+   "quem": "tavares",
+   "termo": {
+    "termo": {
+     "pt": "Regularização",
+     "en": "Regularisation"
+    },
+    "def": {
+     "pt": "Um custo extra para árvores complicadas, somado ao erro. No XGBoost, reg_lambda encolhe o valor das folhas e gamma exige um ganho mínimo para fazer um corte.",
+     "en": "An extra cost for complicated trees, added to the error. In XGBoost, reg_lambda shrinks leaf values and gamma demands a minimum gain to make a split."
+    }
+   },
+   "trecho": {
+    "pt": "from xgboost import XGBClassifier\n\nmodelo = XGBClassifier(n_estimators=1000, learning_rate=0.1, max_depth=3,\n                       early_stopping_rounds=20, eval_metric=\"logloss\")\nmodelo.fit(x_treino, y_treino, eval_set=[(x_val, y_val)], verbose=False)\nprint(modelo.best_iteration)   # 51: as outras 949 nem chegaram a ser feitas\nprint(modelo.predict_proba(x_teste)[:5, 1])",
+    "en": "from xgboost import XGBClassifier\n\nmodel = XGBClassifier(n_estimators=1000, learning_rate=0.1, max_depth=3,\n                       early_stopping_rounds=20, eval_metric=\"logloss\")\nmodel.fit(X_train, y_train, eval_set=[(X_val, y_val)], verbose=False)\nprint(model.best_iteration)   # 51: the other 949 were never built\nprint(model.predict_proba(X_test)[:5, 1])"
+   }
+  },
+  {
+   "titulo": {
+    "pt": "Os botões que mais importam",
+    "en": "The knobs that matter most"
+   },
+   "texto": [
+    {
+     "pt": "**`max_depth`**: quantas perguntas seguidas cada árvore faz. Com 1, cada árvore olha uma coluna só e o modelo não enxerga **interações** como “quente **e** com nitrato”. Entre 3 e 6 costuma bastar.",
+     "en": "**`max_depth`**: how many questions in a row each tree asks. With 1, each tree looks at a single column and the model cannot see **interactions** like “warm **and** high in nitrate”. Between 3 and 6 is usually enough."
+    },
+    {
+     "pt": "**`learning_rate`** com **`n_estimators`**: andam juntos, e o early stopping acha o segundo. **`scale_pos_weight`**: quanto vale cada exemplo positivo. Com 5% de florações, o modelo aprende que dizer “nunca” acerta 95% das vezes, a não ser que cada floração pese mais.",
+     "en": "**`learning_rate`** with **`n_estimators`**: they go together, and early stopping finds the second. **`scale_pos_weight`**: how much each positive example is worth. With 5% blooms, the model learns that saying “never” is right 95% of the time, unless each bloom weighs more."
+    }
+   ],
+   "quem": "tavares"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "A floração acontece quando está quente **e** o nitrato está alto. Por que um XGBoost com `max_depth=1` sai pior que um com `max_depth=3`?",
+    "en": "Blooms happen when it is warm **and** nitrate is high. Why does an XGBoost with `max_depth=1` do worse than one with `max_depth=3`?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Com profundidade 1 o XGBoost não consegue usar a parada antecipada nem o eval_set",
+      "en": "With depth 1, XGBoost cannot use early stopping or the eval_set at all"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A parada funciona com qualquer profundidade.",
+      "en": "Stopping works with any depth."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Árvores rasas sempre decoram mais o treino, então a validação piora bastante",
+      "en": "Shallow trees always memorise training more, so validation gets much worse"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "É o contrário: rasas decoram menos. O problema aqui é o que elas não conseguem ver.",
+      "en": "It is the opposite: shallow trees memorise less. The problem here is what they cannot see."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O XGBoost só aceita profundidade 1 quando todas as colunas estão na mesma escala",
+      "en": "XGBoost only accepts depth 1 when every column is on the same scale"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Árvores não ligam para escala: cortam em qualquer valor.",
+      "en": "Trees do not care about scale: they split at any value."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Cada árvore de um corte olha uma coluna só, e somar efeitos separados não monta bem o “e”",
+      "en": "Each one-split tree looks at a single column, and adding separate effects cannot build the “and” well"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Com profundidade 2 ou mais, uma árvore pergunta a temperatura e depois o nitrato no mesmo ramo.",
+      "en": "With depth 2 or more, one tree asks about temperature and then nitrate in the same branch."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Quantas colunas uma árvore de um corte consegue olhar?",
+     "en": "How many columns can a one-split tree look at?"
+    },
+    {
+     "pt": "Um “e” entre duas colunas precisa das duas perguntas no mesmo caminho da árvore.",
+     "en": "An “and” between two columns needs both questions on the same path of the tree."
+    },
+    {
+     "pt": "Para achar “quem mora em Belém **e** tem bicicleta”, perguntar só a cidade, ou só a bicicleta, não basta.",
+     "en": "To find “who lives in Belém **and** owns a bike”, asking only the city, or only the bike, is not enough."
+    }
+   ],
+   "explicacao": {
+    "pt": "Profundidade é o tamanho das interações que o modelo enxerga. Nos dados da baía, 3 já dá conta.",
+    "en": "Depth is the size of the interactions the model can see. In the bay data, 3 is already enough."
+   },
+   "id": "a02.1"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Escreva `treinar_xgb(x_treino, y_treino, x_val, y_val)`, que devolve um **`XGBClassifier` treinado** que **para sozinho** olhando a validação e acerta bem em dados novos.",
+    "en": "Write `train_xgb(X_train, y_train, X_val, y_val)`, which returns a **trained `XGBClassifier`** that **stops on its own** by watching the validation set and does well on new data."
+   },
+   "base": {
+    "pt": "from xgboost import XGBClassifier\nfrom sklearn.metrics import roc_auc_score\n\ndef treinar_xgb(x_treino, y_treino, x_val, y_val):\n    # muitas rodadas no máximo; quem decide onde parar é a validação\n    pass\n\nimport numpy as np\ngerador = np.random.default_rng(3)\nn = 1200\ntemperatura = gerador.uniform(22, 34, n)\nnitrato = gerador.uniform(0, 3, n)\nsalinidade = gerador.uniform(5, 35, n)\nluz = gerador.uniform(0, 1, n)\nrisco = 2.2 * ((temperatura > 29) & (nitrato > 1.8)) + 0.6 * luz - 0.03 * (salinidade - 20) + gerador.normal(0, 0.6, n)\nX = np.column_stack([temperatura, nitrato, salinidade, luz])\nfloracao = (risco > 1.2).astype(int)\nmodelo = treinar_xgb(X[:700], floracao[:700], X[700:950], floracao[700:950])\nif modelo is not None:\n    print(\"melhor rodada:\", getattr(modelo, \"best_iteration\", \"nenhuma, sem parada\"))\n    print(\"AUC no teste:\", round(roc_auc_score(floracao[950:], modelo.predict_proba(X[950:])[:, 1]), 3))",
+    "en": "from xgboost import XGBClassifier\nfrom sklearn.metrics import roc_auc_score\n\ndef train_xgb(X_train, y_train, X_val, y_val):\n    # many rounds at most; validation decides where to stop\n    pass\n\nimport numpy as np\nrng = np.random.default_rng(3)\nn = 1200\ntemperature = rng.uniform(22, 34, n)\nnitrate = rng.uniform(0, 3, n)\nsalinity = rng.uniform(5, 35, n)\nlight = rng.uniform(0, 1, n)\nrisk = 2.2 * ((temperature > 29) & (nitrate > 1.8)) + 0.6 * light - 0.03 * (salinity - 20) + rng.normal(0, 0.6, n)\nX = np.column_stack([temperature, nitrate, salinity, light])\nbloom = (risk > 1.2).astype(int)\nmodel = train_xgb(X[:700], bloom[:700], X[700:950], bloom[700:950])\nif model is not None:\n    print(\"best rodada:\", getattr(model, \"best_iteration\", \"none, no early stopping\"))\n    print(\"AUC no test:\", round(roc_auc_score(bloom[950:], model.predict_proba(X[950:])[:, 1]), 3))"
+   },
+   "solucao": {
+    "pt": "from xgboost import XGBClassifier\nfrom sklearn.metrics import roc_auc_score\n\ndef treinar_xgb(x_treino, y_treino, x_val, y_val):\n    modelo = XGBClassifier(n_estimators=1000, learning_rate=0.1, max_depth=3, early_stopping_rounds=20, eval_metric=\"logloss\")\n    modelo.fit(x_treino, y_treino, eval_set=[(x_val, y_val)], verbose=False)\n    return modelo\n\nimport numpy as np\ngerador = np.random.default_rng(3)\nn = 1200\ntemperatura = gerador.uniform(22, 34, n)\nnitrato = gerador.uniform(0, 3, n)\nsalinidade = gerador.uniform(5, 35, n)\nluz = gerador.uniform(0, 1, n)\nrisco = 2.2 * ((temperatura > 29) & (nitrato > 1.8)) + 0.6 * luz - 0.03 * (salinidade - 20) + gerador.normal(0, 0.6, n)\nX = np.column_stack([temperatura, nitrato, salinidade, luz])\nfloracao = (risco > 1.2).astype(int)\nmodelo = treinar_xgb(X[:700], floracao[:700], X[700:950], floracao[700:950])\nprint(\"melhor rodada:\", getattr(modelo, \"best_iteration\", \"nenhuma, sem parada\"))\nprint(\"AUC no teste:\", round(roc_auc_score(floracao[950:], modelo.predict_proba(X[950:])[:, 1]), 3))",
+    "en": "from xgboost import XGBClassifier\nfrom sklearn.metrics import roc_auc_score\n\ndef train_xgb(X_train, y_train, X_val, y_val):\n    model = XGBClassifier(n_estimators=1000, learning_rate=0.1, max_depth=3, early_stopping_rounds=20, eval_metric=\"logloss\")\n    model.fit(X_train, y_train, eval_set=[(X_val, y_val)], verbose=False)\n    return model\n\nimport numpy as np\nrng = np.random.default_rng(3)\nn = 1200\ntemperature = rng.uniform(22, 34, n)\nnitrate = rng.uniform(0, 3, n)\nsalinity = rng.uniform(5, 35, n)\nlight = rng.uniform(0, 1, n)\nrisk = 2.2 * ((temperature > 29) & (nitrate > 1.8)) + 0.6 * light - 0.03 * (salinity - 20) + rng.normal(0, 0.6, n)\nX = np.column_stack([temperature, nitrate, salinity, light])\nbloom = (risk > 1.2).astype(int)\nmodel = train_xgb(X[:700], bloom[:700], X[700:950], bloom[700:950])\nprint(\"best rodada:\", getattr(model, \"best_iteration\", \"none, no early stopping\"))\nprint(\"AUC no test:\", round(roc_auc_score(bloom[950:], model.predict_proba(X[950:])[:, 1]), 3))"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"treinar_xgb\"))",
+      "fb": "Falta a função `treinar_xgb`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "type(_m).__name__ == \"XGBClassifier\"",
+      "fb": "Devolva o `XGBClassifier` já treinado, e não as previsões."
+     },
+     {
+      "teste": "_parou",
+      "fb": "O modelo não parou sozinho. Dê `early_stopping_rounds` no construtor, `n_estimators` folgado e passe `eval_set=[(x_val, y_val)]` no `fit`."
+     },
+     {
+      "teste": "_a > 0.875",
+      "fb": "Parou, mas a AUC em dados novos ficou baixa. Profundidade 1 não enxerga o “quente e com nitrato”; taxa muito alta para cedo demais."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"train_xgb\"))",
+      "fb": "The function `train_xgb` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "type(_m).__name__ == \"XGBClassifier\"",
+      "fb": "Return the already trained `XGBClassifier`, not the predictions."
+     },
+     {
+      "teste": "_parou",
+      "fb": "The model did not stop on its own. Give `early_stopping_rounds` in the constructor, a generous `n_estimators` and pass `eval_set=[(X_val, y_val)]` to `fit`."
+     },
+     {
+      "teste": "_a > 0.875",
+      "fb": "It stopped, but the AUC on new data is low. Depth 1 cannot see “warm and high in nitrate”; a very high rate stops too early."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Onde entra a validação: no construtor ou no `fit`?",
+     "en": "Where does validation go: in the constructor or in `fit`?"
+    },
+    {
+     "pt": "`XGBClassifier(n_estimators=1000, learning_rate=0.1, max_depth=3, early_stopping_rounds=20)` e `fit(..., eval_set=[(x_val, y_val)], verbose=False)`.",
+     "en": "`XGBClassifier(n_estimators=1000, learning_rate=0.1, max_depth=3, early_stopping_rounds=20)` and `fit(..., eval_set=[(X_val, y_val)], verbose=False)`."
+    },
+    {
+     "pt": "É a sua `curva_rodadas` da missão anterior, só que o XGBoost para no meio em vez de fazer as 1000.",
+     "en": "It is your `rounds_curve` from the previous mission, except XGBoost stops midway instead of doing all 1000."
+    }
+   ],
+   "certo": {
+    "pt": "Uns 50 rodadas bastam com taxa 0,1. O teste ficou de fora de tudo: nem treinou, nem escolheu a rodada.",
+    "en": "About 50 rounds are enough with a rate of 0.1. The test set stayed out of everything: it neither trained nor chose the round."
+   },
+   "pacotes": [
+    "xgboost"
+   ],
+   "semPrancha": true,
+   "provas": {
+    "pt": "import numpy as _np\nfrom sklearn.metrics import roc_auc_score as _auc, recall_score as _rec\ndef _dados(s, n, corte):\n    g = _np.random.default_rng(s)\n    t, ni, sa, lu = g.uniform(22, 34, n), g.uniform(0, 3, n), g.uniform(5, 35, n), g.uniform(0, 1, n)\n    r = 2.2 * ((t > 29) & (ni > 1.8)) + 0.6 * lu - 0.03 * (sa - 20) + g.normal(0, .6, n)\n    return _np.column_stack([t, ni, sa, lu]), (r > corte).astype(int)\n_X, _y = _dados(5, 1500, 1.2)\n_m = treinar_xgb(_X[:900], _y[:900], _X[900:1150], _y[900:1150])\n_parou = getattr(_m, \"best_iteration\", None) is not None and _m.best_iteration < _m.get_booster().num_boosted_rounds() - 1\n_a = _auc(_y[1150:], _m.predict_proba(_X[1150:])[:, 1])",
+    "en": "import numpy as _np\nfrom sklearn.metrics import roc_auc_score as _auc, recall_score as _rec\ndef _dados(s, n, corte):\n    g = _np.random.default_rng(s)\n    t, ni, sa, lu = g.uniform(22, 34, n), g.uniform(0, 3, n), g.uniform(5, 35, n), g.uniform(0, 1, n)\n    r = 2.2 * ((t > 29) & (ni > 1.8)) + 0.6 * lu - 0.03 * (sa - 20) + g.normal(0, .6, n)\n    return _np.column_stack([t, ni, sa, lu]), (r > corte).astype(int)\n_X, _y = _dados(5, 1500, 1.2)\n_m = train_xgb(_X[:900], _y[:900], _X[900:1150], _y[900:1150])\n_parou = getattr(_m, \"best_iteration\", None) is not None and _m.best_iteration < _m.get_booster().num_boosted_rounds() - 1\n_a = _auc(_y[1150:], _m.predict_proba(_X[1150:])[:, 1])"
+   },
+   "id": "a02.2"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Nos dados de treino há **950** dias sem floração e **50** com floração. Quanto vale o `scale_pos_weight` que deixa as duas classes com o mesmo peso total?",
+    "en": "The training data has **950** days without a bloom and **50** with one. What `scale_pos_weight` gives both classes the same total weight?"
+   },
+   "valor": 19,
+   "tol": 0.01,
+   "erros": [
+    {
+     "valor": 0.0526,
+     "fb": {
+      "pt": "Essa é a conta invertida: positivos sobre negativos.",
+      "en": "That is the sum upside down: positives over negatives."
+     },
+     "tol": 0.01
+    },
+    {
+     "valor": 0.05,
+     "fb": {
+      "pt": "Essa é a fração de florações. O peso é negativos ÷ positivos.",
+      "en": "That is the share of blooms. The weight is negatives ÷ positives."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Quantas vezes os negativos são mais numerosos que os positivos?",
+     "en": "How many times more numerous are the negatives than the positives?"
+    },
+    {
+     "pt": "A regra da documentação do XGBoost: negativos divididos por positivos.",
+     "en": "The rule from the XGBoost documentation: negatives divided by positives."
+    },
+    {
+     "pt": "Com 300 negativos e 100 positivos: 300 / 100 = 3, cada positivo vale por 3.",
+     "en": "With 300 negatives and 100 positives: 300 / 100 = 3, each positive counts as 3."
+    }
+   ],
+   "explicacao": {
+    "pt": "950 / 50 = 19. Cada floração passa a pesar como 19 dias calmos, e o modelo deixa de ganhar dizendo “nunca”.",
+    "en": "950 / 50 = 19. Each bloom now weighs as much as 19 calm days, and the model stops winning by saying “never”."
+   },
+   "id": "a02.3"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Sem ajuda. Agora só uns 8% dos dias têm floração, e um alarme que perde floração não serve. Escreva `treinar_raro(X, y)`, que devolve um `XGBClassifier` treinado cujo **`predict`** (o corte 0,5) pegue **pelo menos 3 em cada 4 florações** de dados novos, sem virar um alarme que toca todo dia. Separe você mesmo a validação, se quiser parar cedo.",
+    "en": "No help this time. Now only about 8% of days have a bloom, and an alarm that misses blooms is useless. Write `train_rare(X, y)`, which returns a trained `XGBClassifier` whose **`predict`** (the 0.5 cut) catches **at least 3 in 4 blooms** on new data, without becoming an alarm that goes off every day. Split off your own validation set, if you want to stop early."
+   },
+   "base": {
+    "pt": "from xgboost import XGBClassifier\nfrom sklearn.metrics import recall_score\n\ndef treinar_raro(X, y):\n    pass\n\nimport numpy as np\ngerador = np.random.default_rng(3)\nn = 1200\ntemperatura = gerador.uniform(22, 34, n)\nnitrato = gerador.uniform(0, 3, n)\nsalinidade = gerador.uniform(5, 35, n)\nluz = gerador.uniform(0, 1, n)\nrisco = 2.2 * ((temperatura > 29) & (nitrato > 1.8)) + 0.6 * luz - 0.03 * (salinidade - 20) + gerador.normal(0, 0.6, n)\nX = np.column_stack([temperatura, nitrato, salinidade, luz])\nfloracao = (risco > 2.45).astype(int)\nprint(\"florações:\", floracao.mean().round(3))\nmodelo = treinar_raro(X[:900], floracao[:900])\nif modelo is not None:\n    print(\"recall no teste:\", round(recall_score(floracao[900:], modelo.predict(X[900:])), 2))",
+    "en": "from xgboost import XGBClassifier\nfrom sklearn.metrics import recall_score\n\ndef train_rare(X, y):\n    pass\n\nimport numpy as np\nrng = np.random.default_rng(3)\nn = 1200\ntemperature = rng.uniform(22, 34, n)\nnitrate = rng.uniform(0, 3, n)\nsalinity = rng.uniform(5, 35, n)\nlight = rng.uniform(0, 1, n)\nrisk = 2.2 * ((temperature > 29) & (nitrate > 1.8)) + 0.6 * light - 0.03 * (salinity - 20) + rng.normal(0, 0.6, n)\nX = np.column_stack([temperature, nitrate, salinity, light])\nbloom = (risk > 2.45).astype(int)\nprint(\"florações:\", bloom.mean().round(3))\nmodel = train_rare(X[:900], bloom[:900])\nif model is not None:\n    print(\"recall no test:\", round(recall_score(bloom[900:], model.predict(X[900:])), 2))"
+   },
+   "solucao": {
+    "pt": "from xgboost import XGBClassifier\nfrom sklearn.metrics import recall_score\n\ndef treinar_raro(X, y):\n    proporcao = (y == 0).sum() / (y == 1).sum()\n    corte = int(len(y) * 0.8)\n    modelo = XGBClassifier(n_estimators=1000, learning_rate=0.1, max_depth=3, scale_pos_weight=proporcao,\n                           early_stopping_rounds=20, eval_metric=\"aucpr\")\n    modelo.fit(X[:corte], y[:corte], eval_set=[(X[corte:], y[corte:])], verbose=False)\n    return modelo\n\nimport numpy as np\ngerador = np.random.default_rng(3)\nn = 1200\ntemperatura = gerador.uniform(22, 34, n)\nnitrato = gerador.uniform(0, 3, n)\nsalinidade = gerador.uniform(5, 35, n)\nluz = gerador.uniform(0, 1, n)\nrisco = 2.2 * ((temperatura > 29) & (nitrato > 1.8)) + 0.6 * luz - 0.03 * (salinidade - 20) + gerador.normal(0, 0.6, n)\nX = np.column_stack([temperatura, nitrato, salinidade, luz])\nfloracao = (risco > 2.45).astype(int)\nprint(\"florações:\", floracao.mean().round(3))\nmodelo = treinar_raro(X[:900], floracao[:900])\nprint(\"recall no teste:\", round(recall_score(floracao[900:], modelo.predict(X[900:])), 2))",
+    "en": "from xgboost import XGBClassifier\nfrom sklearn.metrics import recall_score\n\ndef train_rare(X, y):\n    ratio = (y == 0).sum() / (y == 1).sum()\n    corte = int(len(y) * 0.8)\n    model = XGBClassifier(n_estimators=1000, learning_rate=0.1, max_depth=3, scale_pos_weight=ratio,\n                           early_stopping_rounds=20, eval_metric=\"aucpr\")\n    model.fit(X[:corte], y[:corte], eval_set=[(X[corte:], y[corte:])], verbose=False)\n    return model\n\nimport numpy as np\nrng = np.random.default_rng(3)\nn = 1200\ntemperature = rng.uniform(22, 34, n)\nnitrate = rng.uniform(0, 3, n)\nsalinity = rng.uniform(5, 35, n)\nlight = rng.uniform(0, 1, n)\nrisk = 2.2 * ((temperature > 29) & (nitrate > 1.8)) + 0.6 * light - 0.03 * (salinity - 20) + rng.normal(0, 0.6, n)\nX = np.column_stack([temperature, nitrate, salinity, light])\nbloom = (risk > 2.45).astype(int)\nprint(\"florações:\", bloom.mean().round(3))\nmodel = train_rare(X[:900], bloom[:900])\nprint(\"recall no test:\", round(recall_score(bloom[900:], model.predict(X[900:])), 2))"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"treinar_raro\"))",
+      "fb": "Falta a função `treinar_raro`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "type(_m).__name__ == \"XGBClassifier\"",
+      "fb": "Devolva o `XGBClassifier` já treinado."
+     },
+     {
+      "teste": "_r >= 0.75",
+      "fb": "O modelo perde floração demais no corte 0,5. Dê mais peso a cada floração com `scale_pos_weight` (negativos ÷ positivos, calculado a partir de `y`)."
+     },
+     {
+      "teste": "_alarme <= 0.25 and _a > 0.93",
+      "fb": "Pega as florações, mas dá alarme em mais de 1 dia a cada 4: assim ninguém mais acredita nele. Peso grande demais ou árvores pobres demais (poucas rodadas, um corte só) fazem isso."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"train_rare\"))",
+      "fb": "The function `train_rare` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "type(_m).__name__ == \"XGBClassifier\"",
+      "fb": "Return the already trained `XGBClassifier`."
+     },
+     {
+      "teste": "_r >= 0.75",
+      "fb": "The model misses too many blooms at the 0.5 cut. Give each bloom more weight with `scale_pos_weight` (negatives ÷ positives, computed from `y`)."
+     },
+     {
+      "teste": "_alarme <= 0.25 and _a > 0.93",
+      "fb": "It catches the blooms, but raises the alarm on more than 1 day in 4: nobody will believe it any more. A weight that is too big or trees that are too poor (few rounds, a single split) do that."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Por que o corte 0,5 quase nunca dispara com 8% de positivos?",
+     "en": "Why does the 0.5 cut almost never fire with 8% positives?"
+    },
+    {
+     "pt": "Calcule `(y == 0).sum() / (y == 1).sum()` dentro da função e passe em `scale_pos_weight`.",
+     "en": "Compute `(y == 0).sum() / (y == 1).sum()` inside the function and pass it as `scale_pos_weight`."
+    },
+    {
+     "pt": "Separe os últimos 20% de `X` e `y` para o `eval_set`, como na outra função.",
+     "en": "Set aside the last 20% of `X` and `y` for the `eval_set`, as in the other function."
+    }
+   ],
+   "certo": {
+    "pt": "Com peso 11, o mesmo modelo pega umas 9 em 10 florações. O custo são mais alarmes falsos: quem decide o equilíbrio é quem paga cada erro, como no Mundo 14.",
+    "en": "With a weight of 11, the same model catches about 9 in 10 blooms. The cost is more false alarms: the balance is decided by whoever pays for each error, as in World 14."
+   },
+   "pacotes": [
+    "xgboost"
+   ],
+   "semPrancha": true,
+   "provas": {
+    "pt": "import numpy as _np\nfrom sklearn.metrics import roc_auc_score as _auc, recall_score as _rec\ndef _dados(s, n, corte):\n    g = _np.random.default_rng(s)\n    t, ni, sa, lu = g.uniform(22, 34, n), g.uniform(0, 3, n), g.uniform(5, 35, n), g.uniform(0, 1, n)\n    r = 2.2 * ((t > 29) & (ni > 1.8)) + 0.6 * lu - 0.03 * (sa - 20) + g.normal(0, .6, n)\n    return _np.column_stack([t, ni, sa, lu]), (r > corte).astype(int)\n_X, _y = _dados(5, 1500, 2.45)\n_m = treinar_raro(_X[:1000], _y[:1000])\n_r = _rec(_y[1000:], _m.predict(_X[1000:]))\n_a = _auc(_y[1000:], _m.predict_proba(_X[1000:])[:, 1])\n_alarme = float(_m.predict(_X[1000:]).mean())",
+    "en": "import numpy as _np\nfrom sklearn.metrics import roc_auc_score as _auc, recall_score as _rec\ndef _dados(s, n, corte):\n    g = _np.random.default_rng(s)\n    t, ni, sa, lu = g.uniform(22, 34, n), g.uniform(0, 3, n), g.uniform(5, 35, n), g.uniform(0, 1, n)\n    r = 2.2 * ((t > 29) & (ni > 1.8)) + 0.6 * lu - 0.03 * (sa - 20) + g.normal(0, .6, n)\n    return _np.column_stack([t, ni, sa, lu]), (r > corte).astype(int)\n_X, _y = _dados(5, 1500, 2.45)\n_m = train_rare(_X[:1000], _y[:1000])\n_r = _rec(_y[1000:], _m.predict(_X[1000:]))\n_a = _auc(_y[1000:], _m.predict_proba(_X[1000:])[:, 1])\n_alarme = float(_m.predict(_X[1000:]).mean())"
+   },
+   "id": "a02.4"
+  }
+ ],
+ "diario": {
+  "pt": "**XGBoost** = boosting com regularização. `max_depth` decide que interações ele enxerga; `eval_set` + `early_stopping_rounds` acham o `n_estimators`; com classe rara, `scale_pos_weight` = negativos ÷ positivos.",
+  "en": "**XGBoost** = boosting with regularisation. `max_depth` decides which interactions it can see; `eval_set` + `early_stopping_rounds` find `n_estimators`; with a rare class, `scale_pos_weight` = negatives ÷ positives."
+ }
+}
