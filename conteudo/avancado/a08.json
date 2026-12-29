@@ -37,8 +37,8 @@
    },
    "texto": [
     {
-     "pt": "Com 2.000 colunas de **ruído** e 60 conchas, escolha as 20 colunas mais ligadas à resposta **olhando todas as conchas**, e só depois faça a validação cruzada. A acurácia passa de 90%. Em ruído, o honesto é 50%.",
-     "en": "With 2,000 columns of **noise** and 60 shells, pick the 20 columns most tied to the answer **looking at every shell**, and only then cross-validate. Accuracy goes past 90%. On noise, the honest figure is 50%."
+     "pt": "Com 2.000 colunas de **ruído** e 60 conchas, escolha as 20 colunas mais ligadas à resposta **olhando todas as conchas**, e só depois faça a validação cruzada. A acurácia chega a 90%. Em ruído, o honesto é 50%.",
+     "en": "With 2,000 columns of **noise** and 60 shells, pick the 20 columns most tied to the answer **looking at every shell**, and only then cross-validate. Accuracy reaches 90%. On noise, the honest figure is 50%."
     },
     {
      "pt": "A escolha viu as conchas das dobras de teste. Dentro do pipeline, cada dobra escolhe as suas colunas só com o próprio treino.",
@@ -57,8 +57,8 @@
     }
    },
    "trecho": {
-    "pt": "from sklearn.feature_selection import SelectKBest\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import cross_val_score\n\nx_escolhido = SelectKBest(k=20).fit_transform(X, y)   # viu todas as conchas\nnota_vazada = cross_val_score(LogisticRegression(max_iter=1000), x_escolhido, y, cv=5).mean()\nprint(round(nota_vazada, 2))   # 0.93 em ruído puro",
-    "en": "from sklearn.feature_selection import SelectKBest\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import cross_val_score\n\nx_chosen = SelectKBest(k=20).fit_transform(X, y)   # saw every shell\nleaky_score = cross_val_score(LogisticRegression(max_iter=1000), x_chosen, y, cv=5).mean()\nprint(round(leaky_score, 2))   # 0.93 on pure noise"
+    "pt": "from sklearn.feature_selection import SelectKBest\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import cross_val_score\n\nx_escolhido = SelectKBest(k=20).fit_transform(X, y)   # viu todas as conchas\nnota_vazada = cross_val_score(LogisticRegression(max_iter=1000), x_escolhido, y, cv=5).mean()\nprint(round(nota_vazada, 2))   # 0.9 em ruído puro",
+    "en": "from sklearn.feature_selection import SelectKBest\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import cross_val_score\n\nx_chosen = SelectKBest(k=20).fit_transform(X, y)   # saw every shell\nleaky_score = cross_val_score(LogisticRegression(max_iter=1000), x_chosen, y, cv=5).mean()\nprint(round(leaky_score, 2))   # 0.9 on pure noise"
    }
   },
   {
@@ -162,7 +162,7 @@
    "tol": 0.08,
    "erros": [
     {
-     "valor": 0.93,
+     "valor": 0.9,
      "fb": {
       "pt": "Esse é o número do pipeline que vaza.",
       "en": "That is the leaking pipeline's number."
@@ -263,8 +263,8 @@
     }
    ],
    "certo": {
-    "pt": "De 0,93 para perto de 0,5: o número honesto. Em dados de verdade, a diferença entre os dois é quanto do seu resultado era ilusão.",
-    "en": "From 0.93 to about 0.5: the honest number. On real data, the gap between the two is how much of your result was an illusion."
+    "pt": "De 0,9 para perto de 0,5: o número honesto. Em dados de verdade, a diferença entre os dois é quanto do seu resultado era ilusão.",
+    "en": "From 0.9 to about 0.5: the honest number. On real data, the gap between the two is how much of your result was an illusion."
    },
    "pacotes": [
     "sklearn"
