@@ -181,6 +181,20 @@
    "mundo": "14",
    "minutos": 35,
    "exercicios": 5
+  },
+  {
+   "id": "a10",
+   "titulo": {
+    "pt": "Comparação pareada, RandomizedSearchCV e validação aninhada",
+    "en": "Paired comparison, RandomizedSearchCV and nested cross-validation"
+   },
+   "resumo": {
+    "pt": "Comparar dois modelos dobra a dobra, pôr um intervalo de bootstrap na diferença, buscar hiperparâmetros com RandomizedSearchCV e medir a escolha inteira com validação aninhada.",
+    "en": "Compare two models fold by fold, put a bootstrap interval on the difference, search hyperparameters with RandomizedSearchCV and measure the whole choice with nested cross-validation."
+   },
+   "mundo": "12",
+   "minutos": 40,
+   "exercicios": 5
   }
  ]
 }
