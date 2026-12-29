@@ -111,7 +111,7 @@
     },
     {
      "texto": {
-      "pt": "x = np.log1p(np.abs(X))  # conta linha a linha",
+      "pt": "x = np.log1p(np.abs(X))  # conta valor a valor",
       "en": "x = np.log1p(np.abs(X))  # element-wise calculation"
      },
      "ok": false,

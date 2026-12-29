@@ -193,7 +193,7 @@
    ],
    "certo": {
     "pt": "Duas linhas, e é a mesma conta que roda dentro de qualquer biblioteca de redes neurais, só que para milhões de parâmetros.",
-    "en": "Two lines, and it is the same sum that runs inside any neural-network library, only for millions of parameters."
+    "en": "Two lines, and it is the same calculation that runs inside any neural-network library, only for millions of parameters."
    },
    "pacotes": [
     "numpy"
@@ -351,7 +351,7 @@
     },
     {
      "pt": "Medir a mesa em milímetros e a sala em quilômetros deixa qualquer conta torta.",
-     "en": "Measuring the table in millimetres and the room in kilometres makes any sum lopsided."
+     "en": "Measuring the table in millimetres and the room in kilometres makes any calculation lopsided."
     }
    ],
    "explicacao": {

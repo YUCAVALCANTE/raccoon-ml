@@ -312,8 +312,8 @@
     },
     {
      "texto": {
-      "pt": "Árvores de 63 folhas abrem folhas com pouquíssimos exemplos e decoram o ruído das contagens",
-      "en": "63-leaf trees open leaves with very few examples and memorise the noise in the counts"
+      "pt": "Com 63 folhas permitidas, as árvores crescem até o limite do min_child_samples e pegam o ruído",
+      "en": "With 63 leaves allowed, trees grow to the min_child_samples limit and pick up the noise"
      },
      "ok": true,
      "fb": {

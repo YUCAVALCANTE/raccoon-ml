@@ -244,7 +244,7 @@
      "valor": 0.0526,
      "fb": {
       "pt": "Essa é a conta invertida: positivos sobre negativos.",
-      "en": "That is the sum upside down: positives over negatives."
+      "en": "That is the ratio upside down: positives over negatives."
      },
      "tol": 0.01
     },
