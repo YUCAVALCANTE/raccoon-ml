@@ -1,7 +1,7 @@
 """a04 · DBSCAN: grupos de qualquer forma, o ruído -1 e o eps pela curva das distâncias."""
 from .pecas import NP, SK, P, escolha, escreva, ex, glossario, ideia, missao, op
 
-glossario({"resumo_dbscan": "dbscan_summary", "distancias_k": "k_distances", "agrupar": "cluster", "vizinhos": "neighbours", "metros": "metres",
+glossario({"soltos": "loose", "resumo_dbscan": "dbscan_summary", "distancias_k": "k_distances", "agrupar": "cluster", "vizinhos": "neighbours", "metros": "metres",
            "bancos": "banks", "lama": "mud", "z": "z"})
 
 _DADOS = '''import numpy as np
@@ -67,7 +67,7 @@ from sklearn.preprocessing import StandardScaler
 z = StandardScaler().fit_transform(X)
 rotulos = DBSCAN(eps=0.25, min_samples=5).fit_predict(z)
 print(sorted(set(rotulos)))      # [-1, 0, 1]
-print((rotulos == -1).sum())     # 15 pontos soltos || 15 loose points''', quem="tavares",
+print((rotulos == -1).sum())     # 13 pontos soltos || 13 loose points''', quem="tavares",
         termo=(("Ruído (no DBSCAN)", "Noise (in DBSCAN)"), ("Ponto que não tem vizinhos suficientes por perto nem está colado a um ponto central. O DBSCAN dá a ele o rótulo -1 em vez de forçá-lo num grupo.", "A point without enough neighbours nearby that is not attached to a core point either. DBSCAN gives it the label -1 instead of forcing it into a cluster."))),
     ideia(("A curva que mostra o eps", "The curve that shows eps"), [
         ("Para cada ponto, meça a distância até o seu `min_samples`-ésimo vizinho e ordene. Dentro dos bancos essas distâncias são pequenas e parecidas: a curva fica baixa e plana. Nos pontos soltos ela **dispara**. O `eps` bom fica no **cotovelo**, logo antes da subida.", "For each point, measure the distance to its `min_samples`-th neighbour and sort them. Inside the banks those distances are small and alike: the curve stays low and flat. At the loose points it **shoots up**. A good `eps` sits at the **elbow**, just before the climb."),
@@ -154,7 +154,7 @@ if rotulos is not None:
          ('all(_ari(g[g >= 0], _np.asarray(r)[g >= 0]) > 0.95 for (r, _), g in zip(_rs, _gs))', "Saíram 2 grupos, mas não são as duas meias-luas: cada banco precisa ficar inteiro, num grupo só.", "Two clusters came out, but they are not the two crescents: each bank must stay whole, in a single cluster."),
          ('all((_np.asarray(r)[g < 0] == -1).mean() >= 0.5 for (r, _), g in zip(_rs, _gs))', "Os bancos estão certos, mas os pontos soltos entraram nos grupos. Um `eps` menor deixa mais deles de fora.", "The banks are right, but the loose points joined the clusters. A smaller `eps` leaves more of them out.")],
         [("Antes de qualquer `eps`: as duas colunas estão na mesma escala?", "Before any `eps`: are both columns on the same scale?"), ("`StandardScaler().fit_transform(X)` e depois `DBSCAN(eps=..., min_samples=5).fit_predict(...)`.", "`StandardScaler().fit_transform(X)` and then `DBSCAN(eps=..., min_samples=5).fit_predict(...)`."), ("A sua `distancias_k` mostra onde fica o cotovelo nos dados padronizados.", "Your `k_distances` shows where the elbow is in the standardised data.")],
-        ("Dois bancos curvos achados sem dizer quantos eram, e os pontos soltos separados. O k-means, nos mesmos dados, acerta só uns 47% da divisão.", "Two curved banks found without saying how many there were, and the loose points set apart. k-means, on the same data, gets only about 47% of the split right."),
+        ("Dois bancos curvos achados sem dizer quantos eram, e os pontos soltos separados. O k-means, nos mesmos dados, fica com ARI de só uns 0,46.", "Two curved banks found without saying how many there were, and the loose points set apart. k-means, on the same data, only reaches an ARI of about 0.46."),
         provas=_PROVA + '''from sklearn.metrics import adjusted_rand_score as _ari
 _ds = [_dados(s) for s in (1, 2, 3)]
 _gs = [g for _, g in _ds]

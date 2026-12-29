@@ -54,7 +54,7 @@ def treinar_hgb(X, y):
 ''' + _DADOS + '''
 X[::9, 1] = np.nan  # o pluviômetro falhou em alguns dias || the rain gauge failed on some days
 modelo = treinar_hgb(X, salinidade)
-print("parou em", modelo.n_iter_, "rodadas")'''
+print("«parou em|stopped at»", modelo.n_iter_, "«rodadas|rounds»")'''
 
 _PROVA = '''import numpy as _np
 def _dados(semente, n=240):
@@ -83,11 +83,11 @@ for rodada in (1, 2):
     previsao = previsao + 0.5 * toco.predict(X)
     print(rodada, previsao)
 # 1 [18.25 21.75 21.75 18.25]
-# 2 [17.38 22.62 22.62 17.38]''', quem="tavares",
+# 2 [18.79 22.29 22.29 16.63]''', quem="tavares",
         termo=(("Resíduo", "Residual"), ("O que o modelo ainda erra em cada exemplo: valor real menos previsão. No boosting, cada árvore nova é treinada para prever o resíduo das anteriores.", "What the model still gets wrong on each example: true value minus prediction. In boosting, each new tree is trained to predict the residual of the previous ones."))),
     ideia(("Quando parar", "When to stop"), [
         ("No treino, o erro do boosting só cai: com rodadas suficientes ele decora tudo. Na **validação** o erro cai, chega a um fundo e volta a subir. A rodada do fundo é onde parar: isso é **early stopping** (parada antecipada).", "On training data, boosting error only goes down: with enough rounds it memorises everything. On **validation** the error falls, reaches a bottom and rises again. The bottom round is where to stop: that is **early stopping**."),
-        ("O `HistGradientBoostingRegressor` faz tudo isso sozinho e rápido: agrupa cada coluna em até 255 faixas, aceita **valores faltando** (`NaN`) sem imputar e para quando a validação interna não melhora por `n_iter_no_change` rodadas.", "`HistGradientBoostingRegressor` does all this on its own and fast: it groups each column into at most 255 bins, accepts **missing values** (`NaN`) without imputing and stops when the internal validation does not improve for `n_iter_no_change` rounds.")], quem="tavares",
+        ("O `HistGradientBoostingRegressor` faz tudo isso sozinho e rápido: agrupa cada coluna em até 255 faixas, aceita **valores faltando** (`NaN`) sem imputar e, com `early_stopping=True`, para quando a validação interna não melhora por `n_iter_no_change` rodadas (o padrão só liga isso acima de 10 mil linhas).", "`HistGradientBoostingRegressor` does all this on its own and fast: it groups each column into at most 255 bins, accepts **missing values** (`NaN`) without imputing and, with `early_stopping=True`, stops when the internal validation does not improve for `n_iter_no_change` rounds (by default this only switches on above 10,000 rows).")], quem="tavares",
         termo=(("Early stopping", "Early stopping"), ("Parar de acrescentar árvores quando o erro numa validação separada para de cair. Evita que o boosting decore o treino.", "Stop adding trees when the error on a separate validation set stops falling. It keeps boosting from memorising the training data."))),
 ], [
     numero(("A previsão inicial é a média, **20**. Para uma amostra com salinidade real 26, o toco da primeira rodada prevê resíduo **+6**. Com taxa de aprendizado **0,1**, qual é a nova previsão para ela?", "The starting prediction is the mean, **20**. For a sample with true salinity 26, the first round's stump predicts a residual of **+6**. With a learning rate of **0.1**, what is its new prediction?"), 20.6,
@@ -111,7 +111,7 @@ for r in (0, 10, 100):
          ('_confere(boosting, [_c(2, 1, 1.0), _c(3, 1, .3)], _ref, 1e-4)', "Uma rodada: o toco aprende `y - previsão` (o resíduo), não `y`. A previsão anda `taxa` vezes o que ele prevê.", "One round: the stump learns `y - prediction` (the residual), not `y`. The prediction moves `rate` times what it predicts."),
          ('_confere(boosting, [_c(4, 25, .1), _c(5, 60, .3)], _ref, 1e-4)', "Com várias rodadas, o resíduo precisa ser recalculado a cada volta, com a previsão já atualizada.", "Over many rounds, the residual must be recomputed each time, with the prediction already updated.")],
         [("O que a próxima árvore deveria aprender: `y` ou o que ainda falta?", "What should the next tree learn: `y`, or what is still missing?"), ("`previsao = np.full(len(y), y.mean())` e, no laço, `toco = DecisionTreeRegressor(max_depth=1).fit(X, y - previsao)`.", "`prediction = np.full(len(y), y.mean())` and, in the loop, `stump = DecisionTreeRegressor(max_depth=1).fit(X, y - prediction)`."), ("Como corrigir uma redação em várias passadas: cada revisor lê a versão já corrigida e mexe só no que ainda está errado.", "Like editing an essay over several passes: each reviewer reads the already-corrected version and changes only what is still wrong.")],
-        ("Você escreveu um gradient boosting de verdade. Com 100 rodadas o MAE de treino cai de uns 4,7 para perto de 1: falta saber se isso vale fora do treino.", "You wrote a real gradient boosting. With 100 rounds the training MAE falls from about 4.7 to near 1: what is left is knowing whether that holds outside training."),
+        ("Você escreveu um gradient boosting de verdade. Com 100 rodadas o MAE de treino cai de uns 3,7 para perto de 0,7: falta saber se isso vale fora do treino.", "You wrote a real gradient boosting. With 100 rounds the training MAE falls from about 3.7 to near 0.7: what is left is knowing whether that holds outside training."),
         provas=_PROVA + '''from sklearn.tree import DecisionTreeRegressor as _A
 def _ref(X, y, rodadas, taxa):
     p = _np.full(len(y), y.mean())
@@ -150,7 +150,7 @@ if maes:
          ('_confere(curva_rodadas, [_c(2, 3)], _ref, 1e-4)', "A validação começa da média do **treino** (a validação não pode ensinar nada) e recebe `taxa × toco.predict(x_val)` dos mesmos tocos.", "Validation starts from the **training** mean (validation cannot teach anything) and receives `rate × stump.predict(X_val)` from the same stumps."),
          ('_confere(curva_rodadas, [_c(3, 40), _c(4, 80)], _ref, 1e-4)', "O MAE é a média de `|y_val - previsão_val|`, medido depois de cada rodada.", "MAE is the mean of `|y_val - val_prediction|`, measured after each round.")],
         [("Quem treina os tocos, e quem só é medido?", "Who trains the stumps, and who is only measured?"), ("Guarde duas previsões: uma do treino (para o resíduo) e outra da validação (para o MAE). As duas começam em `y_treino.mean()`.", "Keep two predictions: one for training (for the residual) and one for validation (for the MAE). Both start at `y_train.mean()`."), ("Treino de corrida: você treina numa pista e cronometra em outra, sem mudar o treino por causa do cronômetro.", "Running practice: you train on one track and time yourself on another, without changing your training because of the stopwatch.")],
-        ("Com taxa 0,3 a validação chega ao fundo bem antes da rodada 300 e depois sobe devagar. Aquela rodada é o `n_estimators` honesto, achado sem olhar o teste.", "With a rate of 0.3, validation reaches its bottom well before round 300 and then rises slowly. That round is the honest `n_estimators`, found without looking at the test set."),
+        ("Com taxa 0,3 a curva de validação desce rápido e depois fica quase plana: o ganho das últimas centenas de rodadas é pequeno. A rodada do menor erro é o `n_estimators` honesto, achado sem olhar o teste; numa curva plana, ficar com menos rodadas custa quase nada.", "With a rate of 0.3 the validation curve drops fast and then goes almost flat: the last few hundred rounds gain little. The round with the lowest error is the honest `n_estimators`, found without looking at the test set; on a flat curve, keeping fewer rounds costs almost nothing."),
         provas=_PROVA + '''from sklearn.tree import DecisionTreeRegressor as _A
 def _ref(a, b, c, d, rodadas, taxa):
     p, q, m = _np.full(len(b), b.mean()), _np.full(len(d), b.mean()), []
@@ -174,7 +174,7 @@ def treinar_hgb(X, y):
 X[::9, 1] = np.nan  # o pluviômetro falhou em alguns dias || the rain gauge failed on some days
 modelo = treinar_hgb(X, salinidade)
 if modelo is not None:
-    print("parou em", modelo.n_iter_, "rodadas")''', _S3,
+    print("«parou em|stopped at»", modelo.n_iter_, "«rodadas|rounds»")''', _S3,
         [('type(_m).__name__ == "HistGradientBoostingRegressor"', "Devolva um `HistGradientBoostingRegressor` treinado (com `.fit(X, y)`), e não as previsões.", "Return a trained `HistGradientBoostingRegressor` (with `.fit(X, y)`), not the predictions."),
          ('_m.n_iter_ < _m.max_iter', "O modelo usou todas as rodadas que tinha. Ligue `early_stopping=True` e dê `max_iter` folgado (uns 1000) para ele ter onde parar.", "The model used every round it had. Turn on `early_stopping=True` and give a generous `max_iter` (around 1000) so it has room to stop."),
          ('_mae < 1.18', "Parou, mas erra demais nos dados novos. Uma taxa muito alta ou `n_iter_no_change` muito pequeno param cedo demais.", "It stopped, but errs too much on new data. A rate that is too high or a tiny `n_iter_no_change` stop too early.")],

@@ -207,7 +207,7 @@
    "pistas": [
     {
      "pt": "Que conta se faz dentro de cada dobra?",
-     "en": "What sum is done within each fold?"
+     "en": "What calculation is done within each fold?"
     },
     {
      "pt": "`diferencas = np.asarray(notas_b) - np.asarray(notas_a)`, depois `.mean()` e `(diferencas > 0).sum()`.",
@@ -280,7 +280,7 @@
      },
      {
       "teste": "all(abs(a - b) < 0.006 for a, b in zip(bootstrap_interval(*_c2, 5000, 3), _ref(*_c2)))",
-      "fb": "With other scores the sum went wrong. Use the scores the function received."
+      "fb": "With other scores the calculation went wrong. Use the scores the function received."
      }
     ]
    },
@@ -440,7 +440,7 @@
      },
      {
       "teste": "_confere(nested_cv, [(_X2, _y2)], _ref)",
-      "fb": "On other data the sum went wrong. Use the `X` and `y` you received."
+      "fb": "On other data the calculation went wrong. Use the `X` and `y` you received."
      }
     ]
    },

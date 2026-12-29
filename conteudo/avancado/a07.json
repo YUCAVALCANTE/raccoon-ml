@@ -32,7 +32,7 @@
   {
    "titulo": {
     "pt": "A conta do gradiente",
-    "en": "The gradient sum"
+    "en": "The gradient calculation"
    },
    "texto": [
     {
@@ -56,8 +56,8 @@
     }
    },
    "trecho": {
-    "pt": "import numpy as np\n\nx, y = np.array([1.0, 2, 3]), np.array([2.0, 4, 6])\nw, b, taxa = 0.0, 0.0, 0.1\nfor passo in range(3):\n    erro = (w * x + b) - y\n    dw, db = 2 * np.mean(erro * x), 2 * np.mean(erro)\n    w, b = w - taxa * dw, b - taxa * db\n    print(passo, round(w, 3), round(b, 3))\n# 0 1.867 0.8\n# 1 1.502 0.627\n# 2 1.627 0.698",
-    "en": "import numpy as np\n\nx, y = np.array([1.0, 2, 3]), np.array([2.0, 4, 6])\nw, b, rate = 0.0, 0.0, 0.1\nfor step in range(3):\n    error = (w * x + b) - y\n    dw, db = 2 * np.mean(error * x), 2 * np.mean(error)\n    w, b = w - rate * dw, b - rate * db\n    print(step, round(w, 3), round(b, 3))\n# 0 1.867 0.8\n# 1 1.502 0.627\n# 2 1.627 0.698"
+    "pt": "import numpy as np\n\nx, y = np.array([1.0, 2, 3]), np.array([2.0, 4, 6])\nw, b, taxa = 0.0, 0.0, 0.1\nfor passo in range(3):\n    erro = (w * x + b) - y\n    dw, db = 2 * np.mean(erro * x), 2 * np.mean(erro)\n    w, b = w - taxa * dw, b - taxa * db\n    print(passo, round(w, 3), round(b, 3))\n# 0 1.867 0.8\n# 1 1.671 0.693\n# 2 1.701 0.686",
+    "en": "import numpy as np\n\nx, y = np.array([1.0, 2, 3]), np.array([2.0, 4, 6])\nw, b, rate = 0.0, 0.0, 0.1\nfor step in range(3):\n    error = (w * x + b) - y\n    dw, db = 2 * np.mean(error * x), 2 * np.mean(error)\n    w, b = w - rate * dw, b - rate * db\n    print(step, round(w, 3), round(b, 3))\n# 0 1.867 0.8\n# 1 1.671 0.693\n# 2 1.701 0.686"
    }
   },
   {

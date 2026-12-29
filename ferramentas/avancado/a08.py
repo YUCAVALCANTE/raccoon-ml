@@ -33,7 +33,7 @@ concha_id = gerador.permutation(np.repeat(np.arange(40), 5))                 # 4
 doente = (gerador.random(40) < 0.5).astype(int)[concha_id]
 X = gerador.normal(size=(40, 6))[concha_id] + gerador.normal(0, 0.05, (200, 6))
 modelo = DecisionTreeClassifier(random_state=0)
-print("misturando fotos:", round(cross_val_score(modelo, X, doente, cv=5).mean(), 2))
+print("«misturando fotos:|mixing photos:»", round(cross_val_score(modelo, X, doente, cv=5).mean(), 2))
 print("«por concha:|by shell:»", round(cv_por_grupo(modelo, X, doente, concha_id), 2))'''
 
 _S3 = '''from sklearn.tree import DecisionTreeClassifier
@@ -79,7 +79,7 @@ print(round(nota_vazada, 2))   # 0.9 em ruído puro || 0.9 on pure noise''', que
     escolha(("Qual destas linhas, rodada **antes** do `cross_val_score`, vaza informação das dobras de teste?", "Which of these lines, run **before** `cross_val_score`, leaks information from the test folds?"), [
         op("x = SelectKBest(k=20).fit_transform(X, y)", "x = SelectKBest(k=20).fit_transform(X, y)", "Ela usa o `y` de todas as conchas para escolher as colunas, inclusive o das que vão ser teste.", "It uses `y` from every shell to choose columns, including the ones that will be test.", True),
         op("x = X[:, :20]  # as 20 primeiras colunas", "x = X[:, :20]  # the first 20 columns", "Escolher colunas por posição não olha a resposta: não vaza.", "Picking columns by position does not look at the answer: no leak."),
-        op("x = np.log1p(np.abs(X))  # conta linha a linha", "x = np.log1p(np.abs(X))  # row-by-row sum", "Uma conta feita em cada valor, sem aprender nada dos dados, não vaza.", "A sum done on each value, without learning anything from the data, does not leak."),
+        op("x = np.log1p(np.abs(X))  # conta linha a linha", "x = np.log1p(np.abs(X))  # element-wise calculation", "Uma conta feita em cada valor, sem aprender nada dos dados, não vaza.", "A calculation done on each value, without learning anything from the data, does not leak."),
         op("modelo = LogisticRegression(max_iter=1000, C=0.1)", "model = LogisticRegression(max_iter=1000, C=0.1)", "Criar o modelo não toca nos dados.", "Creating the model does not touch the data.")],
         [("Quais linhas aprendem alguma coisa dos dados?", "Which lines learn something from the data?"), ("Procure a que usa o `y`.", "Look for the one that uses `y`."), ("Escolher as perguntas da prova depois de ver as respostas dos alunos não mede nada.", "Choosing exam questions after seeing the students' answers measures nothing.")],
         ("Tudo o que usa `fit` nos dados (e principalmente no `y`) vai para dentro do pipeline.", "Anything that calls `fit` on the data (especially on `y`) goes inside the pipeline.")),
@@ -137,13 +137,13 @@ concha_id = gerador.permutation(np.repeat(np.arange(40), 5))                 # 4
 doente = (gerador.random(40) < 0.5).astype(int)[concha_id]
 X = gerador.normal(size=(40, 6))[concha_id] + gerador.normal(0, 0.05, (200, 6))
 modelo = DecisionTreeClassifier(random_state=0)
-print("misturando fotos:", round(cross_val_score(modelo, X, doente, cv=5).mean(), 2))
+print("«misturando fotos:|mixing photos:»", round(cross_val_score(modelo, X, doente, cv=5).mean(), 2))
 resultado = cv_por_grupo(modelo, X, doente, concha_id)
 if resultado is not None:
     print("«por concha:|by shell:»", round(resultado, 2))''', "import numpy as np\n" + _S2,
         [('_np.ndim(cv_por_grupo(_m, _X, _y, _gr)) == 0', "Devolva um número: a média das 5 dobras.", "Return a number: the mean of the 5 folds."),
          ('cv_por_grupo(_m, _X, _y, _gr) < 0.75', "Ainda deu alto demais em dados sem sinal: as fotos da mesma concha estão caindo no treino e no teste. Use `GroupKFold` e passe `groups=grupos`.", "Still too high on data with no signal: photos of the same shell are landing in both training and test. Use `GroupKFold` and pass `groups=groups`."),
-         ('_confere(lambda *a: cv_por_grupo(*a), [(_m, _X, _y, _gr), (_m2, _X2, _y2, _gr2)], _ref)', "Separou por concha, mas a conta não bate: 5 dobras, o `modelo` que você recebeu e a média das notas.", "It split by shell, but the sum does not match: 5 folds, the `model` you were given and the mean of the scores.")],
+         ('_confere(lambda *a: cv_por_grupo(*a), [(_m, _X, _y, _gr), (_m2, _X2, _y2, _gr2)], _ref)', "Separou por concha, mas a conta não bate: 5 dobras, o `modelo` que você recebeu e a média das notas.", "It split by shell, but the calculation does not match: 5 folds, the `model` you were given and the mean of the scores.")],
         [("Que divisor de dobras conhece grupos?", "Which fold splitter knows about groups?"), ("`cross_val_score(modelo, X, y, groups=grupos, cv=GroupKFold(n_splits=5)).mean()`.", "`cross_val_score(model, X, y, groups=groups, cv=GroupKFold(n_splits=5)).mean()`."), ("Provas de gêmeos: se um irmão está na turma da manhã e o outro na da tarde, a cola fica fácil.", "Twins' exams: if one twin sits the morning paper and the other the afternoon one, copying gets easy.")],
         ("Misturando fotos, a árvore acerta perto de 100% em dados sem sinal nenhum; por concha, cai para perto de 50%. A pergunta certa é: o modelo vai ver conchas novas?", "Mixing photos, the tree scores near 100% on data with no signal at all; by shell, it drops to about 50%. The right question is: will the model see new shells?"),
         provas='''import numpy as _np

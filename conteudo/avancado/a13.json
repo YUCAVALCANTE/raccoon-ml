@@ -37,8 +37,8 @@
    },
    "texto": [
     {
-     "pt": "Antes de qualquer boosting, veja quanto um modelo simples consegue. A regressão logística com imputação e escala chega perto de **0,84** de AUC aqui. O seu modelo precisa passar com folga de **0,88** nos dados escondidos.",
-     "en": "Before any boosting, see how far a simple model gets. Logistic regression with imputation and scaling gets close to **0.84** AUC here. Your model must clear **0.88** comfortably on the hidden data."
+     "pt": "Antes de qualquer boosting, veja quanto um modelo simples consegue. A regressão logística com imputação e escala chega perto de **0,88** de AUC aqui. O seu modelo precisa passar de **0,90** nos dados escondidos.",
+     "en": "Before any boosting, see how far a simple model gets. Logistic regression with imputation and scaling gets close to **0.88** AUC here. Your model must go past **0.90** on the hidden data."
     },
     {
      "pt": "O risco vem de **combinações** (pouco oxigênio **e** água quente), e a regressão logística só soma efeitos. Árvores e boosting enxergam a combinação, e o `HistGradientBoostingClassifier` ainda aceita as leituras faltando sem imputação.",
@@ -47,8 +47,8 @@
    ],
    "quem": "tavares",
    "trecho": {
-    "pt": "from sklearn.pipeline import make_pipeline\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\n\nsimples = make_pipeline(SimpleImputer(), StandardScaler(), LogisticRegression())\nprint(avaliar(simples, tabela, mortandade))   # perto de 0,84",
-    "en": "from sklearn.pipeline import make_pipeline\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\n\nsimples = make_pipeline(SimpleImputer(), StandardScaler(), LogisticRegression())\nprint(evaluate(simples, table, die_off))   # close to 0.84"
+    "pt": "from sklearn.pipeline import make_pipeline\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\n\nsimples = make_pipeline(SimpleImputer(), StandardScaler(), LogisticRegression())\nprint(avaliar(simples, tabela, mortandade))   # perto de 0,88",
+    "en": "from sklearn.pipeline import make_pipeline\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\n\nsimples = make_pipeline(SimpleImputer(), StandardScaler(), LogisticRegression())\nprint(evaluate(simples, table, die_off))   # close to 0.88"
    }
   }
  ],
@@ -129,8 +129,8 @@
   {
    "tipo": "codigo",
    "pergunta": {
-    "pt": "**Modelo.** Escreva `escolher()`: devolva o modelo que você quer usar, **sem treinar**. Pode ser boosting, floresta, um pipeline, o que quiser. O jogo avalia a sua escolha com a sua `avaliar`, em dados escondidos com leituras faltando: precisa passar de **0,88** de AUC.",
-    "en": "**Model.** Write `choose_model()`: return the model you want to use, **untrained**. It can be boosting, a forest, a pipeline, anything. The game evaluates your choice with your `evaluate`, on hidden data with missing readings: it must go past **0.88** AUC."
+    "pt": "**Modelo.** Escreva `escolher()`: devolva o modelo que você quer usar, **sem treinar**. Pode ser boosting, floresta, um pipeline, o que quiser. O jogo avalia a sua escolha com a sua `avaliar`, em dados escondidos com leituras faltando: precisa passar de **0,90** de AUC. Se o modelo sorteia algo (floresta, subamostra), fixe o `random_state`: o relatório confere os números rodando de novo.",
+    "en": "**Model.** Write `choose_model()`: return the model you want to use, **untrained**. It can be boosting, a forest, a pipeline, anything. The game evaluates your choice with your `evaluate`, on hidden data with missing readings: it must go past **0.90** AUC. If the model draws anything at random (forest, subsampling), fix its `random_state`: the report checks the numbers by running again."
    },
    "base": {
     "pt": "from sklearn.pipeline import make_pipeline\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\n\ndef escolher():\n    return make_pipeline(SimpleImputer(), StandardScaler(), LogisticRegression())\n\nimport numpy as np\nimport pandas as pd\ngerador = np.random.default_rng(18)\nn = 600\ntabela = pd.DataFrame({\"temperatura\": gerador.normal(28, 2, n), \"oxigenio\": gerador.normal(5.5, 1.3, n),\n                       \"salinidade\": gerador.uniform(5, 35, n), \"chuva\": gerador.exponential(20, n), \"amonia\": gerador.gamma(2, 0.15, n)})\nrisco = 2.2 * ((tabela.oxigenio < 4.5) & (tabela.temperatura > 28.5)) + 1.8 * (tabela.amonia > 0.55) + 0.02 * tabela.chuva + gerador.normal(0, 0.6, n)\nmortandade = (risco > 1.5).astype(int)\ntabela.loc[gerador.random(n) < 0.06, \"oxigenio\"] = np.nan\nprint(type(escolher()).__name__, avaliar(escolher(), tabela, mortandade))",
@@ -151,8 +151,8 @@
       "fb": "Devolva um modelo **sem treinar** que tenha `fit` e `predict_proba`."
      },
      {
-      "teste": "avaliar(escolher(), _X2, _y2) > 0.88",
-      "fb": "Nos dados escondidos, a AUC ficou abaixo de 0,88. O risco vem de combinações: experimente árvores ou boosting."
+      "teste": "avaliar(escolher(), _X2, _y2) > 0.90",
+      "fb": "Nos dados escondidos, a AUC ficou abaixo de 0,90. O risco vem de combinações: experimente árvores ou boosting."
      }
     ],
     "en": [
@@ -165,8 +165,8 @@
       "fb": "Return an **untrained** model that has `fit` and `predict_proba`."
      },
      {
-      "teste": "evaluate(choose_model(), _X2, _y2) > 0.88",
-      "fb": "On the hidden data, AUC stayed below 0.88. The risk comes from combinations: try trees or boosting."
+      "teste": "evaluate(choose_model(), _X2, _y2) > 0.90",
+      "fb": "On the hidden data, AUC stayed below 0.90. The risk comes from combinations: try trees or boosting."
      }
     ]
    },

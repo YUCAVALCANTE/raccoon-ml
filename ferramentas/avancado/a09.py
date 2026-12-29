@@ -26,7 +26,7 @@ from sklearn.naive_bayes import GaussianNB
 ''' + _DADOS + '''
 prob = GaussianNB().fit(X[:2000], doente[:2000]).predict_proba(X[2000:])[:, 1]
 for prevista, real, n in tabela_calibracao(prob, doente[2000:], 5):
-    print(f"disse {prevista:.2f} · aconteceu {real:.2f} · {n} conchas")'''
+    print(f"«disse|said» {prevista:.2f} · «aconteceu|happened» {real:.2f} · {n} «conchas|shells»")'''
 
 _S2 = '''from sklearn.metrics import precision_recall_curve
 
@@ -93,7 +93,7 @@ from sklearn.naive_bayes import GaussianNB
 ''' + _DADOS + '''
 prob = GaussianNB().fit(X[:2000], doente[:2000]).predict_proba(X[2000:])[:, 1]
 for prevista, real, n in tabela_calibracao(prob, doente[2000:], 5):
-    print(f"disse {prevista:.2f} · aconteceu {real:.2f} · {n} conchas")''', "import numpy as np\n\n" + _S1,
+    print(f"«disse|said» {prevista:.2f} · «aconteceu|happened» {real:.2f} · {n} «conchas|shells»")''', "import numpy as np\n\n" + _S1,
         [('_confere(tabela_calibracao, [([0.1, 0.15, 0.7, 0.8], [0, 0, 1, 0], 2)], _ref)', "Com 2 faixas: [0,1; 0,15] na primeira e [0,7; 0,8] na segunda. Cada linha é (média prevista, fração real, quantidade).", "With 2 bins: [0.1; 0.15] in the first and [0.7; 0.8] in the second. Each row is (predicted mean, observed fraction, count)."),
          ('_confere(tabela_calibracao, [([0.05, 0.95, 0.9], [0, 1, 1], 10), ([0.31, 0.39, 0.35], [1, 0, 0], 5)], _ref)', "Faixa vazia não entra na lista.", "An empty bin does not go into the list."),
          ('_confere(tabela_calibracao, [([0.0, 1.0, 0.5, 0.2], [0, 1, 1, 0], 4), (_p, _y, 5)], _ref)', "A probabilidade 1,0 entra na última faixa, e não numa faixa a mais. Confira também as bordas: 0,5 com 4 faixas fica na terceira.", "A probability of 1.0 goes into the last bin, not an extra one. Also check the edges: 0.5 with 4 bins sits in the third.")],
@@ -116,7 +116,7 @@ def tabela_calibracao(prob, y, faixas):
         if m:
             linhas.append((sum(p for p, _ in m) / len(m), sum(v for _, v in m) / len(m), len(m)))
     return linhas'''], pacotes=SK),
-    escolha(("Na tabela, a faixa de cima diz **0,96** e só **70%** dessas conchas estão doentes. A AUC do modelo é ótima. O que fazer antes de usar a probabilidade para decidir o exame?", "In the table, the top bin says **0.96** and only **70%** of those shells are sick. The model's AUC is great. What should you do before using the probability to decide on the exam?"), [
+    escolha(("Na tabela, a faixa de cima diz **0,96** e só **70%** dessas conchas estão doentes. A AUC do modelo é boa. O que fazer antes de usar a probabilidade para decidir o exame?", "In the table, the top bin says **0.96** and only **70%** of those shells are sick. The model's AUC is good. What should you do before using the probability to decide on the exam?"), [
         op("Calibrar com CalibratedClassifierCV e conferir de novo a tabela e o Brier", "Calibrate with CalibratedClassifierCV and check the table and the Brier score again", "A ordem já é boa; falta corrigir o tamanho dos números.", "The order is already good; what is left is fixing the size of the numbers.", True),
         op("Trocar de modelo, porque um modelo com AUC alta nunca pode estar descalibrado", "Swap models, because a model with high AUC can never be badly calibrated", "Pode, sim: a AUC só vê a ordem. É justamente o caso aqui.", "It can: AUC only sees order. That is exactly the case here."),
         op("Baixar o corte de decisão de 0,5 para 0,3, que corrige as probabilidades", "Lower the decision cut from 0.5 to 0.3, which corrects the probabilities themselves", "Mudar o corte muda quem é marcado, mas o 0,96 continua mentindo.", "Changing the cut changes who gets flagged, but the 0.96 keeps lying."),

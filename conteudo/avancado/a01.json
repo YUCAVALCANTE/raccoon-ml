@@ -56,8 +56,8 @@
     }
    },
    "trecho": {
-    "pt": "import numpy as np\nfrom sklearn.tree import DecisionTreeRegressor\n\ny = np.array([18.0, 24.0, 23.0, 15.0])\nX = np.array([[0.5], [2.5], [2.0], [0.2]])   # maré em metros\nprevisao = np.full(4, y.mean())               # [20, 20, 20, 20]\nfor rodada in (1, 2):\n    residuo = y - previsao\n    toco = DecisionTreeRegressor(max_depth=1).fit(X, residuo)\n    previsao = previsao + 0.5 * toco.predict(X)\n    print(rodada, previsao)\n# 1 [18.25 21.75 21.75 18.25]\n# 2 [17.38 22.62 22.62 17.38]",
-    "en": "import numpy as np\nfrom sklearn.tree import DecisionTreeRegressor\n\ny = np.array([18.0, 24.0, 23.0, 15.0])\nX = np.array([[0.5], [2.5], [2.0], [0.2]])   # tide in metres\nprediction = np.full(4, y.mean())               # [20, 20, 20, 20]\nfor round_no in (1, 2):\n    residual = y - prediction\n    stump = DecisionTreeRegressor(max_depth=1).fit(X, residual)\n    prediction = prediction + 0.5 * stump.predict(X)\n    print(round_no, prediction)\n# 1 [18.25 21.75 21.75 18.25]\n# 2 [17.38 22.62 22.62 17.38]"
+    "pt": "import numpy as np\nfrom sklearn.tree import DecisionTreeRegressor\n\ny = np.array([18.0, 24.0, 23.0, 15.0])\nX = np.array([[0.5], [2.5], [2.0], [0.2]])   # maré em metros\nprevisao = np.full(4, y.mean())               # [20, 20, 20, 20]\nfor rodada in (1, 2):\n    residuo = y - previsao\n    toco = DecisionTreeRegressor(max_depth=1).fit(X, residuo)\n    previsao = previsao + 0.5 * toco.predict(X)\n    print(rodada, previsao)\n# 1 [18.25 21.75 21.75 18.25]\n# 2 [18.79 22.29 22.29 16.63]",
+    "en": "import numpy as np\nfrom sklearn.tree import DecisionTreeRegressor\n\ny = np.array([18.0, 24.0, 23.0, 15.0])\nX = np.array([[0.5], [2.5], [2.0], [0.2]])   # tide in metres\nprediction = np.full(4, y.mean())               # [20, 20, 20, 20]\nfor round_no in (1, 2):\n    residual = y - prediction\n    stump = DecisionTreeRegressor(max_depth=1).fit(X, residual)\n    prediction = prediction + 0.5 * stump.predict(X)\n    print(round_no, prediction)\n# 1 [18.25 21.75 21.75 18.25]\n# 2 [18.79 22.29 22.29 16.63]"
    }
   },
   {
@@ -71,8 +71,8 @@
      "en": "On training data, boosting error only goes down: with enough rounds it memorises everything. On **validation** the error falls, reaches a bottom and rises again. The bottom round is where to stop: that is **early stopping**."
     },
     {
-     "pt": "O `HistGradientBoostingRegressor` faz tudo isso sozinho e rápido: agrupa cada coluna em até 255 faixas, aceita **valores faltando** (`NaN`) sem imputar e para quando a validação interna não melhora por `n_iter_no_change` rodadas.",
-     "en": "`HistGradientBoostingRegressor` does all this on its own and fast: it groups each column into at most 255 bins, accepts **missing values** (`NaN`) without imputing and stops when the internal validation does not improve for `n_iter_no_change` rounds."
+     "pt": "O `HistGradientBoostingRegressor` faz tudo isso sozinho e rápido: agrupa cada coluna em até 255 faixas, aceita **valores faltando** (`NaN`) sem imputar e, com `early_stopping=True`, para quando a validação interna não melhora por `n_iter_no_change` rodadas (o padrão só liga isso acima de 10 mil linhas).",
+     "en": "`HistGradientBoostingRegressor` does all this on its own and fast: it groups each column into at most 255 bins, accepts **missing values** (`NaN`) without imputing and, with `early_stopping=True`, stops when the internal validation does not improve for `n_iter_no_change` rounds (by default this only switches on above 10,000 rows)."
     }
    ],
    "quem": "tavares",
@@ -200,8 +200,8 @@
     }
    ],
    "certo": {
-    "pt": "Você escreveu um gradient boosting de verdade. Com 100 rodadas o MAE de treino cai de uns 4,7 para perto de 1: falta saber se isso vale fora do treino.",
-    "en": "You wrote a real gradient boosting. With 100 rounds the training MAE falls from about 4.7 to near 1: what is left is knowing whether that holds outside training."
+    "pt": "Você escreveu um gradient boosting de verdade. Com 100 rodadas o MAE de treino cai de uns 3,7 para perto de 0,7: falta saber se isso vale fora do treino.",
+    "en": "You wrote a real gradient boosting. With 100 rounds the training MAE falls from about 3.7 to near 0.7: what is left is knowing whether that holds outside training."
    },
    "pacotes": [
     "sklearn"
@@ -280,8 +280,8 @@
     }
    ],
    "certo": {
-    "pt": "Com taxa 0,3 a validação chega ao fundo bem antes da rodada 300 e depois sobe devagar. Aquela rodada é o `n_estimators` honesto, achado sem olhar o teste.",
-    "en": "With a rate of 0.3, validation reaches its bottom well before round 300 and then rises slowly. That round is the honest `n_estimators`, found without looking at the test set."
+    "pt": "Com taxa 0,3 a curva de validação desce rápido e depois fica quase plana: o ganho das últimas centenas de rodadas é pequeno. A rodada do menor erro é o `n_estimators` honesto, achado sem olhar o teste; numa curva plana, ficar com menos rodadas custa quase nada.",
+    "en": "With a rate of 0.3 the validation curve drops fast and then goes almost flat: the last few hundred rounds gain little. The round with the lowest error is the honest `n_estimators`, found without looking at the test set; on a flat curve, keeping fewer rounds costs almost nothing."
    },
    "pacotes": [
     "sklearn"
@@ -311,11 +311,11 @@
    },
    "base": {
     "pt": "from sklearn.ensemble import HistGradientBoostingRegressor\n\ndef treinar_hgb(X, y):\n    pass\n\nimport numpy as np\ngerador = np.random.default_rng(7)\nmare = gerador.uniform(0, 3, 300)\nchuva = gerador.uniform(0, 40, 300)\nsalinidade = 12 + 6 * mare - 0.25 * chuva + 3 * np.sin(2 * mare) + gerador.normal(0, 1, 300)\nX = np.column_stack([mare, chuva])\nX[::9, 1] = np.nan  # o pluviômetro falhou em alguns dias\nmodelo = treinar_hgb(X, salinidade)\nif modelo is not None:\n    print(\"parou em\", modelo.n_iter_, \"rodadas\")",
-    "en": "from sklearn.ensemble import HistGradientBoostingRegressor\n\ndef train_hgb(X, y):\n    pass\n\nimport numpy as np\nrng = np.random.default_rng(7)\ntide = rng.uniform(0, 3, 300)\nrain = rng.uniform(0, 40, 300)\nsalinity = 12 + 6 * tide - 0.25 * rain + 3 * np.sin(2 * tide) + rng.normal(0, 1, 300)\nX = np.column_stack([tide, rain])\nX[::9, 1] = np.nan  # the rain gauge failed on some days\nmodel = train_hgb(X, salinity)\nif model is not None:\n    print(\"parou em\", model.n_iter_, \"rounds\")"
+    "en": "from sklearn.ensemble import HistGradientBoostingRegressor\n\ndef train_hgb(X, y):\n    pass\n\nimport numpy as np\nrng = np.random.default_rng(7)\ntide = rng.uniform(0, 3, 300)\nrain = rng.uniform(0, 40, 300)\nsalinity = 12 + 6 * tide - 0.25 * rain + 3 * np.sin(2 * tide) + rng.normal(0, 1, 300)\nX = np.column_stack([tide, rain])\nX[::9, 1] = np.nan  # the rain gauge failed on some days\nmodel = train_hgb(X, salinity)\nif model is not None:\n    print(\"stopped at\", model.n_iter_, \"rounds\")"
    },
    "solucao": {
     "pt": "from sklearn.ensemble import HistGradientBoostingRegressor\n\ndef treinar_hgb(X, y):\n    modelo = HistGradientBoostingRegressor(max_iter=1000, early_stopping=True, validation_fraction=0.2, n_iter_no_change=10, random_state=0)\n    return modelo.fit(X, y)\n\nimport numpy as np\ngerador = np.random.default_rng(7)\nmare = gerador.uniform(0, 3, 300)\nchuva = gerador.uniform(0, 40, 300)\nsalinidade = 12 + 6 * mare - 0.25 * chuva + 3 * np.sin(2 * mare) + gerador.normal(0, 1, 300)\nX = np.column_stack([mare, chuva])\nX[::9, 1] = np.nan  # o pluviômetro falhou em alguns dias\nmodelo = treinar_hgb(X, salinidade)\nprint(\"parou em\", modelo.n_iter_, \"rodadas\")",
-    "en": "from sklearn.ensemble import HistGradientBoostingRegressor\n\ndef train_hgb(X, y):\n    model = HistGradientBoostingRegressor(max_iter=1000, early_stopping=True, validation_fraction=0.2, n_iter_no_change=10, random_state=0)\n    return model.fit(X, y)\n\nimport numpy as np\nrng = np.random.default_rng(7)\ntide = rng.uniform(0, 3, 300)\nrain = rng.uniform(0, 40, 300)\nsalinity = 12 + 6 * tide - 0.25 * rain + 3 * np.sin(2 * tide) + rng.normal(0, 1, 300)\nX = np.column_stack([tide, rain])\nX[::9, 1] = np.nan  # the rain gauge failed on some days\nmodel = train_hgb(X, salinity)\nprint(\"parou em\", model.n_iter_, \"rounds\")"
+    "en": "from sklearn.ensemble import HistGradientBoostingRegressor\n\ndef train_hgb(X, y):\n    model = HistGradientBoostingRegressor(max_iter=1000, early_stopping=True, validation_fraction=0.2, n_iter_no_change=10, random_state=0)\n    return model.fit(X, y)\n\nimport numpy as np\nrng = np.random.default_rng(7)\ntide = rng.uniform(0, 3, 300)\nrain = rng.uniform(0, 40, 300)\nsalinity = 12 + 6 * tide - 0.25 * rain + 3 * np.sin(2 * tide) + rng.normal(0, 1, 300)\nX = np.column_stack([tide, rain])\nX[::9, 1] = np.nan  # the rain gauge failed on some days\nmodel = train_hgb(X, salinity)\nprint(\"stopped at\", model.n_iter_, \"rounds\")"
    },
    "verifica": {
     "pt": [

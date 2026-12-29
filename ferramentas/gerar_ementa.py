@@ -14,6 +14,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 S = json.loads((RAIZ / "ementa" / "fonte" / "site.json").read_text(encoding="utf-8"))
 ICONES = json.loads((RAIZ / "ementa" / "fonte" / "icones.json").read_text(encoding="utf-8"))
+AV = json.loads((RAIZ / "conteudo" / "avancado" / "indice.json").read_text(encoding="utf-8"))
 JOGO_M = {m["nome"]: m for m in json.loads((RAIZ / "conteudo" / "jogo" / "mundos.json").read_text(encoding="utf-8"))["mundos"]}
 e = lambda s: html.escape(str(s), quote=False)
 a = lambda s: html.escape(str(s), quote=True)
@@ -274,6 +275,17 @@ pagina = f'''<!doctype html>
         {T(S["mvp"]["texto"], "p")}
         <ul class="chips">{hoje_html}</ul>
         <a class="btn primario" href="../">{T(L("Jogar agora", "Play now"))}</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="avancado" class="faixa">
+    <div class="wrap">
+      <div class="folha revela">
+        <h2><small>{T(L("Nível avançado", "Advanced level"))}</small>{T(L("A Passarela do Mangue", "The Mangrove Boardwalk"))}</h2>
+        {T(L(f"Depois do laboratório, {len(AV['missoes'])} casos inteiros para resolver escrevendo funções em Python, com XGBoost, LightGBM, DBSCAN e Isolation Forest. É opcional: cada missão abre com um mundo, em qualquer ordem, e nada aqui muda o certificado.", f"Past the lab, {len(AV['missoes'])} whole cases to solve by writing Python functions, with XGBoost, LightGBM, DBSCAN and Isolation Forest. It is optional: each mission opens with a world, in any order, and nothing here changes the certificate."), "p")}
+        <ul class="chips">{"".join(T(m["titulo"], "li") for m in AV["missoes"])}</ul>
+        <a class="btn" href="../#/passarela">{T(L("Ver a passarela", "See the boardwalk"))}</a>
       </div>
     </div>
   </section>

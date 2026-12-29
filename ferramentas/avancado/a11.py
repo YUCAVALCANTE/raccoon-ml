@@ -53,7 +53,7 @@ def _tab(d):
     return {c: [round(float(v), 9) for v in d[c]] for c in d.columns} | {"_i": [str(i) for i in d.index]}
 '''
 
-MISSAO = missao(("Lags e backtest de 7 dias", "Lags and a 7-day backtest"), 40, "16",
+MISSAO = missao(("Lags e backtest dia a dia", "Lags and a day-by-day backtest"), 40, "16",
     ("Prever as visitas ao mirante da estação só com o passado: montar as colunas de lag, bater a regra “repete a semana passada” e fazer o backtest dia a dia, sem espiar o futuro.", "Forecast visits to the station's lookout using only the past: build lag columns, beat the “repeat last week” rule and run a day-by-day backtest, without peeking at the future."), [
     ideia(("Quantos vêm amanhã?", "How many come tomorrow?"), [
         ("O mirante da estação recebe visitas todo dia, com fim de semana cheio e um crescimento lento. A estação quer saber, na véspera, quantos guias escalar. No Mundo 16 você viu a regra de ouro: **o futuro não entra no treino**.", "The station's lookout gets visits every day, with busy weekends and slow growth. The station wants to know, the day before, how many guides to roster. In World 16 you saw the golden rule: **the future stays out of training**."),
@@ -64,9 +64,9 @@ MISSAO = missao(("Lags e backtest de 7 dias", "Lags and a 7-day backtest"), 40, 
         '''ontem = visitas.shift(1)
 print(pd.DataFrame({"visitas": visitas, "lag_1": ontem}).head(3))
 #             visitas  lag_1
-# 2026-01-05     29.0    NaN
-# 2026-01-06     32.6   29.0
-# 2026-01-07     31.2   32.6''', quem="tavares",
+# 2026-01-05     33.2    NaN
+# 2026-01-06     37.4   33.2
+# 2026-01-07     23.5   37.4''', quem="tavares",
         termo=(("Lag", "Lag"), ("O valor da própria série k passos atrás, usado como coluna para prever o valor de agora. lag_1 é ontem; lag_7, o mesmo dia da semana anterior.", "The series' own value k steps back, used as a column to predict the current value. lag_1 is yesterday; lag_7, the same weekday last week."))),
     ideia(("O backtest anda com o calendário", "The backtest walks with the calendar"), [
         ("Para medir o modelo como ele vai ser usado, ande dia a dia: para prever o dia `t`, treine **só com as linhas anteriores a `t`**, preveja `t`, guarde o erro e passe para `t + 1`. É o **backtest** com janela crescente.", "To measure the model as it will be used, walk day by day: to forecast day `t`, train **only on rows before `t`**, forecast `t`, keep the error and move to `t + 1`. That is the **backtest** with an expanding window."),

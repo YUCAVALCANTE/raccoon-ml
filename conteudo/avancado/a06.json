@@ -37,8 +37,8 @@
    },
    "texto": [
     {
-     "pt": "Se o pandas adivinhar os tipos, `12,5` vira texto, `999` vira número de verdade e `n/d` some sem aviso. Leia com `dtype=str` e decida você cada conversão. `errors=\"coerce\"` transforma o que não é número em `NaN`, em vez de parar.",
-     "en": "If pandas guesses the types, `12,5` becomes text, `999` becomes a real number and `n/d` vanishes without warning. Read with `dtype=str` and decide each conversion yourself. `errors=\"coerce\"` turns whatever is not a number into `NaN`, instead of stopping."
+     "pt": "Se o pandas adivinhar os tipos, `12,5` vira texto, `999` vira número de verdade, `n/d` deixa a coluna inteira como texto e a célula vazia vira `NaN` sem aviso. Leia com `dtype=str` e decida você cada conversão. `errors=\"coerce\"` transforma o que não é número em `NaN`, em vez de parar.",
+     "en": "If pandas guesses the types, `12,5` becomes text, `999` becomes a real number, `n/d` leaves the whole column as text and the empty cell becomes `NaN` without warning. Read with `dtype=str` and decide each conversion yourself. `errors=\"coerce\"` turns whatever is not a number into `NaN`, instead of stopping."
     },
     {
      "pt": "`999` é um **código de falha**, não uma salinidade. Trocar por `NaN` é dizer a verdade: não sabemos. Trocar pela média seria inventar um valor que ninguém mediu.",

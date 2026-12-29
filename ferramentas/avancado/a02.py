@@ -25,7 +25,7 @@ def treinar_xgb(x_treino, y_treino, x_val, y_val):
 floracao = (risco > 1.2).astype(int)
 modelo = treinar_xgb(X[:700], floracao[:700], X[700:950], floracao[700:950])
 print("«melhor rodada:|best round:»", getattr(modelo, "best_iteration", "«nenhuma, sem parada|none, no early stopping»"))
-print("AUC no teste:", round(roc_auc_score(floracao[950:], modelo.predict_proba(X[950:])[:, 1]), 3))'''
+print("«AUC no teste:|test AUC:»", round(roc_auc_score(floracao[950:], modelo.predict_proba(X[950:])[:, 1]), 3))'''
 
 _S2 = '''from xgboost import XGBClassifier
 from sklearn.metrics import recall_score
@@ -42,7 +42,7 @@ def treinar_raro(X, y):
 floracao = (risco > 2.45).astype(int)
 print("«florações:|blooms:»", floracao.mean().round(3))
 modelo = treinar_raro(X[:900], floracao[:900])
-print("recall no teste:", round(recall_score(floracao[900:], modelo.predict(X[900:])), 2))'''
+print("«recall no teste:|test recall:»", round(recall_score(floracao[900:], modelo.predict(X[900:])), 2))'''
 
 _PROVA = '''import numpy as _np
 from sklearn.metrics import roc_auc_score as _auc, recall_score as _rec
@@ -66,7 +66,7 @@ MISSAO = missao(("XGBoost: profundidade, taxa e parada antecipada", "XGBoost: de
 modelo = XGBClassifier(n_estimators=1000, learning_rate=0.1, max_depth=3,
                        early_stopping_rounds=20, eval_metric="logloss")
 modelo.fit(x_treino, y_treino, eval_set=[(x_val, y_val)], verbose=False)
-print(modelo.best_iteration)   # 51: as outras 949 nem chegaram a ser feitas || 51: the other 949 were never built
+print(modelo.best_iteration)   # 40: umas 20 a mais foram feitas e descartadas; as outras ~940 nem chegaram a ser feitas || 40: about 20 more were built and dropped; the other ~940 were never built
 print(modelo.predict_proba(x_teste)[:5, 1])''', quem="tavares",
         termo=(("Regularização", "Regularisation"), ("Um custo extra para árvores complicadas, somado ao erro. No XGBoost, reg_lambda encolhe o valor das folhas e gamma exige um ganho mínimo para fazer um corte.", "An extra cost for complicated trees, added to the error. In XGBoost, reg_lambda shrinks leaf values and gamma demands a minimum gain to make a split."))),
     ideia(("Os botões que mais importam", "The knobs that matter most"), [
@@ -93,7 +93,7 @@ floracao = (risco > 1.2).astype(int)
 modelo = treinar_xgb(X[:700], floracao[:700], X[700:950], floracao[700:950])
 if modelo is not None:
     print("«melhor rodada:|best round:»", getattr(modelo, "best_iteration", "«nenhuma, sem parada|none, no early stopping»"))
-    print("AUC no teste:", round(roc_auc_score(floracao[950:], modelo.predict_proba(X[950:])[:, 1]), 3))''', _S1,
+    print("«AUC no teste:|test AUC:»", round(roc_auc_score(floracao[950:], modelo.predict_proba(X[950:])[:, 1]), 3))''', _S1,
         [('type(_m).__name__ == "XGBClassifier"', "Devolva o `XGBClassifier` já treinado, e não as previsões.", "Return the already trained `XGBClassifier`, not the predictions."),
          ('_parou', "O modelo não parou sozinho. Dê `early_stopping_rounds` no construtor, `n_estimators` folgado e passe `eval_set=[(x_val, y_val)]` no `fit`.", "The model did not stop on its own. Give `early_stopping_rounds` in the constructor, a generous `n_estimators` and pass `eval_set=[(X_val, y_val)]` to `fit`."),
          ('_a > 0.875', "Parou, mas a AUC em dados novos ficou baixa. Profundidade 1 não enxerga o “quente e com nitrato”; taxa muito alta para cedo demais.", "It stopped, but the AUC on new data is low. Depth 1 cannot see “warm and high in nitrate”; a very high rate stops too early.")],
@@ -124,12 +124,12 @@ floracao = (risco > 2.45).astype(int)
 print("«florações:|blooms:»", floracao.mean().round(3))
 modelo = treinar_raro(X[:900], floracao[:900])
 if modelo is not None:
-    print("recall no teste:", round(recall_score(floracao[900:], modelo.predict(X[900:])), 2))''', _S2,
+    print("«recall no teste:|test recall:»", round(recall_score(floracao[900:], modelo.predict(X[900:])), 2))''', _S2,
         [('type(_m).__name__ == "XGBClassifier"', "Devolva o `XGBClassifier` já treinado.", "Return the already trained `XGBClassifier`."),
          ('_r >= 0.75', "O modelo perde floração demais no corte 0,5. Dê mais peso a cada floração com `scale_pos_weight` (negativos ÷ positivos, calculado a partir de `y`).", "The model misses too many blooms at the 0.5 cut. Give each bloom more weight with `scale_pos_weight` (negatives ÷ positives, computed from `y`)."),
          ('_alarme <= 0.25 and _a > 0.93', "Pega as florações, mas dá alarme em mais de 1 dia a cada 4: assim ninguém mais acredita nele. Peso grande demais ou árvores pobres demais (poucas rodadas, um corte só) fazem isso.", "It catches the blooms, but raises the alarm on more than 1 day in 4: nobody will believe it any more. A weight that is too big or trees that are too poor (few rounds, a single split) do that.")],
         [("Por que o corte 0,5 quase nunca dispara com 8% de positivos?", "Why does the 0.5 cut almost never fire with 8% positives?"), ("Calcule `(y == 0).sum() / (y == 1).sum()` dentro da função e passe em `scale_pos_weight`.", "Compute `(y == 0).sum() / (y == 1).sum()` inside the function and pass it as `scale_pos_weight`."), ("Separe os últimos 20% de `X` e `y` para o `eval_set`, como na outra função.", "Set aside the last 20% of `X` and `y` for the `eval_set`, as in the other function.")],
-        ("Com peso 11, o mesmo modelo pega umas 9 em 10 florações. O custo são mais alarmes falsos: quem decide o equilíbrio é quem paga cada erro, como no Mundo 14.", "With a weight of 11, the same model catches about 9 in 10 blooms. The cost is more false alarms: the balance is decided by whoever pays for each error, as in World 14."),
+        ("Com peso perto de 12, o mesmo modelo pega uns 85% das florações. O custo são mais alarmes falsos: quem decide o equilíbrio é quem paga cada erro, como no Mundo 14.", "With a weight near 12, the same model catches about 85% of the blooms. The cost is more false alarms: the balance is decided by whoever pays for each error, as in World 14."),
         provas=_PROVA + '''_X, _y = _dados(5, 1500, 2.45)
 _m = treinar_raro(_X[:1000], _y[:1000])
 _r = _rec(_y[1000:], _m.predict(_X[1000:]))

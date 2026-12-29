@@ -199,8 +199,8 @@
   {
    "id": "a11",
    "titulo": {
-    "pt": "Lags e backtest de 7 dias",
-    "en": "Lags and a 7-day backtest"
+    "pt": "Lags e backtest dia a dia",
+    "en": "Lags and a day-by-day backtest"
    },
    "resumo": {
     "pt": "Prever as visitas ao mirante da estação só com o passado: montar as colunas de lag, bater a regra “repete a semana passada” e fazer o backtest dia a dia, sem espiar o futuro.",
@@ -214,11 +214,11 @@
    "id": "a12",
    "titulo": {
     "pt": "Modelo em produção: joblib, prever() e PSI",
-    "en": "A model in production: joblib, predict() and PSI"
+    "en": "A model in production: joblib, predict_rows() and PSI"
    },
    "resumo": {
     "pt": "Levar o alarme de floração para fora do caderno: salvar o pipeline inteiro com joblib, escrever um prever() que recusa entrada ruim com o motivo e medir com o PSI quando os sensores mudaram.",
-    "en": "Take the bloom alarm out of the notebook: save the whole pipeline with joblib, write a predict() that refuses bad input with a reason and measure with PSI when the sensors changed."
+    "en": "Take the bloom alarm out of the notebook: save the whole pipeline with joblib, write a predict_rows() that refuses bad input with a reason and measure with PSI when the sensors changed."
    },
    "mundo": "17",
    "minutos": 40,

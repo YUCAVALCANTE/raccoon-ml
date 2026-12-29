@@ -112,12 +112,12 @@
     {
      "texto": {
       "pt": "x = np.log1p(np.abs(X))  # conta linha a linha",
-      "en": "x = np.log1p(np.abs(X))  # row-by-row sum"
+      "en": "x = np.log1p(np.abs(X))  # element-wise calculation"
      },
      "ok": false,
      "fb": {
       "pt": "Uma conta feita em cada valor, sem aprender nada dos dados, não vaza.",
-      "en": "A sum done on each value, without learning anything from the data, does not leak."
+      "en": "A calculation done on each value, without learning anything from the data, does not leak."
      }
     },
     {
@@ -284,11 +284,11 @@
    },
    "base": {
     "pt": "import numpy as np\nfrom sklearn.model_selection import GroupKFold, cross_val_score\n\ndef cv_por_grupo(modelo, X, y, grupos):\n    pass\n\nfrom sklearn.tree import DecisionTreeClassifier\ngerador = np.random.default_rng(1)\nconcha_id = gerador.permutation(np.repeat(np.arange(40), 5))                 # 40 conchas, 5 fotos de cada\ndoente = (gerador.random(40) < 0.5).astype(int)[concha_id]\nX = gerador.normal(size=(40, 6))[concha_id] + gerador.normal(0, 0.05, (200, 6))\nmodelo = DecisionTreeClassifier(random_state=0)\nprint(\"misturando fotos:\", round(cross_val_score(modelo, X, doente, cv=5).mean(), 2))\nresultado = cv_por_grupo(modelo, X, doente, concha_id)\nif resultado is not None:\n    print(\"por concha:\", round(resultado, 2))",
-    "en": "import numpy as np\nfrom sklearn.model_selection import GroupKFold, cross_val_score\n\ndef grouped_cv(model, X, y, groups):\n    pass\n\nfrom sklearn.tree import DecisionTreeClassifier\nrng = np.random.default_rng(1)\nshell_id = rng.permutation(np.repeat(np.arange(40), 5))                 # 40 shells, 5 photos each\nsick = (rng.random(40) < 0.5).astype(int)[shell_id]\nX = rng.normal(size=(40, 6))[shell_id] + rng.normal(0, 0.05, (200, 6))\nmodel = DecisionTreeClassifier(random_state=0)\nprint(\"misturando fotos:\", round(cross_val_score(model, X, sick, cv=5).mean(), 2))\nresult = grouped_cv(model, X, sick, shell_id)\nif result is not None:\n    print(\"by shell:\", round(result, 2))"
+    "en": "import numpy as np\nfrom sklearn.model_selection import GroupKFold, cross_val_score\n\ndef grouped_cv(model, X, y, groups):\n    pass\n\nfrom sklearn.tree import DecisionTreeClassifier\nrng = np.random.default_rng(1)\nshell_id = rng.permutation(np.repeat(np.arange(40), 5))                 # 40 shells, 5 photos each\nsick = (rng.random(40) < 0.5).astype(int)[shell_id]\nX = rng.normal(size=(40, 6))[shell_id] + rng.normal(0, 0.05, (200, 6))\nmodel = DecisionTreeClassifier(random_state=0)\nprint(\"mixing photos:\", round(cross_val_score(model, X, sick, cv=5).mean(), 2))\nresult = grouped_cv(model, X, sick, shell_id)\nif result is not None:\n    print(\"by shell:\", round(result, 2))"
    },
    "solucao": {
     "pt": "import numpy as np\nfrom sklearn.model_selection import GroupKFold, cross_val_score\n\ndef cv_por_grupo(modelo, X, y, grupos):\n    return cross_val_score(modelo, X, y, groups=grupos, cv=GroupKFold(n_splits=5)).mean()\n\nfrom sklearn.tree import DecisionTreeClassifier\ngerador = np.random.default_rng(1)\nconcha_id = gerador.permutation(np.repeat(np.arange(40), 5))                 # 40 conchas, 5 fotos de cada\ndoente = (gerador.random(40) < 0.5).astype(int)[concha_id]\nX = gerador.normal(size=(40, 6))[concha_id] + gerador.normal(0, 0.05, (200, 6))\nmodelo = DecisionTreeClassifier(random_state=0)\nprint(\"misturando fotos:\", round(cross_val_score(modelo, X, doente, cv=5).mean(), 2))\nprint(\"por concha:\", round(cv_por_grupo(modelo, X, doente, concha_id), 2))",
-    "en": "import numpy as np\nfrom sklearn.model_selection import GroupKFold, cross_val_score\n\ndef grouped_cv(model, X, y, groups):\n    return cross_val_score(model, X, y, groups=groups, cv=GroupKFold(n_splits=5)).mean()\n\nfrom sklearn.tree import DecisionTreeClassifier\nrng = np.random.default_rng(1)\nshell_id = rng.permutation(np.repeat(np.arange(40), 5))                 # 40 shells, 5 photos each\nsick = (rng.random(40) < 0.5).astype(int)[shell_id]\nX = rng.normal(size=(40, 6))[shell_id] + rng.normal(0, 0.05, (200, 6))\nmodel = DecisionTreeClassifier(random_state=0)\nprint(\"misturando fotos:\", round(cross_val_score(model, X, sick, cv=5).mean(), 2))\nprint(\"by shell:\", round(grouped_cv(model, X, sick, shell_id), 2))"
+    "en": "import numpy as np\nfrom sklearn.model_selection import GroupKFold, cross_val_score\n\ndef grouped_cv(model, X, y, groups):\n    return cross_val_score(model, X, y, groups=groups, cv=GroupKFold(n_splits=5)).mean()\n\nfrom sklearn.tree import DecisionTreeClassifier\nrng = np.random.default_rng(1)\nshell_id = rng.permutation(np.repeat(np.arange(40), 5))                 # 40 shells, 5 photos each\nsick = (rng.random(40) < 0.5).astype(int)[shell_id]\nX = rng.normal(size=(40, 6))[shell_id] + rng.normal(0, 0.05, (200, 6))\nmodel = DecisionTreeClassifier(random_state=0)\nprint(\"mixing photos:\", round(cross_val_score(model, X, sick, cv=5).mean(), 2))\nprint(\"by shell:\", round(grouped_cv(model, X, sick, shell_id), 2))"
    },
    "verifica": {
     "pt": [
@@ -324,7 +324,7 @@
      },
      {
       "teste": "_confere(lambda *a: grouped_cv(*a), [(_m, _X, _y, _gr), (_m2, _X2, _y2, _gr2)], _ref)",
-      "fb": "It split by shell, but the sum does not match: 5 folds, the `model` you were given and the mean of the scores."
+      "fb": "It split by shell, but the calculation does not match: 5 folds, the `model` you were given and the mean of the scores."
      }
     ]
    },

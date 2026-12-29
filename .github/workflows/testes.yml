@@ -2,6 +2,7 @@ name: Testes
 
 # Roda a cada envio e a cada pull request: confere se o jogo, a ementa, o conteúdo e as páginas de aula estão em dia
 # com os geradores, a sintaxe do JavaScript, a página no Chromium, joga as 54 lições e as 18 missões de ponta a ponta, com o Python rodando,
+# confere a Passarela do Mangue (nível avançado: soluções, erros conhecidos e tempo no Pyodide),
 # e faz a auditoria de acessibilidade (axe, WCAG 2.2 AA) no computador, no celular e em 320 px.
 on:
   push:
@@ -25,6 +26,7 @@ jobs:
           python3 ferramentas/gerar_pagina.py --conferir
           python3 ferramentas/gerar_ementa.py --conferir
           python3 ferramentas/gerar_aulas.py --conferir
+          python3 ferramentas/gerar_avancado.py --conferir
       - name: Sintaxe do JavaScript
         run: for f in js/jogo/*.js js/python/*.js ementa/js/*.js testes/*.js testes/*.mjs ferramentas/arte/*.js; do node --check "$f"; done
       - name: Manifest e ruleset são JSON válido
@@ -45,3 +47,30 @@ jobs:
           node testes/jogo.mjs http://localhost:8765/
           node testes/conta.mjs http://localhost:8765/
           node testes/acessibilidade.mjs http://localhost:8765/
+          node testes/passarela.mjs http://localhost:8765/
+
+  passarela:
+    # A Passarela do Mangue (nível avançado): cada solução, cada solução alternativa e cada erro conhecido rodam com as mesmas
+    # versões do Pyodide 0.27.2 (numpy 2.0.2, pandas 2.2.3, scikit-learn 1.6.1, xgboost 2.1.2, lightgbm 4.5.0), em português e
+    # em inglês; depois as soluções rodam no Pyodide de verdade, medindo o tempo (abaixo de 9 s cada).
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Versões iguais às do Pyodide
+        run: python -m pip install --quiet numpy==2.0.2 pandas==2.2.3 scikit-learn==1.6.1 scipy==1.14.1 xgboost==2.1.2 lightgbm==4.5.0 joblib
+      - name: Soluções, alternativas e erros conhecidos
+        env:
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+        run: python -W ignore testes/avancado.py
+      - name: No Pyodide de verdade
+        run: |
+          curl -sSL -o /tmp/pyodide.tar.bz2 https://github.com/pyodide/pyodide/releases/download/0.27.2/pyodide-0.27.2.tar.bz2
+          mkdir -p /tmp/py && tar -xjf /tmp/pyodide.tar.bz2 -C /tmp/py
+          node testes/avancado_pyodide.mjs /tmp/py/pyodide

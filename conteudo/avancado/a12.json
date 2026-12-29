@@ -3,13 +3,13 @@
  "tipo": "desafio",
  "titulo": {
   "pt": "Modelo em produção: joblib, prever() e PSI",
-  "en": "A model in production: joblib, predict() and PSI"
+  "en": "A model in production: joblib, predict_rows() and PSI"
  },
  "minutos": 40,
  "mundo": "17",
  "resumo": {
   "pt": "Levar o alarme de floração para fora do caderno: salvar o pipeline inteiro com joblib, escrever um prever() que recusa entrada ruim com o motivo e medir com o PSI quando os sensores mudaram.",
-  "en": "Take the bloom alarm out of the notebook: save the whole pipeline with joblib, write a predict() that refuses bad input with a reason and measure with PSI when the sensors changed."
+  "en": "Take the bloom alarm out of the notebook: save the whole pipeline with joblib, write a predict_rows() that refuses bad input with a reason and measure with PSI when the sensors changed."
  },
  "quem": "raccoon",
  "cartoes": [
@@ -33,7 +33,7 @@
   {
    "titulo": {
     "pt": "joblib guarda, prever() protege",
-    "en": "joblib saves, predict() protects"
+    "en": "joblib saves, predict_rows() protects"
    },
    "texto": [
     {
@@ -433,8 +433,8 @@
     }
    ],
    "certo": {
-    "pt": "Mesma sonda: PSI perto de 0,02. Sonda nova, 1 °C mais quente: passa de 0,25. É o número que dispara a revisão do modelo antes que os alarmes errados apareçam.",
-    "en": "Same probe: PSI near 0.02. New probe, 1 °C warmer: past 0.25. That is the number that triggers a model review before the wrong alarms show up."
+    "pt": "Mesma sonda: PSI perto de 0,01. Sonda nova, 1 °C mais quente: passa de 0,25. É o número que dispara a revisão do modelo antes que os alarmes errados apareçam.",
+    "en": "Same probe: PSI near 0.01. New probe, 1 °C warmer: past 0.25. That is the number that triggers a model review before the wrong alarms show up."
    },
    "pacotes": [
     "sklearn"
@@ -449,6 +449,6 @@
  ],
  "diario": {
   "pt": "Em produção: grave o **pipeline inteiro** com `joblib`; ponha na frente um `prever()` que **recusa entrada ruim com o motivo**; e vigie as colunas com o **PSI** (abaixo de 0,1 estável, acima de 0,25 mudou).",
-  "en": "In production: save the **whole pipeline** with `joblib`; put a `predict()` in front that **refuses bad input with a reason**; and watch the columns with **PSI** (below 0.1 stable, above 0.25 changed)."
+  "en": "In production: save the **whole pipeline** with `joblib`; put a `predict_rows()` in front that **refuses bad input with a reason**; and watch the columns with **PSI** (below 0.1 stable, above 0.25 changed)."
  }
 }

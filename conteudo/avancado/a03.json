@@ -41,8 +41,8 @@
      "en": "The pandas `category` type is enough: LightGBM recognises it on its own. It keeps the list of training categories; for new data, use the same categories, in the same order."
     },
     {
-     "pt": "Nos dados da Nina, o erro médio fica em 2,7 tocas com a categoria nativa, 3,1 com one-hot ou com o número do ponto, e 5,5 sem o ponto.",
-     "en": "In Nina's data, the average error is 2.7 burrows with the native category, 3.1 with one-hot or with the point number, and 5.5 without the point."
+     "pt": "Nos dados da Nina, o erro médio fica em 2,7 tocas com a categoria nativa, perto de 3 com one-hot ou com o número do ponto, e 5 sem o ponto.",
+     "en": "In Nina's data, the average error is 2.7 burrows with the native category, about 3 with one-hot or with the point number, and 5 without the point."
     }
    ],
    "quem": "tavares",
@@ -220,11 +220,11 @@
    },
    "base": {
     "pt": "from lightgbm import LGBMRegressor\n\ndef treinar_lgbm(df, y):\n    pass\n\nimport numpy as np\nimport pandas as pd\ngerador = np.random.default_rng(1)\nefeito = np.random.default_rng(99).normal(0, 6, 40)\nn = 1400\nponto = gerador.integers(0, 40, n)\ntemperatura = gerador.uniform(22, 34, n)\nsalinidade = gerador.uniform(5, 35, n)\ntocas = 30 + efeito[ponto] + 1.5 * (temperatura - 28) - 0.4 * np.abs(salinidade - 20) + gerador.normal(0, 3, n)\ndados = pd.DataFrame({\"ponto\": [f\"P{p:02d}\" for p in ponto], \"temperatura\": temperatura, \"salinidade\": salinidade})\nmodelo = treinar_lgbm(dados[:1000], tocas[:1000])\nif modelo is not None:\n    teste = dados[1000:].copy()\n    teste[\"ponto\"] = pd.Categorical(teste[\"ponto\"], categories=modelo.booster_.pandas_categorical[0])\n    print(\"MAE no teste:\", round(np.abs(modelo.predict(teste) - tocas[1000:]).mean(), 2))",
-    "en": "from lightgbm import LGBMRegressor\n\ndef train_lgbm(df, y):\n    pass\n\nimport numpy as np\nimport pandas as pd\nrng = np.random.default_rng(1)\neffect = np.random.default_rng(99).normal(0, 6, 40)\nn = 1400\npoint = rng.integers(0, 40, n)\ntemperature = rng.uniform(22, 34, n)\nsalinity = rng.uniform(5, 35, n)\nburrows = 30 + effect[point] + 1.5 * (temperature - 28) - 0.4 * np.abs(salinity - 20) + rng.normal(0, 3, n)\ndata = pd.DataFrame({\"point\": [f\"P{p:02d}\" for p in point], \"temperature\": temperature, \"salinity\": salinity})\nmodel = train_lgbm(data[:1000], burrows[:1000])\nif model is not None:\n    test = data[1000:].copy()\n    test[\"point\"] = pd.Categorical(test[\"point\"], categories=model.booster_.pandas_categorical[0])\n    print(\"MAE no test:\", round(np.abs(model.predict(test) - burrows[1000:]).mean(), 2))"
+    "en": "from lightgbm import LGBMRegressor\n\ndef train_lgbm(df, y):\n    pass\n\nimport numpy as np\nimport pandas as pd\nrng = np.random.default_rng(1)\neffect = np.random.default_rng(99).normal(0, 6, 40)\nn = 1400\npoint = rng.integers(0, 40, n)\ntemperature = rng.uniform(22, 34, n)\nsalinity = rng.uniform(5, 35, n)\nburrows = 30 + effect[point] + 1.5 * (temperature - 28) - 0.4 * np.abs(salinity - 20) + rng.normal(0, 3, n)\ndata = pd.DataFrame({\"point\": [f\"P{p:02d}\" for p in point], \"temperature\": temperature, \"salinity\": salinity})\nmodel = train_lgbm(data[:1000], burrows[:1000])\nif model is not None:\n    test = data[1000:].copy()\n    test[\"point\"] = pd.Categorical(test[\"point\"], categories=model.booster_.pandas_categorical[0])\n    print(\"test MAE:\", round(np.abs(model.predict(test) - burrows[1000:]).mean(), 2))"
    },
    "solucao": {
     "pt": "from lightgbm import LGBMRegressor\n\ndef treinar_lgbm(df, y):\n    df = df.copy()\n    df[\"ponto\"] = df[\"ponto\"].astype(\"category\")\n    return LGBMRegressor(n_estimators=300, learning_rate=0.05, verbose=-1).fit(df, y)\n\nimport numpy as np\nimport pandas as pd\ngerador = np.random.default_rng(1)\nefeito = np.random.default_rng(99).normal(0, 6, 40)\nn = 1400\nponto = gerador.integers(0, 40, n)\ntemperatura = gerador.uniform(22, 34, n)\nsalinidade = gerador.uniform(5, 35, n)\ntocas = 30 + efeito[ponto] + 1.5 * (temperatura - 28) - 0.4 * np.abs(salinidade - 20) + gerador.normal(0, 3, n)\ndados = pd.DataFrame({\"ponto\": [f\"P{p:02d}\" for p in ponto], \"temperatura\": temperatura, \"salinidade\": salinidade})\nmodelo = treinar_lgbm(dados[:1000], tocas[:1000])\nteste = dados[1000:].copy()\nteste[\"ponto\"] = pd.Categorical(teste[\"ponto\"], categories=modelo.booster_.pandas_categorical[0])\nprint(\"MAE no teste:\", round(np.abs(modelo.predict(teste) - tocas[1000:]).mean(), 2))",
-    "en": "from lightgbm import LGBMRegressor\n\ndef train_lgbm(df, y):\n    df = df.copy()\n    df[\"point\"] = df[\"point\"].astype(\"category\")\n    return LGBMRegressor(n_estimators=300, learning_rate=0.05, verbose=-1).fit(df, y)\n\nimport numpy as np\nimport pandas as pd\nrng = np.random.default_rng(1)\neffect = np.random.default_rng(99).normal(0, 6, 40)\nn = 1400\npoint = rng.integers(0, 40, n)\ntemperature = rng.uniform(22, 34, n)\nsalinity = rng.uniform(5, 35, n)\nburrows = 30 + effect[point] + 1.5 * (temperature - 28) - 0.4 * np.abs(salinity - 20) + rng.normal(0, 3, n)\ndata = pd.DataFrame({\"point\": [f\"P{p:02d}\" for p in point], \"temperature\": temperature, \"salinity\": salinity})\nmodel = train_lgbm(data[:1000], burrows[:1000])\ntest = data[1000:].copy()\ntest[\"point\"] = pd.Categorical(test[\"point\"], categories=model.booster_.pandas_categorical[0])\nprint(\"MAE no test:\", round(np.abs(model.predict(test) - burrows[1000:]).mean(), 2))"
+    "en": "from lightgbm import LGBMRegressor\n\ndef train_lgbm(df, y):\n    df = df.copy()\n    df[\"point\"] = df[\"point\"].astype(\"category\")\n    return LGBMRegressor(n_estimators=300, learning_rate=0.05, verbose=-1).fit(df, y)\n\nimport numpy as np\nimport pandas as pd\nrng = np.random.default_rng(1)\neffect = np.random.default_rng(99).normal(0, 6, 40)\nn = 1400\npoint = rng.integers(0, 40, n)\ntemperature = rng.uniform(22, 34, n)\nsalinity = rng.uniform(5, 35, n)\nburrows = 30 + effect[point] + 1.5 * (temperature - 28) - 0.4 * np.abs(salinity - 20) + rng.normal(0, 3, n)\ndata = pd.DataFrame({\"point\": [f\"P{p:02d}\" for p in point], \"temperature\": temperature, \"salinity\": salinity})\nmodel = train_lgbm(data[:1000], burrows[:1000])\ntest = data[1000:].copy()\ntest[\"point\"] = pd.Categorical(test[\"point\"], categories=model.booster_.pandas_categorical[0])\nprint(\"test MAE:\", round(np.abs(model.predict(test) - burrows[1000:]).mean(), 2))"
    },
    "verifica": {
     "pt": [
@@ -317,8 +317,8 @@
      },
      "ok": true,
      "fb": {
-      "pt": "Com 400 linhas de treino por dobra, 63 folhas dão uns 6 exemplos cada: ruído puro.",
-      "en": "With 400 training rows per fold, 63 leaves leave about 6 examples each: pure noise."
+      "pt": "Com 63 permitidas, cada árvore cresce até o limite do `min_child_samples` (umas 13 folhas de 20 linhas) e pega ruído; aqui 4 folhas bastam.",
+      "en": "With 63 allowed, each tree grows to the limit set by `min_child_samples` (about 13 leaves of 20 rows) and picks up noise; 4 leaves are enough here."
      }
     },
     {

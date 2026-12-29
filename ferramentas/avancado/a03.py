@@ -37,7 +37,7 @@ def treinar_lgbm(df, y):
 modelo = treinar_lgbm(dados[:1000], tocas[:1000])
 teste = dados[1000:].copy()
 teste["ponto"] = pd.Categorical(teste["ponto"], categories=modelo.booster_.pandas_categorical[0])
-print("MAE no teste:", round(np.abs(modelo.predict(teste) - tocas[1000:]).mean(), 2))'''
+print("«MAE no teste:|test MAE:»", round(np.abs(modelo.predict(teste) - tocas[1000:]).mean(), 2))'''
 
 _S3 = '''from lightgbm import LGBMRegressor
 from sklearn.model_selection import cross_val_score
@@ -69,7 +69,7 @@ MISSAO = missao(("LightGBM: categorias nativas e num_leaves", "LightGBM: native 
         ("No Mundo 03 você transformou categorias em colunas de 0 e 1 (one-hot). Com 40 categorias são 40 colunas quase vazias. O **LightGBM** aceita a categoria direto: em cada corte, ele separa os pontos em dois **grupos de pontos** que mais diferem.", "In World 03 you turned categories into 0-and-1 columns (one-hot). With 40 categories that is 40 almost empty columns. **LightGBM** takes the category directly: at each split, it separates the points into the two **groups of points** that differ most.")], quem="nina"),
     ex(("Categoria do jeito do pandas", "Categories the pandas way"), [
         ("Basta o tipo `category` do pandas: o LightGBM reconhece sozinho. Ele guarda a lista de categorias do treino; nos dados novos, use as mesmas categorias, na mesma ordem.", "The pandas `category` type is enough: LightGBM recognises it on its own. It keeps the list of training categories; for new data, use the same categories, in the same order."),
-        ("Nos dados da Nina, o erro médio fica em 2,7 tocas com a categoria nativa, 3,1 com one-hot ou com o número do ponto, e 5,5 sem o ponto.", "In Nina's data, the average error is 2.7 burrows with the native category, 3.1 with one-hot or with the point number, and 5.5 without the point.")],
+        ("Nos dados da Nina, o erro médio fica em 2,7 tocas com a categoria nativa, perto de 3 com one-hot ou com o número do ponto, e 5 sem o ponto.", "In Nina's data, the average error is 2.7 burrows with the native category, about 3 with one-hot or with the point number, and 5 without the point.")],
         '''from lightgbm import LGBMRegressor
 
 dados["ponto"] = dados["ponto"].astype("category")
@@ -121,7 +121,7 @@ modelo = treinar_lgbm(dados[:1000], tocas[:1000])
 if modelo is not None:
     teste = dados[1000:].copy()
     teste["ponto"] = pd.Categorical(teste["ponto"], categories=modelo.booster_.pandas_categorical[0])
-    print("MAE no teste:", round(np.abs(modelo.predict(teste) - tocas[1000:]).mean(), 2))''', _S2,
+    print("«MAE no teste:|test MAE:»", round(np.abs(modelo.predict(teste) - tocas[1000:]).mean(), 2))''', _S2,
         [('type(_m).__name__ == "LGBMRegressor"', "Devolva o `LGBMRegressor` já treinado.", "Return the already trained `LGBMRegressor`."),
          ('bool(_m.booster_.pandas_categorical)', "O modelo não recebeu nenhuma categoria. Converta `ponto` para `category` numa cópia da tabela antes do `fit`.", "The model received no category. Convert `point` to `category` in a copy of the table before `fit`."),
          ('_mae < 2.9', "Usou a categoria, mas o erro em dados novos ficou alto. Com 300 árvores e taxa 0,05 ele chega perto de 2,7.", "It used the category, but the error on new data is high. With 300 trees and a 0.05 rate it gets close to 2.7.")],
@@ -141,7 +141,7 @@ def treinar_lgbm(df, y):
     df = df.astype({"ponto": "category"})
     return lgb.LGBMRegressor(n_estimators=500, learning_rate=0.03, num_leaves=15, verbose=-1).fit(df, y)'''], pacotes=LGB),
     escolha(("Com só 500 linhas, o `num_leaves=63` erra mais que o `num_leaves=4` na validação cruzada. Por quê?", "With only 500 rows, `num_leaves=63` errs more than `num_leaves=4` in cross-validation. Why?"), [
-        op("Árvores de 63 folhas abrem folhas com pouquíssimos exemplos e decoram o ruído das contagens", "63-leaf trees open leaves with very few examples and memorise the noise in the counts", "Com 400 linhas de treino por dobra, 63 folhas dão uns 6 exemplos cada: ruído puro.", "With 400 training rows per fold, 63 leaves leave about 6 examples each: pure noise.", True),
+        op("Árvores de 63 folhas abrem folhas com pouquíssimos exemplos e decoram o ruído das contagens", "63-leaf trees open leaves with very few examples and memorise the noise in the counts", "Com 63 permitidas, cada árvore cresce até o limite do `min_child_samples` (umas 13 folhas de 20 linhas) e pega ruído; aqui 4 folhas bastam.", "With 63 allowed, each tree grows to the limit set by `min_child_samples` (about 13 leaves of 20 rows) and picks up noise; 4 leaves are enough here.", True),
         op("O LightGBM só aceita até 31 folhas e corta o resto sem avisar ninguém", "LightGBM only accepts up to 31 leaves and silently cuts the rest", "Ele aceita milhares de folhas; 31 é só o padrão.", "It accepts thousands of leaves; 31 is only the default."),
         op("Com mais folhas a categoria do ponto deixa de ser usada pelo modelo nos cortes, e só os números contam", "With more leaves the point category stops being used by the model in splits, and only the numbers count", "A categoria continua lá. O problema é o tamanho das folhas.", "The category is still there. The problem is the size of the leaves."),
         op("Quatro folhas por árvore sempre ganham, em qualquer conjunto de dados", "Four leaves per tree always win, on any dataset at all", "Com 50 mil linhas e interações fortes, mais folhas costumam ganhar.", "With 50 thousand rows and strong interactions, more leaves usually win.")],

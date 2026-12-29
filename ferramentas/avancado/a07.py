@@ -51,7 +51,7 @@ MISSAO = missao(("Descida do gradiente sem biblioteca", "Gradient descent withou
     ideia(("Descer o morro de olhos fechados", "Walking downhill with your eyes closed"), [
         ("No Mundo 04 o `LinearRegression` achou a reta da conta de energia num instante. Os modelos de redes neurais e o próprio boosting aprendem de outro jeito: começam de um chute e **descem** o erro aos poucos. Aqui você escreve essa descida.", "In World 04, `LinearRegression` found the energy bill's line in an instant. Neural networks and boosting itself learn another way: they start from a guess and **walk** the error down little by little. Here you write that descent."),
         ("O erro quadrático médio depende de `w` (inclinação) e `b` (intercepto). O **gradiente** diz para que lado o erro sobe mais rápido. Dar um passo no sentido contrário, do tamanho da **taxa**, baixa o erro.", "The mean squared error depends on `w` (slope) and `b` (intercept). The **gradient** says which way the error climbs fastest. Taking a step the opposite way, sized by the **rate**, lowers the error.")]),
-    ex(("A conta do gradiente", "The gradient sum"), [
+    ex(("A conta do gradiente", "The gradient calculation"), [
         ("Com `erro = (w·x + b) − y`, as derivadas do erro quadrático médio são `2·média(erro·x)` para `w` e `2·média(erro)` para `b`. Cada passo: `w = w − taxa·dw` e `b = b − taxa·db`.", "With `error = (w·x + b) − y`, the derivatives of the mean squared error are `2·mean(error·x)` for `w` and `2·mean(error)` for `b`. Each step: `w = w − rate·dw` and `b = b − rate·db`."),
         ("Nos três pontos do exemplo, a reta certa é `y = 2x`. Começando de zero, o primeiro passo já leva `w` para perto de 1,9.", "On the example's three points, the right line is `y = 2x`. Starting from zero, the first step already takes `w` to about 1.9.")],
         '''import numpy as np
@@ -64,8 +64,8 @@ for passo in range(3):
     w, b = w - taxa * dw, b - taxa * db
     print(passo, round(w, 3), round(b, 3))
 # 0 1.867 0.8
-# 1 1.502 0.627
-# 2 1.627 0.698''', quem="tavares",
+# 1 1.671 0.693
+# 2 1.701 0.686''', quem="tavares",
         termo=(("Gradiente", "Gradient"), ("As derivadas do erro em relação a cada parâmetro, juntas. Apontam para onde o erro cresce mais rápido; a descida anda no sentido oposto.", "The derivatives of the error with respect to each parameter, together. They point to where the error grows fastest; descent moves the opposite way."))),
     ideia(("A taxa e a escala", "The rate and the scale"), [
         ("Taxa pequena demais: a descida leva milhares de passos. Grande demais: cada passo passa do fundo e cai mais alto do outro lado, e o erro **explode**.", "A rate that is too small: descent takes thousands of steps. Too big: each step overshoots the bottom and lands higher on the other side, and the error **explodes**."),
