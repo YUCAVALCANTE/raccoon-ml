@@ -209,6 +209,20 @@
    "mundo": "16",
    "minutos": 40,
    "exercicios": 4
+  },
+  {
+   "id": "a12",
+   "titulo": {
+    "pt": "Modelo em produção: joblib, prever() e PSI",
+    "en": "A model in production: joblib, predict() and PSI"
+   },
+   "resumo": {
+    "pt": "Levar o alarme de floração para fora do caderno: salvar o pipeline inteiro com joblib, escrever um prever() que recusa entrada ruim com o motivo e medir com o PSI quando os sensores mudaram.",
+    "en": "Take the bloom alarm out of the notebook: save the whole pipeline with joblib, write a predict() that refuses bad input with a reason and measure with PSI when the sensors changed."
+   },
+   "mundo": "17",
+   "minutos": 40,
+   "exercicios": 5
   }
  ]
 }

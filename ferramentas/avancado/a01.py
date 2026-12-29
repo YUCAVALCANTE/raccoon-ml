@@ -2,7 +2,7 @@
 from .pecas import SK, P, escolha, escreva, ex, glossario, ideia, missao, numero, op
 
 glossario({"gerador": "rng", "rodadas": "rounds", "taxa": "rate", "toco": "stump", "residuo": "residual", "residuos": "residuals", "boosting": "boosting",
-           "curva_rodadas": "rounds_curve", "treinar_hgb": "train_hgb", "maes": "maes", "soma": "running", "inicio": "start", "arvores": "trees", "prever": "predict_now", "melhor": "best"})
+           "curva_rodadas": "rounds_curve", "treinar_hgb": "train_hgb", "maes": "maes", "soma": "running", "inicio": "start", "arvores": "trees", "prever_agora": "predict_now", "melhor": "best"})
 
 _DADOS = '''import numpy as np
 gerador = np.random.default_rng(7)
@@ -127,11 +127,11 @@ from sklearn.tree import DecisionTreeRegressor
 def boosting(X, y, rodadas, taxa):
     arvores = []
     inicio = float(np.mean(y))
-    def prever():
+    def prever_agora():
         return inicio + taxa * sum((a.predict(X) for a in arvores), np.zeros(len(y)))
     for _ in range(rodadas):
-        arvores.append(DecisionTreeRegressor(max_depth=1, random_state=0).fit(X, y - prever()))
-    return prever()'''], pacotes=SK),
+        arvores.append(DecisionTreeRegressor(max_depth=1, random_state=0).fit(X, y - prever_agora()))
+    return prever_agora()'''], pacotes=SK),
     escreva("curva_rodadas", ("Agora com validação. Escreva `curva_rodadas(x_treino, y_treino, x_val, y_val, rodadas, taxa)`: o mesmo boosting, treinado só no treino, devolvendo a **lista do MAE na validação depois de cada rodada** (o primeiro item é depois da rodada 1).", "Now with validation. Write `rounds_curve(X_train, y_train, X_val, y_val, rounds, rate)`: the same boosting, trained on training data only, returning the **list of validation MAE after each round** (the first item is after round 1)."),
         '''from sklearn.tree import DecisionTreeRegressor
 
