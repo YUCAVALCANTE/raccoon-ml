@@ -125,6 +125,20 @@
    "mundo": "14",
    "minutos": 35,
    "exercicios": 5
+  },
+  {
+   "id": "a06",
+   "titulo": {
+    "pt": "Limpar a planilha suja com pandas",
+    "en": "Cleaning the messy spreadsheet with pandas"
+   },
+   "resumo": {
+    "pt": "Escrever limpar(df) para a planilha que veio do campo: vírgula decimal, n/d, 999, pontos escritos de cinco jeitos e linhas repetidas, sempre com uma regra escrita.",
+    "en": "Write clean(df) for the spreadsheet that came from the field: decimal commas, n/d, 999, points written five ways and repeated rows, always with a written rule."
+   },
+   "mundo": "02",
+   "minutos": 35,
+   "exercicios": 4
   }
  ]
 }
