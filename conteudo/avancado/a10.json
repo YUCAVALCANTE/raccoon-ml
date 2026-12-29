@@ -1,0 +1,480 @@
+{
+ "id": "a10",
+ "tipo": "desafio",
+ "titulo": {
+  "pt": "Comparação pareada, RandomizedSearchCV e validação aninhada",
+  "en": "Paired comparison, RandomizedSearchCV and nested cross-validation"
+ },
+ "minutos": 40,
+ "mundo": "12",
+ "resumo": {
+  "pt": "Comparar dois modelos dobra a dobra, pôr um intervalo de bootstrap na diferença, buscar hiperparâmetros com RandomizedSearchCV e medir a escolha inteira com validação aninhada.",
+  "en": "Compare two models fold by fold, put a bootstrap interval on the difference, search hyperparameters with RandomizedSearchCV and measure the whole choice with nested cross-validation."
+ },
+ "quem": "raccoon",
+ "cartoes": [
+  {
+   "titulo": {
+    "pt": "A floresta ganhou mesmo?",
+    "en": "Did the forest really win?"
+   },
+   "texto": [
+    {
+     "pt": "Árvore e floresta nas **mesmas 10 dobras**: 0,81 contra 0,83 de média, e cada uma balança uns 0,04 de dobra para dobra. Olhando só média e desvio, parece empate. Mas veja dobra a dobra: a floresta ganha **em todas as dez**.",
+     "en": "Tree and forest on the **same 10 folds**: 0.81 against 0.83 on average, and each wobbles about 0.04 from fold to fold. Looking only at mean and spread, it looks like a tie. But look fold by fold: the forest wins **all ten**."
+    },
+    {
+     "pt": "O balanço vem das dobras (umas são mais difíceis para os dois). Para comparar, o que importa é a **diferença dentro de cada dobra**. É a comparação **pareada**, a mesma regra do Mundo 12, agora com números.",
+     "en": "The wobble comes from the folds (some are harder for both). To compare, what matters is the **difference within each fold**. That is the **paired** comparison, the same rule as World 12, now with numbers."
+    }
+   ],
+   "quem": "tavares"
+  },
+  {
+   "titulo": {
+    "pt": "Um intervalo para a diferença",
+    "en": "An interval for the difference"
+   },
+   "texto": [
+    {
+     "pt": "O **bootstrap** sorteia as 10 diferenças **com reposição** milhares de vezes e tira a média de cada sorteio. Os percentis 2,5 e 97,5 dessas médias dão um intervalo de 95%. Se ele não encosta no zero, a vantagem é consistente.",
+     "en": "The **bootstrap** draws the 10 differences **with replacement** thousands of times and averages each draw. The 2.5 and 97.5 percentiles of those means give a 95% interval. If it stays clear of zero, the advantage is consistent."
+    },
+    {
+     "pt": "Cuidado com o otimismo: as dobras dividem dados, então o intervalo fica um pouco estreito demais. Ele serve para comparar, não para prometer.",
+     "en": "Beware of optimism: folds share data, so the interval comes out a little too narrow. It is good for comparing, not for promising."
+    }
+   ],
+   "quem": "tavares",
+   "termo": {
+    "termo": {
+     "pt": "Comparação pareada",
+     "en": "Paired comparison"
+    },
+    "def": {
+     "pt": "Comparar dois modelos pela diferença dentro de cada dobra (as mesmas dobras para os dois), em vez de comparar as médias. Tira do caminho a variação que vem das dobras.",
+     "en": "Comparing two models by the difference within each fold (the same folds for both), instead of comparing means. It removes the variation that comes from the folds."
+    }
+   },
+   "trecho": {
+    "pt": "diferencas = notas_b - notas_a\ngerador = np.random.default_rng(0)\nmedias_ = [gerador.choice(diferencas, size=10).mean() for _ in range(5000)]\nprint(np.percentile(medias_, [2.5, 97.5]))   # perto de [0.014 0.023]: longe do zero",
+    "en": "differences = scores_b - scores_a\nrng = np.random.default_rng(0)\nmeans_ = [rng.choice(differences, size=10).mean() for _ in range(5000)]\nprint(np.percentile(means_, [2.5, 97.5]))   # about [0.014 0.023]: far from zero"
+   }
+  },
+  {
+   "titulo": {
+    "pt": "Buscar sem decorar a busca",
+    "en": "Searching without memorising the search"
+   },
+   "texto": [
+    {
+     "pt": "Com dois hiperparâmetros de 15 e 39 valores, a grade tem 585 combinações. O `RandomizedSearchCV` sorteia `n_iter` delas: com 20, quase sempre acha algo perto do melhor, por uma fração do tempo.",
+     "en": "With two hyperparameters of 15 and 39 values, the grid has 585 combinations. `RandomizedSearchCV` draws `n_iter` of them: with 20, it almost always finds something near the best, in a fraction of the time."
+    },
+    {
+     "pt": "O `best_score_` da busca é **otimista**: ele foi escolhido como o maior entre muitos. Para saber quanto vale **o processo inteiro** (buscar e treinar), ponha a busca **dentro** de outra validação cruzada: a **validação aninhada**.",
+     "en": "The search's `best_score_` is **optimistic**: it was picked as the largest among many. To know what **the whole process** (search and train) is worth, put the search **inside** another cross-validation: **nested cross-validation**."
+    }
+   ],
+   "quem": "tavares"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Árvore: 0,81 ± 0,04. Floresta: 0,83 ± 0,04. Nas mesmas 10 dobras, a floresta ganha em **todas**, por 0,01 a 0,03. O que o relatório diz?",
+    "en": "Tree: 0.81 ± 0.04. Forest: 0.83 ± 0.04. On the same 10 folds, the forest wins **every one**, by 0.01 to 0.03. What does the report say?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Empate: a diferença das médias, 0,02, é menor que o desvio de cada modelo, 0,04, então não conta",
+      "en": "A tie: the difference in means, 0.02, is smaller than each model's spread, 0.04, so it does not count"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O desvio mede quanto as dobras variam, não a incerteza da diferença.",
+      "en": "The spread measures how much the folds vary, not the uncertainty of the difference."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Não dá para dizer nada sem testar os dois modelos no conjunto de teste",
+      "en": "Nothing can be said without testing both models on the test set"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Usar o teste para escolher gasta o teste. A comparação pareada responde aqui.",
+      "en": "Using the test set to choose spends it. The paired comparison answers here."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A floresta é consistentemente melhor: a diferença é pequena, mas aparece em toda dobra",
+      "en": "The forest is consistently better: the difference is small, but it shows up in every fold"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "O balanço de 0,04 é das dobras; dentro de cada dobra, a floresta sempre fica na frente.",
+      "en": "The 0.04 wobble belongs to the folds; within each fold, the forest is always ahead."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A árvore, porque o desvio dos dois é igual e a árvore é mais simples",
+      "en": "The tree, because both spreads are equal and the tree is simpler"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Simplicidade desempata empate. Aqui não há empate: há vitória em toda dobra.",
+      "en": "Simplicity breaks ties. There is no tie here: there is a win in every fold."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que o desvio de cada modelo está medindo?",
+     "en": "What is each model's spread measuring?"
+    },
+    {
+     "pt": "Olhe a diferença dobra a dobra: muda de sinal alguma vez?",
+     "en": "Look at the difference fold by fold: does it ever change sign?"
+    },
+    {
+     "pt": "Dois corredores que treinam nos mesmos dias: um é sempre 2 s mais rápido, embora os tempos dos dois variem 10 s com o vento.",
+     "en": "Two runners training on the same days: one is always 2 s faster, although both times vary by 10 s with the wind."
+    }
+   ],
+   "explicacao": {
+    "pt": "Pequena e consistente é uma vantagem real. Agora, se vale o custo de uma floresta, é outra pergunta.",
+    "en": "Small and consistent is a real advantage. Whether it is worth a forest's cost is another question."
+   },
+   "id": "a10.1"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Escreva `comparar_pareado(notas_a, notas_b)`: com as notas dos dois modelos nas mesmas dobras, devolva a tupla **`(média de b − a, em quantas dobras b ganhou)`** (empate não conta como vitória).",
+    "en": "Write `paired_compare(scores_a, scores_b)`: given both models' scores on the same folds, return the tuple **`(mean of b − a, in how many folds b won)`** (a tie does not count as a win)."
+   },
+   "base": {
+    "pt": "import numpy as np\n\ndef comparar_pareado(notas_a, notas_b):\n    return 0.0, 0\n\nnotas_a = np.array([0.80, 0.86, 0.74, 0.83, 0.79, 0.88, 0.77, 0.84, 0.81, 0.78])   # árvore\nnotas_b = np.array([0.82, 0.87, 0.77, 0.85, 0.80, 0.90, 0.79, 0.85, 0.84, 0.79])   # floresta\nprint(\"desvio de cada um:\", notas_a.std().round(3), notas_b.std().round(3))\nprint(comparar_pareado(notas_a, notas_b))",
+    "en": "import numpy as np\n\ndef paired_compare(scores_a, scores_b):\n    return 0.0, 0\n\nscores_a = np.array([0.80, 0.86, 0.74, 0.83, 0.79, 0.88, 0.77, 0.84, 0.81, 0.78])   # tree\nscores_b = np.array([0.82, 0.87, 0.77, 0.85, 0.80, 0.90, 0.79, 0.85, 0.84, 0.79])   # forest\nprint(\"spread of each:\", scores_a.std().round(3), scores_b.std().round(3))\nprint(paired_compare(scores_a, scores_b))"
+   },
+   "solucao": {
+    "pt": "import numpy as np\n\ndef comparar_pareado(notas_a, notas_b):\n    diferencas = np.asarray(notas_b) - np.asarray(notas_a)\n    return float(diferencas.mean()), int((diferencas > 0).sum())\n\nnotas_a = np.array([0.80, 0.86, 0.74, 0.83, 0.79, 0.88, 0.77, 0.84, 0.81, 0.78])   # árvore\nnotas_b = np.array([0.82, 0.87, 0.77, 0.85, 0.80, 0.90, 0.79, 0.85, 0.84, 0.79])   # floresta\nprint(\"desvio de cada um:\", notas_a.std().round(3), notas_b.std().round(3))\nprint(comparar_pareado(notas_a, notas_b))",
+    "en": "import numpy as np\n\ndef paired_compare(scores_a, scores_b):\n    differences = np.asarray(scores_b) - np.asarray(scores_a)\n    return float(differences.mean()), int((differences > 0).sum())\n\nscores_a = np.array([0.80, 0.86, 0.74, 0.83, 0.79, 0.88, 0.77, 0.84, 0.81, 0.78])   # tree\nscores_b = np.array([0.82, 0.87, 0.77, 0.85, 0.80, 0.90, 0.79, 0.85, 0.84, 0.79])   # forest\nprint(\"spread of each:\", scores_a.std().round(3), scores_b.std().round(3))\nprint(paired_compare(scores_a, scores_b))"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"comparar_pareado\"))",
+      "fb": "Falta a função `comparar_pareado`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "_confere(comparar_pareado, [([0.8, 0.9], [0.85, 0.95])], _ref)",
+      "fb": "Diferença de cada dobra: b menos a. Aqui as duas são 0,05, e b ganha nas duas."
+     },
+     {
+      "teste": "_confere(comparar_pareado, [([0.7, 0.8, 0.9], [0.75, 0.78, 0.9]), ([0.5, 0.6], [0.4, 0.5])], _ref)",
+      "fb": "Conte só as dobras em que b é **maior**; empate não é vitória, e a média pode ser negativa."
+     },
+     {
+      "teste": "_confere(comparar_pareado, [(_np.array([0.81, 0.83, 0.79]), _np.array([0.82, 0.83, 0.80]))], _ref, 1e-9)",
+      "fb": "Também precisa funcionar com arrays do numpy."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"paired_compare\"))",
+      "fb": "The function `paired_compare` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "_confere(paired_compare, [([0.8, 0.9], [0.85, 0.95])], _ref)",
+      "fb": "Each fold's difference: b minus a. Here both are 0.05, and b wins both."
+     },
+     {
+      "teste": "_confere(paired_compare, [([0.7, 0.8, 0.9], [0.75, 0.78, 0.9]), ([0.5, 0.6], [0.4, 0.5])], _ref)",
+      "fb": "Count only the folds where b is **greater**; a tie is not a win, and the mean can be negative."
+     },
+     {
+      "teste": "_confere(paired_compare, [(_np.array([0.81, 0.83, 0.79]), _np.array([0.82, 0.83, 0.80]))], _ref, 1e-9)",
+      "fb": "It must also work with numpy arrays."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Que conta se faz dentro de cada dobra?",
+     "en": "What calculation is done within each fold?"
+    },
+    {
+     "pt": "`diferencas = np.asarray(notas_b) - np.asarray(notas_a)`, depois `.mean()` e `(diferencas > 0).sum()`.",
+     "en": "`differences = np.asarray(scores_b) - np.asarray(scores_a)`, then `.mean()` and `(differences > 0).sum()`."
+    },
+    {
+     "pt": "Sem numpy: `zip(notas_a, notas_b)` e um contador.",
+     "en": "Without numpy: `zip(scores_a, scores_b)` and a counter."
+    }
+   ],
+   "certo": {
+    "pt": "Desvio de 0,04 em cada um, e 10 vitórias em 10. As duas coisas são verdade ao mesmo tempo.",
+    "en": "A spread of 0.04 for each, and 10 wins out of 10. Both things are true at once."
+   },
+   "pacotes": [
+    "numpy"
+   ],
+   "semPrancha": true,
+   "provas": {
+    "pt": "import numpy as _np\ndef _ref(a, b):\n    d = _np.asarray(b, dtype=float) - _np.asarray(a, dtype=float)\n    return (float(d.mean()), int((d > 0).sum()))",
+    "en": "import numpy as _np\ndef _ref(a, b):\n    d = _np.asarray(b, dtype=float) - _np.asarray(a, dtype=float)\n    return (float(d.mean()), int((d > 0).sum()))"
+   },
+   "id": "a10.2"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Escreva `intervalo_bootstrap(notas_a, notas_b, repeticoes, semente)`: sorteie as diferenças b − a **com reposição** (o mesmo tanto de dobras) `repeticoes` vezes, usando `np.random.default_rng(semente)`, e devolva a tupla **`(percentil 2,5, percentil 97,5)`** das médias. O sorteio pode ser do seu jeito: os testes aceitam a variação natural do acaso.",
+    "en": "Write `bootstrap_interval(scores_a, scores_b, reps, seed)`: draw the differences b − a **with replacement** (as many as there are folds) `reps` times, using `np.random.default_rng(seed)`, and return the tuple **`(2.5th percentile, 97.5th percentile)`** of the means. You may draw your own way: the tests accept the natural variation of chance."
+   },
+   "base": {
+    "pt": "import numpy as np\n\ndef intervalo_bootstrap(notas_a, notas_b, repeticoes, semente):\n    pass\n\nnotas_a = np.array([0.80, 0.86, 0.74, 0.83, 0.79, 0.88, 0.77, 0.84, 0.81, 0.78])   # árvore\nnotas_b = np.array([0.82, 0.87, 0.77, 0.85, 0.80, 0.90, 0.79, 0.85, 0.84, 0.79])   # floresta\nprint(intervalo_bootstrap(notas_a, notas_b, 5000, 0))",
+    "en": "import numpy as np\n\ndef bootstrap_interval(scores_a, scores_b, reps, seed):\n    pass\n\nscores_a = np.array([0.80, 0.86, 0.74, 0.83, 0.79, 0.88, 0.77, 0.84, 0.81, 0.78])   # tree\nscores_b = np.array([0.82, 0.87, 0.77, 0.85, 0.80, 0.90, 0.79, 0.85, 0.84, 0.79])   # forest\nprint(bootstrap_interval(scores_a, scores_b, 5000, 0))"
+   },
+   "solucao": {
+    "pt": "import numpy as np\n\ndef intervalo_bootstrap(notas_a, notas_b, repeticoes, semente):\n    diferencas = np.asarray(notas_b) - np.asarray(notas_a)\n    gerador = np.random.default_rng(semente)\n    sorteio = gerador.integers(0, len(diferencas), (repeticoes, len(diferencas)))\n    medias_ = diferencas[sorteio].mean(axis=1)\n    return tuple(float(v) for v in np.percentile(medias_, [2.5, 97.5]))\n\nnotas_a = np.array([0.80, 0.86, 0.74, 0.83, 0.79, 0.88, 0.77, 0.84, 0.81, 0.78])   # árvore\nnotas_b = np.array([0.82, 0.87, 0.77, 0.85, 0.80, 0.90, 0.79, 0.85, 0.84, 0.79])   # floresta\nprint(intervalo_bootstrap(notas_a, notas_b, 5000, 0))",
+    "en": "import numpy as np\n\ndef bootstrap_interval(scores_a, scores_b, reps, seed):\n    differences = np.asarray(scores_b) - np.asarray(scores_a)\n    rng = np.random.default_rng(seed)\n    draw = rng.integers(0, len(differences), (reps, len(differences)))\n    means_ = differences[draw].mean(axis=1)\n    return tuple(float(v) for v in np.percentile(means_, [2.5, 97.5]))\n\nscores_a = np.array([0.80, 0.86, 0.74, 0.83, 0.79, 0.88, 0.77, 0.84, 0.81, 0.78])   # tree\nscores_b = np.array([0.82, 0.87, 0.77, 0.85, 0.80, 0.90, 0.79, 0.85, 0.84, 0.79])   # forest\nprint(bootstrap_interval(scores_a, scores_b, 5000, 0))"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"intervalo_bootstrap\"))",
+      "fb": "Falta a função `intervalo_bootstrap`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "len(_r) == 2 and _r[0] <= _r[1]",
+      "fb": "Devolva dois números, o menor primeiro: (percentil 2,5, percentil 97,5)."
+     },
+     {
+      "teste": "_r[0] <= 0.0195 <= _r[1] and abs(_r[0] - _q[0]) < 0.003 and abs(_r[1] - _q[1]) < 0.003",
+      "fb": "O intervalo não bate. Sorteie **com reposição** as diferenças (não as notas de cada modelo separadas) e tire a média de cada sorteio."
+     },
+     {
+      "teste": "all(abs(a - b) < 0.006 for a, b in zip(intervalo_bootstrap(*_c2, 5000, 3), _ref(*_c2)))",
+      "fb": "Com outras notas a conta errou. Use as notas que a função recebeu."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"bootstrap_interval\"))",
+      "fb": "The function `bootstrap_interval` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "len(_r) == 2 and _r[0] <= _r[1]",
+      "fb": "Return two numbers, the smaller first: (2.5th percentile, 97.5th percentile)."
+     },
+     {
+      "teste": "_r[0] <= 0.0195 <= _r[1] and abs(_r[0] - _q[0]) < 0.003 and abs(_r[1] - _q[1]) < 0.003",
+      "fb": "The interval does not match. Draw the differences **with replacement** (not each model's scores separately) and average each draw."
+     },
+     {
+      "teste": "all(abs(a - b) < 0.006 for a, b in zip(bootstrap_interval(*_c2, 5000, 3), _ref(*_c2)))",
+      "fb": "With other scores the calculation went wrong. Use the scores the function received."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O que se sorteia: notas ou diferenças?",
+     "en": "What gets drawn: scores or differences?"
+    },
+    {
+     "pt": "`sorteio = gerador.integers(0, k, (repeticoes, k))`, `diferencas[sorteio].mean(axis=1)` e `np.percentile(..., [2.5, 97.5])`.",
+     "en": "`draw = rng.integers(0, k, (reps, k))`, `differences[draw].mean(axis=1)` and `np.percentile(..., [2.5, 97.5])`."
+    },
+    {
+     "pt": "`gerador.choice(diferencas, size=k)` num laço também serve, só é mais lento.",
+     "en": "`rng.choice(differences, size=k)` in a loop works too, it is just slower."
+    }
+   ],
+   "certo": {
+    "pt": "De 0,014 a 0,023: longe do zero. Com dobras que dividem dados, leia como “consistente”, e não como “garantido em produção”.",
+    "en": "From 0.014 to 0.023: far from zero. With folds sharing data, read it as “consistent”, not “guaranteed in production”."
+   },
+   "pacotes": [
+    "numpy"
+   ],
+   "semPrancha": true,
+   "provas": {
+    "pt": "import numpy as _np\ndef _ref(a, b, n=20000, s=123):\n    d = _np.asarray(b) - _np.asarray(a)\n    m = d[_np.random.default_rng(s).integers(0, len(d), (n, len(d)))].mean(axis=1)\n    return tuple(_np.percentile(m, [2.5, 97.5]))\n_a = _np.array([0.80, 0.86, 0.74, 0.83, 0.79, 0.88, 0.77, 0.84, 0.81, 0.78])\n_b = _np.array([0.82, 0.87, 0.77, 0.85, 0.80, 0.90, 0.79, 0.85, 0.84, 0.79])\n_r = intervalo_bootstrap(_a, _b, 5000, 7)\n_q = _ref(_a, _b)\n_c2 = (_np.array([0.7, 0.72, 0.69, 0.75, 0.71]), _np.array([0.69, 0.74, 0.70, 0.73, 0.75]))",
+    "en": "import numpy as _np\ndef _ref(a, b, n=20000, s=123):\n    d = _np.asarray(b) - _np.asarray(a)\n    m = d[_np.random.default_rng(s).integers(0, len(d), (n, len(d)))].mean(axis=1)\n    return tuple(_np.percentile(m, [2.5, 97.5]))\n_a = _np.array([0.80, 0.86, 0.74, 0.83, 0.79, 0.88, 0.77, 0.84, 0.81, 0.78])\n_b = _np.array([0.82, 0.87, 0.77, 0.85, 0.80, 0.90, 0.79, 0.85, 0.84, 0.79])\n_r = bootstrap_interval(_a, _b, 5000, 7)\n_q = _ref(_a, _b)\n_c2 = (_np.array([0.7, 0.72, 0.69, 0.75, 0.71]), _np.array([0.69, 0.74, 0.70, 0.73, 0.75]))"
+   },
+   "id": "a10.3"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Escreva `busca_aleatoria(X, y)`, que devolve um **`RandomizedSearchCV` já treinado** sobre uma `DecisionTreeClassifier`, testando **20 combinações** sorteadas de `max_depth` e `min_samples_leaf`, com validação cruzada de 5 dobras.",
+    "en": "Write `random_search(X, y)`, which returns an **already trained `RandomizedSearchCV`** over a `DecisionTreeClassifier`, trying **20 combinations** drawn from `max_depth` and `min_samples_leaf`, with 5-fold cross-validation."
+   },
+   "base": {
+    "pt": "from sklearn.tree import DecisionTreeClassifier\nfrom sklearn.model_selection import RandomizedSearchCV\n\ndef busca_aleatoria(X, y):\n    pass\n\nfrom sklearn.datasets import make_classification\nX, y = make_classification(n_samples=400, n_features=12, n_informative=5, flip_y=0.08, random_state=7)\nbusca_ = busca_aleatoria(X, y)\nif busca_ is not None:\n    print(busca_.best_params_, round(busca_.best_score_, 3))",
+    "en": "from sklearn.tree import DecisionTreeClassifier\nfrom sklearn.model_selection import RandomizedSearchCV\n\ndef random_search(X, y):\n    pass\n\nfrom sklearn.datasets import make_classification\nX, y = make_classification(n_samples=400, n_features=12, n_informative=5, flip_y=0.08, random_state=7)\nsearch_ = random_search(X, y)\nif search_ is not None:\n    print(search_.best_params_, round(search_.best_score_, 3))"
+   },
+   "solucao": {
+    "pt": "from sklearn.tree import DecisionTreeClassifier\nfrom sklearn.model_selection import RandomizedSearchCV\n\ndef busca_aleatoria(X, y):\n    espaco = {\"max_depth\": list(range(1, 16)), \"min_samples_leaf\": list(range(1, 40))}\n    busca_ = RandomizedSearchCV(DecisionTreeClassifier(random_state=0), espaco, n_iter=20, cv=5, random_state=0)\n    return busca_.fit(X, y)\n\nfrom sklearn.datasets import make_classification\nX, y = make_classification(n_samples=400, n_features=12, n_informative=5, flip_y=0.08, random_state=7)\nbusca_ = busca_aleatoria(X, y)\nprint(busca_.best_params_, round(busca_.best_score_, 3))",
+    "en": "from sklearn.tree import DecisionTreeClassifier\nfrom sklearn.model_selection import RandomizedSearchCV\n\ndef random_search(X, y):\n    space = {\"max_depth\": list(range(1, 16)), \"min_samples_leaf\": list(range(1, 40))}\n    search_ = RandomizedSearchCV(DecisionTreeClassifier(random_state=0), space, n_iter=20, cv=5, random_state=0)\n    return search_.fit(X, y)\n\nfrom sklearn.datasets import make_classification\nX, y = make_classification(n_samples=400, n_features=12, n_informative=5, flip_y=0.08, random_state=7)\nsearch_ = random_search(X, y)\nprint(search_.best_params_, round(search_.best_score_, 3))"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"busca_aleatoria\"))",
+      "fb": "Falta a função `busca_aleatoria`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "type(_b).__name__ == \"RandomizedSearchCV\" and hasattr(_b, \"best_params_\")",
+      "fb": "Devolva o `RandomizedSearchCV` depois do `fit`."
+     },
+     {
+      "teste": "len(_b.cv_results_[\"params\"]) == 20 and _b.n_splits_ == 5",
+      "fb": "Precisa testar exatamente 20 combinações (`n_iter=20`) com 5 dobras (`cv=5`)."
+     },
+     {
+      "teste": "set(_b.best_params_) == {\"max_depth\", \"min_samples_leaf\"} and _b.best_score_ > 0.8",
+      "fb": "Os dois hiperparâmetros precisam estar no espaço de busca, com faixas largas o bastante (profundidade de 1 a uns 15, folhas de 1 a umas 40)."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"random_search\"))",
+      "fb": "The function `random_search` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "type(_b).__name__ == \"RandomizedSearchCV\" and hasattr(_b, \"best_params_\")",
+      "fb": "Return the `RandomizedSearchCV` after `fit`."
+     },
+     {
+      "teste": "len(_b.cv_results_[\"params\"]) == 20 and _b.n_splits_ == 5",
+      "fb": "It must try exactly 20 combinations (`n_iter=20`) with 5 folds (`cv=5`)."
+     },
+     {
+      "teste": "set(_b.best_params_) == {\"max_depth\", \"min_samples_leaf\"} and _b.best_score_ > 0.8",
+      "fb": "Both hyperparameters must be in the search space, with wide enough ranges (depth from 1 to about 15, leaves from 1 to about 40)."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Como dizer quantas combinações sortear?",
+     "en": "How do you say how many combinations to draw?"
+    },
+    {
+     "pt": "`RandomizedSearchCV(DecisionTreeClassifier(random_state=0), espaco, n_iter=20, cv=5, random_state=0)` com `espaco = {'max_depth': list(range(1, 16)), ...}`.",
+     "en": "`RandomizedSearchCV(DecisionTreeClassifier(random_state=0), space, n_iter=20, cv=5, random_state=0)` with `space = {'max_depth': list(range(1, 16)), ...}`."
+    },
+    {
+     "pt": "Listas viram sorteio sem repetição; distribuições do `scipy.stats` também servem.",
+     "en": "Lists become draws without repetition; `scipy.stats` distributions work too."
+    }
+   ],
+   "certo": {
+    "pt": "20 de 585 combinações, e a nota fica a poucos centésimos da grade inteira. Mas esse `best_score_` ainda é otimista: falta a validação aninhada.",
+    "en": "20 out of 585 combinations, and the score lands a few hundredths from the full grid. But that `best_score_` is still optimistic: nested validation is next."
+   },
+   "pacotes": [
+    "sklearn"
+   ],
+   "semPrancha": true,
+   "provas": {
+    "pt": "from sklearn.datasets import make_classification as _mc\n_X, _y = _mc(n_samples=300, n_features=10, n_informative=4, random_state=5)\n_b = busca_aleatoria(_X, _y)",
+    "en": "from sklearn.datasets import make_classification as _mc\n_X, _y = _mc(n_samples=300, n_features=10, n_informative=4, random_state=5)\n_b = random_search(_X, _y)"
+   },
+   "id": "a10.4"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Sem ajuda. Escreva `cv_aninhada(X, y)`: uma validação cruzada de **5 dobras por fora**, em que cada dobra roda um `GridSearchCV` de `DecisionTreeClassifier(random_state=0)` com `max_depth` em `[1, 2, 3, 4, 6, 8]` e **3 dobras por dentro**. Devolva a **média das 5 notas de fora**.",
+    "en": "No help this time. Write `nested_cv(X, y)`: a cross-validation with **5 outer folds**, where each fold runs a `GridSearchCV` of `DecisionTreeClassifier(random_state=0)` with `max_depth` in `[1, 2, 3, 4, 6, 8]` and **3 inner folds**. Return the **mean of the 5 outer scores**."
+   },
+   "base": {
+    "pt": "from sklearn.tree import DecisionTreeClassifier\nfrom sklearn.model_selection import GridSearchCV, cross_val_score\n\ndef cv_aninhada(X, y):\n    pass\n\nfrom sklearn.datasets import make_classification\nX, y = make_classification(n_samples=400, n_features=12, n_informative=5, flip_y=0.08, random_state=7)\ninterna = GridSearchCV(DecisionTreeClassifier(random_state=0), {\"max_depth\": [1, 2, 3, 4, 6, 8]}, cv=5).fit(X, y)\nprint(\"nota da própria busca:\", round(interna.best_score_, 3))\nresultado = cv_aninhada(X, y)\nif resultado is not None:\n    print(\"validação aninhada:   \", round(resultado, 3))",
+    "en": "from sklearn.tree import DecisionTreeClassifier\nfrom sklearn.model_selection import GridSearchCV, cross_val_score\n\ndef nested_cv(X, y):\n    pass\n\nfrom sklearn.datasets import make_classification\nX, y = make_classification(n_samples=400, n_features=12, n_informative=5, flip_y=0.08, random_state=7)\ninner = GridSearchCV(DecisionTreeClassifier(random_state=0), {\"max_depth\": [1, 2, 3, 4, 6, 8]}, cv=5).fit(X, y)\nprint(\"the search's own score:\", round(inner.best_score_, 3))\nresult = nested_cv(X, y)\nif result is not None:\n    print(\"nested validation:    \", round(result, 3))"
+   },
+   "solucao": {
+    "pt": "from sklearn.tree import DecisionTreeClassifier\nfrom sklearn.model_selection import GridSearchCV, cross_val_score\n\ndef cv_aninhada(X, y):\n    interna = GridSearchCV(DecisionTreeClassifier(random_state=0), {\"max_depth\": [1, 2, 3, 4, 6, 8]}, cv=3)\n    return float(cross_val_score(interna, X, y, cv=5).mean())\n\nfrom sklearn.datasets import make_classification\nX, y = make_classification(n_samples=400, n_features=12, n_informative=5, flip_y=0.08, random_state=7)\ninterna = GridSearchCV(DecisionTreeClassifier(random_state=0), {\"max_depth\": [1, 2, 3, 4, 6, 8]}, cv=5).fit(X, y)\nprint(\"nota da própria busca:\", round(interna.best_score_, 3))\nprint(\"validação aninhada:   \", round(cv_aninhada(X, y), 3))",
+    "en": "from sklearn.tree import DecisionTreeClassifier\nfrom sklearn.model_selection import GridSearchCV, cross_val_score\n\ndef nested_cv(X, y):\n    inner = GridSearchCV(DecisionTreeClassifier(random_state=0), {\"max_depth\": [1, 2, 3, 4, 6, 8]}, cv=3)\n    return float(cross_val_score(inner, X, y, cv=5).mean())\n\nfrom sklearn.datasets import make_classification\nX, y = make_classification(n_samples=400, n_features=12, n_informative=5, flip_y=0.08, random_state=7)\ninner = GridSearchCV(DecisionTreeClassifier(random_state=0), {\"max_depth\": [1, 2, 3, 4, 6, 8]}, cv=5).fit(X, y)\nprint(\"the search's own score:\", round(inner.best_score_, 3))\nprint(\"nested validation:    \", round(nested_cv(X, y), 3))"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"cv_aninhada\"))",
+      "fb": "Falta a função `cv_aninhada`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "_np.ndim(cv_aninhada(_X, _y)) == 0",
+      "fb": "Devolva um número: a média das notas de fora."
+     },
+     {
+      "teste": "_confere(cv_aninhada, [(_X, _y)], _ref)",
+      "fb": "Ponha o `GridSearchCV` (com `cv=3`) como modelo dentro de um `cross_val_score` com `cv=5`. Não treine a busca antes nos dados todos."
+     },
+     {
+      "teste": "_confere(cv_aninhada, [(_X2, _y2)], _ref)",
+      "fb": "Em outros dados a conta errou. Use o `X` e o `y` recebidos."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"nested_cv\"))",
+      "fb": "The function `nested_cv` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "_np.ndim(nested_cv(_X, _y)) == 0",
+      "fb": "Return a number: the mean of the outer scores."
+     },
+     {
+      "teste": "_confere(nested_cv, [(_X, _y)], _ref)",
+      "fb": "Put the `GridSearchCV` (with `cv=3`) as the model inside a `cross_val_score` with `cv=5`. Do not train the search on all the data first."
+     },
+     {
+      "teste": "_confere(nested_cv, [(_X2, _y2)], _ref)",
+      "fb": "On other data the calculation went wrong. Use the `X` and `y` you received."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Quem fica dentro de quem?",
+     "en": "Who sits inside whom?"
+    },
+    {
+     "pt": "`interna = GridSearchCV(..., cv=3)` e `cross_val_score(interna, X, y, cv=5).mean()`.",
+     "en": "`inner = GridSearchCV(..., cv=3)` and `cross_val_score(inner, X, y, cv=5).mean()`."
+    },
+    {
+     "pt": "Cada dobra de fora escolhe a profundidade sozinha, sem ver a própria nota.",
+     "en": "Each outer fold picks the depth on its own, without seeing its own score."
+    }
+   ],
+   "certo": {
+    "pt": "A nota aninhada costuma ficar um pouco abaixo do `best_score_`: é o preço honesto de ter escolhido. É esse número que vai para o relatório.",
+    "en": "The nested score usually lands a little below `best_score_`: the honest price of having chosen. That is the number that goes into the report."
+   },
+   "pacotes": [
+    "sklearn"
+   ],
+   "semPrancha": true,
+   "provas": {
+    "pt": "import numpy as _np\nfrom sklearn.datasets import make_classification as _mc\nfrom sklearn.tree import DecisionTreeClassifier as _DT\nfrom sklearn.model_selection import GridSearchCV as _GS, cross_val_score as _cv\ndef _ref(X, y):\n    return float(_cv(_GS(_DT(random_state=0), {\"max_depth\": [1, 2, 3, 4, 6, 8]}, cv=3), X, y, cv=5).mean())\n_X, _y = _mc(n_samples=300, n_features=10, n_informative=4, random_state=8)\n_X2, _y2 = _mc(n_samples=200, n_features=6, n_informative=3, random_state=9)",
+    "en": "import numpy as _np\nfrom sklearn.datasets import make_classification as _mc\nfrom sklearn.tree import DecisionTreeClassifier as _DT\nfrom sklearn.model_selection import GridSearchCV as _GS, cross_val_score as _cv\ndef _ref(X, y):\n    return float(_cv(_GS(_DT(random_state=0), {\"max_depth\": [1, 2, 3, 4, 6, 8]}, cv=3), X, y, cv=5).mean())\n_X, _y = _mc(n_samples=300, n_features=10, n_informative=4, random_state=8)\n_X2, _y2 = _mc(n_samples=200, n_features=6, n_informative=3, random_state=9)"
+   },
+   "id": "a10.5"
+  }
+ ],
+ "diario": {
+  "pt": "Compare modelos **dobra a dobra** (comparação pareada); o desvio de cada um mede as dobras, não a diferença. O **bootstrap** das diferenças dá um intervalo. `RandomizedSearchCV` sorteia combinações; a **validação aninhada** mede o processo de escolher, sem o otimismo do `best_score_`.",
+  "en": "Compare models **fold by fold** (paired comparison); each model's spread measures the folds, not the difference. The **bootstrap** of the differences gives an interval. `RandomizedSearchCV` draws combinations; **nested cross-validation** measures the process of choosing, without `best_score_`'s optimism."
+ }
+}

@@ -3,9 +3,11 @@
 - plotar()/plot(): prega uma camada (pontos, linha ou barras) na prancha do jogo.
 - fronteira()/boundary(): pinta a região de cada classe que um modelo desenha, atrás dos pontos.
 - _rodar(): executa o código, guarda a saída e roda as verificações da missão, na ordem.
+- Nível avançado: _confere() chama a função da pessoa em casos escondidos e guarda o caso que falhou (_NOTA).
 """
 import ast
 import contextlib
+import copy
 import io
 import json
 import math
@@ -116,6 +118,92 @@ def _usa(codigo, *nomes):
     return any(n in vistos for n in nomes)
 
 
+def _igual(a, b, tol=1e-6):
+    """Compara respostas de qualquer formato: números com folga, listas, dicionários e vazios."""
+    if hasattr(a, "tolist"):
+        a = a.tolist()
+    if hasattr(b, "tolist"):
+        b = b.tolist()
+    if a is None or b is None or isinstance(a, bool) or isinstance(b, bool):
+        return a is b or (isinstance(a, bool) and isinstance(b, bool) and a == b)
+    if isinstance(b, (int, float)):
+        if not isinstance(a, (int, float)):
+            return False
+        if math.isnan(b) or math.isnan(a):
+            return math.isnan(b) and math.isnan(a)
+        return a == b or abs(a - b) <= max(abs(b) * tol, 1e-9)
+    if isinstance(b, (list, tuple)):
+        return isinstance(a, (list, tuple)) and len(a) == len(b) and all(_igual(x, y, tol) for x, y in zip(a, b))
+    if isinstance(b, dict):
+        return isinstance(a, dict) and set(a) == set(b) and all(_igual(a[k], b[k], tol) for k in b)
+    return type(a) is type(b) and a == b
+
+
+_NOTA = {}
+
+
+def _curto(v):
+    if hasattr(v, "shape") and len(getattr(v, "shape", ())) and v.shape[0] > 6:
+        return f"<{type(v).__name__} {tuple(v.shape)}>"
+    if isinstance(v, (tuple, list)):  # (np.float64(1.5), 2) aparece como (1.5, 2)
+        v = type(v)(x.tolist() if hasattr(x, "tolist") and not hasattr(x, "shape") or getattr(x, "shape", None) == () else x for x in v)
+    t = " ".join(repr(v.tolist() if hasattr(v, "tolist") else v).split())
+    return t if len(t) <= 150 else t[:147] + "..."
+
+
+def _confere(f, casos, esperado, tol=1e-6):
+    """Chama a função da pessoa em cada caso e compara com a referência. Guarda o caso que falhou, para mostrar."""
+    for c in casos:
+        c = c if isinstance(c, tuple) else (c,)
+        _NOTA.clear()
+        _NOTA["chamada"] = f"{f.__name__}({', '.join(map(_curto, c))})"
+        quer = esperado(*copy.deepcopy(c))
+        veio = f(*copy.deepcopy(c))
+        if not _igual(veio, quer, tol):
+            _NOTA.update(veio=_curto(veio), quer=_curto(quer))
+            return False
+    _NOTA.clear()
+    return True
+
+
+_XGB = []
+
+
+def _ajustar_xgboost():
+    """O XGBoost 2.1 do Pyodide ainda não conhece as etiquetas do scikit-learn 1.6: sem isto, cross_val_score e clone quebram."""
+    if _XGB:
+        return
+    import sklearn.base as sb
+    import xgboost.sklearn as xs
+    from sklearn.utils import ClassifierTags, RegressorTags
+
+    def base(self):
+        return sb.BaseEstimator.__sklearn_tags__(self)
+
+    def classificador(self):
+        t = base(self)
+        t.estimator_type, t.classifier_tags = "classifier", ClassifierTags()
+        t.target_tags.required = True
+        return t
+
+    def regressor(self):
+        t = base(self)
+        t.estimator_type, t.regressor_tags = "regressor", RegressorTags()
+        t.target_tags.required = True
+        return t
+
+    for mix, f in ((sb.ClassifierMixin, classificador), (sb.RegressorMixin, regressor)):
+        def seguro(self, orig=mix.__sklearn_tags__, f=f):
+            try:
+                return orig(self)
+            except AttributeError:
+                return f(self)
+        mix.__sklearn_tags__ = seguro
+    xs.XGBClassifier.__sklearn_tags__ = classificador
+    xs.XGBRegressor.__sklearn_tags__ = regressor
+    _XGB.append(1)
+
+
 def _rodar(pedido):
     p = json.loads(pedido)
     _CAMADAS.clear()
@@ -124,12 +212,18 @@ def _rodar(pedido):
             os.makedirs(os.path.dirname(nome), exist_ok=True)
         with open(nome, "w", encoding="utf-8") as f:
             f.write(txt)
+    if "xgboost" in p.get("pacotes", []):
+        _ajustar_xgboost()
     saida = io.StringIO()
     ns = {"__name__": "__main__", "plotar": plotar, "plot": plot, "fronteira": fronteira, "boundary": boundary}
     r = {"ok": True, "erro": None, "verifica": None}
     with contextlib.redirect_stdout(saida), contextlib.redirect_stderr(io.StringIO()), warnings.catch_warnings():
         warnings.simplefilter("ignore")
         try:
+            if p.get("junta"):  # projeto avançado: o código das etapas anteriores roda calado e sem sujar a prancha
+                with contextlib.redirect_stdout(io.StringIO()):
+                    exec(compile(p["junta"], "<junta>", "exec"), ns)
+                _CAMADAS.clear()
             if p.get("antes"):
                 exec(compile(p["antes"], "<antes>", "exec"), ns)
             arv = ast.parse(p["codigo"], "<codigo>")
@@ -151,16 +245,31 @@ def _rodar(pedido):
     txt = saida.getvalue()
     r["saida"] = txt if len(txt) < 6000 else txt[:6000] + "\n(...)"
     if r["ok"] and p.get("verifica"):
-        ns.update(_perto=_perto, _usa=_usa, _saida=txt, _camadas=_CAMADAS, _codigo=p["codigo"], math=math, re=re, json=json)
-        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+        _NOTA.clear()
+        ns.update(_perto=_perto, _usa=_usa, _confere=_confere, _igual=_igual, _saida=txt, _camadas=_CAMADAS, _codigo=p["codigo"], math=math, re=re, json=json)
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()), warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            # nível avançado: a referência e os casos escondidos entram depois do código da pessoa; se uma chamada dela
+            # quebrar aqui, o teste que depende do resultado falha e mostra o motivo
+            camadas = len(_CAMADAS)
+            for bloco in ast.parse(p.get("provas") or "").body:
+                try:
+                    exec(compile(ast.Module([bloco], []), "<provas>", "exec"), ns)
+                except Exception as e:  # noqa: BLE001
+                    r.setdefault("quebra", f"{type(e).__name__}: {e}"[:300])
+            del _CAMADAS[camadas:]
             for i, teste in enumerate(p["verifica"]):
                 try:
                     bom = bool(eval(teste, ns))
                 except Exception as e:  # noqa: BLE001
                     bom = False
-                    r["falha"] = f"{type(e).__name__}: {e}"
+                    # um nome das provas que não chegou a existir é só o eco da quebra anterior, que já está guardada
+                    if not ("quebra" in r and isinstance(e, NameError) and str(getattr(e, "name", "")).startswith("_")):
+                        r["quebra"] = f"{type(e).__name__}: {e}"[:300]
                 if not bom:
                     r["verifica"] = i
+                    if _NOTA:
+                        r["nota"] = dict(_NOTA)
                     break
             else:
                 r["verifica"] = -1

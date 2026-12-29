@@ -1,0 +1,454 @@
+{
+ "id": "a12",
+ "tipo": "desafio",
+ "titulo": {
+  "pt": "Modelo em produção: joblib, prever() e PSI",
+  "en": "A model in production: joblib, predict_rows() and PSI"
+ },
+ "minutos": 40,
+ "mundo": "17",
+ "resumo": {
+  "pt": "Levar o alarme de floração para fora do caderno: salvar o pipeline inteiro com joblib, escrever um prever() que recusa entrada ruim com o motivo e medir com o PSI quando os sensores mudaram.",
+  "en": "Take the bloom alarm out of the notebook: save the whole pipeline with joblib, write a predict_rows() that refuses bad input with a reason and measure with PSI when the sensors changed."
+ },
+ "quem": "raccoon",
+ "cartoes": [
+  {
+   "titulo": {
+    "pt": "Do caderno para a sonda",
+    "en": "From the notebook to the probe"
+   },
+   "texto": [
+    {
+     "pt": "O alarme de floração vai rodar sozinho, todo dia, ligado à sonda da baía. Três coisas mudam quando o modelo sai do caderno: ele precisa ser **guardado** e carregado igualzinho; vai receber **entradas ruins** (texto, valor faltando, 999); e o mundo vai **mudar** sem avisar, como no Mundo 17.",
+     "en": "The bloom alarm will run on its own, every day, wired to the bay probe. Three things change when the model leaves the notebook: it must be **saved** and loaded exactly as it was; it will receive **bad input** (text, missing values, 999); and the world will **change** without warning, as in World 17."
+    },
+    {
+     "pt": "Guarde o **pipeline inteiro**, com a escala junto. Se você salvar só o modelo, alguém vai esquecer de padronizar a entrada, e o alarme vai responder bobagem sem dar erro nenhum.",
+     "en": "Save the **whole pipeline**, scaler included. If you save only the model, someone will forget to standardise the input, and the alarm will answer nonsense without raising any error."
+    }
+   ],
+   "quem": "tavares"
+  },
+  {
+   "titulo": {
+    "pt": "joblib guarda, prever() protege",
+    "en": "joblib saves, predict_rows() protects"
+   },
+   "texto": [
+    {
+     "pt": "`joblib.dump(funil, \"alarme.joblib\")` grava o objeto treinado num arquivo; `joblib.load` traz de volta, pronto para o `predict`. Abra só arquivos que você mesmo gravou: carregar um `.joblib` executa código.",
+     "en": "`joblib.dump(pipe, \"alarme.joblib\")` writes the trained object to a file; `joblib.load` brings it back, ready for `predict`. Only open files you saved yourself: loading a `.joblib` runs code."
+    },
+    {
+     "pt": "Na frente do modelo vai uma função que **confere cada linha**: as colunas estão lá? São números? Estão numa faixa possível? Linha ruim recebe uma resposta clara com o motivo, em vez de uma previsão inventada.",
+     "en": "In front of the model goes a function that **checks each row**: are the columns there? Are they numbers? Are they in a possible range? A bad row gets a clear answer with the reason, instead of a made-up prediction."
+    }
+   ],
+   "quem": "tavares",
+   "trecho": {
+    "pt": "import joblib\n\njoblib.dump(funil, \"alarme.joblib\")\ncarregado = joblib.load(\"alarme.joblib\")\nprint(carregado.predict_proba([[31.0, 20, 4.5]])[0, 1])   # mesma resposta de antes\nprint(carregado.predict_proba([[31.0, 20, 999]])[0, 1])   # responde, e não devia",
+    "en": "import joblib\n\njoblib.dump(pipe, \"alarme.joblib\")\nloaded = joblib.load(\"alarme.joblib\")\nprint(loaded.predict_proba([[31.0, 20, 4.5]])[0, 1])   # same answer as before\nprint(loaded.predict_proba([[31.0, 20, 999]])[0, 1])   # it answers, and it should not"
+   }
+  },
+  {
+   "titulo": {
+    "pt": "O PSI mede a mudança",
+    "en": "PSI measures the change"
+   },
+   "texto": [
+    {
+     "pt": "O **PSI** (índice de estabilidade da população) compara como uma coluna se distribuía no treino com como ela chega agora. Divida a referência em 10 faixas com o mesmo número de leituras e compare as proporções: `PSI = Σ (atual − referência) · ln(atual / referência)`.",
+     "en": "**PSI** (population stability index) compares how a column was spread in training with how it arrives now. Split the reference into 10 bins with the same number of readings and compare the proportions: `PSI = Σ (current − reference) · ln(current / reference)`."
+    },
+    {
+     "pt": "Regra de bolso do mercado: abaixo de **0,1**, estável; de 0,1 a **0,25**, vale olhar; acima, a coluna mudou e o modelo precisa ser conferido. Faixa vazia vira uma proporção mínima, para o logaritmo não explodir.",
+     "en": "Industry rule of thumb: below **0.1**, stable; from 0.1 to **0.25**, worth a look; above that, the column changed and the model needs checking. An empty bin gets a minimum proportion, so the logarithm does not blow up."
+    }
+   ],
+   "quem": "tavares",
+   "termo": {
+    "termo": {
+     "pt": "PSI",
+     "en": "PSI"
+    },
+    "def": {
+     "pt": "Population Stability Index: soma de (atual − referência) × ln(atual / referência) nas faixas da referência. Mede quanto a distribuição de uma coluna mudou desde o treino.",
+     "en": "Population Stability Index: the sum of (current − reference) × ln(current / reference) over the reference bins. It measures how much a column's distribution changed since training."
+    }
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "O alarme usa `StandardScaler` e `LogisticRegression` num pipeline. O que gravar com `joblib`?",
+    "en": "The alarm uses `StandardScaler` and `LogisticRegression` in a pipeline. What should be saved with `joblib`?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "O pipeline inteiro, já treinado: a escala e o modelo viajam juntos",
+      "en": "The whole trained pipeline: the scaler and the model travel together"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Quem carregar chama `predict` nos valores crus e recebe a resposta certa.",
+      "en": "Whoever loads it calls `predict` on raw values and gets the right answer."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Só a LogisticRegression, que é a parte que aprende de verdade",
+      "en": "Only the LogisticRegression, which is the part that really learns"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A escala também aprendeu (média e desvio do treino). Sem ela, a entrada chega na escala errada.",
+      "en": "The scaler learned too (training mean and spread). Without it, input arrives on the wrong scale."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Os coeficientes num arquivo de texto, para qualquer linguagem ler",
+      "en": "The coefficients in a text file, so any language can read them"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Dá para fazer, mas sem a escala e a ordem das colunas eles não servem.",
+      "en": "It can be done, but without the scaler and the column order they are useless."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Os dados de treino, para treinar de novo toda vez que o alarme ligar",
+      "en": "The training data, so it can retrain every time the alarm starts"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Treinar de novo a cada vez muda o modelo sem ninguém ver, e é lento.",
+      "en": "Retraining each time changes the model unseen, and it is slow."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Que partes do pipeline aprenderam alguma coisa no `fit`?",
+     "en": "Which parts of the pipeline learned something during `fit`?"
+    },
+    {
+     "pt": "O `StandardScaler` guarda a média e o desvio do treino.",
+     "en": "`StandardScaler` stores the training mean and spread."
+    },
+    {
+     "pt": "Mandar o bolo sem a receita do recheio: quem recebe monta outro bolo.",
+     "en": "Sending the cake without the filling recipe: whoever receives it builds another cake."
+    }
+   ],
+   "explicacao": {
+    "pt": "O pipeline é a unidade de entrega: pré-processamento e modelo, juntos, num arquivo só.",
+    "en": "The pipeline is the unit of delivery: preprocessing and model, together, in one file."
+   },
+   "id": "a12.1"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Escreva `treinar_e_salvar(X, y, caminho)`: treine um **pipeline** com `StandardScaler` e `LogisticRegression`, grave-o com `joblib` no `caminho` e devolva o pipeline treinado.",
+    "en": "Write `train_and_save(X, y, path)`: train a **pipeline** with `StandardScaler` and `LogisticRegression`, save it with `joblib` at `path` and return the trained pipeline."
+   },
+   "base": {
+    "pt": "import joblib\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\n\ndef treinar_e_salvar(X, y, caminho):\n    pass\n\nimport numpy as np\ngerador = np.random.default_rng(12)\nn = 600\ntemperatura = gerador.normal(28, 1.5, n)\nsalinidade = gerador.uniform(5, 35, n)\noxigenio = gerador.normal(6, 1, n)\nX = np.column_stack([temperatura, salinidade, oxigenio])\nfloracao = ((temperatura - 28) * 1.2 - (oxigenio - 6) * 1.5 + gerador.normal(0, 1, n) > 1).astype(int)\ntreinar_e_salvar(X, floracao, \"alarme.joblib\")\nimport os\nif os.path.exists(\"alarme.joblib\"):\n    carregado = joblib.load(\"alarme.joblib\")\n    print(carregado)\n    print(carregado.predict_proba(X[:3])[:, 1].round(2))",
+    "en": "import joblib\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\n\ndef train_and_save(X, y, path):\n    pass\n\nimport numpy as np\nrng = np.random.default_rng(12)\nn = 600\ntemperature = rng.normal(28, 1.5, n)\nsalinity = rng.uniform(5, 35, n)\noxygen = rng.normal(6, 1, n)\nX = np.column_stack([temperature, salinity, oxygen])\nbloom = ((temperature - 28) * 1.2 - (oxygen - 6) * 1.5 + rng.normal(0, 1, n) > 1).astype(int)\ntrain_and_save(X, bloom, \"alarme.joblib\")\nimport os\nif os.path.exists(\"alarme.joblib\"):\n    loaded = joblib.load(\"alarme.joblib\")\n    print(loaded)\n    print(loaded.predict_proba(X[:3])[:, 1].round(2))"
+   },
+   "solucao": {
+    "pt": "import joblib\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\n\ndef treinar_e_salvar(X, y, caminho):\n    funil = make_pipeline(StandardScaler(), LogisticRegression()).fit(X, y)\n    joblib.dump(funil, caminho)\n    return funil\n\nimport numpy as np\ngerador = np.random.default_rng(12)\nn = 600\ntemperatura = gerador.normal(28, 1.5, n)\nsalinidade = gerador.uniform(5, 35, n)\noxigenio = gerador.normal(6, 1, n)\nX = np.column_stack([temperatura, salinidade, oxigenio])\nfloracao = ((temperatura - 28) * 1.2 - (oxigenio - 6) * 1.5 + gerador.normal(0, 1, n) > 1).astype(int)\ntreinar_e_salvar(X, floracao, \"alarme.joblib\")\ncarregado = joblib.load(\"alarme.joblib\")\nprint(carregado)\nprint(carregado.predict_proba(X[:3])[:, 1].round(2))",
+    "en": "import joblib\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\n\ndef train_and_save(X, y, path):\n    pipe = make_pipeline(StandardScaler(), LogisticRegression()).fit(X, y)\n    joblib.dump(pipe, path)\n    return pipe\n\nimport numpy as np\nrng = np.random.default_rng(12)\nn = 600\ntemperature = rng.normal(28, 1.5, n)\nsalinity = rng.uniform(5, 35, n)\noxygen = rng.normal(6, 1, n)\nX = np.column_stack([temperature, salinity, oxygen])\nbloom = ((temperature - 28) * 1.2 - (oxygen - 6) * 1.5 + rng.normal(0, 1, n) > 1).astype(int)\ntrain_and_save(X, bloom, \"alarme.joblib\")\nloaded = joblib.load(\"alarme.joblib\")\nprint(loaded)\nprint(loaded.predict_proba(X[:3])[:, 1].round(2))"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"treinar_e_salvar\"))",
+      "fb": "Falta a função `treinar_e_salvar`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "_os.path.exists(\"_teste.joblib\")",
+      "fb": "O arquivo não foi gravado. Use `joblib.dump(objeto, caminho)` com o caminho recebido."
+     },
+     {
+      "teste": "type(_c).__name__ == \"Pipeline\" and any(type(p).__name__ == \"StandardScaler\" for p in _c.named_steps.values())",
+      "fb": "O arquivo precisa guardar o pipeline inteiro, com o `StandardScaler` dentro."
+     },
+     {
+      "teste": "_r is not None and (_c.predict_proba(_X)[:, 1] == _r.predict_proba(_X)[:, 1]).all()",
+      "fb": "Devolva o mesmo pipeline treinado que foi gravado: o carregado precisa responder igual."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"train_and_save\"))",
+      "fb": "The function `train_and_save` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "_os.path.exists(\"_teste.joblib\")",
+      "fb": "The file was not written. Use `joblib.dump(object, path)` with the path you received."
+     },
+     {
+      "teste": "type(_c).__name__ == \"Pipeline\" and any(type(p).__name__ == \"StandardScaler\" for p in _c.named_steps.values())",
+      "fb": "The file must hold the whole pipeline, with the `StandardScaler` inside."
+     },
+     {
+      "teste": "_r is not None and (_c.predict_proba(_X)[:, 1] == _r.predict_proba(_X)[:, 1]).all()",
+      "fb": "Return the same trained pipeline that was saved: the loaded one must answer the same."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O que entra no `make_pipeline`, e o que vai para o arquivo?",
+     "en": "What goes into `make_pipeline`, and what goes into the file?"
+    },
+    {
+     "pt": "`funil = make_pipeline(StandardScaler(), LogisticRegression()).fit(X, y)` e `joblib.dump(funil, caminho)`.",
+     "en": "`pipe = make_pipeline(StandardScaler(), LogisticRegression()).fit(X, y)` and `joblib.dump(pipe, path)`."
+    },
+    {
+     "pt": "Confira carregando de volta: o `print` mostra os dois passos.",
+     "en": "Check by loading it back: the `print` shows both steps."
+    }
+   ],
+   "certo": {
+    "pt": "Um arquivo, e qualquer programa em Python com o mesmo scikit-learn recebe o alarme pronto. Anote a versão do scikit-learn junto: arquivos de versões diferentes podem não abrir.",
+    "en": "One file, and any Python program with the same scikit-learn gets the alarm ready. Note the scikit-learn version alongside: files from different versions may not open."
+   },
+   "pacotes": [
+    "sklearn"
+   ],
+   "semPrancha": true,
+   "provas": {
+    "pt": "import os as _os, joblib as _jl, numpy as _np\n_g = _np.random.default_rng(4)\n_X = _g.normal(0, 1, (120, 3)) * [1.5, 9, 1] + [28, 20, 6]\n_y = (_X[:, 0] - 28 > 0).astype(int)\n_r = treinar_e_salvar(_X, _y, \"_teste.joblib\")\n_c = _jl.load(\"_teste.joblib\") if _os.path.exists(\"_teste.joblib\") else None",
+    "en": "import os as _os, joblib as _jl, numpy as _np\n_g = _np.random.default_rng(4)\n_X = _g.normal(0, 1, (120, 3)) * [1.5, 9, 1] + [28, 20, 6]\n_y = (_X[:, 0] - 28 > 0).astype(int)\n_r = train_and_save(_X, _y, \"_teste.joblib\")\n_c = _jl.load(\"_teste.joblib\") if _os.path.exists(\"_teste.joblib\") else None"
+   },
+   "id": "a12.2"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Escreva `prever(modelo, linhas)`. Cada linha é um dicionário. Para cada uma, confira `temperatura`, `salinidade` e `oxigenio`, **nessa ordem**: a coluna precisa existir, ser número (`int` ou `float`, não texto nem `NaN`) e estar na faixa de `FAIXAS` (pontas valem). Na primeira que falhar, responda **`{\"ok\": False, \"motivo\": coluna}`**; se todas passarem, **`{\"ok\": True, \"previsao\": probabilidade}`**.",
+    "en": "Write `predict_rows(model, rows)`. Each row is a dictionary. For each one, check `temperature`, `salinity` and `oxygen`, **in that order**: the column must exist, be a number (`int` or `float`, not text or `NaN`) and be within `RANGES` (ends included). At the first one that fails, answer **`{\"ok\": False, \"reason\": column}`**; if all pass, **`{\"ok\": True, \"prediction\": probability}`**."
+   },
+   "base": {
+    "pt": "COLUNAS = [\"temperatura\", \"salinidade\", \"oxigenio\"]\nFAIXAS = {\"temperatura\": (10, 40), \"salinidade\": (0, 45), \"oxigenio\": (0, 15)}\n\ndef prever(modelo, linhas):\n    respostas = []\n    return respostas\n\nfrom sklearn.linear_model import LogisticRegression\nimport numpy as np\ngerador = np.random.default_rng(12)\nn = 600\ntemperatura = gerador.normal(28, 1.5, n)\nsalinidade = gerador.uniform(5, 35, n)\noxigenio = gerador.normal(6, 1, n)\nX = np.column_stack([temperatura, salinidade, oxigenio])\nfloracao = ((temperatura - 28) * 1.2 - (oxigenio - 6) * 1.5 + gerador.normal(0, 1, n) > 1).astype(int)\nmodelo = LogisticRegression().fit(X, floracao)\npedidos = [{\"temperatura\": 31.0, \"salinidade\": 20, \"oxigenio\": 4.5},\n           {\"temperatura\": \"31\", \"salinidade\": 20, \"oxigenio\": 4.5},\n           {\"temperatura\": 29.0, \"salinidade\": 999, \"oxigenio\": 6.0},\n           {\"temperatura\": 27.5, \"oxigenio\": 6.2}]\nfor r in prever(modelo, pedidos):\n    print(r)",
+    "en": "COLUMNS = [\"temperature\", \"salinity\", \"oxygen\"]\nRANGES = {\"temperature\": (10, 40), \"salinity\": (0, 45), \"oxygen\": (0, 15)}\n\ndef predict_rows(model, rows):\n    responses = []\n    return responses\n\nfrom sklearn.linear_model import LogisticRegression\nimport numpy as np\nrng = np.random.default_rng(12)\nn = 600\ntemperature = rng.normal(28, 1.5, n)\nsalinity = rng.uniform(5, 35, n)\noxygen = rng.normal(6, 1, n)\nX = np.column_stack([temperature, salinity, oxygen])\nbloom = ((temperature - 28) * 1.2 - (oxygen - 6) * 1.5 + rng.normal(0, 1, n) > 1).astype(int)\nmodel = LogisticRegression().fit(X, bloom)\nrequests = [{\"temperature\": 31.0, \"salinity\": 20, \"oxygen\": 4.5},\n           {\"temperature\": \"31\", \"salinity\": 20, \"oxygen\": 4.5},\n           {\"temperature\": 29.0, \"salinity\": 999, \"oxygen\": 6.0},\n           {\"temperature\": 27.5, \"oxygen\": 6.2}]\nfor r in predict_rows(model, requests):\n    print(r)"
+   },
+   "solucao": {
+    "pt": "COLUNAS = [\"temperatura\", \"salinidade\", \"oxigenio\"]\nFAIXAS = {\"temperatura\": (10, 40), \"salinidade\": (0, 45), \"oxigenio\": (0, 15)}\n\ndef prever(modelo, linhas):\n    respostas = []\n    for linha in linhas:\n        motivo = None\n        for c in COLUNAS:\n            v = linha.get(c)\n            if isinstance(v, bool) or not isinstance(v, (int, float)) or v != v or not FAIXAS[c][0] <= v <= FAIXAS[c][1]:\n                motivo = c\n                break\n        if motivo:\n            respostas.append({\"ok\": False, \"motivo\": motivo})\n        else:\n            x = [[linha[c] for c in COLUNAS]]\n            respostas.append({\"ok\": True, \"previsao\": float(modelo.predict_proba(x)[0, 1])})\n    return respostas\n\nfrom sklearn.linear_model import LogisticRegression\nimport numpy as np\ngerador = np.random.default_rng(12)\nn = 600\ntemperatura = gerador.normal(28, 1.5, n)\nsalinidade = gerador.uniform(5, 35, n)\noxigenio = gerador.normal(6, 1, n)\nX = np.column_stack([temperatura, salinidade, oxigenio])\nfloracao = ((temperatura - 28) * 1.2 - (oxigenio - 6) * 1.5 + gerador.normal(0, 1, n) > 1).astype(int)\nmodelo = LogisticRegression().fit(X, floracao)\npedidos = [{\"temperatura\": 31.0, \"salinidade\": 20, \"oxigenio\": 4.5},\n           {\"temperatura\": \"31\", \"salinidade\": 20, \"oxigenio\": 4.5},\n           {\"temperatura\": 29.0, \"salinidade\": 999, \"oxigenio\": 6.0},\n           {\"temperatura\": 27.5, \"oxigenio\": 6.2}]\nfor r in prever(modelo, pedidos):\n    print(r)",
+    "en": "COLUMNS = [\"temperature\", \"salinity\", \"oxygen\"]\nRANGES = {\"temperature\": (10, 40), \"salinity\": (0, 45), \"oxygen\": (0, 15)}\n\ndef predict_rows(model, rows):\n    responses = []\n    for line in rows:\n        reason = None\n        for c in COLUMNS:\n            v = line.get(c)\n            if isinstance(v, bool) or not isinstance(v, (int, float)) or v != v or not RANGES[c][0] <= v <= RANGES[c][1]:\n                reason = c\n                break\n        if reason:\n            responses.append({\"ok\": False, \"reason\": reason})\n        else:\n            x = [[line[c] for c in COLUMNS]]\n            responses.append({\"ok\": True, \"prediction\": float(model.predict_proba(x)[0, 1])})\n    return responses\n\nfrom sklearn.linear_model import LogisticRegression\nimport numpy as np\nrng = np.random.default_rng(12)\nn = 600\ntemperature = rng.normal(28, 1.5, n)\nsalinity = rng.uniform(5, 35, n)\noxygen = rng.normal(6, 1, n)\nX = np.column_stack([temperature, salinity, oxygen])\nbloom = ((temperature - 28) * 1.2 - (oxygen - 6) * 1.5 + rng.normal(0, 1, n) > 1).astype(int)\nmodel = LogisticRegression().fit(X, bloom)\nrequests = [{\"temperature\": 31.0, \"salinity\": 20, \"oxygen\": 4.5},\n           {\"temperature\": \"31\", \"salinity\": 20, \"oxygen\": 4.5},\n           {\"temperature\": 29.0, \"salinity\": 999, \"oxygen\": 6.0},\n           {\"temperature\": 27.5, \"oxygen\": 6.2}]\nfor r in predict_rows(model, requests):\n    print(r)"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"prever\"))",
+      "fb": "Falta a função `prever`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "_confere(lambda l: prever(_m, l), [([_boa],)], lambda l: _ref(_m, l))",
+      "fb": "Linha boa: `{'ok': True, 'previsao': ...}`, com a probabilidade da classe 1 (`predict_proba(...)[0, 1]`), as colunas na ordem de `COLUNAS`."
+     },
+     {
+      "teste": "_confere(lambda l: prever(_m, l), [([{\"temperatura\": 28.0, \"oxigenio\": 6.0}, {\"temperatura\": 28.0, \"salinidade\": 20}],)], lambda l: _ref(_m, l))",
+      "fb": "Coluna faltando: responda `ok` falso com o nome dela em `motivo`, sem parar com erro."
+     },
+     {
+      "teste": "_confere(lambda l: prever(_m, l), [([{\"temperatura\": \"31\", \"salinidade\": 20, \"oxigenio\": 5}, {\"temperatura\": 28.0, \"salinidade\": float(\"nan\"), \"oxigenio\": 5}, {\"temperatura\": 28.0, \"salinidade\": 20, \"oxigenio\": True}],)], lambda l: _ref(_m, l))",
+      "fb": "Texto, `NaN` e `True` não são números para o alarme. `NaN` é o único valor diferente de si mesmo (`v != v`)."
+     },
+     {
+      "teste": "_confere(lambda l: prever(_m, l), [([{\"temperatura\": 40, \"salinidade\": 0, \"oxigenio\": 15}, {\"temperatura\": 9.9, \"salinidade\": 999, \"oxigenio\": 5}, {\"temperatura\": 25.0, \"salinidade\": 46, \"oxigenio\": -1}],)], lambda l: _ref(_m, l))",
+      "fb": "Fora da faixa também é motivo, e o motivo é a **primeira** coluna que falha. As pontas da faixa valem."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"predict_rows\"))",
+      "fb": "The function `predict_rows` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "_confere(lambda l: predict_rows(_m, l), [([_boa],)], lambda l: _ref(_m, l))",
+      "fb": "A good row: `{'ok': True, 'prediction': ...}`, with the class-1 probability (`predict_proba(...)[0, 1]`), the columns in `COLUMNS` order."
+     },
+     {
+      "teste": "_confere(lambda l: predict_rows(_m, l), [([{\"temperature\": 28.0, \"oxygen\": 6.0}, {\"temperature\": 28.0, \"salinity\": 20}],)], lambda l: _ref(_m, l))",
+      "fb": "A missing column: answer `ok` false with its name in `reason`, without stopping with an error."
+     },
+     {
+      "teste": "_confere(lambda l: predict_rows(_m, l), [([{\"temperature\": \"31\", \"salinity\": 20, \"oxygen\": 5}, {\"temperature\": 28.0, \"salinity\": float(\"nan\"), \"oxygen\": 5}, {\"temperature\": 28.0, \"salinity\": 20, \"oxygen\": True}],)], lambda l: _ref(_m, l))",
+      "fb": "Text, `NaN` and `True` are not numbers to the alarm. `NaN` is the only value not equal to itself (`v != v`)."
+     },
+     {
+      "teste": "_confere(lambda l: predict_rows(_m, l), [([{\"temperature\": 40, \"salinity\": 0, \"oxygen\": 15}, {\"temperature\": 9.9, \"salinity\": 999, \"oxygen\": 5}, {\"temperature\": 25.0, \"salinity\": 46, \"oxygen\": -1}],)], lambda l: _ref(_m, l))",
+      "fb": "Out of range is a reason too, and the reason is the **first** column that fails. The ends of the range count."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Para cada linha, o que pode dar errado em cada coluna?",
+     "en": "For each row, what can go wrong in each column?"
+    },
+    {
+     "pt": "`v = linha.get(c)` devolve `None` quando falta; `isinstance(v, (int, float))` filtra texto; `isinstance(v, bool)` precisa vir antes, porque `True` também é `int`.",
+     "en": "`v = row.get(c)` returns `None` when missing; `isinstance(v, (int, float))` filters out text; `isinstance(v, bool)` must come first, because `True` is also an `int`."
+    },
+    {
+     "pt": "Na portaria, quem não tem crachá não entra, e o porteiro diz por quê.",
+     "en": "At the front desk, whoever has no badge does not get in, and the guard says why."
+    }
+   ],
+   "certo": {
+    "pt": "O 999 da sonda agora recebe “salinidade” como motivo, em vez de um alarme falso. É assim que se descobre um sensor quebrado no primeiro dia, e não no fim do mês.",
+    "en": "The probe's 999 now gets “salinity” as its reason, instead of a false alarm. That is how a broken sensor is found on day one, not at the end of the month."
+   },
+   "pacotes": [
+    "sklearn"
+   ],
+   "semPrancha": true,
+   "provas": {
+    "pt": "import numpy as _np\nfrom sklearn.linear_model import LogisticRegression as _LR\n_g = _np.random.default_rng(5)\n_X = _g.normal(0, 1, (100, 3)) * [1.5, 9, 1] + [28, 20, 6]\n_m = _LR().fit(_X, (_X[:, 0] > 28).astype(int))\n_boa = {\"temperatura\": 30.5, \"salinidade\": 18, \"oxigenio\": 5.0}\n_C = [\"temperatura\", \"salinidade\", \"oxigenio\"]\n_F = {\"temperatura\": (10, 40), \"salinidade\": (0, 45), \"oxigenio\": (0, 15)}\ndef _ref(m, ls):\n    out = []\n    for l in ls:\n        bad = next((c for c in _C if isinstance(l.get(c), bool) or not isinstance(l.get(c), (int, float)) or l[c] != l[c] or not _F[c][0] <= l[c] <= _F[c][1]), None)\n        out.append({\"ok\": False, \"motivo\": bad} if bad else {\"ok\": True, \"previsao\": float(m.predict_proba([[l[c] for c in _C]])[0, 1])})\n    return out",
+    "en": "import numpy as _np\nfrom sklearn.linear_model import LogisticRegression as _LR\n_g = _np.random.default_rng(5)\n_X = _g.normal(0, 1, (100, 3)) * [1.5, 9, 1] + [28, 20, 6]\n_m = _LR().fit(_X, (_X[:, 0] > 28).astype(int))\n_boa = {\"temperature\": 30.5, \"salinity\": 18, \"oxygen\": 5.0}\n_C = [\"temperature\", \"salinity\", \"oxygen\"]\n_F = {\"temperature\": (10, 40), \"salinity\": (0, 45), \"oxygen\": (0, 15)}\ndef _ref(m, ls):\n    out = []\n    for l in ls:\n        bad = next((c for c in _C if isinstance(l.get(c), bool) or not isinstance(l.get(c), (int, float)) or l[c] != l[c] or not _F[c][0] <= l[c] <= _F[c][1]), None)\n        out.append({\"ok\": False, \"reason\": bad} if bad else {\"ok\": True, \"prediction\": float(m.predict_proba([[l[c] for c in _C]])[0, 1])})\n    return out"
+   },
+   "id": "a12.3"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Numa coluna dividida em **duas** faixas, o treino tinha **50%** em cada. Agora chegam **80%** na primeira e **20%** na segunda. Quanto dá o **PSI**? Use ln(1,6) ≈ 0,47 e ln(0,4) ≈ −0,92.",
+    "en": "In a column split into **two** bins, training had **50%** in each. Now **80%** arrive in the first and **20%** in the second. What is the **PSI**? Use ln(1.6) ≈ 0.47 and ln(0.4) ≈ −0.92."
+   },
+   "valor": 0.417,
+   "tol": 0.01,
+   "erros": [
+    {
+     "valor": 0.141,
+     "fb": {
+      "pt": "Essa é só a primeira faixa. Some a segunda.",
+      "en": "That is only the first bin. Add the second."
+     },
+     "tol": 0.005
+    },
+    {
+     "valor": -0.135,
+     "fb": {
+      "pt": "O sinal da segunda parcela: (−0,3) × (−0,92) é positivo.",
+      "en": "The sign of the second term: (−0.3) × (−0.92) is positive."
+     },
+     "tol": 0.01
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Cada faixa contribui com (atual − referência) × ln(atual / referência).",
+     "en": "Each bin contributes (current − reference) × ln(current / reference)."
+    },
+    {
+     "pt": "Primeira: (0,8 − 0,5) × ln(1,6). Segunda: (0,2 − 0,5) × ln(0,4).",
+     "en": "First: (0.8 − 0.5) × ln(1.6). Second: (0.2 − 0.5) × ln(0.4)."
+    },
+    {
+     "pt": "0,3 × 0,47 = 0,141 e (−0,3) × (−0,92) = 0,276. Some.",
+     "en": "0.3 × 0.47 = 0.141 and (−0.3) × (−0.92) = 0.276. Add them."
+    }
+   ],
+   "explicacao": {
+    "pt": "0,141 + 0,276 ≈ 0,42: bem acima de 0,25. As duas parcelas são positivas: o PSI nunca é negativo, e qualquer mudança soma.",
+    "en": "0.141 + 0.276 ≈ 0.42: well above 0.25. Both terms are positive: PSI is never negative, and any change adds up."
+   },
+   "id": "a12.4"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Sem ajuda. Escreva `psi(referencia, atual, faixas=10)`: as bordas das faixas são os **quantis da referência** (as pontas viram `-inf` e `inf`); calcule a proporção de cada faixa nos dois conjuntos, troque proporções abaixo de **0,0001** por 0,0001 e devolva **Σ (atual − referência) · ln(atual / referência)**.",
+    "en": "No help this time. Write `psi(reference, current, bins=10)`: the bin edges are the **reference quantiles** (the ends become `-inf` and `inf`); compute each bin's proportion in both sets, replace proportions below **0.0001** with 0.0001 and return **Σ (current − reference) · ln(current / reference)**."
+   },
+   "base": {
+    "pt": "import numpy as np\n\ndef psi(referencia, atual, faixas=10):\n    pass\n\ngerador = np.random.default_rng(3)\nreferencia = gerador.normal(28, 1.5, 2000)\nprint(psi(referencia, gerador.normal(28, 1.5, 500)))\nprint(psi(referencia, gerador.normal(29, 1.5, 500)))",
+    "en": "import numpy as np\n\ndef psi(reference, current, ranges=10):\n    pass\n\nrng = np.random.default_rng(3)\nreference = rng.normal(28, 1.5, 2000)\nprint(psi(reference, rng.normal(28, 1.5, 500)))\nprint(psi(reference, rng.normal(29, 1.5, 500)))"
+   },
+   "solucao": {
+    "pt": "import numpy as np\n\ndef psi(referencia, atual, faixas=10):\n    bordas = np.quantile(referencia, np.linspace(0, 1, faixas + 1))\n    bordas[0], bordas[-1] = -np.inf, np.inf\n    esperado = np.histogram(referencia, bordas)[0] / len(referencia)\n    visto = np.histogram(atual, bordas)[0] / len(atual)\n    esperado, visto = np.maximum(esperado, 1e-4), np.maximum(visto, 1e-4)\n    return float(np.sum((visto - esperado) * np.log(visto / esperado)))\n\ngerador = np.random.default_rng(3)\nreferencia = gerador.normal(28, 1.5, 2000)\nprint(\"mesma sonda:     \", round(psi(referencia, gerador.normal(28, 1.5, 500)), 3))\nprint(\"sonda nova, +1 °C:\", round(psi(referencia, gerador.normal(29, 1.5, 500)), 3))",
+    "en": "import numpy as np\n\ndef psi(reference, current, ranges=10):\n    edges = np.quantile(reference, np.linspace(0, 1, ranges + 1))\n    edges[0], edges[-1] = -np.inf, np.inf\n    expected = np.histogram(reference, edges)[0] / len(reference)\n    seen = np.histogram(current, edges)[0] / len(current)\n    expected, seen = np.maximum(expected, 1e-4), np.maximum(seen, 1e-4)\n    return float(np.sum((seen - expected) * np.log(seen / expected)))\n\nrng = np.random.default_rng(3)\nreference = rng.normal(28, 1.5, 2000)\nprint(\"same probe:      \", round(psi(reference, rng.normal(28, 1.5, 500)), 3))\nprint(\"new probe, +1 °C: \", round(psi(reference, rng.normal(29, 1.5, 500)), 3))"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"psi\"))",
+      "fb": "Falta a função `psi`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "_confere(psi, [(_ref1, _ref1)], _ref)",
+      "fb": "Comparar a referência com ela mesma dá PSI zero. As bordas saem de `np.quantile(referencia, np.linspace(0, 1, faixas + 1))`."
+     },
+     {
+      "teste": "_confere(psi, [(_ref1, _mesma), (_ref1, _quente)], _ref, 1e-6)",
+      "fb": "Proporção de cada faixa: contagem ÷ tamanho do conjunto, nos dois. Depois some (atual − referência) × ln(atual ÷ referência)."
+     },
+     {
+      "teste": "_confere(psi, [(_ref1, _longe), (_ref2, _ref2 + 0.3, 5)], _ref, 1e-6)",
+      "fb": "Com faixas vazias, o logaritmo explode: troque proporções abaixo de 0,0001 por 0,0001. E respeite o número de `faixas` recebido."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"psi\"))",
+      "fb": "The function `psi` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "_confere(psi, [(_ref1, _ref1)], _ref)",
+      "fb": "Comparing the reference with itself gives a PSI of zero. The edges come from `np.quantile(reference, np.linspace(0, 1, bins + 1))`."
+     },
+     {
+      "teste": "_confere(psi, [(_ref1, _mesma), (_ref1, _quente)], _ref, 1e-6)",
+      "fb": "Each bin's proportion: count ÷ set size, for both. Then add up (current − reference) × ln(current ÷ reference)."
+     },
+     {
+      "teste": "_confere(psi, [(_ref1, _longe), (_ref2, _ref2 + 0.3, 5)], _ref, 1e-6)",
+      "fb": "With empty bins, the logarithm blows up: replace proportions below 0.0001 with 0.0001. And respect the number of `bins` received."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Como fazer 10 faixas com o mesmo número de leituras da referência?",
+     "en": "How do you make 10 bins with the same number of reference readings?"
+    },
+    {
+     "pt": "`np.histogram(x, bordas)[0] / len(x)` dá as proporções; `np.maximum(p, 1e-4)` evita o zero.",
+     "en": "`np.histogram(x, edges)[0] / len(x)` gives the proportions; `np.maximum(p, 1e-4)` avoids zero."
+    },
+    {
+     "pt": "As pontas `-inf` e `inf` garantem que leitura nova mais quente que todas ainda caia na última faixa.",
+     "en": "The `-inf` and `inf` ends make sure a new reading hotter than all the others still falls in the last bin."
+    }
+   ],
+   "certo": {
+    "pt": "Mesma sonda: PSI perto de 0,01. Sonda nova, 1 °C mais quente: passa de 0,25. É o número que dispara a revisão do modelo antes que os alarmes errados apareçam.",
+    "en": "Same probe: PSI near 0.01. New probe, 1 °C warmer: past 0.25. That is the number that triggers a model review before the wrong alarms show up."
+   },
+   "pacotes": [
+    "sklearn"
+   ],
+   "semPrancha": true,
+   "provas": {
+    "pt": "import numpy as _np\ndef _ref(r, a, f=10):\n    b = _np.quantile(r, _np.linspace(0, 1, f + 1))\n    b[0], b[-1] = -_np.inf, _np.inf\n    e = _np.maximum(_np.histogram(r, b)[0] / len(r), 1e-4)\n    v = _np.maximum(_np.histogram(a, b)[0] / len(a), 1e-4)\n    return float(_np.sum((v - e) * _np.log(v / e)))\n_g = _np.random.default_rng(10)\n_ref1 = _g.normal(28, 1.5, 3000)\n_mesma, _quente, _longe = _g.normal(28, 1.5, 800), _g.normal(29, 1.5, 800), _g.normal(40, 1, 300)\n_ref2 = _g.uniform(0, 10, 1000)",
+    "en": "import numpy as _np\ndef _ref(r, a, f=10):\n    b = _np.quantile(r, _np.linspace(0, 1, f + 1))\n    b[0], b[-1] = -_np.inf, _np.inf\n    e = _np.maximum(_np.histogram(r, b)[0] / len(r), 1e-4)\n    v = _np.maximum(_np.histogram(a, b)[0] / len(a), 1e-4)\n    return float(_np.sum((v - e) * _np.log(v / e)))\n_g = _np.random.default_rng(10)\n_ref1 = _g.normal(28, 1.5, 3000)\n_mesma, _quente, _longe = _g.normal(28, 1.5, 800), _g.normal(29, 1.5, 800), _g.normal(40, 1, 300)\n_ref2 = _g.uniform(0, 10, 1000)"
+   },
+   "id": "a12.5"
+  }
+ ],
+ "diario": {
+  "pt": "Em produção: grave o **pipeline inteiro** com `joblib`; ponha na frente um `prever()` que **recusa entrada ruim com o motivo**; e vigie as colunas com o **PSI** (abaixo de 0,1 estável, acima de 0,25 mudou).",
+  "en": "In production: save the **whole pipeline** with `joblib`; put a `predict_rows()` in front that **refuses bad input with a reason**; and watch the columns with **PSI** (below 0.1 stable, above 0.25 changed)."
+ }
+}

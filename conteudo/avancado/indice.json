@@ -1,0 +1,242 @@
+{
+ "versao": 1,
+ "trechos": [
+  {
+   "nome": {
+    "pt": "Trecho do boosting",
+    "en": "The boosting stretch"
+   },
+   "missoes": [
+    "a01",
+    "a02",
+    "a03"
+   ]
+  },
+  {
+   "nome": {
+    "pt": "Trecho dos estranhos",
+    "en": "The odd-ones stretch"
+   },
+   "missoes": [
+    "a04",
+    "a05"
+   ]
+  },
+  {
+   "nome": {
+    "pt": "Trecho da oficina",
+    "en": "The workshop stretch"
+   },
+   "missoes": [
+    "a06",
+    "a07"
+   ]
+  },
+  {
+   "nome": {
+    "pt": "Trecho da prova honesta",
+    "en": "The honest-test stretch"
+   },
+   "missoes": [
+    "a08",
+    "a09",
+    "a10"
+   ]
+  },
+  {
+   "nome": {
+    "pt": "Ponta da passarela",
+    "en": "End of the boardwalk"
+   },
+   "missoes": [
+    "a11",
+    "a12",
+    "a13"
+   ]
+  }
+ ],
+ "missoes": [
+  {
+   "id": "a01",
+   "titulo": {
+    "pt": "Boosting do zero e HistGradientBoosting",
+    "en": "Boosting from scratch and HistGradientBoosting"
+   },
+   "resumo": {
+    "pt": "Montar o gradient boosting com árvores de um corte só, achar a rodada certa de parar e passar para o HistGradientBoosting do scikit-learn.",
+    "en": "Build gradient boosting from one-split trees, find the right round to stop and move on to scikit-learn's HistGradientBoosting."
+   },
+   "mundo": "06",
+   "minutos": 40,
+   "exercicios": 5
+  },
+  {
+   "id": "a02",
+   "titulo": {
+    "pt": "XGBoost: profundidade, taxa e parada antecipada",
+    "en": "XGBoost: depth, rate and early stopping"
+   },
+   "resumo": {
+    "pt": "Prever a floração de algas com o XGBoost: escolher a profundidade, parar na rodada certa com eval_set e não deixar a classe rara sumir.",
+    "en": "Predict algal blooms with XGBoost: choose the depth, stop at the right round with eval_set and keep the rare class from vanishing."
+   },
+   "mundo": "13",
+   "minutos": 40,
+   "exercicios": 4
+  },
+  {
+   "id": "a03",
+   "titulo": {
+    "pt": "LightGBM: categorias nativas e num_leaves",
+    "en": "LightGBM: native categories and num_leaves"
+   },
+   "resumo": {
+    "pt": "Contar tocas de caranguejo em 40 pontos de coleta com o LightGBM: deixar a categoria como categoria, entender o num_leaves e escolhê-lo por validação cruzada.",
+    "en": "Count crab burrows at 40 sampling points with LightGBM: keep the category as a category, understand num_leaves and choose it by cross-validation."
+   },
+   "mundo": "13",
+   "minutos": 40,
+   "exercicios": 5
+  },
+  {
+   "id": "a04",
+   "titulo": {
+    "pt": "DBSCAN: grupos de qualquer forma e o ruído",
+    "en": "DBSCAN: clusters of any shape and the noise"
+   },
+   "resumo": {
+    "pt": "Achar os dois bancos de lama do canal, que têm forma de meia-lua, com o DBSCAN: entender o -1, medir a curva das distâncias e escolher o eps.",
+    "en": "Find the channel's two crescent-shaped mud banks with DBSCAN: understand the -1, measure the distance curve and choose eps."
+   },
+   "mundo": "09",
+   "minutos": 35,
+   "exercicios": 5
+  },
+  {
+   "id": "a05",
+   "titulo": {
+    "pt": "Isolation Forest: o estranho sem rótulo",
+    "en": "Isolation Forest: the odd one out without labels"
+   },
+   "resumo": {
+    "pt": "Achar leituras de sensor quebrado no meio de 1.500 leituras com o Isolation Forest, entender a contaminação e usar poucos rótulos para escolher o corte.",
+    "en": "Find broken-sensor readings among 1,500 with Isolation Forest, understand contamination and use a few labels to choose the cut."
+   },
+   "mundo": "14",
+   "minutos": 35,
+   "exercicios": 5
+  },
+  {
+   "id": "a06",
+   "titulo": {
+    "pt": "Limpar a planilha suja com pandas",
+    "en": "Cleaning the messy spreadsheet with pandas"
+   },
+   "resumo": {
+    "pt": "Escrever limpar(df) para a planilha que veio do campo: vírgula decimal, n/d, 999, pontos escritos de cinco jeitos e linhas repetidas, sempre com uma regra escrita.",
+    "en": "Write clean(df) for the spreadsheet that came from the field: decimal commas, n/d, 999, points written five ways and repeated rows, always with a written rule."
+   },
+   "mundo": "02",
+   "minutos": 35,
+   "exercicios": 4
+  },
+  {
+   "id": "a07",
+   "titulo": {
+    "pt": "Descida do gradiente sem biblioteca",
+    "en": "Gradient descent without a library"
+   },
+   "resumo": {
+    "pt": "Escrever, só com numpy, o que o LinearRegression faz por dentro: o gradiente do erro, os passos da descida, a taxa e a padronização.",
+    "en": "Write, with numpy alone, what LinearRegression does inside: the gradient of the error, the descent steps, the rate and standardisation."
+   },
+   "mundo": "04",
+   "minutos": 35,
+   "exercicios": 5
+  },
+  {
+   "id": "a08",
+   "titulo": {
+    "pt": "O pipeline que vaza: seleção, grupos e a coluna que sabe a resposta",
+    "en": "The leaking pipeline: selection, groups and the column that knows the answer"
+   },
+   "resumo": {
+    "pt": "Achar três vazamentos que fazem um modelo parecer ótimo e falhar no campo: escolher colunas antes da validação, fotos da mesma concha em dobras diferentes e uma coluna que só existe depois da resposta.",
+    "en": "Find three leaks that make a model look great and fail in the field: picking columns before validation, photos of the same shell in different folds and a column that only exists after the answer."
+   },
+   "mundo": "12",
+   "minutos": 40,
+   "exercicios": 5
+  },
+  {
+   "id": "a09",
+   "titulo": {
+    "pt": "Calibração, curva PR e Brier",
+    "en": "Calibration, PR curve and Brier"
+   },
+   "resumo": {
+    "pt": "Conferir se as probabilidades do modelo dizem a verdade: tabela de calibração, Brier, precisão num recall mínimo e CalibratedClassifierCV.",
+    "en": "Check whether the model's probabilities tell the truth: calibration table, Brier, precision at a minimum recall and CalibratedClassifierCV."
+   },
+   "mundo": "14",
+   "minutos": 35,
+   "exercicios": 5
+  },
+  {
+   "id": "a10",
+   "titulo": {
+    "pt": "Comparação pareada, RandomizedSearchCV e validação aninhada",
+    "en": "Paired comparison, RandomizedSearchCV and nested cross-validation"
+   },
+   "resumo": {
+    "pt": "Comparar dois modelos dobra a dobra, pôr um intervalo de bootstrap na diferença, buscar hiperparâmetros com RandomizedSearchCV e medir a escolha inteira com validação aninhada.",
+    "en": "Compare two models fold by fold, put a bootstrap interval on the difference, search hyperparameters with RandomizedSearchCV and measure the whole choice with nested cross-validation."
+   },
+   "mundo": "12",
+   "minutos": 40,
+   "exercicios": 5
+  },
+  {
+   "id": "a11",
+   "titulo": {
+    "pt": "Lags e backtest dia a dia",
+    "en": "Lags and a day-by-day backtest"
+   },
+   "resumo": {
+    "pt": "Prever as visitas ao mirante da estação só com o passado: montar as colunas de lag, bater a regra “repete a semana passada” e fazer o backtest dia a dia, sem espiar o futuro.",
+    "en": "Forecast visits to the station's lookout using only the past: build lag columns, beat the “repeat last week” rule and run a day-by-day backtest, without peeking at the future."
+   },
+   "mundo": "16",
+   "minutos": 40,
+   "exercicios": 4
+  },
+  {
+   "id": "a12",
+   "titulo": {
+    "pt": "Modelo em produção: joblib, prever() e PSI",
+    "en": "A model in production: joblib, predict_rows() and PSI"
+   },
+   "resumo": {
+    "pt": "Levar o alarme de floração para fora do caderno: salvar o pipeline inteiro com joblib, escrever um prever() que recusa entrada ruim com o motivo e medir com o PSI quando os sensores mudaram.",
+    "en": "Take the bloom alarm out of the notebook: save the whole pipeline with joblib, write a predict_rows() that refuses bad input with a reason and measure with PSI when the sensors changed."
+   },
+   "mundo": "17",
+   "minutos": 40,
+   "exercicios": 5
+  },
+  {
+   "id": "a13",
+   "titulo": {
+    "pt": "Ponta da passarela: projeto aberto com boosting",
+    "en": "End of the boardwalk: open project with boosting"
+   },
+   "resumo": {
+    "pt": "O projeto de fechamento: avaliar com honestidade, escolher o modelo (HistGradientBoosting, Random Forest, o que você quiser), decidir o limiar do alarme e escrever o relatório. O jogo confere tudo em dados que você não vê.",
+    "en": "The closing project: evaluate honestly, choose the model (HistGradientBoosting, Random Forest, whatever you like), decide the alarm threshold and write the report. The game checks everything on data you do not see."
+   },
+   "mundo": "18",
+   "minutos": 90,
+   "exercicios": 5
+  }
+ ]
+}

@@ -34,7 +34,7 @@ def um_lote(caminho):
                     r = json.loads(preludio._rodar(pedido(ex["solucao"][k])))
                     feitas += 1
                     if not r["ok"] or r["verifica"] != -1:
-                        ruins.append(f"{ex['id']} {k}: a solução não passa: {r['erro'] or ex['verifica'][k][r['verifica']]} {r.get('falha', '')}\n{r['saida']}")
+                        ruins.append(f"{ex['id']} {k}: a solução não passa: {r['erro'] or ex['verifica'][k][r['verifica']]} {r.get('quebra', '')}\n{r['saida']}")
                     elif "-v" in sys.argv:
                         print(f"--- {ex['id']} {k}\n{r['saida']}")
                     b = json.loads(preludio._rodar(pedido(ex["base"][k])))

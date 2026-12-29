@@ -16,6 +16,32 @@ Faz parte da [Code Fauna](https://yucavalcante.com/code-fauna/). O currículo se
 - XP, níveis, sequência de dias, revisão espaçada, caderno de conceitos, carimbos, diagnóstico "Já sei um pouco", sons e certificado com código de validação (conta Code Fauna).
 - Português e inglês em tudo; acessibilidade WCAG 2.2 AA testada no CI (ver `ACESSIBILIDADE.md`).
 
+
+## A Passarela do Mangue: nível avançado
+
+Depois do laboratório, a passarela entra no mangue à noite. Em `#/passarela` há 13 etiquetas de espécime penduradas no corrimão, cada uma com um caso inteiro (62 exercícios): a pessoa escreve funções de verdade, e o jogo as testa com dados que ela não viu. É opcional.
+
+| Missão | Abre com | O que se pratica |
+| --- | --- | --- |
+| Boosting do zero e HistGradientBoosting | Mundo 06 | gradient boosting escrito à mão, curva por rodada, HistGradientBoosting com NaN |
+| XGBoost: profundidade, taxa e parada antecipada | Mundo 13 | XGBoost: max_depth, learning_rate, early stopping com eval_set, scale_pos_weight |
+| LightGBM: categorias nativas e num_leaves | Mundo 13 | LightGBM: categoria nativa, num_leaves escolhido por validação cruzada |
+| DBSCAN: grupos de qualquer forma e o ruído | Mundo 09 | DBSCAN: eps pelo cotovelo da distância ao k-ésimo vizinho, min_samples, ruído -1 |
+| Isolation Forest: o estranho sem rótulo | Mundo 14 | Isolation Forest: score_samples, contamination, corte escolhido com poucos rótulos |
+| Limpar a planilha suja com pandas | Mundo 02 | limpeza com pandas: vírgula decimal, códigos de falha, linhas repetidas |
+| Descida do gradiente sem biblioteca | Mundo 04 | descida do gradiente com numpy, taxa e padronização |
+| O pipeline que vaza: seleção, grupos e a coluna que sabe a resposta | Mundo 12 | três vazamentos: seleção antes da validação, GroupKFold, coluna do futuro |
+| Calibração, curva PR e Brier | Mundo 14 | tabela de calibração, Brier, curva PR, CalibratedClassifierCV |
+| Comparação pareada, RandomizedSearchCV e validação aninhada | Mundo 12 | comparação pareada por dobra, bootstrap, RandomizedSearchCV, validação aninhada |
+| Lags e backtest dia a dia | Mundo 16 | lags com shift, linha de base da semana passada, backtest dia a dia |
+| Modelo em produção: joblib, prever() e PSI | Mundo 17 | joblib, prever() que recusa entrada ruim, PSI |
+| Ponta da passarela: projeto aberto com boosting | Mundo 18 | projeto aberto com rubrica própria: avaliação, modelo (boosting vale), limiar pelo custo e relatório |
+
+- Uma etiqueta abre quando o mundo ligado a ela termina, em qualquer ordem. Nada do avançado tranca o curso.
+- Dá XP na primeira vez. **Não conta** no percentual, nos carimbos nem no certificado, que continuam só com os 18 mundos.
+- XGBoost (~6 MB) e LightGBM (~5,6 MB) só baixam nas missões que usam cada um.
+- Conteúdo em `ferramentas/avancado/a01.py` a `a13.py`; `python3 ferramentas/gerar_avancado.py` grava `conteudo/avancado/`. Testes: `testes/avancado.py` (soluções, alternativas e erros conhecidos, com as versões do Pyodide), `testes/avancado_pyodide.mjs` (tempo no Pyodide de verdade) e `testes/passarela.mjs` (a tela).
+
 ## Como rodar e testar
 
 ```bash

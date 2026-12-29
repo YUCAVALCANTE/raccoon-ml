@@ -12,6 +12,7 @@ import { iniciarConta, botaoConta } from './conta.js';
 import { iniciarMetricas } from './metricas.js';
 import { telaCertificado, cursoCompleto } from './certificado.js';
 import { som, ligarSom, somLigado } from './audio.js';
+import { aberta, carregarIndice, carregarMissao, entrada, rascunhos, secaoCaderno, secaoColecao, telaPassarela } from './passarela.js';
 
 const raiz = document.getElementById('app');
 const CHAVE_IDIOMA = 'code-fauna-idioma'; // a mesma da ementa e do hub: o idioma acompanha a pessoa
@@ -20,9 +21,9 @@ let C = null, encerrarTela = null;
 async function carregarConteudo() {
   const base = new URL('../../conteudo/jogo/', import.meta.url);
   const pega = async u => { const r = await fetch(new URL(u, base)); if (!r.ok) throw new Error(u); return r.json(); };
-  const j = await pega('mundos.json');
+  const [j, avancado] = await Promise.all([pega('mundos.json'), carregarIndice().catch(() => ({ trechos: [], missoes: [] }))]); // sem a passarela, o curso abre igual
   const licoes = Object.fromEntries((await Promise.all(j.mundos.map(m => pega(`mundo-${m.numero}.json`)))).flat().map(l => [l.id, l]));
-  return { mundos: j.mundos, licoes, ordem: j.mundos.flatMap(m => [...m.licoes, m.desafio]) };
+  return { mundos: j.mundos, licoes, ordem: j.mundos.flatMap(m => [...m.licoes, m.desafio]), avancado };
 }
 
 function aplicarAjustes() {
@@ -91,7 +92,7 @@ function abrirAjustes() {
   let confirmar = false;
   const apagar = h('button', { class: 'btn perigo mini', type: 'button', onclick: () => {
     if (!confirmar) { confirmar = true; apagar.textContent = t('apagarQ'); return; }
-    E.limparProgresso(); anunciar(t('apagado')); fechar(); montarTopo(); rota();
+    E.limparProgresso(); rascunhos.apagar(); anunciar(t('apagado')); fechar(); montarTopo(); rota();
   } }, t('apagarProgresso'));
   const fechar = () => { dlg.close(); dlg.remove(); if (voltar?.isConnected) voltar.focus?.(); };
   const dlg = h('dialog', { class: 'ajustes', 'aria-labelledby': 'aj-t' },
@@ -166,7 +167,8 @@ function telaInicio() {
       capa,
       cursoCompleto(C) ? h('a', { class: 'faixa-cert', href: '#/certificado' }, icone('estrela'), L('Você concluiu os 18 mundos. Ver e emitir o certificado', 'You completed all 18 worlds. View and issue the certificate')) : null,
       quadro,
-      h('div', { class: 'alas' }, alas)),
+      h('div', { class: 'alas' }, alas),
+      entrada(C)),
     rodape());
 }
 
@@ -234,7 +236,7 @@ function telaCaderno() {
   });
   limpar(raiz).append(h('article', { class: 'pagina envelope' },
     cabPagina('tavares', L('Caderno de conceitos', 'Concept notebook'), L('As palavras e as regras de cada lição concluída, para consultar quando quiser.', 'The words and rules from each completed lesson, to look up whenever you like.')),
-    ...blocos,
+    ...blocos, secaoCaderno(C),
     h('section', { class: 'cartao calibracao', 'aria-labelledby': 'cal-t' },
       h('h2', { id: 'cal-t' }, L('Suas previsões', 'Your predictions')),
       cal.total ? h('table', { class: 'tab-dados tab-mini' },
@@ -248,7 +250,7 @@ function telaCaderno() {
 function telaColecao() {
   limpar(raiz).append(h('article', { class: 'pagina envelope' },
     cabPagina('raccoon', L('Coleção', 'Collection'), L('Um carimbo por mundo arquivado, e alguns pelo jeito de estudar.', 'One stamp per archived world, and a few for the way you study.')),
-    secaoConquistas(C, E.estado())));
+    secaoConquistas(C, E.estado()), secaoColecao(C)));
 }
 
 // ---------- diagnóstico "Já sei um pouco" ----------
@@ -294,6 +296,19 @@ function telaDiagnostico(alvo) {
   });
 }
 
+// ---------- uma missão da passarela ----------
+async function abrirAvancada(m) {
+  const aqui = location.hash;
+  limpar(raiz).append(h('div', { class: 'envelope vazio', role: 'status' }, h('p', {}, L('Descendo a passarela…', 'Walking down the boardwalk…'))));
+  let def;
+  try { def = await carregarMissao(m.id); }
+  catch { if (location.hash === aqui) limpar(raiz).append(h('div', { class: 'envelope vazio' }, h('p', {}, t('erroCarregar')), h('button', { class: 'btn primario', type: 'button', onclick: rota }, L('Tentar de novo', 'Try again')))); return; }
+  if (location.hash !== aqui) return;
+  encerrarTela = abrirLicao(def, raiz, { C, refazer: rota, mundo: `${L('Passarela', 'Boardwalk')} · Nº ${m.id.slice(1)} · ${tx(def.titulo)}`, lugar: `../passarela/${m.id}`, avancado: { rascunhos }, aoSair: () => { montarTopo(); location.hash = '#/passarela'; } });
+  raiz.querySelector('h1')?.focus({ preventScroll: true });
+  scrollTo(0, 0);
+}
+
 // ---------- rotas ----------
 function rota() {
   encerrarTela?.(); encerrarTela = null;
@@ -307,6 +322,12 @@ function rota() {
     const i = C.ordem.indexOf(id), prox = C.ordem[i + 1];
     document.title = `${tx(def.titulo)} · Raccoon.ml`;
     encerrarTela = abrirLicao(def, raiz, { C, refazer: rota, certificado: () => cursoCompleto(C), mundo: tx(m.titulo), lugar: m.lugar, aoSair: () => { montarTopo(); voltar(); }, proxima: prox ? () => { montarTopo(); location.hash = `#/licao/${prox}`; } : null });
+  } else if (tela === 'passarela' && C.avancado.missoes.length) {
+    const m = C.avancado.missoes.find(x => x.id === id);
+    if (id && (!m || !aberta(C, m))) { location.replace('#/passarela'); return; }
+    document.title = `${m ? tx(m.titulo) : L('A Passarela do Mangue', 'The Mangrove Boardwalk')} · Raccoon.ml`;
+    if (m) { abrirAvancada(m); return; }
+    telaPassarela(C, raiz, rodape());
   } else if (tela === 'revisao') {
     document.title = `${L('Revisão', 'Review')} · Raccoon.ml`;
     encerrarTela = telaRevisao(C, raiz, { aoSair: () => { montarTopo(); voltar(); } });
@@ -341,7 +362,7 @@ async function iniciar() {
   iniciarConta(() => {
     montarTopo();
     const tela = (location.hash.match(/^#\/([\w-]+)/) || [])[1];
-    if (!['licao', 'revisao', 'diagnostico'].includes(tela)) rota();
+    if (!['licao', 'revisao', 'diagnostico'].includes(tela) && !/^#\/passarela\/./.test(location.hash)) rota();
   });
 }
 iniciar();

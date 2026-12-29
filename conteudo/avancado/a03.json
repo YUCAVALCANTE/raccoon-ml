@@ -1,0 +1,452 @@
+{
+ "id": "a03",
+ "tipo": "desafio",
+ "titulo": {
+  "pt": "LightGBM: categorias nativas e num_leaves",
+  "en": "LightGBM: native categories and num_leaves"
+ },
+ "minutos": 40,
+ "mundo": "13",
+ "resumo": {
+  "pt": "Contar tocas de caranguejo em 40 pontos de coleta com o LightGBM: deixar a categoria como categoria, entender o num_leaves e escolhê-lo por validação cruzada.",
+  "en": "Count crab burrows at 40 sampling points with LightGBM: keep the category as a category, understand num_leaves and choose it by cross-validation."
+ },
+ "quem": "nina",
+ "cartoes": [
+  {
+   "titulo": {
+    "pt": "Quarenta pontos, quarenta histórias",
+    "en": "Forty points, forty stories"
+   },
+   "texto": [
+    {
+     "pt": "A Nina conta tocas de caranguejo-uçá em **40 pontos** do mangue. Cada ponto tem seu jeito (sombra, lama, maré), e esse jeito pesa mais que a temperatura. O ponto é uma **categoria**: `P07` não é maior nem menor que `P12`.",
+     "en": "Nina counts mangrove crab burrows at **40 points** in the mangrove. Each point has its own character (shade, mud, tide), and that character weighs more than temperature. The point is a **category**: `P07` is neither bigger nor smaller than `P12`."
+    },
+    {
+     "pt": "No Mundo 03 você transformou categorias em colunas de 0 e 1 (one-hot). Com 40 categorias são 40 colunas quase vazias. O **LightGBM** aceita a categoria direto: em cada corte, ele separa os pontos em dois **grupos de pontos** que mais diferem.",
+     "en": "In World 03 you turned categories into 0-and-1 columns (one-hot). With 40 categories that is 40 almost empty columns. **LightGBM** takes the category directly: at each split, it separates the points into the two **groups of points** that differ most."
+    }
+   ],
+   "quem": "nina"
+  },
+  {
+   "titulo": {
+    "pt": "Categoria do jeito do pandas",
+    "en": "Categories the pandas way"
+   },
+   "texto": [
+    {
+     "pt": "Basta o tipo `category` do pandas: o LightGBM reconhece sozinho. Ele guarda a lista de categorias do treino; nos dados novos, use as mesmas categorias, na mesma ordem.",
+     "en": "The pandas `category` type is enough: LightGBM recognises it on its own. It keeps the list of training categories; for new data, use the same categories, in the same order."
+    },
+    {
+     "pt": "Nos dados da Nina, o erro médio fica em 2,7 tocas com a categoria nativa, perto de 3 com one-hot ou com o número do ponto, e 5 sem o ponto.",
+     "en": "In Nina's data, the average error is 2.7 burrows with the native category, about 3 with one-hot or with the point number, and 5 without the point."
+    }
+   ],
+   "quem": "tavares",
+   "trecho": {
+    "pt": "from lightgbm import LGBMRegressor\n\ndados[\"ponto\"] = dados[\"ponto\"].astype(\"category\")\nmodelo = LGBMRegressor(n_estimators=300, learning_rate=0.05, verbose=-1)\nmodelo.fit(dados[:1000], tocas[:1000])\n\nnovos = dados[1000:].copy()\nnovos[\"ponto\"] = pd.Categorical(novos[\"ponto\"], categories=modelo.booster_.pandas_categorical[0])\nprint(modelo.predict(novos)[:3])",
+    "en": "from lightgbm import LGBMRegressor\n\ndata[\"point\"] = data[\"point\"].astype(\"category\")\nmodel = LGBMRegressor(n_estimators=300, learning_rate=0.05, verbose=-1)\nmodel.fit(data[:1000], burrows[:1000])\n\nnew = data[1000:].copy()\nnew[\"point\"] = pd.Categorical(new[\"point\"], categories=model.booster_.pandas_categorical[0])\nprint(model.predict(new)[:3])"
+   }
+  },
+  {
+   "titulo": {
+    "pt": "Folha por folha",
+    "en": "Leaf by leaf"
+   },
+   "texto": [
+    {
+     "pt": "O XGBoost cresce cada árvore **por nível**: corta todas as folhas de um andar antes de descer. O LightGBM cresce **por folha**: abre sempre a folha que mais reduz o erro, mesmo que a árvore fique torta. Por isso o botão principal dele é **`num_leaves`** (padrão 31), e não a profundidade.",
+     "en": "XGBoost grows each tree **level by level**: it splits every leaf on one floor before going down. LightGBM grows **leaf by leaf**: it always opens the leaf that most reduces the error, even if the tree ends up lopsided. That is why its main knob is **`num_leaves`** (default 31), not depth."
+    },
+    {
+     "pt": "Árvore por folha aprende rápido e também decora rápido. Com poucos dados, menos folhas e um **`min_child_samples`** maior (mínimo de exemplos por folha) seguram o modelo.",
+     "en": "A leaf-wise tree learns fast and also memorises fast. With little data, fewer leaves and a larger **`min_child_samples`** (minimum examples per leaf) hold the model back."
+    }
+   ],
+   "quem": "tavares",
+   "termo": {
+    "termo": {
+     "pt": "num_leaves",
+     "en": "num_leaves"
+    },
+    "def": {
+     "pt": "Número máximo de folhas de cada árvore do LightGBM. Uma árvore de profundidade d tem no máximo 2^d folhas; num_leaves limita o tamanho sem forçar a árvore a ser equilibrada.",
+     "en": "Maximum number of leaves in each LightGBM tree. A tree of depth d has at most 2^d leaves; num_leaves limits the size without forcing the tree to be balanced."
+    }
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Uma árvore equilibrada de **profundidade 5** tem no máximo quantas folhas?",
+    "en": "A balanced tree of **depth 5** has at most how many leaves?"
+   },
+   "valor": 32,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 10,
+     "fb": {
+      "pt": "Isso seria 2 × 5. Cada andar dobra o número de folhas.",
+      "en": "That would be 2 × 5. Each floor doubles the number of leaves."
+     }
+    },
+    {
+     "valor": 25,
+     "fb": {
+      "pt": "Isso é 5². O certo é 2⁵.",
+      "en": "That is 5². The right one is 2⁵."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Cada pergunta divide uma folha em duas.",
+     "en": "Each question splits one leaf into two."
+    },
+    {
+     "pt": "Com profundidade d, são no máximo 2 elevado a d folhas.",
+     "en": "With depth d, there are at most 2 to the power d leaves."
+    },
+    {
+     "pt": "Profundidade 3: 2 × 2 × 2 = 8 folhas.",
+     "en": "Depth 3: 2 × 2 × 2 = 8 leaves."
+    }
+   ],
+   "explicacao": {
+    "pt": "2⁵ = 32. Por isso o `num_leaves=31` padrão do LightGBM é parecido com uma árvore de profundidade 5, só que livre para crescer torta.",
+    "en": "2⁵ = 32. That is why LightGBM's default `num_leaves=31` is similar to a depth-5 tree, only free to grow lopsided."
+   },
+   "id": "a03.1"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Escreva `preparar(df)`: devolva uma **cópia** da tabela em que toda coluna de texto (tipo `object`) virou `category`. As outras ficam como estão, e a tabela original não muda.",
+    "en": "Write `prepare(df)`: return a **copy** of the table where every text column (type `object`) has become `category`. The others stay as they are, and the original table does not change."
+   },
+   "base": {
+    "pt": "def preparar(df):\n    # percorra as colunas e troque o tipo das que guardam texto\n    return df\n\nimport numpy as np\nimport pandas as pd\ngerador = np.random.default_rng(1)\nefeito = np.random.default_rng(99).normal(0, 6, 40)\nn = 1400\nponto = gerador.integers(0, 40, n)\ntemperatura = gerador.uniform(22, 34, n)\nsalinidade = gerador.uniform(5, 35, n)\ntocas = 30 + efeito[ponto] + 1.5 * (temperatura - 28) - 0.4 * np.abs(salinidade - 20) + gerador.normal(0, 3, n)\ndados = pd.DataFrame({\"ponto\": [f\"P{p:02d}\" for p in ponto], \"temperatura\": temperatura, \"salinidade\": salinidade})\npronto = preparar(dados)\nprint(pronto.dtypes)",
+    "en": "def prepare(df):\n    # go through the columns and change the type of those holding text\n    return df\n\nimport numpy as np\nimport pandas as pd\nrng = np.random.default_rng(1)\neffect = np.random.default_rng(99).normal(0, 6, 40)\nn = 1400\npoint = rng.integers(0, 40, n)\ntemperature = rng.uniform(22, 34, n)\nsalinity = rng.uniform(5, 35, n)\nburrows = 30 + effect[point] + 1.5 * (temperature - 28) - 0.4 * np.abs(salinity - 20) + rng.normal(0, 3, n)\ndata = pd.DataFrame({\"point\": [f\"P{p:02d}\" for p in point], \"temperature\": temperature, \"salinity\": salinity})\npronto = prepare(data)\nprint(pronto.dtypes)"
+   },
+   "solucao": {
+    "pt": "def preparar(df):\n    df = df.copy()\n    for c in df.columns:\n        if df[c].dtype == object:\n            df[c] = df[c].astype(\"category\")\n    return df\n\nimport numpy as np\nimport pandas as pd\ngerador = np.random.default_rng(1)\nefeito = np.random.default_rng(99).normal(0, 6, 40)\nn = 1400\nponto = gerador.integers(0, 40, n)\ntemperatura = gerador.uniform(22, 34, n)\nsalinidade = gerador.uniform(5, 35, n)\ntocas = 30 + efeito[ponto] + 1.5 * (temperatura - 28) - 0.4 * np.abs(salinidade - 20) + gerador.normal(0, 3, n)\ndados = pd.DataFrame({\"ponto\": [f\"P{p:02d}\" for p in ponto], \"temperatura\": temperatura, \"salinidade\": salinidade})\npronto = preparar(dados)\nprint(pronto.dtypes)",
+    "en": "def prepare(df):\n    df = df.copy()\n    for c in df.columns:\n        if df[c].dtype == object:\n            df[c] = df[c].astype(\"category\")\n    return df\n\nimport numpy as np\nimport pandas as pd\nrng = np.random.default_rng(1)\neffect = np.random.default_rng(99).normal(0, 6, 40)\nn = 1400\npoint = rng.integers(0, 40, n)\ntemperature = rng.uniform(22, 34, n)\nsalinity = rng.uniform(5, 35, n)\nburrows = 30 + effect[point] + 1.5 * (temperature - 28) - 0.4 * np.abs(salinity - 20) + rng.normal(0, 3, n)\ndata = pd.DataFrame({\"point\": [f\"P{p:02d}\" for p in point], \"temperature\": temperature, \"salinity\": salinity})\npronto = prepare(data)\nprint(pronto.dtypes)"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"preparar\"))",
+      "fb": "Falta a função `preparar`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "str(_r1[\"ponto\"].dtype) == \"category\"",
+      "fb": "A coluna `ponto` ainda não é `category`. Use `.astype('category')`."
+     },
+     {
+      "teste": "str(_r2[\"zona\"].dtype) == \"category\" and str(_r2[\"ponto\"].dtype) == \"category\"",
+      "fb": "Funcionou só para `ponto`. Descubra as colunas de texto pelo tipo, sem escrever o nome delas."
+     },
+     {
+      "teste": "str(_r1[\"temperatura\"].dtype) == \"float64\" and list(_r1.columns) == list(_d1.columns) and len(_r1) == len(_d1)",
+      "fb": "As colunas de número precisam continuar como estavam, com as mesmas linhas e colunas."
+     },
+     {
+      "teste": "_d1[\"ponto\"].dtype == object",
+      "fb": "A tabela que você recebeu mudou. Trabalhe numa cópia (`df.copy()`)."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"prepare\"))",
+      "fb": "The function `prepare` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "str(_r1[\"point\"].dtype) == \"category\"",
+      "fb": "The `point` column is not `category` yet. Use `.astype('category')`."
+     },
+     {
+      "teste": "str(_r2[\"zone\"].dtype) == \"category\" and str(_r2[\"point\"].dtype) == \"category\"",
+      "fb": "It only worked for `point`. Find the text columns by their type, without writing their names."
+     },
+     {
+      "teste": "str(_r1[\"temperature\"].dtype) == \"float64\" and list(_r1.columns) == list(_d1.columns) and len(_r1) == len(_d1)",
+      "fb": "Number columns must stay as they were, with the same rows and columns."
+     },
+     {
+      "teste": "_d1[\"point\"].dtype == object",
+      "fb": "The table you received changed. Work on a copy (`df.copy()`)."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Como saber o tipo de uma coluna?",
+     "en": "How do you find a column's type?"
+    },
+    {
+     "pt": "`for c in df.columns:` e `if df[c].dtype == object:`; antes de tudo, `df = df.copy()`.",
+     "en": "`for c in df.columns:` and `if df[c].dtype == object:`; before anything, `df = df.copy()`."
+    },
+    {
+     "pt": "`df.select_dtypes('object').columns` também dá a lista das colunas de texto.",
+     "en": "`df.select_dtypes('object').columns` also gives the list of text columns."
+    }
+   ],
+   "certo": {
+    "pt": "Uma função que serve para qualquer tabela, e não só para esta.",
+    "en": "A function that works for any table, not just this one."
+   },
+   "pacotes": [
+    "lightgbm"
+   ],
+   "semPrancha": true,
+   "provas": {
+    "pt": "import numpy as _np, pandas as _pd\ndef _dados(s, n):\n    g = _np.random.default_rng(s)\n    ef = _np.random.default_rng(99).normal(0, 6, 40)\n    p, t, sa = g.integers(0, 40, n), g.uniform(22, 34, n), g.uniform(5, 35, n)\n    y = 30 + ef[p] + 1.5 * (t - 28) - 0.4 * _np.abs(sa - 20) + g.normal(0, 3, n)\n    return _pd.DataFrame({\"ponto\": [f\"P{v:02d}\" for v in p], \"temperatura\": t, \"salinidade\": sa}), y\n_d1, _ = _dados(2, 30)\n_r1 = preparar(_d1)\n_d2 = _d1.assign(zona=[\"norte\", \"sul\", \"foz\"] * 10)\n_r2 = preparar(_d2)",
+    "en": "import numpy as _np, pandas as _pd\ndef _dados(s, n):\n    g = _np.random.default_rng(s)\n    ef = _np.random.default_rng(99).normal(0, 6, 40)\n    p, t, sa = g.integers(0, 40, n), g.uniform(22, 34, n), g.uniform(5, 35, n)\n    y = 30 + ef[p] + 1.5 * (t - 28) - 0.4 * _np.abs(sa - 20) + g.normal(0, 3, n)\n    return _pd.DataFrame({\"point\": [f\"P{v:02d}\" for v in p], \"temperature\": t, \"salinity\": sa}), y\n_d1, _ = _dados(2, 30)\n_r1 = prepare(_d1)\n_d2 = _d1.assign(zone=[\"norte\", \"sul\", \"estuary\"] * 10)\n_r2 = prepare(_d2)"
+   },
+   "id": "a03.2"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Escreva `treinar_lgbm(df, y)`: devolva um **`LGBMRegressor` treinado** que use o ponto **como categoria**. Nos testes escondidos, dados novos chegam com o ponto como texto e passam pela mesma conversão, com as categorias do treino.",
+    "en": "Write `train_lgbm(df, y)`: return a **trained `LGBMRegressor`** that uses the point **as a category**. In the hidden tests, new data arrives with the point as text and goes through the same conversion, with the training categories."
+   },
+   "base": {
+    "pt": "from lightgbm import LGBMRegressor\n\ndef treinar_lgbm(df, y):\n    pass\n\nimport numpy as np\nimport pandas as pd\ngerador = np.random.default_rng(1)\nefeito = np.random.default_rng(99).normal(0, 6, 40)\nn = 1400\nponto = gerador.integers(0, 40, n)\ntemperatura = gerador.uniform(22, 34, n)\nsalinidade = gerador.uniform(5, 35, n)\ntocas = 30 + efeito[ponto] + 1.5 * (temperatura - 28) - 0.4 * np.abs(salinidade - 20) + gerador.normal(0, 3, n)\ndados = pd.DataFrame({\"ponto\": [f\"P{p:02d}\" for p in ponto], \"temperatura\": temperatura, \"salinidade\": salinidade})\nmodelo = treinar_lgbm(dados[:1000], tocas[:1000])\nif modelo is not None:\n    teste = dados[1000:].copy()\n    teste[\"ponto\"] = pd.Categorical(teste[\"ponto\"], categories=modelo.booster_.pandas_categorical[0])\n    print(\"MAE no teste:\", round(np.abs(modelo.predict(teste) - tocas[1000:]).mean(), 2))",
+    "en": "from lightgbm import LGBMRegressor\n\ndef train_lgbm(df, y):\n    pass\n\nimport numpy as np\nimport pandas as pd\nrng = np.random.default_rng(1)\neffect = np.random.default_rng(99).normal(0, 6, 40)\nn = 1400\npoint = rng.integers(0, 40, n)\ntemperature = rng.uniform(22, 34, n)\nsalinity = rng.uniform(5, 35, n)\nburrows = 30 + effect[point] + 1.5 * (temperature - 28) - 0.4 * np.abs(salinity - 20) + rng.normal(0, 3, n)\ndata = pd.DataFrame({\"point\": [f\"P{p:02d}\" for p in point], \"temperature\": temperature, \"salinity\": salinity})\nmodel = train_lgbm(data[:1000], burrows[:1000])\nif model is not None:\n    test = data[1000:].copy()\n    test[\"point\"] = pd.Categorical(test[\"point\"], categories=model.booster_.pandas_categorical[0])\n    print(\"test MAE:\", round(np.abs(model.predict(test) - burrows[1000:]).mean(), 2))"
+   },
+   "solucao": {
+    "pt": "from lightgbm import LGBMRegressor\n\ndef treinar_lgbm(df, y):\n    df = df.copy()\n    df[\"ponto\"] = df[\"ponto\"].astype(\"category\")\n    return LGBMRegressor(n_estimators=300, learning_rate=0.05, verbose=-1).fit(df, y)\n\nimport numpy as np\nimport pandas as pd\ngerador = np.random.default_rng(1)\nefeito = np.random.default_rng(99).normal(0, 6, 40)\nn = 1400\nponto = gerador.integers(0, 40, n)\ntemperatura = gerador.uniform(22, 34, n)\nsalinidade = gerador.uniform(5, 35, n)\ntocas = 30 + efeito[ponto] + 1.5 * (temperatura - 28) - 0.4 * np.abs(salinidade - 20) + gerador.normal(0, 3, n)\ndados = pd.DataFrame({\"ponto\": [f\"P{p:02d}\" for p in ponto], \"temperatura\": temperatura, \"salinidade\": salinidade})\nmodelo = treinar_lgbm(dados[:1000], tocas[:1000])\nteste = dados[1000:].copy()\nteste[\"ponto\"] = pd.Categorical(teste[\"ponto\"], categories=modelo.booster_.pandas_categorical[0])\nprint(\"MAE no teste:\", round(np.abs(modelo.predict(teste) - tocas[1000:]).mean(), 2))",
+    "en": "from lightgbm import LGBMRegressor\n\ndef train_lgbm(df, y):\n    df = df.copy()\n    df[\"point\"] = df[\"point\"].astype(\"category\")\n    return LGBMRegressor(n_estimators=300, learning_rate=0.05, verbose=-1).fit(df, y)\n\nimport numpy as np\nimport pandas as pd\nrng = np.random.default_rng(1)\neffect = np.random.default_rng(99).normal(0, 6, 40)\nn = 1400\npoint = rng.integers(0, 40, n)\ntemperature = rng.uniform(22, 34, n)\nsalinity = rng.uniform(5, 35, n)\nburrows = 30 + effect[point] + 1.5 * (temperature - 28) - 0.4 * np.abs(salinity - 20) + rng.normal(0, 3, n)\ndata = pd.DataFrame({\"point\": [f\"P{p:02d}\" for p in point], \"temperature\": temperature, \"salinity\": salinity})\nmodel = train_lgbm(data[:1000], burrows[:1000])\ntest = data[1000:].copy()\ntest[\"point\"] = pd.Categorical(test[\"point\"], categories=model.booster_.pandas_categorical[0])\nprint(\"test MAE:\", round(np.abs(model.predict(test) - burrows[1000:]).mean(), 2))"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"treinar_lgbm\"))",
+      "fb": "Falta a função `treinar_lgbm`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "type(_m).__name__ == \"LGBMRegressor\"",
+      "fb": "Devolva o `LGBMRegressor` já treinado."
+     },
+     {
+      "teste": "bool(_m.booster_.pandas_categorical)",
+      "fb": "O modelo não recebeu nenhuma categoria. Converta `ponto` para `category` numa cópia da tabela antes do `fit`."
+     },
+     {
+      "teste": "_mae < 2.9",
+      "fb": "Usou a categoria, mas o erro em dados novos ficou alto. Com 300 árvores e taxa 0,05 ele chega perto de 2,7."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"train_lgbm\"))",
+      "fb": "The function `train_lgbm` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "type(_m).__name__ == \"LGBMRegressor\"",
+      "fb": "Return the already trained `LGBMRegressor`."
+     },
+     {
+      "teste": "bool(_m.booster_.pandas_categorical)",
+      "fb": "The model received no category. Convert `point` to `category` in a copy of the table before `fit`."
+     },
+     {
+      "teste": "_mae < 2.9",
+      "fb": "It used the category, but the error on new data is high. With 300 trees and a 0.05 rate it gets close to 2.7."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O que o LightGBM precisa ver para tratar uma coluna como categoria?",
+     "en": "What does LightGBM need to see to treat a column as a category?"
+    },
+    {
+     "pt": "Numa cópia: `df['ponto'] = df['ponto'].astype('category')`, depois `LGBMRegressor(...).fit(df, y)`.",
+     "en": "On a copy: `df['point'] = df['point'].astype('category')`, then `LGBMRegressor(...).fit(df, y)`."
+    },
+    {
+     "pt": "A sua `preparar` da tarefa anterior faz exatamente a conversão.",
+     "en": "Your `prepare` from the previous task does exactly the conversion."
+    }
+   ],
+   "certo": {
+    "pt": "Sem one-hot e sem inventar ordem entre os pontos. Ponto que só aparece no teste cai no grupo “outros” da árvore.",
+    "en": "No one-hot and no made-up order between points. A point that only shows up in the test set falls into the tree's “others” group."
+   },
+   "pacotes": [
+    "lightgbm"
+   ],
+   "semPrancha": true,
+   "provas": {
+    "pt": "import numpy as _np, pandas as _pd\ndef _dados(s, n):\n    g = _np.random.default_rng(s)\n    ef = _np.random.default_rng(99).normal(0, 6, 40)\n    p, t, sa = g.integers(0, 40, n), g.uniform(22, 34, n), g.uniform(5, 35, n)\n    y = 30 + ef[p] + 1.5 * (t - 28) - 0.4 * _np.abs(sa - 20) + g.normal(0, 3, n)\n    return _pd.DataFrame({\"ponto\": [f\"P{v:02d}\" for v in p], \"temperatura\": t, \"salinidade\": sa}), y\n_d, _y = _dados(1, 1600)\n_m = treinar_lgbm(_d[:1000].copy(), _y[:1000])\n_t = _d[1000:].copy()\nif _m.booster_.pandas_categorical:\n    _t[\"ponto\"] = _pd.Categorical(_t[\"ponto\"], categories=_m.booster_.pandas_categorical[0])\nelse:\n    _t[\"ponto\"] = _t[\"ponto\"].str[1:].astype(int)\n_mae = float(_np.abs(_m.predict(_t) - _y[1000:]).mean())",
+    "en": "import numpy as _np, pandas as _pd\ndef _dados(s, n):\n    g = _np.random.default_rng(s)\n    ef = _np.random.default_rng(99).normal(0, 6, 40)\n    p, t, sa = g.integers(0, 40, n), g.uniform(22, 34, n), g.uniform(5, 35, n)\n    y = 30 + ef[p] + 1.5 * (t - 28) - 0.4 * _np.abs(sa - 20) + g.normal(0, 3, n)\n    return _pd.DataFrame({\"point\": [f\"P{v:02d}\" for v in p], \"temperature\": t, \"salinity\": sa}), y\n_d, _y = _dados(1, 1600)\n_m = train_lgbm(_d[:1000].copy(), _y[:1000])\n_t = _d[1000:].copy()\nif _m.booster_.pandas_categorical:\n    _t[\"point\"] = _pd.Categorical(_t[\"point\"], categories=_m.booster_.pandas_categorical[0])\nelse:\n    _t[\"point\"] = _t[\"point\"].str[1:].astype(int)\n_mae = float(_np.abs(_m.predict(_t) - _y[1000:]).mean())"
+   },
+   "id": "a03.3"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Com só 500 linhas, o `num_leaves=63` erra mais que o `num_leaves=4` na validação cruzada. Por quê?",
+    "en": "With only 500 rows, `num_leaves=63` errs more than `num_leaves=4` in cross-validation. Why?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "O LightGBM só aceita até 31 folhas e corta o resto sem avisar ninguém",
+      "en": "LightGBM only accepts up to 31 leaves and silently cuts the rest"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Ele aceita milhares de folhas; 31 é só o padrão.",
+      "en": "It accepts thousands of leaves; 31 is only the default."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Com 63 folhas permitidas, as árvores crescem até o limite do min_child_samples e pegam o ruído",
+      "en": "With 63 leaves allowed, trees grow to the min_child_samples limit and pick up the noise"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Com 63 permitidas, cada árvore cresce até o limite do `min_child_samples` (umas 13 folhas de 20 linhas) e pega ruído; aqui 4 folhas bastam.",
+      "en": "With 63 allowed, each tree grows to the limit set by `min_child_samples` (about 13 leaves of 20 rows) and picks up noise; 4 leaves are enough here."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Com mais folhas a categoria do ponto deixa de ser usada pelo modelo nos cortes, e só os números contam",
+      "en": "With more leaves the point category stops being used by the model in splits, and only the numbers count"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A categoria continua lá. O problema é o tamanho das folhas.",
+      "en": "The category is still there. The problem is the size of the leaves."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Quatro folhas por árvore sempre ganham, em qualquer conjunto de dados",
+      "en": "Four leaves per tree always win, on any dataset at all"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Com 50 mil linhas e interações fortes, mais folhas costumam ganhar.",
+      "en": "With 50 thousand rows and strong interactions, more leaves usually win."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Quantos exemplos sobram em cada folha?",
+     "en": "How many examples are left in each leaf?"
+    },
+    {
+     "pt": "Folha com 5 exemplos dá uma média muito instável. `min_child_samples` (padrão 20) limita isso.",
+     "en": "A leaf with 5 examples gives a very unstable mean. `min_child_samples` (default 20) limits that."
+    },
+    {
+     "pt": "Uma pesquisa com 3 pessoas por bairro diz mais sobre as 3 pessoas que sobre o bairro.",
+     "en": "A survey of 3 people per neighbourhood says more about those 3 people than about the neighbourhood."
+    }
+   ],
+   "explicacao": {
+    "pt": "Folhas demais para poucos dados é decorar. Quem decide é a validação, não o padrão da biblioteca.",
+    "en": "Too many leaves for little data is memorising. Validation decides, not the library default."
+   },
+   "id": "a03.4"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Sem ajuda. Escreva `escolher_folhas(X, y, opcoes)`: para cada `num_leaves` da lista, meça o **MAE médio numa validação cruzada de 5 dobras** de um `LGBMRegressor(num_leaves=k, n_estimators=100, learning_rate=0.1, verbose=-1)` e devolva o **`num_leaves` de menor erro**.",
+    "en": "No help this time. Write `choose_leaves(X, y, options)`: for each `num_leaves` in the list, measure the **mean MAE over a 5-fold cross-validation** of an `LGBMRegressor(num_leaves=k, n_estimators=100, learning_rate=0.1, verbose=-1)` and return the **`num_leaves` with the lowest error**."
+   },
+   "base": {
+    "pt": "from lightgbm import LGBMRegressor\nfrom sklearn.model_selection import cross_val_score\n\ndef escolher_folhas(X, y, opcoes):\n    pass\n\nimport numpy as np\nimport pandas as pd\ngerador = np.random.default_rng(1)\nefeito = np.random.default_rng(99).normal(0, 6, 40)\nn = 1400\nponto = gerador.integers(0, 40, n)\ntemperatura = gerador.uniform(22, 34, n)\nsalinidade = gerador.uniform(5, 35, n)\ntocas = 30 + efeito[ponto] + 1.5 * (temperatura - 28) - 0.4 * np.abs(salinidade - 20) + gerador.normal(0, 3, n)\ndados = pd.DataFrame({\"ponto\": [f\"P{p:02d}\" for p in ponto], \"temperatura\": temperatura, \"salinidade\": salinidade})\ndados[\"ponto\"] = dados[\"ponto\"].astype(\"category\")\nprint(\"com 500 linhas:\", escolher_folhas(dados[:500], tocas[:500], [4, 15, 63]))",
+    "en": "from lightgbm import LGBMRegressor\nfrom sklearn.model_selection import cross_val_score\n\ndef choose_leaves(X, y, options):\n    pass\n\nimport numpy as np\nimport pandas as pd\nrng = np.random.default_rng(1)\neffect = np.random.default_rng(99).normal(0, 6, 40)\nn = 1400\npoint = rng.integers(0, 40, n)\ntemperature = rng.uniform(22, 34, n)\nsalinity = rng.uniform(5, 35, n)\nburrows = 30 + effect[point] + 1.5 * (temperature - 28) - 0.4 * np.abs(salinity - 20) + rng.normal(0, 3, n)\ndata = pd.DataFrame({\"point\": [f\"P{p:02d}\" for p in point], \"temperature\": temperature, \"salinity\": salinity})\ndata[\"point\"] = data[\"point\"].astype(\"category\")\nprint(\"with 500 rows:\", choose_leaves(data[:500], burrows[:500], [4, 15, 63]))"
+   },
+   "solucao": {
+    "pt": "from lightgbm import LGBMRegressor\nfrom sklearn.model_selection import cross_val_score\n\ndef escolher_folhas(X, y, opcoes):\n    erros = {}\n    for k in opcoes:\n        modelo = LGBMRegressor(num_leaves=k, n_estimators=100, learning_rate=0.1, verbose=-1)\n        erros[k] = -cross_val_score(modelo, X, y, cv=5, scoring=\"neg_mean_absolute_error\").mean()\n    return min(erros, key=erros.get)\n\nimport numpy as np\nimport pandas as pd\ngerador = np.random.default_rng(1)\nefeito = np.random.default_rng(99).normal(0, 6, 40)\nn = 1400\nponto = gerador.integers(0, 40, n)\ntemperatura = gerador.uniform(22, 34, n)\nsalinidade = gerador.uniform(5, 35, n)\ntocas = 30 + efeito[ponto] + 1.5 * (temperatura - 28) - 0.4 * np.abs(salinidade - 20) + gerador.normal(0, 3, n)\ndados = pd.DataFrame({\"ponto\": [f\"P{p:02d}\" for p in ponto], \"temperatura\": temperatura, \"salinidade\": salinidade})\ndados[\"ponto\"] = dados[\"ponto\"].astype(\"category\")\nprint(\"com 500 linhas:\", escolher_folhas(dados[:500], tocas[:500], [4, 15, 63]))",
+    "en": "from lightgbm import LGBMRegressor\nfrom sklearn.model_selection import cross_val_score\n\ndef choose_leaves(X, y, options):\n    errors = {}\n    for k in options:\n        model = LGBMRegressor(num_leaves=k, n_estimators=100, learning_rate=0.1, verbose=-1)\n        errors[k] = -cross_val_score(model, X, y, cv=5, scoring=\"neg_mean_absolute_error\").mean()\n    return min(errors, key=errors.get)\n\nimport numpy as np\nimport pandas as pd\nrng = np.random.default_rng(1)\neffect = np.random.default_rng(99).normal(0, 6, 40)\nn = 1400\npoint = rng.integers(0, 40, n)\ntemperature = rng.uniform(22, 34, n)\nsalinity = rng.uniform(5, 35, n)\nburrows = 30 + effect[point] + 1.5 * (temperature - 28) - 0.4 * np.abs(salinity - 20) + rng.normal(0, 3, n)\ndata = pd.DataFrame({\"point\": [f\"P{p:02d}\" for p in point], \"temperature\": temperature, \"salinity\": salinity})\ndata[\"point\"] = data[\"point\"].astype(\"category\")\nprint(\"with 500 rows:\", choose_leaves(data[:500], burrows[:500], [4, 15, 63]))"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"escolher_folhas\"))",
+      "fb": "Falta a função `escolher_folhas`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "escolher_folhas(_a, _b, [7]) == 7",
+      "fb": "Com uma opção só, a resposta é ela mesma. Devolva o número de folhas, e não o erro."
+     },
+     {
+      "teste": "_confere(escolher_folhas, [(_a, _b, [4, 15, 63])], _ref)",
+      "fb": "Escolheu o número errado. `cross_val_score` devolve o MAE **negativo** (`neg_mean_absolute_error`): o menor erro é o maior valor, ou troque o sinal."
+     },
+     {
+      "teste": "_confere(escolher_folhas, [(_c, _e, [15, 31, 63])], _ref)",
+      "fb": "Com outras opções e outras linhas, a resposta errou. Confira se a função usa o `X`, o `y` e as `opcoes` que recebeu, e não os da tela."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"choose_leaves\"))",
+      "fb": "The function `choose_leaves` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "choose_leaves(_a, _b, [7]) == 7",
+      "fb": "With a single option, the answer is that option. Return the number of leaves, not the error."
+     },
+     {
+      "teste": "_confere(choose_leaves, [(_a, _b, [4, 15, 63])], _ref)",
+      "fb": "It chose the wrong number. `cross_val_score` returns the MAE as **negative** (`neg_mean_absolute_error`): the lowest error is the highest value, or flip the sign."
+     },
+     {
+      "teste": "_confere(choose_leaves, [(_c, _e, [15, 31, 63])], _ref)",
+      "fb": "With other options and other rows, the answer was wrong. Check that the function uses the `X`, `y` and `options` it was given, not the ones on screen."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Que pontuação do `cross_val_score` mede o MAE?",
+     "en": "Which `cross_val_score` scoring measures MAE?"
+    },
+    {
+     "pt": "Guarde `{k: erro}` num dicionário e devolva `min(erros, key=erros.get)`.",
+     "en": "Store `{k: error}` in a dictionary and return `min(errors, key=errors.get)`."
+    },
+    {
+     "pt": "É a mesma busca do Mundo 13, com o LightGBM no lugar da árvore.",
+     "en": "It is the same search as World 13, with LightGBM instead of the tree."
+    }
+   ],
+   "certo": {
+    "pt": "Ganham 4 folhas: aqui cada coluna age quase sozinha, e árvores pequenas bastam. Com interações fortes e muitos dados, mais folhas passam a valer a pena. O padrão 31 não é uma resposta, é um ponto de partida.",
+    "en": "4 leaves win: here each column acts almost on its own, and small trees are enough. With strong interactions and lots of data, more leaves become worth it. The default 31 is not an answer, it is a starting point."
+   },
+   "pacotes": [
+    "lightgbm"
+   ],
+   "semPrancha": true,
+   "provas": {
+    "pt": "import numpy as _np, pandas as _pd\ndef _dados(s, n):\n    g = _np.random.default_rng(s)\n    ef = _np.random.default_rng(99).normal(0, 6, 40)\n    p, t, sa = g.integers(0, 40, n), g.uniform(22, 34, n), g.uniform(5, 35, n)\n    y = 30 + ef[p] + 1.5 * (t - 28) - 0.4 * _np.abs(sa - 20) + g.normal(0, 3, n)\n    return _pd.DataFrame({\"ponto\": [f\"P{v:02d}\" for v in p], \"temperatura\": t, \"salinidade\": sa}), y\nfrom lightgbm import LGBMRegressor as _L\nfrom sklearn.model_selection import cross_val_score as _cv\ndef _ref(X, y, opcoes):\n    e = {k: -_cv(_L(num_leaves=k, n_estimators=100, learning_rate=0.1, verbose=-1), X, y, cv=5, scoring=\"neg_mean_absolute_error\").mean() for k in opcoes}\n    return min(e, key=e.get)\n_d, _y = _dados(4, 1400)\n_d[\"ponto\"] = _d[\"ponto\"].astype(\"category\")\n_a, _b, _c, _e = _d[:500], _y[:500], _d[500:1400], _y[500:1400]",
+    "en": "import numpy as _np, pandas as _pd\ndef _dados(s, n):\n    g = _np.random.default_rng(s)\n    ef = _np.random.default_rng(99).normal(0, 6, 40)\n    p, t, sa = g.integers(0, 40, n), g.uniform(22, 34, n), g.uniform(5, 35, n)\n    y = 30 + ef[p] + 1.5 * (t - 28) - 0.4 * _np.abs(sa - 20) + g.normal(0, 3, n)\n    return _pd.DataFrame({\"point\": [f\"P{v:02d}\" for v in p], \"temperature\": t, \"salinity\": sa}), y\nfrom lightgbm import LGBMRegressor as _L\nfrom sklearn.model_selection import cross_val_score as _cv\ndef _ref(X, y, options):\n    e = {k: -_cv(_L(num_leaves=k, n_estimators=100, learning_rate=0.1, verbose=-1), X, y, cv=5, scoring=\"neg_mean_absolute_error\").mean() for k in options}\n    return min(e, key=e.get)\n_d, _y = _dados(4, 1400)\n_d[\"point\"] = _d[\"point\"].astype(\"category\")\n_a, _b, _c, _e = _d[:500], _y[:500], _d[500:1400], _y[500:1400]"
+   },
+   "id": "a03.5"
+  }
+ ],
+ "diario": {
+  "pt": "**LightGBM** cresce cada árvore folha por folha: o botão é **`num_leaves`**, com `min_child_samples` de freio. Coluna `category` do pandas vira categoria nativa, sem one-hot. Folhas certas saem da validação cruzada.",
+  "en": "**LightGBM** grows each tree leaf by leaf: the knob is **`num_leaves`**, with `min_child_samples` as a brake. A pandas `category` column becomes a native category, no one-hot. The right leaves come from cross-validation."
+ }
+}

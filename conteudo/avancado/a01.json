@@ -1,0 +1,463 @@
+{
+ "id": "a01",
+ "tipo": "desafio",
+ "titulo": {
+  "pt": "Boosting do zero e HistGradientBoosting",
+  "en": "Boosting from scratch and HistGradientBoosting"
+ },
+ "minutos": 40,
+ "mundo": "06",
+ "resumo": {
+  "pt": "Montar o gradient boosting com árvores de um corte só, achar a rodada certa de parar e passar para o HistGradientBoosting do scikit-learn.",
+  "en": "Build gradient boosting from one-split trees, find the right round to stop and move on to scikit-learn's HistGradientBoosting."
+ },
+ "quem": "raccoon",
+ "cartoes": [
+  {
+   "titulo": {
+    "pt": "A salinidade da foz",
+    "en": "The salinity at the estuary"
+   },
+   "texto": [
+    {
+     "pt": "A estação quer prever a **salinidade** da foz a partir da maré e da chuva, para saber quando o caranguejo-uçá sai da toca. Uma árvore funda decora; uma rasa erra demais. No Mundo 06 a floresta resolveu fazendo **muitas árvores votarem juntas**.",
+     "en": "The station wants to predict **salinity** at the estuary from tide and rain, to know when the mangrove crabs leave their burrows. A deep tree memorises; a shallow one misses too much. In World 06 the forest solved it by having **many trees vote together**."
+    },
+    {
+     "pt": "O **boosting** faz o contrário: as árvores entram **uma depois da outra**, e cada nova aprende só o que as anteriores ainda erram. É a ideia por trás do XGBoost e do LightGBM, que vêm nas próximas missões.",
+     "en": "**Boosting** does the opposite: trees come in **one after another**, and each new one learns only what the previous ones still get wrong. It is the idea behind XGBoost and LightGBM, coming in the next missions."
+    }
+   ]
+  },
+  {
+   "titulo": {
+    "pt": "Duas rodadas à mão",
+    "en": "Two rounds by hand"
+   },
+   "texto": [
+    {
+     "pt": "Comece com o palpite mais simples: a **média**. O que sobra, `y - previsão`, é o **resíduo**. Uma árvore de um corte só (um **toco**) aprende o resíduo, e a previsão anda um pouco na direção dele.",
+     "en": "Start with the simplest guess: the **mean**. What is left, `y - prediction`, is the **residual**. A one-split tree (a **stump**) learns the residual, and the prediction moves a little towards it."
+    },
+    {
+     "pt": "O passo é multiplicado pela **taxa de aprendizado** (`learning_rate`). Com taxa 0,1, cada árvore corrige só 10% do que viu: precisa de mais rodadas, mas decora menos.",
+     "en": "The step is multiplied by the **learning rate**. With a rate of 0.1, each tree fixes only 10% of what it saw: it needs more rounds, but memorises less."
+    }
+   ],
+   "quem": "tavares",
+   "termo": {
+    "termo": {
+     "pt": "Resíduo",
+     "en": "Residual"
+    },
+    "def": {
+     "pt": "O que o modelo ainda erra em cada exemplo: valor real menos previsão. No boosting, cada árvore nova é treinada para prever o resíduo das anteriores.",
+     "en": "What the model still gets wrong on each example: true value minus prediction. In boosting, each new tree is trained to predict the residual of the previous ones."
+    }
+   },
+   "trecho": {
+    "pt": "import numpy as np\nfrom sklearn.tree import DecisionTreeRegressor\n\ny = np.array([18.0, 24.0, 23.0, 15.0])\nX = np.array([[0.5], [2.5], [2.0], [0.2]])   # maré em metros\nprevisao = np.full(4, y.mean())               # [20, 20, 20, 20]\nfor rodada in (1, 2):\n    residuo = y - previsao\n    toco = DecisionTreeRegressor(max_depth=1).fit(X, residuo)\n    previsao = previsao + 0.5 * toco.predict(X)\n    print(rodada, previsao)\n# 1 [18.25 21.75 21.75 18.25]\n# 2 [18.79 22.29 22.29 16.63]",
+    "en": "import numpy as np\nfrom sklearn.tree import DecisionTreeRegressor\n\ny = np.array([18.0, 24.0, 23.0, 15.0])\nX = np.array([[0.5], [2.5], [2.0], [0.2]])   # tide in metres\nprediction = np.full(4, y.mean())               # [20, 20, 20, 20]\nfor round_no in (1, 2):\n    residual = y - prediction\n    stump = DecisionTreeRegressor(max_depth=1).fit(X, residual)\n    prediction = prediction + 0.5 * stump.predict(X)\n    print(round_no, prediction)\n# 1 [18.25 21.75 21.75 18.25]\n# 2 [18.79 22.29 22.29 16.63]"
+   }
+  },
+  {
+   "titulo": {
+    "pt": "Quando parar",
+    "en": "When to stop"
+   },
+   "texto": [
+    {
+     "pt": "No treino, o erro do boosting só cai: com rodadas suficientes ele decora tudo. Na **validação** o erro cai, chega a um fundo e volta a subir. A rodada do fundo é onde parar: isso é **early stopping** (parada antecipada).",
+     "en": "On training data, boosting error only goes down: with enough rounds it memorises everything. On **validation** the error falls, reaches a bottom and rises again. The bottom round is where to stop: that is **early stopping**."
+    },
+    {
+     "pt": "O `HistGradientBoostingRegressor` faz tudo isso sozinho e rápido: agrupa cada coluna em até 255 faixas, aceita **valores faltando** (`NaN`) sem imputar e, com `early_stopping=True`, para quando a validação interna não melhora por `n_iter_no_change` rodadas (o padrão só liga isso acima de 10 mil linhas).",
+     "en": "`HistGradientBoostingRegressor` does all this on its own and fast: it groups each column into at most 255 bins, accepts **missing values** (`NaN`) without imputing and, with `early_stopping=True`, stops when the internal validation does not improve for `n_iter_no_change` rounds (by default this only switches on above 10,000 rows)."
+    }
+   ],
+   "quem": "tavares",
+   "termo": {
+    "termo": {
+     "pt": "Early stopping",
+     "en": "Early stopping"
+    },
+    "def": {
+     "pt": "Parar de acrescentar árvores quando o erro numa validação separada para de cair. Evita que o boosting decore o treino.",
+     "en": "Stop adding trees when the error on a separate validation set stops falling. It keeps boosting from memorising the training data."
+    }
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "A previsão inicial é a média, **20**. Para uma amostra com salinidade real 26, o toco da primeira rodada prevê resíduo **+6**. Com taxa de aprendizado **0,1**, qual é a nova previsão para ela?",
+    "en": "The starting prediction is the mean, **20**. For a sample with true salinity 26, the first round's stump predicts a residual of **+6**. With a learning rate of **0.1**, what is its new prediction?"
+   },
+   "valor": 20.6,
+   "tol": 0.001,
+   "erros": [
+    {
+     "valor": 26,
+     "fb": {
+      "pt": "Isso seria taxa 1: a árvore corrigiria tudo de uma vez e decoraria o ruído.",
+      "en": "That would be a rate of 1: the tree would fix everything at once and memorise the noise."
+     }
+    },
+    {
+     "valor": 0.6,
+     "fb": {
+      "pt": "Esse é só o passo. Some à previsão antiga.",
+      "en": "That is just the step. Add it to the old prediction."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "A previsão anda na direção do resíduo, mas quanto?",
+     "en": "The prediction moves towards the residual, but by how much?"
+    },
+    {
+     "pt": "Nova previsão = previsão antiga + taxa × o que o toco previu.",
+     "en": "New prediction = old prediction + rate × what the stump predicted."
+    },
+    {
+     "pt": "Com previsão 10, resíduo previsto −4 e taxa 0,5: 10 + 0,5 × (−4) = 8.",
+     "en": "With prediction 10, predicted residual −4 and rate 0.5: 10 + 0.5 × (−4) = 8."
+    }
+   ],
+   "explicacao": {
+    "pt": "20 + 0,1 × 6 = 20,6. Ela anda só um décimo do caminho: as próximas árvores continuam o trabalho.",
+    "en": "20 + 0.1 × 6 = 20.6. It moves only a tenth of the way: the next trees carry on the work."
+   },
+   "id": "a01.1"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Escreva `boosting(X, y, rodadas, taxa)`. Comece com a média de `y` e, a cada rodada, treine um `DecisionTreeRegressor(max_depth=1)` no resíduo e ande `taxa` vezes o que ele prevê. Devolva as previsões finais para o próprio `X`.",
+    "en": "Write `boosting(X, y, rounds, rate)`. Start with the mean of `y` and, each round, train a `DecisionTreeRegressor(max_depth=1)` on the residual and move `rate` times what it predicts. Return the final predictions for `X` itself."
+   },
+   "base": {
+    "pt": "from sklearn.tree import DecisionTreeRegressor\n\ndef boosting(X, y, rodadas, taxa):\n    # 1. previsão inicial: a média de y\n    # 2. em cada rodada: resíduo, toco, passo\n    pass\n\nimport numpy as np\ngerador = np.random.default_rng(7)\nmare = gerador.uniform(0, 3, 300)\nchuva = gerador.uniform(0, 40, 300)\nsalinidade = 12 + 6 * mare - 0.25 * chuva + 3 * np.sin(2 * mare) + gerador.normal(0, 1, 300)\nX = np.column_stack([mare, chuva])\nfor r in (0, 10, 100):\n    p = boosting(X, salinidade, r, 0.1)\n    if p is not None:\n        print(r, \"rodadas:\", round(np.abs(salinidade - p).mean(), 2))",
+    "en": "from sklearn.tree import DecisionTreeRegressor\n\ndef boosting(X, y, rounds, rate):\n    # 1. starting prediction: the mean of y\n    # 2. each round: residual, stump, step\n    pass\n\nimport numpy as np\nrng = np.random.default_rng(7)\ntide = rng.uniform(0, 3, 300)\nrain = rng.uniform(0, 40, 300)\nsalinity = 12 + 6 * tide - 0.25 * rain + 3 * np.sin(2 * tide) + rng.normal(0, 1, 300)\nX = np.column_stack([tide, rain])\nfor r in (0, 10, 100):\n    p = boosting(X, salinity, r, 0.1)\n    if p is not None:\n        print(r, \"rounds:\", round(np.abs(salinity - p).mean(), 2))"
+   },
+   "solucao": {
+    "pt": "from sklearn.tree import DecisionTreeRegressor\n\ndef boosting(X, y, rodadas, taxa):\n    previsao = np.full(len(y), y.mean())\n    for _ in range(rodadas):\n        residuo = y - previsao\n        toco = DecisionTreeRegressor(max_depth=1).fit(X, residuo)\n        previsao = previsao + taxa * toco.predict(X)\n    return previsao\n\nimport numpy as np\ngerador = np.random.default_rng(7)\nmare = gerador.uniform(0, 3, 300)\nchuva = gerador.uniform(0, 40, 300)\nsalinidade = 12 + 6 * mare - 0.25 * chuva + 3 * np.sin(2 * mare) + gerador.normal(0, 1, 300)\nX = np.column_stack([mare, chuva])\nfor r in (0, 10, 100):\n    p = boosting(X, salinidade, r, 0.1)\n    print(r, \"rodadas:\", round(np.abs(salinidade - p).mean(), 2))",
+    "en": "from sklearn.tree import DecisionTreeRegressor\n\ndef boosting(X, y, rounds, rate):\n    prediction = np.full(len(y), y.mean())\n    for _ in range(rounds):\n        residual = y - prediction\n        stump = DecisionTreeRegressor(max_depth=1).fit(X, residual)\n        prediction = prediction + rate * stump.predict(X)\n    return prediction\n\nimport numpy as np\nrng = np.random.default_rng(7)\ntide = rng.uniform(0, 3, 300)\nrain = rng.uniform(0, 40, 300)\nsalinity = 12 + 6 * tide - 0.25 * rain + 3 * np.sin(2 * tide) + rng.normal(0, 1, 300)\nX = np.column_stack([tide, rain])\nfor r in (0, 10, 100):\n    p = boosting(X, salinity, r, 0.1)\n    print(r, \"rounds:\", round(np.abs(salinity - p).mean(), 2))"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"boosting\"))",
+      "fb": "Falta a função `boosting`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "_confere(boosting, [_c(1, 0, .1)], _ref)",
+      "fb": "Com zero rodadas, a função devolve a média de `y` repetida, uma por exemplo."
+     },
+     {
+      "teste": "_confere(boosting, [_c(2, 1, 1.0), _c(3, 1, .3)], _ref, 1e-4)",
+      "fb": "Uma rodada: o toco aprende `y - previsão` (o resíduo), não `y`. A previsão anda `taxa` vezes o que ele prevê."
+     },
+     {
+      "teste": "_confere(boosting, [_c(4, 25, .1), _c(5, 60, .3)], _ref, 1e-4)",
+      "fb": "Com várias rodadas, o resíduo precisa ser recalculado a cada volta, com a previsão já atualizada."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"boosting\"))",
+      "fb": "The function `boosting` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "_confere(boosting, [_c(1, 0, .1)], _ref)",
+      "fb": "With zero rounds, the function returns the mean of `y` repeated, one per example."
+     },
+     {
+      "teste": "_confere(boosting, [_c(2, 1, 1.0), _c(3, 1, .3)], _ref, 1e-4)",
+      "fb": "One round: the stump learns `y - prediction` (the residual), not `y`. The prediction moves `rate` times what it predicts."
+     },
+     {
+      "teste": "_confere(boosting, [_c(4, 25, .1), _c(5, 60, .3)], _ref, 1e-4)",
+      "fb": "Over many rounds, the residual must be recomputed each time, with the prediction already updated."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O que a próxima árvore deveria aprender: `y` ou o que ainda falta?",
+     "en": "What should the next tree learn: `y`, or what is still missing?"
+    },
+    {
+     "pt": "`previsao = np.full(len(y), y.mean())` e, no laço, `toco = DecisionTreeRegressor(max_depth=1).fit(X, y - previsao)`.",
+     "en": "`prediction = np.full(len(y), y.mean())` and, in the loop, `stump = DecisionTreeRegressor(max_depth=1).fit(X, y - prediction)`."
+    },
+    {
+     "pt": "Como corrigir uma redação em várias passadas: cada revisor lê a versão já corrigida e mexe só no que ainda está errado.",
+     "en": "Like editing an essay over several passes: each reviewer reads the already-corrected version and changes only what is still wrong."
+    }
+   ],
+   "certo": {
+    "pt": "Você escreveu um gradient boosting de verdade. Com 100 rodadas o MAE de treino cai de uns 3,7 para perto de 0,7: falta saber se isso vale fora do treino.",
+    "en": "You wrote a real gradient boosting. With 100 rounds the training MAE falls from about 3.7 to near 0.7: what is left is knowing whether that holds outside training."
+   },
+   "pacotes": [
+    "sklearn"
+   ],
+   "semPrancha": true,
+   "provas": {
+    "pt": "import numpy as _np\ndef _dados(semente, n=240):\n    g = _np.random.default_rng(semente)\n    a, b = g.uniform(0, 3, n), g.uniform(0, 40, n)\n    return _np.column_stack([a, b]), 12 + 6 * a - 0.25 * b + 3 * _np.sin(2 * a) + g.normal(0, 1, n)\nfrom sklearn.tree import DecisionTreeRegressor as _A\ndef _ref(X, y, rodadas, taxa):\n    p = _np.full(len(y), y.mean())\n    for _ in range(rodadas):\n        p = p + taxa * _A(max_depth=1).fit(X, y - p).predict(X)\n    return p\ndef _c(s, r, t):\n    X, y = _dados(s)\n    return (X, y, r, t)",
+    "en": "import numpy as _np\ndef _dados(semente, n=240):\n    g = _np.random.default_rng(semente)\n    a, b = g.uniform(0, 3, n), g.uniform(0, 40, n)\n    return _np.column_stack([a, b]), 12 + 6 * a - 0.25 * b + 3 * _np.sin(2 * a) + g.normal(0, 1, n)\nfrom sklearn.tree import DecisionTreeRegressor as _A\ndef _ref(X, y, rounds, rate):\n    p = _np.full(len(y), y.mean())\n    for _ in range(rounds):\n        p = p + rate * _A(max_depth=1).fit(X, y - p).predict(X)\n    return p\ndef _c(s, r, t):\n    X, y = _dados(s)\n    return (X, y, r, t)"
+   },
+   "id": "a01.2"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Agora com validação. Escreva `curva_rodadas(x_treino, y_treino, x_val, y_val, rodadas, taxa)`: o mesmo boosting, treinado só no treino, devolvendo a **lista do MAE na validação depois de cada rodada** (o primeiro item é depois da rodada 1).",
+    "en": "Now with validation. Write `rounds_curve(X_train, y_train, X_val, y_val, rounds, rate)`: the same boosting, trained on training data only, returning the **list of validation MAE after each round** (the first item is after round 1)."
+   },
+   "base": {
+    "pt": "from sklearn.tree import DecisionTreeRegressor\n\ndef curva_rodadas(x_treino, y_treino, x_val, y_val, rodadas, taxa):\n    maes = []\n    # a validação começa da média do TREINO e anda com os mesmos tocos\n    return maes\n\nimport numpy as np\ngerador = np.random.default_rng(7)\nmare = gerador.uniform(0, 3, 300)\nchuva = gerador.uniform(0, 40, 300)\nsalinidade = 12 + 6 * mare - 0.25 * chuva + 3 * np.sin(2 * mare) + gerador.normal(0, 1, 300)\nX = np.column_stack([mare, chuva])\nmaes = curva_rodadas(X[:200], salinidade[:200], X[200:], salinidade[200:], 300, 0.3)\nif maes:\n    melhor = int(np.argmin(maes)) + 1\n    print(\"melhor rodada:\", melhor, \"MAE\", round(min(maes), 2))\n    plotar(range(1, 301), maes, tipo=\"linha\", nome=\"MAE\")",
+    "en": "from sklearn.tree import DecisionTreeRegressor\n\ndef rounds_curve(X_train, y_train, X_val, y_val, rounds, rate):\n    maes = []\n    # validation starts from the TRAINING mean and moves with the same stumps\n    return maes\n\nimport numpy as np\nrng = np.random.default_rng(7)\ntide = rng.uniform(0, 3, 300)\nrain = rng.uniform(0, 40, 300)\nsalinity = 12 + 6 * tide - 0.25 * rain + 3 * np.sin(2 * tide) + rng.normal(0, 1, 300)\nX = np.column_stack([tide, rain])\nmaes = rounds_curve(X[:200], salinity[:200], X[200:], salinity[200:], 300, 0.3)\nif maes:\n    best = int(np.argmin(maes)) + 1\n    print(\"best round:\", best, \"MAE\", round(min(maes), 2))\n    plot(range(1, 301), maes, kind=\"line\", name=\"MAE\")"
+   },
+   "solucao": {
+    "pt": "from sklearn.tree import DecisionTreeRegressor\n\ndef curva_rodadas(x_treino, y_treino, x_val, y_val, rodadas, taxa):\n    previsao = np.full(len(y_treino), y_treino.mean())\n    previsao_val = np.full(len(y_val), y_treino.mean())\n    maes = []\n    for _ in range(rodadas):\n        toco = DecisionTreeRegressor(max_depth=1).fit(x_treino, y_treino - previsao)\n        previsao = previsao + taxa * toco.predict(x_treino)\n        previsao_val = previsao_val + taxa * toco.predict(x_val)\n        maes.append(float(np.abs(y_val - previsao_val).mean()))\n    return maes\n\nimport numpy as np\ngerador = np.random.default_rng(7)\nmare = gerador.uniform(0, 3, 300)\nchuva = gerador.uniform(0, 40, 300)\nsalinidade = 12 + 6 * mare - 0.25 * chuva + 3 * np.sin(2 * mare) + gerador.normal(0, 1, 300)\nX = np.column_stack([mare, chuva])\nmaes = curva_rodadas(X[:200], salinidade[:200], X[200:], salinidade[200:], 300, 0.3)\nmelhor = int(np.argmin(maes)) + 1\nprint(\"melhor rodada:\", melhor, \"MAE\", round(min(maes), 2))\nplotar(range(1, 301), maes, tipo=\"linha\", nome=\"MAE\")",
+    "en": "from sklearn.tree import DecisionTreeRegressor\n\ndef rounds_curve(X_train, y_train, X_val, y_val, rounds, rate):\n    prediction = np.full(len(y_train), y_train.mean())\n    prediction_val = np.full(len(y_val), y_train.mean())\n    maes = []\n    for _ in range(rounds):\n        stump = DecisionTreeRegressor(max_depth=1).fit(X_train, y_train - prediction)\n        prediction = prediction + rate * stump.predict(X_train)\n        prediction_val = prediction_val + rate * stump.predict(X_val)\n        maes.append(float(np.abs(y_val - prediction_val).mean()))\n    return maes\n\nimport numpy as np\nrng = np.random.default_rng(7)\ntide = rng.uniform(0, 3, 300)\nrain = rng.uniform(0, 40, 300)\nsalinity = 12 + 6 * tide - 0.25 * rain + 3 * np.sin(2 * tide) + rng.normal(0, 1, 300)\nX = np.column_stack([tide, rain])\nmaes = rounds_curve(X[:200], salinity[:200], X[200:], salinity[200:], 300, 0.3)\nbest = int(np.argmin(maes)) + 1\nprint(\"best round:\", best, \"MAE\", round(min(maes), 2))\nplot(range(1, 301), maes, kind=\"line\", name=\"MAE\")"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"curva_rodadas\"))",
+      "fb": "Falta a função `curva_rodadas`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "isinstance(curva_rodadas(*_c(1, 5)), list) and len(curva_rodadas(*_c(1, 5))) == 5",
+      "fb": "Devolva uma lista com um MAE por rodada: 5 rodadas, 5 números."
+     },
+     {
+      "teste": "_confere(curva_rodadas, [_c(2, 3)], _ref, 1e-4)",
+      "fb": "A validação começa da média do **treino** (a validação não pode ensinar nada) e recebe `taxa × toco.predict(x_val)` dos mesmos tocos."
+     },
+     {
+      "teste": "_confere(curva_rodadas, [_c(3, 40), _c(4, 80)], _ref, 1e-4)",
+      "fb": "O MAE é a média de `|y_val - previsão_val|`, medido depois de cada rodada."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"rounds_curve\"))",
+      "fb": "The function `rounds_curve` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "isinstance(rounds_curve(*_c(1, 5)), list) and len(rounds_curve(*_c(1, 5))) == 5",
+      "fb": "Return a list with one MAE per round: 5 rounds, 5 numbers."
+     },
+     {
+      "teste": "_confere(rounds_curve, [_c(2, 3)], _ref, 1e-4)",
+      "fb": "Validation starts from the **training** mean (validation cannot teach anything) and receives `rate × stump.predict(X_val)` from the same stumps."
+     },
+     {
+      "teste": "_confere(rounds_curve, [_c(3, 40), _c(4, 80)], _ref, 1e-4)",
+      "fb": "MAE is the mean of `|y_val - val_prediction|`, measured after each round."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Quem treina os tocos, e quem só é medido?",
+     "en": "Who trains the stumps, and who is only measured?"
+    },
+    {
+     "pt": "Guarde duas previsões: uma do treino (para o resíduo) e outra da validação (para o MAE). As duas começam em `y_treino.mean()`.",
+     "en": "Keep two predictions: one for training (for the residual) and one for validation (for the MAE). Both start at `y_train.mean()`."
+    },
+    {
+     "pt": "Treino de corrida: você treina numa pista e cronometra em outra, sem mudar o treino por causa do cronômetro.",
+     "en": "Running practice: you train on one track and time yourself on another, without changing your training because of the stopwatch."
+    }
+   ],
+   "certo": {
+    "pt": "Com taxa 0,3 a curva de validação desce rápido e depois fica quase plana: o ganho das últimas centenas de rodadas é pequeno. A rodada do menor erro é o `n_estimators` honesto, achado sem olhar o teste; numa curva plana, ficar com menos rodadas custa quase nada.",
+    "en": "With a rate of 0.3 the validation curve drops fast and then goes almost flat: the last few hundred rounds gain little. The round with the lowest error is the honest `n_estimators`, found without looking at the test set; on a flat curve, keeping fewer rounds costs almost nothing."
+   },
+   "pacotes": [
+    "sklearn"
+   ],
+   "painel": {
+    "eixo_x": {
+     "pt": "rodada",
+     "en": "round"
+    },
+    "eixo_y": {
+     "pt": "MAE na validação",
+     "en": "validation MAE"
+    }
+   },
+   "semPrancha": false,
+   "provas": {
+    "pt": "import numpy as _np\ndef _dados(semente, n=240):\n    g = _np.random.default_rng(semente)\n    a, b = g.uniform(0, 3, n), g.uniform(0, 40, n)\n    return _np.column_stack([a, b]), 12 + 6 * a - 0.25 * b + 3 * _np.sin(2 * a) + g.normal(0, 1, n)\nfrom sklearn.tree import DecisionTreeRegressor as _A\ndef _ref(a, b, c, d, rodadas, taxa):\n    p, q, m = _np.full(len(b), b.mean()), _np.full(len(d), b.mean()), []\n    for _ in range(rodadas):\n        t = _A(max_depth=1).fit(a, b - p)\n        p, q = p + taxa * t.predict(a), q + taxa * t.predict(c)\n        m.append(float(_np.abs(d - q).mean()))\n    return m\ndef _c(s, r):\n    X, y = _dados(s)\n    return (X[:160], y[:160], X[160:], y[160:], r, .3)",
+    "en": "import numpy as _np\ndef _dados(semente, n=240):\n    g = _np.random.default_rng(semente)\n    a, b = g.uniform(0, 3, n), g.uniform(0, 40, n)\n    return _np.column_stack([a, b]), 12 + 6 * a - 0.25 * b + 3 * _np.sin(2 * a) + g.normal(0, 1, n)\nfrom sklearn.tree import DecisionTreeRegressor as _A\ndef _ref(a, b, c, d, rounds, rate):\n    p, q, m = _np.full(len(b), b.mean()), _np.full(len(d), b.mean()), []\n    for _ in range(rounds):\n        t = _A(max_depth=1).fit(a, b - p)\n        p, q = p + rate * t.predict(a), q + rate * t.predict(c)\n        m.append(float(_np.abs(d - q).mean()))\n    return m\ndef _c(s, r):\n    X, y = _dados(s)\n    return (X[:160], y[:160], X[160:], y[160:], r, .3)"
+   },
+   "id": "a01.3"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Sem ajuda. O pluviômetro falha em alguns dias (`NaN`). Escreva `treinar_hgb(X, y)`, que devolve um **`HistGradientBoostingRegressor` já treinado** que **para sozinho** antes de 1000 rodadas e erra pouco em dados novos. Não impute nada.",
+    "en": "No help this time. The rain gauge fails on some days (`NaN`). Write `train_hgb(X, y)`, which returns an **already trained `HistGradientBoostingRegressor`** that **stops on its own** before 1000 rounds and errs little on new data. Do not impute anything."
+   },
+   "base": {
+    "pt": "from sklearn.ensemble import HistGradientBoostingRegressor\n\ndef treinar_hgb(X, y):\n    pass\n\nimport numpy as np\ngerador = np.random.default_rng(7)\nmare = gerador.uniform(0, 3, 300)\nchuva = gerador.uniform(0, 40, 300)\nsalinidade = 12 + 6 * mare - 0.25 * chuva + 3 * np.sin(2 * mare) + gerador.normal(0, 1, 300)\nX = np.column_stack([mare, chuva])\nX[::9, 1] = np.nan  # o pluviômetro falhou em alguns dias\nmodelo = treinar_hgb(X, salinidade)\nif modelo is not None:\n    print(\"parou em\", modelo.n_iter_, \"rodadas\")",
+    "en": "from sklearn.ensemble import HistGradientBoostingRegressor\n\ndef train_hgb(X, y):\n    pass\n\nimport numpy as np\nrng = np.random.default_rng(7)\ntide = rng.uniform(0, 3, 300)\nrain = rng.uniform(0, 40, 300)\nsalinity = 12 + 6 * tide - 0.25 * rain + 3 * np.sin(2 * tide) + rng.normal(0, 1, 300)\nX = np.column_stack([tide, rain])\nX[::9, 1] = np.nan  # the rain gauge failed on some days\nmodel = train_hgb(X, salinity)\nif model is not None:\n    print(\"stopped at\", model.n_iter_, \"rounds\")"
+   },
+   "solucao": {
+    "pt": "from sklearn.ensemble import HistGradientBoostingRegressor\n\ndef treinar_hgb(X, y):\n    modelo = HistGradientBoostingRegressor(max_iter=1000, early_stopping=True, validation_fraction=0.2, n_iter_no_change=10, random_state=0)\n    return modelo.fit(X, y)\n\nimport numpy as np\ngerador = np.random.default_rng(7)\nmare = gerador.uniform(0, 3, 300)\nchuva = gerador.uniform(0, 40, 300)\nsalinidade = 12 + 6 * mare - 0.25 * chuva + 3 * np.sin(2 * mare) + gerador.normal(0, 1, 300)\nX = np.column_stack([mare, chuva])\nX[::9, 1] = np.nan  # o pluviômetro falhou em alguns dias\nmodelo = treinar_hgb(X, salinidade)\nprint(\"parou em\", modelo.n_iter_, \"rodadas\")",
+    "en": "from sklearn.ensemble import HistGradientBoostingRegressor\n\ndef train_hgb(X, y):\n    model = HistGradientBoostingRegressor(max_iter=1000, early_stopping=True, validation_fraction=0.2, n_iter_no_change=10, random_state=0)\n    return model.fit(X, y)\n\nimport numpy as np\nrng = np.random.default_rng(7)\ntide = rng.uniform(0, 3, 300)\nrain = rng.uniform(0, 40, 300)\nsalinity = 12 + 6 * tide - 0.25 * rain + 3 * np.sin(2 * tide) + rng.normal(0, 1, 300)\nX = np.column_stack([tide, rain])\nX[::9, 1] = np.nan  # the rain gauge failed on some days\nmodel = train_hgb(X, salinity)\nprint(\"stopped at\", model.n_iter_, \"rounds\")"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"treinar_hgb\"))",
+      "fb": "Falta a função `treinar_hgb`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "type(_m).__name__ == \"HistGradientBoostingRegressor\"",
+      "fb": "Devolva um `HistGradientBoostingRegressor` treinado (com `.fit(X, y)`), e não as previsões."
+     },
+     {
+      "teste": "_m.n_iter_ < _m.max_iter",
+      "fb": "O modelo usou todas as rodadas que tinha. Ligue `early_stopping=True` e dê `max_iter` folgado (uns 1000) para ele ter onde parar."
+     },
+     {
+      "teste": "_mae < 1.18",
+      "fb": "Parou, mas erra demais nos dados novos. Uma taxa muito alta ou `n_iter_no_change` muito pequeno param cedo demais."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"train_hgb\"))",
+      "fb": "The function `train_hgb` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "type(_m).__name__ == \"HistGradientBoostingRegressor\"",
+      "fb": "Return a trained `HistGradientBoostingRegressor` (with `.fit(X, y)`), not the predictions."
+     },
+     {
+      "teste": "_m.n_iter_ < _m.max_iter",
+      "fb": "The model used every round it had. Turn on `early_stopping=True` and give a generous `max_iter` (around 1000) so it has room to stop."
+     },
+     {
+      "teste": "_mae < 1.18",
+      "fb": "It stopped, but errs too much on new data. A rate that is too high or a tiny `n_iter_no_change` stop too early."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Que dois parâmetros controlam a parada?",
+     "en": "Which two parameters control stopping?"
+    },
+    {
+     "pt": "`early_stopping=True`, `validation_fraction=0.2` e `n_iter_no_change=10`, com `max_iter=1000`.",
+     "en": "`early_stopping=True`, `validation_fraction=0.2` and `n_iter_no_change=10`, with `max_iter=1000`."
+    },
+    {
+     "pt": "Você mesmo fez isso na curva de validação: ele separa um pedaço do treino, mede a cada rodada e para quando não melhora.",
+     "en": "You did this yourself in the validation curve: it sets aside part of the training data, measures every round and stops when there is no improvement."
+    }
+   ],
+   "certo": {
+    "pt": "O mesmo algoritmo que você escreveu, com faixas no lugar dos valores, `NaN` tratado como um ramo próprio da árvore e a parada embutida.",
+    "en": "The same algorithm you wrote, with bins instead of raw values, `NaN` treated as its own branch of the tree and stopping built in."
+   },
+   "pacotes": [
+    "sklearn"
+   ],
+   "semPrancha": true,
+   "provas": {
+    "pt": "import numpy as _np\ndef _dados(semente, n=240):\n    g = _np.random.default_rng(semente)\n    a, b = g.uniform(0, 3, n), g.uniform(0, 40, n)\n    return _np.column_stack([a, b]), 12 + 6 * a - 0.25 * b + 3 * _np.sin(2 * a) + g.normal(0, 1, n)\n_X, _y = _dados(11, 1000)\n_X[::15, 1] = _np.nan\n_m = treinar_hgb(_X[:600], _y[:600])\n_mae = float(_np.abs(_m.predict(_X[600:]) - _y[600:]).mean())",
+    "en": "import numpy as _np\ndef _dados(semente, n=240):\n    g = _np.random.default_rng(semente)\n    a, b = g.uniform(0, 3, n), g.uniform(0, 40, n)\n    return _np.column_stack([a, b]), 12 + 6 * a - 0.25 * b + 3 * _np.sin(2 * a) + g.normal(0, 1, n)\n_X, _y = _dados(11, 1000)\n_X[::15, 1] = _np.nan\n_m = train_hgb(_X[:600], _y[:600])\n_mae = float(_np.abs(_m.predict(_X[600:]) - _y[600:]).mean())"
+   },
+   "id": "a01.4"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Você baixou a taxa de aprendizado de 0,3 para 0,03, sem mexer em mais nada. O que esperar?",
+    "en": "You lowered the learning rate from 0.3 to 0.03, changing nothing else. What should you expect?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "O modelo decora mais o treino, porque cada árvore passa a corrigir menos erros",
+      "en": "The model memorises training more, since each tree now fixes fewer errors"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "É o contrário: passos menores decoram menos. A taxa baixa funciona como freio.",
+      "en": "It is the opposite: smaller steps memorise less. A low rate works as a brake."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Nada muda: a taxa de aprendizado só deixa o treino mais rápido ou mais lento",
+      "en": "Nothing changes: the learning rate only makes training faster or slower"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Ela muda quantas rodadas são boas e onde fica o fundo da curva.",
+      "en": "It changes how many rounds are good and where the bottom of the curve is."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O fundo da curva de validação chega bem mais tarde, perto de dez vezes mais rodadas",
+      "en": "The bottom of the validation curve comes much later, around ten times as many rounds"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Cada árvore corrige um décimo do que corrigia: a mesma descida pede mais passos, e costuma chegar um pouco mais baixo.",
+      "en": "Each tree fixes a tenth of what it did: the same descent takes more steps, and usually ends a little lower."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O erro de validação sobe, porque o modelo final passa a ter menos árvores",
+      "en": "Validation error rises, because the final model now has fewer trees"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Com taxa menor ele precisa de mais árvores, não de menos.",
+      "en": "With a lower rate it needs more trees, not fewer."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Se cada passo é menor, o que acontece com o número de passos?",
+     "en": "If each step is smaller, what happens to the number of steps?"
+    },
+    {
+     "pt": "Taxa e número de rodadas andam juntos: dividir uma por 10 pede umas 10 vezes mais da outra.",
+     "en": "Rate and number of rounds go together: dividing one by 10 asks for about 10 times more of the other."
+    },
+    {
+     "pt": "Descer uma escada de degraus baixos: mais degraus, mesma altura, menos tropeço.",
+     "en": "Walking down stairs with low steps: more steps, same height, fewer stumbles."
+    }
+   ],
+   "explicacao": {
+    "pt": "Taxa baixa + early stopping é a receita padrão: ele acha sozinho quantas rodadas a taxa pede.",
+    "en": "Low rate + early stopping is the standard recipe: it finds on its own how many rounds the rate needs."
+   },
+   "id": "a01.5"
+  }
+ ],
+ "diario": {
+  "pt": "**Boosting**: cada árvore aprende o **resíduo** das anteriores e anda só `learning_rate` do caminho. O número certo de rodadas sai da **validação** (early stopping). O `HistGradientBoosting` faz isso rápido e aceita `NaN`.",
+  "en": "**Boosting**: each tree learns the **residual** of the previous ones and moves only `learning_rate` of the way. The right number of rounds comes from **validation** (early stopping). `HistGradientBoosting` does it fast and accepts `NaN`."
+ }
+}

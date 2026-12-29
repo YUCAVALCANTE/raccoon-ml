@@ -1,0 +1,458 @@
+{
+ "id": "a07",
+ "tipo": "desafio",
+ "titulo": {
+  "pt": "Descida do gradiente sem biblioteca",
+  "en": "Gradient descent without a library"
+ },
+ "minutos": 35,
+ "mundo": "04",
+ "resumo": {
+  "pt": "Escrever, só com numpy, o que o LinearRegression faz por dentro: o gradiente do erro, os passos da descida, a taxa e a padronização.",
+  "en": "Write, with numpy alone, what LinearRegression does inside: the gradient of the error, the descent steps, the rate and standardisation."
+ },
+ "quem": "raccoon",
+ "cartoes": [
+  {
+   "titulo": {
+    "pt": "Descer o morro de olhos fechados",
+    "en": "Walking downhill with your eyes closed"
+   },
+   "texto": [
+    {
+     "pt": "No Mundo 04 o `LinearRegression` achou a reta da conta de energia num instante. Os modelos de redes neurais e o próprio boosting aprendem de outro jeito: começam de um chute e **descem** o erro aos poucos. Aqui você escreve essa descida.",
+     "en": "In World 04, `LinearRegression` found the energy bill's line in an instant. Neural networks and boosting itself learn another way: they start from a guess and **walk** the error down little by little. Here you write that descent."
+    },
+    {
+     "pt": "O erro quadrático médio depende de `w` (inclinação) e `b` (intercepto). O **gradiente** diz para que lado o erro sobe mais rápido. Dar um passo no sentido contrário, do tamanho da **taxa**, baixa o erro.",
+     "en": "The mean squared error depends on `w` (slope) and `b` (intercept). The **gradient** says which way the error climbs fastest. Taking a step the opposite way, sized by the **rate**, lowers the error."
+    }
+   ]
+  },
+  {
+   "titulo": {
+    "pt": "A conta do gradiente",
+    "en": "The gradient calculation"
+   },
+   "texto": [
+    {
+     "pt": "Com `erro = (w·x + b) − y`, as derivadas do erro quadrático médio são `2·média(erro·x)` para `w` e `2·média(erro)` para `b`. Cada passo: `w = w − taxa·dw` e `b = b − taxa·db`.",
+     "en": "With `error = (w·x + b) − y`, the derivatives of the mean squared error are `2·mean(error·x)` for `w` and `2·mean(error)` for `b`. Each step: `w = w − rate·dw` and `b = b − rate·db`."
+    },
+    {
+     "pt": "Nos três pontos do exemplo, a reta certa é `y = 2x`. Começando de zero, o primeiro passo já leva `w` para perto de 1,9.",
+     "en": "On the example's three points, the right line is `y = 2x`. Starting from zero, the first step already takes `w` to about 1.9."
+    }
+   ],
+   "quem": "tavares",
+   "termo": {
+    "termo": {
+     "pt": "Gradiente",
+     "en": "Gradient"
+    },
+    "def": {
+     "pt": "As derivadas do erro em relação a cada parâmetro, juntas. Apontam para onde o erro cresce mais rápido; a descida anda no sentido oposto.",
+     "en": "The derivatives of the error with respect to each parameter, together. They point to where the error grows fastest; descent moves the opposite way."
+    }
+   },
+   "trecho": {
+    "pt": "import numpy as np\n\nx, y = np.array([1.0, 2, 3]), np.array([2.0, 4, 6])\nw, b, taxa = 0.0, 0.0, 0.1\nfor passo in range(3):\n    erro = (w * x + b) - y\n    dw, db = 2 * np.mean(erro * x), 2 * np.mean(erro)\n    w, b = w - taxa * dw, b - taxa * db\n    print(passo, round(w, 3), round(b, 3))\n# 0 1.867 0.8\n# 1 1.671 0.693\n# 2 1.701 0.686",
+    "en": "import numpy as np\n\nx, y = np.array([1.0, 2, 3]), np.array([2.0, 4, 6])\nw, b, rate = 0.0, 0.0, 0.1\nfor step in range(3):\n    error = (w * x + b) - y\n    dw, db = 2 * np.mean(error * x), 2 * np.mean(error)\n    w, b = w - rate * dw, b - rate * db\n    print(step, round(w, 3), round(b, 3))\n# 0 1.867 0.8\n# 1 1.671 0.693\n# 2 1.701 0.686"
+   }
+  },
+  {
+   "titulo": {
+    "pt": "A taxa e a escala",
+    "en": "The rate and the scale"
+   },
+   "texto": [
+    {
+     "pt": "Taxa pequena demais: a descida leva milhares de passos. Grande demais: cada passo passa do fundo e cai mais alto do outro lado, e o erro **explode**.",
+     "en": "A rate that is too small: descent takes thousands of steps. Too big: each step overshoots the bottom and lands higher on the other side, and the error **explodes**."
+    },
+    {
+     "pt": "Com a temperatura entre 20 e 36, `x²` fica perto de 800 e a taxa boa para `w` fica minúscula, enquanto `b` quase não anda. **Padronizar** `x` (média 0, desvio 1) deixa os dois na mesma escala. No fim, volte `w` e `b` para a escala original.",
+     "en": "With temperature between 20 and 36, `x²` is near 800 and the right rate for `w` becomes tiny, while `b` barely moves. **Standardising** `x` (mean 0, spread 1) puts both on the same scale. At the end, convert `w` and `b` back to the original scale."
+    }
+   ],
+   "quem": "tavares"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Pontos `x = [1, 2, 3]`, `y = [2, 4, 6]`, começando de `w = 0` e `b = 0`. O gradiente de `w` dá `2 × média(erro × x)`. Quanto vale esse **`dw`** no primeiro passo?",
+    "en": "Points `x = [1, 2, 3]`, `y = [2, 4, 6]`, starting from `w = 0` and `b = 0`. The gradient of `w` is `2 × mean(error × x)`. What is this **`dw`** on the first step?"
+   },
+   "valor": -18.667,
+   "tol": 0.01,
+   "erros": [
+    {
+     "valor": 18.667,
+     "fb": {
+      "pt": "O sinal está trocado: o erro é previsão menos real, e aqui a previsão (0) está abaixo.",
+      "en": "The sign is flipped: error is prediction minus truth, and here the prediction (0) is below."
+     },
+     "tol": 0.01
+    },
+    {
+     "valor": -9.333,
+     "fb": {
+      "pt": "Faltou multiplicar por 2.",
+      "en": "You forgot to multiply by 2."
+     },
+     "tol": 0.01
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Com `w = 0` e `b = 0`, quanto vale o erro de cada ponto?",
+     "en": "With `w = 0` and `b = 0`, what is each point's error?"
+    },
+    {
+     "pt": "Erros: −2, −4, −6. Multiplique cada um pelo seu `x` e tire a média.",
+     "en": "Errors: −2, −4, −6. Multiply each by its `x` and take the mean."
+    },
+    {
+     "pt": "(−2·1 − 4·2 − 6·3) / 3 = −28/3. Agora multiplique por 2.",
+     "en": "(−2·1 − 4·2 − 6·3) / 3 = −28/3. Now multiply by 2."
+    }
+   ],
+   "explicacao": {
+    "pt": "2 × (−28/3) ≈ −18,67. Negativo quer dizer: aumentar `w` baixa o erro. Com taxa 0,1, `w` vai para 1,867.",
+    "en": "2 × (−28/3) ≈ −18.67. Negative means: raising `w` lowers the error. With a rate of 0.1, `w` goes to 1.867."
+   },
+   "id": "a07.1"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Escreva `gradientes(x, y, w, b)`, que devolve a tupla **`(dw, db)`**: as derivadas do erro quadrático médio da reta `w·x + b` em relação a `w` e a `b`.",
+    "en": "Write `gradients(x, y, w, b)`, which returns the tuple **`(dw, db)`**: the derivatives of the mean squared error of the line `w·x + b` with respect to `w` and `b`."
+   },
+   "base": {
+    "pt": "import numpy as np\n\ndef gradientes(x, y, w, b):\n    return 0.0, 0.0\n\nprint(gradientes(np.array([1.0, 2, 3]), np.array([2.0, 4, 6]), 0.0, 0.0))",
+    "en": "import numpy as np\n\ndef gradients(x, y, w, b):\n    return 0.0, 0.0\n\nprint(gradients(np.array([1.0, 2, 3]), np.array([2.0, 4, 6]), 0.0, 0.0))"
+   },
+   "solucao": {
+    "pt": "import numpy as np\n\ndef gradientes(x, y, w, b):\n    erro = (w * x + b) - y\n    return 2 * np.mean(erro * x), 2 * np.mean(erro)\n\nprint(gradientes(np.array([1.0, 2, 3]), np.array([2.0, 4, 6]), 0.0, 0.0))",
+    "en": "import numpy as np\n\ndef gradients(x, y, w, b):\n    error = (w * x + b) - y\n    return 2 * np.mean(error * x), 2 * np.mean(error)\n\nprint(gradients(np.array([1.0, 2, 3]), np.array([2.0, 4, 6]), 0.0, 0.0))"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"gradientes\"))",
+      "fb": "Falta a função `gradientes`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "_confere(gradientes, [(_np.array([1.0, 2, 3]), _np.array([2.0, 4, 6]), 0.0, 0.0)], _ref)",
+      "fb": "No exemplo da tela, `dw` dá −18,67 e `db` dá −8. Erro é previsão menos real; tire a média e multiplique por 2."
+     },
+     {
+      "teste": "_confere(gradientes, [(_np.array([0.5, 1.5, -2.0, 4]), _np.array([1.0, 0, 3, -1]), 1.5, -0.5), (_np.array([10.0, 20]), _np.array([5.0, 5]), 0.25, 0.0)], _ref)",
+      "fb": "Com `w` e `b` diferentes de zero, a previsão `w * x + b` entra no erro."
+     },
+     {
+      "teste": "_np.allclose(gradientes(_np.array([2.0, 4]), _np.array([5.0, 9]), 2.0, 1.0), 0)",
+      "fb": "Na reta perfeita o gradiente é zero: não há para onde descer."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"gradients\"))",
+      "fb": "The function `gradients` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "_confere(gradients, [(_np.array([1.0, 2, 3]), _np.array([2.0, 4, 6]), 0.0, 0.0)], _ref)",
+      "fb": "In the on-screen example, `dw` is −18.67 and `db` is −8. Error is prediction minus truth; take the mean and multiply by 2."
+     },
+     {
+      "teste": "_confere(gradients, [(_np.array([0.5, 1.5, -2.0, 4]), _np.array([1.0, 0, 3, -1]), 1.5, -0.5), (_np.array([10.0, 20]), _np.array([5.0, 5]), 0.25, 0.0)], _ref)",
+      "fb": "With `w` and `b` other than zero, the prediction `w * x + b` goes into the error."
+     },
+     {
+      "teste": "_np.allclose(gradients(_np.array([2.0, 4]), _np.array([5.0, 9]), 2.0, 1.0), 0)",
+      "fb": "On the perfect line the gradient is zero: there is nowhere to go down."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O que entra na média para `dw` e o que entra para `db`?",
+     "en": "What goes into the mean for `dw`, and what for `db`?"
+    },
+    {
+     "pt": "`erro = (w * x + b) - y`, depois `2 * np.mean(erro * x)` e `2 * np.mean(erro)`.",
+     "en": "`error = (w * x + b) - y`, then `2 * np.mean(error * x)` and `2 * np.mean(error)`."
+    },
+    {
+     "pt": "A derivada de (a·w + c)² em `w` é 2·(a·w + c)·a: o `x` aparece multiplicando.",
+     "en": "The derivative of (a·w + c)² with respect to `w` is 2·(a·w + c)·a: the `x` shows up as a factor."
+    }
+   ],
+   "certo": {
+    "pt": "Duas linhas, e é a mesma conta que roda dentro de qualquer biblioteca de redes neurais, só que para milhões de parâmetros.",
+    "en": "Two lines, and it is the same calculation that runs inside any neural-network library, only for millions of parameters."
+   },
+   "pacotes": [
+    "numpy"
+   ],
+   "semPrancha": true,
+   "provas": {
+    "pt": "import numpy as _np\ndef _ref(x, y, w, b):\n    e = w * x + b - y\n    return (2 * float(_np.mean(e * x)), 2 * float(_np.mean(e)))",
+    "en": "import numpy as _np\ndef _ref(x, y, w, b):\n    e = w * x + b - y\n    return (2 * float(_np.mean(e * x)), 2 * float(_np.mean(e)))"
+   },
+   "id": "a07.2"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Escreva `descida(x, y, taxa, passos)`: comece de `w = 0` e `b = 0`, dê `passos` passos da descida do gradiente com a `taxa` dada e devolva **`(w, b)`**. A sua `gradientes` já está carregada.",
+    "en": "Write `descent(x, y, rate, steps)`: start from `w = 0` and `b = 0`, take `steps` gradient descent steps with the given `rate` and return **`(w, b)`**. Your `gradients` is already loaded."
+   },
+   "base": {
+    "pt": "import numpy as np\n\ndef descida(x, y, taxa, passos):\n    w, b = 0.0, 0.0\n    return w, b\n\nx = np.array([1.0, 2, 3, 4])\nprint(descida(x, 2 * x + 1, 0.05, 2000))",
+    "en": "import numpy as np\n\ndef descent(x, y, rate, steps):\n    w, b = 0.0, 0.0\n    return w, b\n\nx = np.array([1.0, 2, 3, 4])\nprint(descent(x, 2 * x + 1, 0.05, 2000))"
+   },
+   "solucao": {
+    "pt": "import numpy as np\n\ndef descida(x, y, taxa, passos):\n    w, b = 0.0, 0.0\n    for _ in range(passos):\n        dw, db = gradientes(x, y, w, b)\n        w, b = w - taxa * dw, b - taxa * db\n    return w, b\n\nx = np.array([1.0, 2, 3, 4])\nprint(descida(x, 2 * x + 1, 0.05, 2000))",
+    "en": "import numpy as np\n\ndef descent(x, y, rate, steps):\n    w, b = 0.0, 0.0\n    for _ in range(steps):\n        dw, db = gradients(x, y, w, b)\n        w, b = w - rate * dw, b - rate * db\n    return w, b\n\nx = np.array([1.0, 2, 3, 4])\nprint(descent(x, 2 * x + 1, 0.05, 2000))"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"descida\"))",
+      "fb": "Falta a função `descida`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "_confere(descida, [(_np.array([1.0, 2, 3]), _np.array([2.0, 4, 6]), 0.1, 1)], _ref)",
+      "fb": "Um passo só: `w` vai para 1,867 e `b` para 0,8. Ande **contra** o gradiente: `w - taxa * dw`."
+     },
+     {
+      "teste": "_confere(descida, [(_np.array([1.0, 2, 3, 4]), _np.array([3.0, 5, 7, 9]), 0.05, 2000), (_np.array([0.0, 1, 2]), _np.array([1.0, 0, 2]), 0.1, 50)], _ref, 1e-6)",
+      "fb": "Muitos passos: o gradiente precisa ser recalculado a cada passo, com `w` e `b` já atualizados, e os dois andam juntos."
+     },
+     {
+      "teste": "_confere(descida, [(_np.array([1.0, 2]), _np.array([1.0, 2]), 0.1, 0)], _ref)",
+      "fb": "Com zero passos, a função devolve o ponto de partida."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"descent\"))",
+      "fb": "The function `descent` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "_confere(descent, [(_np.array([1.0, 2, 3]), _np.array([2.0, 4, 6]), 0.1, 1)], _ref)",
+      "fb": "A single step: `w` goes to 1.867 and `b` to 0.8. Move **against** the gradient: `w - rate * dw`."
+     },
+     {
+      "teste": "_confere(descent, [(_np.array([1.0, 2, 3, 4]), _np.array([3.0, 5, 7, 9]), 0.05, 2000), (_np.array([0.0, 1, 2]), _np.array([1.0, 0, 2]), 0.1, 50)], _ref, 1e-6)",
+      "fb": "Many steps: the gradient must be recomputed each step, with `w` and `b` already updated, and both move together."
+     },
+     {
+      "teste": "_confere(descent, [(_np.array([1.0, 2]), _np.array([1.0, 2]), 0.1, 0)], _ref)",
+      "fb": "With zero steps, the function returns the starting point."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O que muda de um passo para o outro?",
+     "en": "What changes from one step to the next?"
+    },
+    {
+     "pt": "No laço: `dw, db = gradientes(x, y, w, b)` e depois `w, b = w - taxa * dw, b - taxa * db`.",
+     "en": "In the loop: `dw, db = gradients(x, y, w, b)` and then `w, b = w - rate * dw, b - rate * db`."
+    },
+    {
+     "pt": "Atualize os dois na mesma linha, para o `b` não usar o `w` novo do mesmo passo.",
+     "en": "Update both on the same line, so `b` does not use the new `w` from the same step."
+    }
+   ],
+   "certo": {
+    "pt": "Com 2000 passos de 0,05 ela chega a `w ≈ 2` e `b ≈ 1`, a reta `2x + 1`. Agora experimente uma taxa de 0,2 na tela e veja o erro explodir.",
+    "en": "With 2000 steps of 0.05 it reaches `w ≈ 2` and `b ≈ 1`, the line `2x + 1`. Now try a rate of 0.2 on screen and watch the error explode."
+   },
+   "pacotes": [
+    "numpy"
+   ],
+   "junta": [
+    "a07.2"
+   ],
+   "semPrancha": true,
+   "provas": {
+    "pt": "import numpy as _np\ndef _ref(x, y, taxa, passos):\n    w = b = 0.0\n    for _ in range(passos):\n        e = w * x + b - y\n        w, b = w - taxa * 2 * float(_np.mean(e * x)), b - taxa * 2 * float(_np.mean(e))\n    return (w, b)",
+    "en": "import numpy as _np\ndef _ref(x, y, rate, steps):\n    w = b = 0.0\n    for _ in range(steps):\n        e = w * x + b - y\n        w, b = w - rate * 2 * float(_np.mean(e * x)), b - rate * 2 * float(_np.mean(e))\n    return (w, b)"
+   },
+   "id": "a07.3"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Com a temperatura de 20 a 36 °C sem padronizar, a taxa 0,01 faz o erro virar `inf` em poucos passos. Qual é a saída mais sólida?",
+    "en": "With temperature from 20 to 36 °C unstandardised, a rate of 0.01 makes the error become `inf` within a few steps. What is the soundest fix?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Padronizar x, descer com uma taxa normal e voltar w e b para a escala original no fim",
+      "en": "Standardise x, descend with a normal rate and convert w and b back to the original scale at the end"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Com x na escala 1, a mesma taxa serve para w e b, e a descida fica rápida e estável.",
+      "en": "With x on a scale of 1, the same rate suits both w and b, and descent gets fast and stable."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Baixar a taxa para 0,0000001 e deixar a descida rodar por milhões de passos",
+      "en": "Lower the rate to 0.0000001 and let the descent run for millions of steps"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Para de explodir, mas b quase não anda: precisaria de milhões de passos.",
+      "en": "It stops exploding, but b barely moves: it would need millions of steps."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Começar com w e b mais perto da resposta, copiando o valor que o LinearRegression encontrou antes",
+      "en": "Start w and b closer to the answer, copying the values that LinearRegression found beforehand, then descending"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Se você já tem a resposta, não precisa descer. E a escala continua ruim.",
+      "en": "If you already have the answer, you do not need to descend. And the scale is still bad."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Trocar o erro quadrático pelo erro absoluto, que nunca chega a explodir",
+      "en": "Swap squared error for absolute error, which never gets to explode"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A explosão vem da escala do x e da taxa, não da escolha do erro.",
+      "en": "The explosion comes from the scale of x and the rate, not from the choice of error."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Por que `w` e `b` pedem taxas tão diferentes?",
+     "en": "Why do `w` and `b` ask for such different rates?"
+    },
+    {
+     "pt": "O gradiente de `w` é multiplicado por `x`, que fica perto de 30; o de `b`, não.",
+     "en": "The gradient of `w` is multiplied by `x`, which is near 30; the gradient of `b` is not."
+    },
+    {
+     "pt": "Medir a mesa em milímetros e a sala em quilômetros deixa qualquer conta torta.",
+     "en": "Measuring the table in millimetres and the room in kilometres makes any calculation lopsided."
+    }
+   ],
+   "explicacao": {
+    "pt": "Padronizar é o mesmo truque do Mundo 03, agora pelo motivo de dentro: a descida anda igual em todas as direções.",
+    "en": "Standardising is the same trick as in World 03, now for the inner reason: descent moves evenly in every direction."
+   },
+   "id": "a07.4"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Sem ajuda e sem biblioteca de modelo. Escreva `ajustar(x, y)`, que devolve **`(w, b)` da reta de mínimos quadrados**, achados por descida do gradiente. Nos testes escondidos, `x` pode estar entre 20 e 36, entre 0 e 1.000, ou ser negativo. Nada de `polyfit`, `lstsq`, `solve` nem `LinearRegression`.",
+    "en": "No help and no model library. Write `fit_line(x, y)`, which returns **`(w, b)` of the least-squares line**, found by gradient descent. In the hidden tests, `x` may lie between 20 and 36, between 0 and 1,000, or be negative. No `polyfit`, `lstsq`, `solve` or `LinearRegression`."
+   },
+   "base": {
+    "pt": "def ajustar(x, y):\n    pass\n\nimport numpy as np\ngerador = np.random.default_rng(4)\ntemperatura = gerador.uniform(20, 36, 60)\nkwh = 40 + 6.5 * temperatura + gerador.normal(0, 8, 60)   # o ar-condicionado da estação\nresultado = ajustar(temperatura, kwh)\nif resultado is not None:\n    w, b = resultado\n    print(f\"kwh = {b:.1f} + {w:.2f} × temperatura\")\n    plotar(temperatura, kwh, nome=\"leituras\")\n    plotar(temperatura, w * temperatura + b, tipo=\"linha\", tinta=\"ambar\", nome=\"reta\")",
+    "en": "def fit_line(x, y):\n    pass\n\nimport numpy as np\nrng = np.random.default_rng(4)\ntemperature = rng.uniform(20, 36, 60)\nkwh = 40 + 6.5 * temperature + rng.normal(0, 8, 60)   # the station's air conditioning\nresult = fit_line(temperature, kwh)\nif result is not None:\n    w, b = result\n    print(f\"kwh = {b:.1f} + {w:.2f} × temperature\")\n    plot(temperature, kwh, name=\"readings\")\n    plot(temperature, w * temperature + b, kind=\"line\", ink=\"amber\", name=\"line\")"
+   },
+   "solucao": {
+    "pt": "def ajustar(x, y):\n    x = np.asarray(x, dtype=float)\n    y = np.asarray(y, dtype=float)\n    media_x, desvio_x = x.mean(), x.std()\n    z = (x - media_x) / desvio_x\n    wz, b = 0.0, 0.0\n    for _ in range(3000):\n        erro = wz * z + b - y\n        wz, b = wz - 0.1 * 2 * np.mean(erro * z), b - 0.1 * 2 * np.mean(erro)\n    return wz / desvio_x, b - wz * media_x / desvio_x\n\nimport numpy as np\ngerador = np.random.default_rng(4)\ntemperatura = gerador.uniform(20, 36, 60)\nkwh = 40 + 6.5 * temperatura + gerador.normal(0, 8, 60)   # o ar-condicionado da estação\nw, b = ajustar(temperatura, kwh)\nprint(f\"kwh = {b:.1f} + {w:.2f} × temperatura\")\nplotar(temperatura, kwh, nome=\"leituras\")\nplotar(temperatura, w * temperatura + b, tipo=\"linha\", tinta=\"ambar\", nome=\"reta\")",
+    "en": "def fit_line(x, y):\n    x = np.asarray(x, dtype=float)\n    y = np.asarray(y, dtype=float)\n    x_mean, x_spread = x.mean(), x.std()\n    z = (x - x_mean) / x_spread\n    wz, b = 0.0, 0.0\n    for _ in range(3000):\n        error = wz * z + b - y\n        wz, b = wz - 0.1 * 2 * np.mean(error * z), b - 0.1 * 2 * np.mean(error)\n    return wz / x_spread, b - wz * x_mean / x_spread\n\nimport numpy as np\nrng = np.random.default_rng(4)\ntemperature = rng.uniform(20, 36, 60)\nkwh = 40 + 6.5 * temperature + rng.normal(0, 8, 60)   # the station's air conditioning\nw, b = fit_line(temperature, kwh)\nprint(f\"kwh = {b:.1f} + {w:.2f} × temperature\")\nplot(temperature, kwh, name=\"readings\")\nplot(temperature, w * temperature + b, kind=\"line\", ink=\"amber\", name=\"line\")"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"ajustar\"))",
+      "fb": "Falta a função `ajustar`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "not _usa(_codigo, \"polyfit\", \"lstsq\", \"solve\", \"LinearRegression\", \"pinv\", \"inv\", \"curve_fit\", \"linregress\")",
+      "fb": "A ideia é descer o gradiente você mesmo: tire `polyfit`, `lstsq`, `solve` e `LinearRegression` do código."
+     },
+     {
+      "teste": "_bate(*_casos[0])",
+      "fb": "Nos dados da tela a reta ainda não chegou na de mínimos quadrados. Padronize `x`, use uns milhares de passos e volte para a escala original."
+     },
+     {
+      "teste": "all(_bate(*c) for c in _casos[1:])",
+      "fb": "Com `x` entre 0 e 1.000, ou negativo, a reta saiu errada. A taxa que serve para uma escala não serve para outra: padronizar resolve todas."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"fit_line\"))",
+      "fb": "The function `fit_line` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "not _usa(_codigo, \"polyfit\", \"lstsq\", \"solve\", \"LinearRegression\", \"pinv\", \"inv\", \"curve_fit\", \"linregress\")",
+      "fb": "The point is to walk down the gradient yourself: remove `polyfit`, `lstsq`, `solve` and `LinearRegression` from the code."
+     },
+     {
+      "teste": "_bate(*_casos[0])",
+      "fb": "On the on-screen data the line has not reached the least-squares one yet. Standardise `x`, use a few thousand steps and convert back to the original scale."
+     },
+     {
+      "teste": "all(_bate(*c) for c in _casos[1:])",
+      "fb": "With `x` between 0 and 1,000, or negative, the line came out wrong. A rate that suits one scale does not suit another: standardising solves them all."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Que escala de `x` deixa uma taxa como 0,1 segura?",
+     "en": "Which scale of `x` makes a rate like 0.1 safe?"
+    },
+    {
+     "pt": "Desça em `z = (x − média) / desvio`; a reta `y = wz·z + b` vira `w = wz / desvio` e `b = b − wz · média / desvio`.",
+     "en": "Descend on `z = (x − mean) / spread`; the line `y = wz·z + b` becomes `w = wz / spread` and `b = b − wz · mean / spread`."
+    },
+    {
+     "pt": "Confira na tela: o `LinearRegression` do Mundo 04 daria quase a mesma reta.",
+     "en": "Check on screen: World 04's `LinearRegression` would give nearly the same line."
+    }
+   ],
+   "certo": {
+    "pt": "A reta do Mundo 04, agora sem caixa-preta. É assim que treinam os modelos que não têm fórmula fechada.",
+    "en": "World 04's line, now without a black box. This is how models with no closed formula are trained."
+   },
+   "pacotes": [
+    "numpy"
+   ],
+   "painel": {
+    "eixo_x": {
+     "pt": "temperatura (°C)",
+     "en": "temperature (°C)"
+    },
+    "eixo_y": {
+     "pt": "consumo (kWh)",
+     "en": "usage (kWh)"
+    }
+   },
+   "semPrancha": false,
+   "provas": {
+    "pt": "import numpy as _np\ndef _bate(x, y):\n    w, b = ajustar(x.copy(), y.copy())\n    a, c = _np.polyfit(x, y, 1)\n    return abs(w - a) <= 0.01 * abs(a) + 1e-6 and abs(b - c) <= 0.01 * abs(c) + 0.01 * _np.std(y)\n_g = _np.random.default_rng(9)\n_casos = []\nfor _lo, _hi, _a, _c in [(20, 36, 6.5, 40), (0, 1000, 0.3, -12), (-50, -10, -2, 5), (0.001, 0.01, 300, 1)]:\n    _x = _g.uniform(_lo, _hi, 80)\n    _casos.append((_x, _a * _x + _c + _g.normal(0, abs(_a) * (_hi - _lo) * 0.05, 80)))\n_casos[0] = (_np.random.default_rng(4).uniform(20, 36, 60), None)\n_casos[0] = (_casos[0][0], 40 + 6.5 * _casos[0][0] + _np.random.default_rng(4).normal(0, 8, 120)[60:])",
+    "en": "import numpy as _np\ndef _bate(x, y):\n    w, b = fit_line(x.copy(), y.copy())\n    a, c = _np.polyfit(x, y, 1)\n    return abs(w - a) <= 0.01 * abs(a) + 1e-6 and abs(b - c) <= 0.01 * abs(c) + 0.01 * _np.std(y)\n_g = _np.random.default_rng(9)\n_casos = []\nfor _lo, _hi, _a, _c in [(20, 36, 6.5, 40), (0, 1000, 0.3, -12), (-50, -10, -2, 5), (0.001, 0.01, 300, 1)]:\n    _x = _g.uniform(_lo, _hi, 80)\n    _casos.append((_x, _a * _x + _c + _g.normal(0, abs(_a) * (_hi - _lo) * 0.05, 80)))\n_casos[0] = (_np.random.default_rng(4).uniform(20, 36, 60), None)\n_casos[0] = (_casos[0][0], 40 + 6.5 * _casos[0][0] + _np.random.default_rng(4).normal(0, 8, 120)[60:])"
+   },
+   "id": "a07.5"
+  }
+ ],
+ "diario": {
+  "pt": "**Descida do gradiente**: `dw = 2·média(erro·x)`, `db = 2·média(erro)`, e cada passo anda **contra** o gradiente, do tamanho da taxa. Taxa grande explode, pequena demora. **Padronizar x** deixa uma taxa servir para tudo; no fim, volte à escala original.",
+  "en": "**Gradient descent**: `dw = 2·mean(error·x)`, `db = 2·mean(error)`, and each step moves **against** the gradient, sized by the rate. A big rate explodes, a small one drags. **Standardising x** lets one rate suit everything; at the end, convert back to the original scale."
+ }
+}
