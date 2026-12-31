@@ -148,7 +148,7 @@ def pagina(m, d, todas):
     <p>{rico(d["diario"]["pt"])}</p>
   </section>
   <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na bancada</h2>
-    <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e com a primeira missão sem conta.</p>
     <p><a class="btn" href="{jogar}">Jogar “{e(d["titulo"]["pt"])}”</a></p>
   </section>
   <details lang="en"><summary>In English: {e(d["titulo"]["en"])}</summary>
