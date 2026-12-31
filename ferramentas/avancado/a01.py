@@ -184,7 +184,7 @@ if modelo is not None:
 _X[::15, 1] = _np.nan
 _m = treinar_hgb(_X[:600], _y[:600])
 _mae = float(_np.abs(_m.predict(_X[600:]) - _y[600:]).mean())''',
-        erradas=[([("early_stopping=True", "early_stopping=False")], 2), ("from sklearn.ensemble import HistGradientBoostingRegressor\ndef treinar_hgb(X, y):\n    return HistGradientBoostingRegressor(max_iter=1000, early_stopping=True, n_iter_no_change=1, learning_rate=1.0).fit(X, y)", 3), ("from sklearn.ensemble import GradientBoostingRegressor\ndef treinar_hgb(X, y):\n    return GradientBoostingRegressor().fit(np.nan_to_num(X), y)", 1)],
+        erradas=[([("early_stopping=True", "early_stopping=False")], 2), ("from sklearn.ensemble import HistGradientBoostingRegressor\ndef treinar_hgb(X, y):\n    return HistGradientBoostingRegressor(max_iter=1000, early_stopping=True, n_iter_no_change=1, learning_rate=1.0, random_state=1).fit(X, y)", 3), ("from sklearn.ensemble import GradientBoostingRegressor\ndef treinar_hgb(X, y):\n    return GradientBoostingRegressor().fit(np.nan_to_num(X), y)", 1)],
         outras=['''from sklearn.ensemble import HistGradientBoostingRegressor
 def treinar_hgb(X, y):
     return HistGradientBoostingRegressor(max_iter=800, learning_rate=0.05, early_stopping=True, random_state=1).fit(X, y)'''], pacotes=SK),
