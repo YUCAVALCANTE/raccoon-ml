@@ -2,6 +2,7 @@
 // À esquerda fica a cena do mundo (ou o mapa de dados, quando há código); à direita, a folha impressa com a pergunta.
 // Pistas em três degraus, "Revisar conceito" sempre à mão. Errou de primeira? A explicação aparece e a pergunta volta
 // uma vez no fim. Nas missões de código, o Python roda no navegador e cada verificação que falha explica o motivo.
+import { gestoDeEspera } from './espera.js';
 import { t, tx, L } from './i18n.js';
 import { h, limpar, anunciar, rico, fala, icone, bicho, cena, reagir, posar, tabelaDados } from './ui.js';
 import { criarBancada } from './bancadas.js';
@@ -84,7 +85,9 @@ export function abrirLicao(def, raiz, opts = {}) {
   function porLado(quem) {
     if (quemLado === quem && lado.querySelector('.foco-cena')) return;
     quemLado = quem;
-    limpar(lado).append(cena(figura, 'foco-cena'), h('div', { class: `lado-bicho lado-${quem}`, 'aria-hidden': 'true' }, bicho(quem)));
+    const companheiro = bicho(quem), canto = h('div', { class: `lado-bicho lado-${quem}`, 'aria-hidden': 'true' }, companheiro);
+    limpar(lado).append(cena(figura, 'foco-cena'), canto);
+    gestoDeEspera(canto, () => true, () => reagir(companheiro, 'feliz'));
   }
   // a lição tem código mais adiante? O Python começa a baixar enquanto a pessoa lê
   const comCodigo = (def.exercicios || []).filter(x => x.tipo === 'codigo');
@@ -100,9 +103,13 @@ export function abrirLicao(def, raiz, opts = {}) {
   tela.addEventListener('keydown', teclas);
 
   const reage = tipo => tela.querySelectorAll('.lado-bicho .vivo, .fala-bicho').forEach(b => { reagir(b, tipo); posar(b, tipo); });
+  let passos = null;
   function atualizarBarra() {
     const total = fila.length;
     const p = Math.round((Math.min(pos, total) / total) * 100);
+    if (String(p) !== barra.style.getPropertyValue('--p')) { // o Raccoon só dá passos enquanto a barra avança
+      barra.classList.add('anda'); clearTimeout(passos); passos = setTimeout(() => barra.classList.remove('anda'), 900);
+    }
     barra.style.setProperty('--p', p);
     barra.setAttribute('aria-valuenow', String(p));
     const novos = fila.filter(x => !x.repetida).length;

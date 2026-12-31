@@ -30,12 +30,14 @@ def raccoon(k, carta=True):
                   f'<path d="M0 196 L44 190 L44 220 L0 220Z" fill="{TINTA}"/></g>')
     s += hachura(k, "M24 152 C18 172 22 190 32 196 C30 178 34 160 42 146Z", op=.8)
     pe = "M{x} 204 C{a} 200 {b} 204 {c} 214 C{d} 218 {e} 224 {f} 224 L{g} 224 C{h} 222 {i} 210 {x} 204Z"
+    # cada perna é um grupo: no topo da lição, elas dão os passos (css: .foco-nada.anda)
+    perna = lambda quem, *partes: f'<g class="perna {quem}">' + "".join(partes) + '</g>'
     # pernas do lado de lá (mais escuras, recuadas)
     longe = (f'<path d="M100 150 C112 150 118 160 114 174 L106 200 C104 208 96 210 92 204 C90 196 94 186 98 174Z" fill="#1d1916"/>'
-             f'<path d="M90 202 C100 198 114 202 128 212 C132 216 130 222 124 222 L92 222 C86 220 84 208 90 202Z" fill="#1d1916"/>'
+             f'<path d="M90 202 C100 198 114 202 128 212 C132 216 130 222 124 222 L92 222 C86 220 84 208 90 202Z" fill="#1d1916"/>',
              f'<path d="M170 140 C182 138 188 146 186 160 L188 204 C188 210 178 212 176 204 L172 160Z" fill="#1d1916"/>'
              f'<path d="M174 202 C182 200 194 204 200 212 C202 218 198 222 192 222 L176 222 C170 220 170 206 174 202Z" fill="#1d1916"/>')
-    s += grupo(k, longe, "m")
+    s += perna("pt", grupo(k, longe[0], "m")) + perna("pd", grupo(k, longe[1], "m"))
     s += grupo(k, f'<path d="M60 118 C58 98 72 84 96 82 C128 80 166 86 190 92 C204 90 220 96 230 108 C236 120 230 134 218 140 C212 148 204 152 196 154 '
                   f'C176 154 152 154 128 152 C112 151 100 158 88 162 C72 164 60 144 60 118Z" fill="{PELO}"/>')
     s += grupo(k, f'<path d="M108 148 C130 150 160 151 192 150 C184 156 160 158 132 157 C118 156 110 154 108 148Z" fill="{PELOC}"/>', "m")
@@ -43,14 +45,13 @@ def raccoon(k, carta=True):
     s += hachura(k, "M120 82 C150 82 176 88 196 100 C176 94 150 90 124 90Z", True, .55)
     s += hachura(k, "M64 112 C70 96 82 88 96 86 C84 96 76 108 72 124Z", True, .5)
     perto = (f'<path d="M76 146 C92 146 100 158 96 174 L88 200 C92 206 102 210 112 214 C118 217 117 222 110 222 '
-             f'L74 222 C68 220 66 210 72 204 C72 196 74 186 78 176 C72 166 70 154 76 146Z" fill="{PELOE}"/>'
+             f'L74 222 C68 220 66 210 72 204 C72 196 74 186 78 176 C72 166 70 154 76 146Z" fill="{PELOE}"/>',
              f'<path d="M190 136 C202 134 210 144 208 158 L204 186 C206 196 210 204 216 210 L206 216 C198 210 194 200 194 188 L192 160Z" fill="{PELOE}"/>')
-    s += grupo(k, perto)
     palma = "M204 208 C212 204 222 206 226 212 L240 210 C244 210 244 214 240 215 L228 217 L242 219 C246 220 245 224 241 224 L226 223 L236 228 C239 230 237 233 233 232 L220 227 C214 228 206 226 202 220Z"
-    s += grupo(k, f'<path d="{palma}" fill="#4a3e36"/>', "m")
     dedos = ""
     dedos += "".join(f'<path d="M{x} 221 l{dx} 3" stroke="{PATA}" stroke-width="3.4" stroke-linecap="round"/>' for x, dx in [(100, 6), (106, 6), (111, 5)])
-    s += dedos + f'<path d="M80 212 C88 210 98 212 104 216" stroke="{PATA}" stroke-width="5" fill="none" stroke-linecap="round"/>' 
+    dedos += f'<path d="M80 212 C88 210 98 212 104 216" stroke="{PATA}" stroke-width="5" fill="none" stroke-linecap="round"/>'
+    s += perna("ct", grupo(k, perto[0]), dedos) + perna("cd", grupo(k, perto[1]), grupo(k, f'<path d="{palma}" fill="#4a3e36"/>', "m"))
     if carta:
         pts = "".join(f'<circle cx="{x}" cy="{y}" r="2.4" fill="{c}"/>' for x, y, c in
                       [(232, 196, IND), (238, 190, IND), (244, 200, IND), (236, 204, IND), (258, 206, AMBE), (266, 198, AMBE), (270, 210, AMBE), (262, 190, AMBE)])
