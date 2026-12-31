@@ -437,8 +437,12 @@ input[type='radio']:disabled { opacity: .6; }
 }
 
 /* o Raccoon anda na barra do topo: quatro pernas em passos, só enquanto a barra avança */
-.foco-nada .perna { transform-origin: 50% 4%; }
-.anda .foco-nada .pt, .anda .foco-nada .cd { animation: passo .36s infinite steps(4); } .anda .foco-nada .ct, .anda .foco-nada .pd { animation: passo .36s -.18s infinite steps(4); }
+.lado-bicho .vivo-raccoon { cursor: pointer; }
+/* o mão-pelada em cima da etiqueta da vez, no mapa */
+.marco { position: relative; } .marco-anda { position: absolute; z-index: 3; right: 2px; top: -37px; width: 72px; pointer-events: none; } .marco-bicho { display: block; width: 72px; height: auto; overflow: visible; }
+@media (max-width: 760px) { .marco-anda { right: auto; left: calc(min(15rem, 82cqw) - 74px); } }
+:is(.foco-nada, .marco-bicho) .perna { transform-origin: 50% 4%; }
+:is(.anda .foco-nada, .andando) .pt, :is(.anda .foco-nada, .andando) .cd { animation: passo .36s infinite steps(4); } :is(.anda .foco-nada, .andando) .ct, :is(.anda .foco-nada, .andando) .pd { animation: passo .36s -.18s infinite steps(4); }
 @keyframes passo { 0%, 100% { rotate: -17deg; } 50% { rotate: 17deg; } }
 
 /* o gesto de quem espera (js/jogo/espera.js) */

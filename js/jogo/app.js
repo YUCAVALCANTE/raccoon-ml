@@ -12,7 +12,9 @@ import { iniciarConta, botaoConta, usuario, telaDeConsulta } from './conta.js';
 import { iniciarMetricas } from './metricas.js';
 import { telaCertificado, cursoCompleto } from './certificado.js';
 import { som, ligarSom, somLigado } from './audio.js';
+import { vozDoBicho, ligarVoz, vozLigada } from './voz.js';
 import { aberta, carregarIndice, carregarMissao, entrada, rascunhos, secaoCaderno, secaoColecao, telaPassarela } from './passarela.js';
+import { andarNoMapa } from './caminho.js';
 
 const raiz = document.getElementById('app');
 const CHAVE_IDIOMA = 'code-fauna-idioma'; // a mesma da ementa e do hub: o idioma acompanha a pessoa
@@ -34,6 +36,7 @@ function aplicarAjustes() {
   const parado = a.animacoes === false || (a.animacoes == null && reduz);
   document.documentElement.classList.toggle('sem-movimento', parado);
   ligarSom(a.sons !== false);
+  ligarVoz(a.somBicho ?? a.sons !== false); // quem já jogava sem som continua sem som
 }
 
 function idiomaInicial() {
@@ -63,13 +66,14 @@ const mundoDe = id => C.mundos.find(m => m.jogavel && (m.licoes.includes(id) || 
 const rotuloMundo = m => `${t('mundo', { n: m.numero })} · ${tx(m.titulo)}`;
 
 // ---------- topo ----------
+const algumSom = () => somLigado() || vozLigada(); // o botão do topo cala tudo; na roda dentada cada um tem o seu
 const ICONE_SOM = on => icone(on ? 'som' : 'mudo');
 function montarTopo() {
   const topo = document.getElementById('topo');
   const st = E.estado();
-  const btnSom = h('button', { class: 'botao-icone', type: 'button', 'aria-pressed': String(somLigado()), 'aria-label': t('sons'), title: t('sons'), onclick: () => {
-    const v = !somLigado(); ligarSom(v); E.ajustar('sons', v); btnSom.setAttribute('aria-pressed', String(v)); limpar(btnSom).append(ICONE_SOM(v)); if (v) som('ok');
-  } }, ICONE_SOM(somLigado()));
+  const btnSom = h('button', { class: 'botao-icone', type: 'button', 'aria-pressed': String(algumSom()), 'aria-label': t('sons'), title: t('sons'), onclick: () => {
+    const v = !algumSom(); ligarSom(v); ligarVoz(v); E.ajustar('sons', v); E.ajustar('somBicho', v); btnSom.setAttribute('aria-pressed', String(v)); limpar(btnSom).append(ICONE_SOM(v)); if (v) som('ok');
+  } }, ICONE_SOM(algumSom()));
   limpar(topo).append(h('div', { class: 'envelope topo-linha' },
     h('a', { class: 'voltar-cf', href: '/code-fauna/', 'aria-label': L('Voltar para a Code Fauna', 'Back to Code Fauna') }, h('span', { 'aria-hidden': 'true' }, '<'), h('span', { class: 'vt', 'aria-hidden': 'true' }, ' Code Fauna')),
     h('a', { class: 'marca', href: '#/', 'aria-label': 'Raccoon.ml' }, h('img', { src: 'img/icone.svg', alt: '', width: 36, height: 36, class: 'marca-icone' }), h('span', { class: 'marca-txt', 'aria-hidden': 'true' }, 'Raccoon', h('b', {}, '.ml'))),
@@ -97,7 +101,8 @@ function abrirAjustes() {
   const fechar = () => { dlg.close(); dlg.remove(); if (voltar?.isConnected) voltar.focus?.(); };
   const dlg = h('dialog', { class: 'ajustes', 'aria-labelledby': 'aj-t' },
     h('div', { class: 'aj-cab' }, h('h2', { id: 'aj-t' }, t('ajustes')), h('button', { class: 'botao-icone', type: 'button', 'aria-label': t('fechar'), onclick: () => fechar() }, icone('errado'))),
-    caixa(t('sons'), a.sons !== false, v => E.ajustar('sons', v)),
+    caixa(L('Sons do jogo', 'Game sounds'), somLigado(), v => { E.ajustar('somBicho', vozLigada()); E.ajustar('sons', v); }),
+    caixa(L('Som do bicho', 'Animal sounds'), vozLigada(), v => { E.ajustar('somBicho', v); if (v) { ligarVoz(true); vozDoBicho(); } }),
     caixa(t('textoMaior'), !!a.textoMaior, v => E.ajustar('textoMaior', v)),
     caixa(t('contraste'), !!a.contraste, v => E.ajustar('contraste', v)),
     caixa(t('animacoes'), !document.documentElement.classList.contains('sem-movimento'), v => E.ajustar('animacoes', v)),
@@ -129,7 +134,7 @@ function telaInicio() {
   const conq = calcularConquistas(C, st);
   const guia = bicho('raccoon', 'capa-raccoon');
   guia.addEventListener('pointerenter', () => reagir(guia, 'feliz'));
-  guia.addEventListener('click', () => { reagir(guia, 'festa'); som('ok'); });
+  guia.addEventListener('click', () => { reagir(guia, 'festa'); vozDoBicho(); });
 
   const capa = h('section', { class: 'capa', 'aria-labelledby': 'jr-t' },
     h('div', { class: 'capa-fundo', 'aria-hidden': 'true' }, h('img', { src: 'img/cenas/capa.svg', alt: '', width: 1440, height: 860, decoding: 'async' })),
@@ -178,6 +183,7 @@ function telaInicio() {
       h('div', { class: 'alas' }, alas),
       entrada(C)),
     rodape());
+  andarNoMapa(raiz, C.ordem);
 }
 
 // Um mundo é uma bancada do laboratório: a cena recortada, a etiqueta com o nome e as fichas das lições penduradas
@@ -202,8 +208,9 @@ function marco(id, atual, i) {
   const estado = ok ? L('Feita', 'Done') : atual ? L('Próxima', 'Next up') : livre ? L('Aberta', 'Open') : L('Fechada', 'Locked');
   const pino = h('span', { class: 'marco-pino', 'aria-hidden': 'true' }, icone(ok ? 'certo' : !livre ? 'cadeado' : missao ? 'bandeira' : 'pino'));
   const corpo = [h('span', { class: 'marco-furo', 'aria-hidden': 'true' }), pino, h('span', { class: 'marco-tira' }, h('b', {}, tx(def.titulo)), h('span', { class: 'marco-estado' }, missao ? L('Missão · ', 'Mission · ') : '', estado))];
-  return h('li', { class: `marco p${i + 1} ${ok ? 'feito' : ''} ${atual ? 'atual' : ''} ${livre ? '' : 'trancado'} ${missao ? 'missao' : ''}` },
-    livre ? h('a', { href: `#/licao/${id}`, 'aria-current': atual ? 'step' : null }, ...corpo) : h('span', { class: 'marco-corpo' }, ...corpo));
+  return h('li', { class: `marco p${i + 1} ${ok ? 'feito' : ''} ${atual ? 'atual' : ''} ${livre ? '' : 'trancado'} ${missao ? 'missao' : ''}`, 'data-licao': id },
+    livre ? h('a', { href: `#/licao/${id}`, 'aria-current': atual ? 'step' : null }, ...corpo) : h('span', { class: 'marco-corpo' }, ...corpo),
+    atual ? h('span', { class: 'marco-anda', 'aria-hidden': 'true' }, bicho('raccoon', 'marco-bicho')) : null);
 }
 
 function rodape() {
