@@ -12,7 +12,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 URL = "https://yucavalcante.com/raccoon-ml/"
-VERSAO = 2
+VERSAO = 3
 TITULO = "Curso de machine learning grátis, com Python · Raccoon.ml"
 DESC = "Aprenda machine learning de graça e jogando, com Python e scikit-learn de verdade no navegador: baseline, dados sem vazamento, regressão, árvores, SVM, métricas, validação cruzada e pipelines. 18 mundos."
 OG_ALT = "Mão-pelada de papel recortado na bancada de um laboratório de manguezal à noite, com uma prancha de pontos alfinetados e o nome Raccoon.ml."

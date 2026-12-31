@@ -156,9 +156,17 @@ function telaInicio() {
 
   const alas = ATOS.map((a, k) => {
     const ms = C.mundos.filter(x => (x.ato || 1) === k + 1);
+    // só a ala em que a pessoa está começa aberta; as outras ficam na placa, com o que já foi feito
+    const abertaJa = ms.some(x => idsMundo(x).includes(prox)), prontos = ms.filter(completo).length;
+    const lista = h('ol', { class: 'bancadas-ala', id: `bancadas-${k + 1}`, hidden: !abertaJa }, ms.map(x => faixa(x, C.mundos.indexOf(x), prox)));
+    const rotulo = v => v ? L('Recolher a ala', 'Fold this wing') : L(`Ver os ${ms.length} mundos`, `See the ${ms.length} worlds`);
     return h('section', { class: `ala ala-${k + 1}`, 'aria-labelledby': `ala-${k + 1}` },
-      h('header', { class: 'ala-placa' }, h('h2', { id: `ala-${k + 1}` }, L(a.pt, a.en)), h('p', {}, L(a.dpt, a.den))),
-      h('ol', { class: 'bancadas-ala' }, ms.map(x => faixa(x, C.mundos.indexOf(x), prox))));
+      h('header', { class: 'ala-cab' },
+        h('div', { class: 'ala-placa' }, h('h2', { id: `ala-${k + 1}` }, L(a.pt, a.en)), h('p', {}, L(a.dpt, a.den))),
+        h('p', { class: 'ala-conta' }, L(`${prontos} de ${ms.length} mundos prontos`, `${prontos} of ${ms.length} worlds done`)),
+        h('button', { type: 'button', class: 'btn alt mini', 'aria-expanded': String(abertaJa), 'aria-controls': `bancadas-${k + 1}`, 'aria-describedby': `ala-${k + 1}`,
+          onclick: e => { lista.hidden = !lista.hidden; e.currentTarget.setAttribute('aria-expanded', String(!lista.hidden)); e.currentTarget.textContent = rotulo(!lista.hidden); } }, rotulo(abertaJa))),
+      lista);
   });
 
   limpar(raiz).append(
