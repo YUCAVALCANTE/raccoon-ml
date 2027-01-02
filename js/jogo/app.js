@@ -1,6 +1,7 @@
 // Raccoon.ml: entrada do jogo. O endereço raiz abre o jogo: o laboratório da estação Mosaic à noite, com o Raccoon na
 // bancada, o quadro de avisos (revisão, caderno, coleção, diagnóstico) e as quatro alas da estação com os 18 mundos.
 // Mundo ainda fechado aparece coberto por papel vegetal. Telas: #/, #/licao/<id>, #/revisao, #/caderno, #/colecao, #/diagnostico, #/certificado.
+import { aindaFechada } from './cuidados.js';
 import { t, tx, L, setLang, getLang } from './i18n.js';
 import { h, anunciar, limpar, rico, icone, bicho, cena, reagir, cliqueSeparado } from './ui.js';
 import * as E from './estado.js';
@@ -333,7 +334,7 @@ function rota() {
   document.title = t('titulo');
   const voltar = () => { location.hash = '#/'; };
   if (tela === 'licao' && C.licoes[id]) {
-    if (!liberada(id)) { location.replace('#/'); return; }
+    if (!liberada(id)) { aindaFechada(); location.replace('#/'); return; }
     const def = C.licoes[id], m = mundoDe(id);
     const i = C.ordem.indexOf(id), prox = C.ordem[i + 1];
     document.title = `${tx(def.titulo)} · Raccoon.ml`;
